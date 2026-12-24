@@ -373,7 +373,7 @@ Character, title artwork and decorative materials created for the game using the
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · v0.9.1</small>
+  <small class="version">KOSTOLNÍK · v0.9.2</small>
   <label for="level">Náročnosť</label><select id="level"><option value="0">Ľahká</option><option value="1" selected>Normálna</option><option value="2">Ťažká</option><option value="3">Prehliadka bez strážcov</option></select>
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
   <label for="sensitivity">Citlivosť pohľadu</label><input id="sensitivity" type="range" min="25" max="180" value="92">
@@ -7847,6 +7847,29 @@ const roomCodes={
  playing:['Kolo už začalo.','Pripoj sa pred začiatkom novej hry. Hostiteľ musí vytvoriť novú miestnosť.'],
  closed:['Spojenie s hostiteľom sa skončilo.','Požiadaj hostiteľa, aby ti potvrdil aktuálny kód.']
 };
+// Count route types only. Do not retain or show network addresses.
+function routeStats(c){
+ const pc=c.peerConnection;
+ const result=c.paths={local:false,remote:false,responded:false,connected:false};
+ if(!pc)return;
+ pc.addEventListener?.('icecandidate',e=>{if(e.candidate?.type==='srflx')result.local=true});
+ function check(){
+  if(!pc.getStats||pc.connectionState==='closed')return;
+  pc.getStats().then(report=>report.forEach(row=>{
+    if(row.type==='local-candidate'&&row.candidateType==='srflx')result.local=true;
+    if(row.type==='remote-candidate'&&row.candidateType==='srflx')result.remote=true;
+    if(row.type==='candidate-pair'&&row.responsesReceived>0)result.responded=true
+  })).catch(()=>{})
+ }
+ for(let ms of [2200,6200,12500])setTimeout(()=>{if(!c.open&&!c.retired)check()},ms)
+}
+function networkTip(q){
+ if(q?.connected||q?.responded)return 'Sieť odpovedala, ale prenos hry sa nespustil. Otvorte hru priamo v prehliadači.';
+ if(q?.local&&q?.remote)return 'Obe siete poskytli adresu, no spojenie sa neotvorilo. Jeden z vás môže skúsiť inú sieť, napríklad mobilný hotspot.';
+ if(q?.local)return 'Druhý hráč môže skúsiť inú sieť, napríklad mobilný hotspot. Potom sa pripojte znova.';
+ if(q?.remote)return 'Skús inú sieť, napríklad mobilný hotspot, a pripoj sa znova.';
+ return roomCodes.route[1]
+}
 function stopJoin(r){
  r.until=0;
  $('joinProgress').hidden=true
@@ -7878,6 +7901,7 @@ function leaveRoom(note){
 function showFailure(r,why){
  if(r!==party)return;
  let [note,tip]=roomCodes[why]||roomCodes.closed;
+ if(why==='route')tip=networkTip(r.paths);
  leaveRoom(note);
  $('joinHelp').textContent=tip;$('joinHelp').hidden=false;
  if(!r.host&&r.code)$('joinId').value=r.code;
@@ -7945,20 +7969,42 @@ function watchRoom(r){
   }
  }else if(r.id===-1&&r.links.size&&mode==='menu')transmit(r.links.get(0),{t:'hello'})
 }
-function linkPlayer(r,c){
+// Both connections are direct. The guest selects the first open channel with
+// a hello. The host gives that channel one seat, even if both open at once.
+function acceptGuest(r,c){
+ const meta=c.metadata;
+ const dual=!!(meta&&typeof meta.pair==='string'&&/^[A-HJ-NP-Z2-9]{16}$/.test(meta.pair)&&/^kv092-[A-HJ-NP-Z2-9]{20}$/.test(c.peer));
+ linkPlayer(r,c,dual);
+ if(!dual||mode!=='menu'||r.links.size>=3)return;
+ setTimeout(()=>{
+   if(party!==r||mode!=='menu'||!r.peer?.open||r.links.size>=3||!r.pending.has(c)||c.open)return;
+   if([...r.links.values()].some(p=>p.peer===c.peer))return;
+   try{
+    const reply=r.peer.connect(c.peer,{serialization:'json',reliable:true,metadata:{answer:meta.pair}});
+    if(reply)linkPlayer(r,reply,true,true)
+   }catch{}
+ },meta.retry?300:1600)
+}
+function linkPlayer(r,c,dual=false,reverse=false){
  const seq=r.seq;
  let slot=-1,closed=false,early=null;
  const valid=()=>r===party&&seq===r.seq&&!closed;
  r.pending.add(c);
- if(r.host&&c.peer)c.deadline=Date.now()+13000;
+ if(r.host&&c.peer)c.deadline=Date.now()+(dual?27600:16500);
+ if(c.peer||c.peerConnection)routeStats(c);
  function openLink(){
   if(!valid()||slot!==-1)return;
+  if(r.host&&dual&&early?.t!=='hello')return;
   r.pending.delete(c);
+  if(dual&&[...r.links.values()].some(p=>p.peer===c.peer)){
+   closed=true;c.retired=true;c.close();return
+  }
   if(mode!=='menu'||r.links.size>=3||(!r.host&&r.links.size)){
    closed=true;transmit(c,{t:'reject',why:mode==='menu'?'full':'playing'});setTimeout(()=>c.close(),450);return
   }
   slot=r.host?[1,2,3].find(i=>!r.links.has(i)):0;
   r.links.set(slot,c);r.offer=null;
+  if(dual)for(let alt of r.pending)if(alt!==c&&alt.peer===c.peer)alt.retire();
   c.deadline=Date.now()+7000;
   // Guests using the older public build cannot acknowledge a roster.
   c.confirmed=r.host&&/^kv09-/.test(c.peer||'');
@@ -7996,16 +8042,22 @@ function linkPlayer(r,c){
    }
  }
  c.on('data',receive);
+ c.retire=()=>{if(!valid())return;closed=true;c.retired=true;r.pending.delete(c);c.close()};
  const left=c.drop=()=>{
   if(!valid())return;
-  closed=true;r.pending.delete(c);
+  closed=true;c.retired=true;r.pending.delete(c);
   if(!r.host){
+    if(slot<0&&(r.links.size||r.pending.size))return;
+    if(c.paths)r.paths=c.paths;
     if(r.id<0&&mode==='menu')failedAttempt(r,r.failure||'route');
     else showFailure(r,'closed');
     return
   }
   if(r.links.get(slot)!==c){
-   if(mode==='menu'&&r.ready&&!r.pending.size){if(r.links.size)roomList();else roomMessage('Priame spojenie s hráčom sa nepodarilo. Miestnosť zostáva otvorená.')}
+   if(mode==='menu'&&r.ready&&!r.pending.size){
+    if(r.links.size)roomList();
+    else roomMessage('Priame spojenie s hráčom sa nepodarilo. '+networkTip(c.paths)+' Kód zostáva platný.')
+   }
    return
   }
   r.links.delete(slot);r.team=r.team.filter(p=>p.netId!==slot);r.roster=r.roster.filter(id=>id!==slot);
@@ -8013,14 +8065,20 @@ function linkPlayer(r,c){
   else if(mode==='play'||mode==='paused')notice('Hráč '+(slot+1)+' sa odpojil.')
  };
  c.on('open',openLink);c.on('error',left);c.on('close',left);
- if(!r.host){
+ if(c.peer){
   let pc=c.peerConnection;
   const check=state=>{
     if(!valid()||slot>=0)return;
     if(state==='checking'||state==='connected'||state==='completed'){
-     r.failure='route';roomMessage('Hostiteľ odpovedal. Skúšam priame spojenie…')
+     if(state!=='checking')c.paths.connected=true;
+     if(r.host)return;
+     // Time spent looking up the room does not count against the ICE check.
+     if(r.failure!=='route')r.until=Date.now()+(r.attempt===1?9500:21000);
+     r.failure='route';r.paths=c.paths;
+     if(reverse)roomMessage('Hostiteľ skúša spojenie z opačnej strany…');
+     else if(!r.reverse)roomMessage('Hostiteľ odpovedal. Skúšam priame spojenie…')
     }
-    if(state==='failed')failedAttempt(r,'route')
+    if(state==='failed'){left();c.close()}
   };
   c.on('iceStateChanged',check);
   if(pc){pc.addEventListener?.('iceconnectionstatechange',()=>check(pc.iceConnectionState));check(pc.iceConnectionState)}
@@ -8083,7 +8141,7 @@ function recoverCode(r){
 async function attempt(r){
  if(party!==r||mode!=='menu')return;
  const seq=++r.seq,name='kostolnik-09-'+r.code,current=()=>r===party&&r.seq===seq;
- r.attempt++;r.retries=0;
+ r.attempt++;r.retries=0;r.reverse=false;r.pair=codeFor(16);r.paths=null;
  if(navigator.onLine===false){showFailure(r,'offline');return}
  if(typeof RTCPeerConnection==='undefined'){showFailure(r,'browser');return}
  if(!window.Peer)progress(r,1,'Načítavam službu pre hru s priateľmi…',8100,'load');
@@ -8091,11 +8149,16 @@ async function attempt(r){
  if(!current())return;
  progress(r,1,r.host?'Vytváram kód hry…':'Pripájam sa k službe pre kódy hier…',5800,'service');
  try{
-  let peer=r.peer=new Peer(r.host?name:'kv091-'+codeFor(20),{debug:0,secure:true,config:iceConfig()});
+  let peer=r.peer=new Peer(r.host?name:'kv092-'+codeFor(20),{debug:0,secure:true,config:iceConfig()});
   peer.on('connection',c=>{
     if(current()&&r.host){
      if(mode==='menu'&&r.links.size<3)roomMessage('Priateľ sa pripája. Nechaj hru v popredí.');
-     linkPlayer(r,c)
+     acceptGuest(r,c)
+    }else if(current()&&!r.host&&r.ready&&mode==='menu'&&!r.links.size&&!r.reverse&&c.peer===name&&c.metadata?.answer===r.pair){
+     r.reverse=true;
+     if(r.failure!=='route')r.until=Date.now()+(r.attempt===1?9500:21000);
+     r.failure='route';roomMessage('Hostiteľ skúša spojenie z opačnej strany…');
+     linkPlayer(r,c,true,true)
     }else c.close()
   });
   peer.on('open',()=>{
@@ -8110,8 +8173,8 @@ async function attempt(r){
    }else if(!r.ready){
     r.ready=true;
     progress(r,2,'Hľadám hostiteľa podľa kódu…',r.attempt===1?8500:11500,'host');
-    try{let c=peer.connect(name,{serialization:'json',reliable:true});
-        if(!c)throw Error('offline');linkPlayer(r,c)}
+    try{let c=peer.connect(name,{serialization:'json',reliable:true,metadata:{pair:r.pair,retry:r.attempt===2}});
+        if(!c)throw Error('offline');linkPlayer(r,c,true)}
     catch{if(current())failedAttempt(r,'service')}
    }
   });
@@ -8122,6 +8185,9 @@ async function attempt(r){
       else if(mode==='menu')roomMessage('Hráč sa nepripojil. Miestnosť je stále otvorená.');
       return
     }
+    // A signalling error on the discarded path must not cancel an open
+    // data channel while the host is confirming this player's seat.
+    if(r.links.size||(r.reverse&&r.pending.size&&['webrtc','peer-unavailable'].includes(e.type)))return;
     const kind={'peer-unavailable':'missing','browser-incompatible':'browser','webrtc':'route','network':'service','socket-error':'service'}[e.type];
     failedAttempt(r,kind||r.failure||'service')
   });
@@ -8185,7 +8251,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;show('lobby','Hra s priateľmi');lobbyUI()
  }
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',()=>connectRoom(false));
- on('invite',()=>copyRoomText(location.protocol==='https:'?location.origin+location.pathname+'?v=0.9.1#join='+party.code:party.code,$('roomCode')));
+ on('invite',()=>copyRoomText(location.protocol==='https:'?location.origin+location.pathname+'?v=0.9.2#join='+party.code:party.code,$('roomCode')));
  on('offerBtn',()=>ticketExchange(true));on('directUse',()=>ticketExchange(false));
  on('directCopy',()=>copyRoomText($('ticket').value,$('ticket')));
  on('launch',()=>{if(party?.host&&party.links.size&&!$('launch').disabled)start()});on('quitRoom',back);
