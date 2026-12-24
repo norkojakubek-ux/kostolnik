@@ -218,6 +218,26 @@ kbd{padding:3px 6px;margin-right:3px;font:14px 'Segoe UI',sans-serif;color:var(-
  .panel:has(#prefs:not([hidden])) h2{font-size:23px;margin:0 0 4px}
 }
 
+
+#together{display:flex;align-items:center;justify-content:center;gap:10px;width:clamp(250px,22vw,375px);min-height:clamp(40px,5.6vh,60px);margin-top:1.35vh;background:#0a0e12b0;color:#ebd6ae;border:1px solid #bc9e6d9c;font:clamp(16px,1.3vw,20px) var(--serif);letter-spacing:.04em}
+#together:hover,#lobby .joinRow button:hover{border-color:#e4c283;background:#211b16e0}
+#together svg{width:21px;height:21px}
+#lobby select,#lobby input,#lobby textarea,#lobby .joinRow button{height:42px;width:100%;margin:0;min-width:0;background:#0d1218;border:1px solid #66594a;color:#ecdebd;text-align:center;font-size:16px;border-radius:1px;touch-action:manipulation;user-select:text;-webkit-user-select:text}
+#lobby textarea{height:68px;font-size:12px;padding:4px;resize:none;overflow-wrap:anywhere;touch-action:pan-y}
+#lobby input{text-transform:uppercase;letter-spacing:.15em}
+#lobby label,#lobby small,#lobby summary,#onlineStatus{display:block;color:#b9b4a9;line-height:1.5;font-size:14px;margin:12px 0 6px}
+#lobby summary{cursor:pointer;color:#dbc294;text-decoration:underline;text-underline-offset:4px}
+#lobby small{font-size:12px}
+#lobby #roomCode{font:23px monospace;letter-spacing:.18em}
+#lobby .joinRow{display:flex;gap:9px;margin:16px auto 0}
+#lobby .primary{width:100%}
+#lobby p{font-size:17px}
+#onlineStatus:not(:empty){padding:10px 0;color:#f6cb84}
+#roster{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:14px auto}
+#squad{position:absolute;left:var(--pad);top:calc(var(--edge) + 77px);color:#e1cba5;font:14px var(--serif);text-shadow:0 2px 6px #000}
+@media(max-height:570px) and (orientation:landscape){#together{min-height:35px;margin-top:6px}.poster .intro{margin-bottom:1vh}.poster .subnav{margin-top:0}.poster .subnav button{min-height:35px}}
+@media(max-height:390px) and (orientation:landscape){.poster .intro,.poster .filigree{display:none}.poster h1{margin-bottom:12px}}
+
 </style>
 </head>
 <body>
@@ -255,6 +275,7 @@ Character, title artwork and decorative materials created for the game using the
   <div class="filigree"><i></i><svg viewBox="0 0 116 38"><path d="M39 17H102l3 2-3 2H39M98 21v9h-5v-4h-5v4h-5v-9M48 14v10m4-10v10M79 16v6"/><path d="M38 19c0-6-5-9-9-9C28 1 15 1 14 10a9 9 0 0 0 0 18c1 9 14 9 15 0 4 0 9-3 9-9z"/><path d="m22 11 7 8-7 8-8-8z"/><circle cx="22" cy="19" r="2"/></svg><i></i></div>
   <p class="intro">Päť zámkov. Dvaja strážcovia.<br>Nájdi kľúče a unikni z baziliky.</p>
   <button class="primary" id="start" disabled><span>Načítavam…</span></button>
+  <button id="together" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.3"/><path d="M2 20v-1a7 5 0 0114 0v1M15 5a3.3 3.3 0 010 6.5M18 14a5 5 0 014 5v1"/></svg>Hrať s priateľmi</button>
   <div class="subnav"><button id="how"><svg><use href="#help"/></svg>Ako hrať</button><em></em><button id="settings"><svg><use href="#sliders"/></svg>Nastavenia</button></div>
   <p id="error" hidden></p>
  </div>
@@ -278,7 +299,7 @@ Character, title artwork and decorative materials created for the game using the
     </div>
     <div id="confirmOff" hidden><div><small>VOLITEĽNÁ ÚLOHA</small><h3>Vypnúť počítač?</h3><p>Kostolník ťa už na kamerách neuvidí. Do konca hry však o obraz prídeš aj ty.</p><div><button id="cancelOff">Späť</button><button id="doOff">Vypnúť</button></div></div></div>
    </div>
-  </div><div id="where"></div><div id="threat" hidden><svg><use href="#eye"/></svg><span></span><i></i></div>
+  </div><div id="where"></div><div id="squad"></div><div id="threat" hidden><svg><use href="#eye"/></svg><span></span><i></i></div>
  <div id="mapCredit" hidden>© OpenStreetMap contributors</div><div id="dot"></div><div id="message" aria-live="polite"></div>
  <button id="action" hidden><kbd>E</kbd><span></span></button>
  <div id="condition"><svg id="isLow"><use href="#crouch"/></svg><svg id="lit"><use href="#lamp"/></svg><svg><use href="#stone"/></svg><b id="ammo">3</b><i><b id="stamina"></b></i></div>
@@ -296,21 +317,40 @@ Character, title artwork and decorative materials created for the game using the
  <section class="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
  <button id="close" aria-label="Zavrieť"><svg><use href="#close"/></svg></button>
  <div class="location"><i></i>Kostolník<i></i></div><h2 id="heading"></h2>
- <div id="atlas" hidden></div><div id="tutorial" hidden>
+ <div id="atlas" hidden></div><div id="lobby" hidden>
+ <p class="rules">2 – 4 hráči · Spoločné kľúče a zámky.<br>Ak chytia jedného, prehráte všetci.</p>
+ <div id="creation"><label for="partyLevel">Náročnosť</label><select id="partyLevel"></select>
+  <button id="hostBtn" class="primary">Vytvoriť hru</button>
+  <div class="joinRow"><input id="joinId" placeholder="Kód hry" maxlength="10" aria-label="Kód hry" autocomplete="off" spellcheck="false"><button id="joinBtn">Pripojiť sa</button></div>
+ </div>
+ <div id="members" hidden>
+  <div id="roomInfo" hidden><label for="roomCode">Kód hry</label><input id="roomCode" readonly><button id="invite" class="secondary">Kopírovať pozvánku</button></div>
+  <div id="roster"></div><button id="launch" hidden class="primary">Začať hru</button>
+ </div>
+ <div id="onlineStatus" role="status"></div>
+ <details id="manual"><summary>Priame spojenie bez kódu hry</summary>
+  <p>Hostiteľ vytvorí ponuku a pošle ju priateľovi. Priateľ ju vloží sem a pošle späť odpoveď. Hostiteľ vloží odpoveď a potvrdí spojenie.</p>
+  <button id="offerBtn" class="secondary">Vytvoriť ponuku</button>
+  <textarea id="ticket" rows="2" placeholder="Sem vlož ponuku alebo odpoveď" aria-label="Údaje pre spojenie" spellcheck="false"></textarea>
+  <button id="directUse" class="secondary">Potvrdiť spojenie</button><button id="directCopy" class="secondary" hidden>Kopírovať</button>
+ </details>
+ <small>Hraj len s ľuďmi, ktorým dôveruješ. Hra používa priame spojenie WebRTC, pri hre cez kód aj PeerJS. Hostiteľ musí nechať hru otvorenú.</small>
+ <button id="quitRoom" class="secondary">Späť</button>
+</div><div id="tutorial" hidden>
  <p>Päť kľúčov sa zakaždým ukrýva inde. Hľadaj na laviciach, na stoloch aj na zemi. Iba na ľahkej úrovni svietia. Každý kľúč otvorí jeden zámok na hlavných dverách pod organom. Môžeš sa k nim priebežne vracať.</p>
  <div class="commands"></div>
  <p>V kostole hliadkuje kostolník, v kláštore kňaz. V starej sakristii si pri stole otvor kamery a kliknutím zväčši ktorýkoľvek zo šiestich záberov. Kostolník môže na kamerách zbadať aj teba. Keď vypneš počítač, obraz stratíte obaja. Zhasni baterku a odlákaj ich hodeným kamienkom. Keď ťa nevidia, skry sa pod lavicu, do spovednice alebo do skrine.</p>
- <p>Za dverami s nápisom Povala pri izbách kňazov sa začína skratka ku schodom do veže. Počas pauzy si môžeš pozrieť aj dve dobrovoľné úlohy.</p>
+ <p>Keď strážcovia zbadajú odomknuté zámky, zvýšia ostražitosť. Na normálnej a ťažkej úrovni ťa pri prenasledovaní môžu sledovať aj do druhého krídla.</p>
  <p>V pauze nájdeš dve voliteľné úlohy. Z podesty pri izbách kňazov vedie cez povalu skratka na schody do zvonice. Pri okne zvonice sa môžeš vykloniť a rozhliadnuť po Vranove.</p>
  <p class="credit">Ulice a pôdorysy budov © OpenStreetMap contributors · ODbL 1.0<br>www.openstreetmap.org/copyright · Všetky herné postavy a udalosti sú fiktívne.</p>
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · v0.8</small>
+  <small class="version">KOSTOLNÍK · v0.9</small>
   <label for="level">Náročnosť</label><select id="level"><option value="0">Ľahká</option><option value="1" selected>Normálna</option><option value="2">Ťažká</option><option value="3">Prehliadka bez strážcov</option></select>
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
   <label for="sensitivity">Citlivosť pohľadu</label><input id="sensitivity" type="range" min="25" max="180" value="92">
-  <label for="quality">Rozlíšenie</label><select id="quality"><option value="auto" selected>Automatické</option><option value="1">Vysoké</option><option value=".78">Stredné</option><option value=".56">Nízke · vyšší výkon</option></select>
+  <label for="quality">Rozlíšenie</label><select id="quality"><option value="auto" selected>Automatické</option><option value="native">Natívne · až 4K a viac</option><option value="1">Vysoké</option><option value=".78">Stredné</option><option value=".56">Nízke · vyšší výkon</option></select>
   <label for="meter" class="check"><input id="meter" type="checkbox">Zobraziť FPS</label>
   <label for="scare" class="check"><input id="scare" type="checkbox" checked>Scéna pri dolapení</label>
   <button class="primary back">Hotovo</button>
@@ -331,6 +371,7 @@ Character, title artwork and decorative materials created for the game using the
 const $=s=>document.getElementById(s), PI=Math.PI,TAU=PI*2, {sin,cos,hypot,sqrt,max,min,abs,atan2}=Math;
 const clamp=(x,a=0,b=1)=>max(a,min(b,x)), mix=(a,b,t)=>a+(b-a)*t;
 const canvas=$('scene'), gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
+let deviceLimitX=4096,deviceLimitY=4096,anisotropy,textureSharpness=1;
 let time=0, exposure=1.1,factor=.98,staticMesh,dynamicMesh,transMesh,program;
 const tex={},loc={},images={};
 const vert=`#version 300 es
@@ -372,8 +413,10 @@ void main(){
  }
  vec4 texel=texture(skin,T);
  vec3 ray=P-eye;
- float d=length(ray);
- vec3 D=ray/max(.001,d);
+ float raySq=max(dot(ray,ray),1e-6);
+ float invD=inversesqrt(raySq);
+ float d=raySq*invD;
+ vec3 D=ray*invD;
  vec2 screen=gl_FragCoord.xy/size-.5;
  float vign=1.-.91*dot(screen,screen);
  if(add){color=vec4(texel.rgb*C.rgb*C.a*texel.a*vign*exp(-.019*d),1.);return;}
@@ -385,7 +428,7 @@ void main(){
   color=vec4((mix(town,vec3(.076,.124,.211),veil)+.006*(noise(gl_FragCoord.xy)-.5))*vign*exposure,1.);return;
  }
  vec3 base=texel.rgb*C.rgb;
- vec3 norm=normalize(N);if(dot(norm,D)>0.)norm=-norm;
+ vec3 norm=N;if(dot(norm,D)>0.)norm=-norm;
  float wing=(P.x < -7.0 || (P.x< -5.02 && P.z < -10.)) ? 1.:0.;
  float floor2=P.y>=4.295 && (wing>.5 || P.z>=14.36)?1.:0.;
  float levelY=P.y-floor2*4.3;
@@ -421,12 +464,13 @@ void main(){
  if(P.y>9.52&&P.x< -2.64&&P.x> -36.1&&P.z>11.30&&P.z<24.15){ L=vec3(.118,.147,.207)*(.77+.21*norm.y+.125*norm.x);ao=1.;window=0.; }
  vec3 g=light-P;
  float dg=dot(g,g);
- float glow=(.32+.72*max(0.,dot(norm,normalize(g))))/(.47+dg);
+ vec3 lightDir=g*inversesqrt(max(dg,1e-8));
+ float glow=(.32+.72*max(0.,dot(norm,lightDir)))/(.47+dg);
  L+=vec3(1.,.48,.14)*glow*flick;
  float k=dot(D,front);
  float beam=(smoothstep(.88,.975,k)*.57+smoothstep(.965,.997,k)*.39+.08)*lamp;
  beam*=.97+.03*sin(14.*time);
- float flash=beam*(.62+.38*abs(dot(norm,D)))/(1.+d*d*.028);
+ float flash=beam*(.62+.38*abs(dot(norm,D)))/(1.+raySq*.028);
  L+=vec3(1.02,.92,.75)*flash;
  // Reserve the high emission range for diffuse cloth and skin. Compress the
  // combined lantern and flashlight highlights before applying their textures.
@@ -436,7 +480,7 @@ void main(){
  vec3 albedo=base*(L*ao+emission);
  if(C.a<-.01)albedo=base*(L*ao+.094+smoothstep(.085,.29,texel.b-texel.r)*1.44);
  if(!economy){
- float spec=pow(max(0.,dot(reflect(D,norm),normalize(g))),34.);
+ float spec=pow(max(0.,dot(reflect(D,norm),lightDir)),34.);
  albedo+=vec3(1.,.53,.16)*spec*(figure?.06:.75)/(1.+.21*dg);
  float shiny=smoothstep(.48,.99,texel.r)*.15+.04;
  albedo+=vec3(.46,.69,1.)*pow(max(0.,dot(reflect(D,norm),normalize(vec3(.77,.57,-.2)))),14.)*shiny*(.15+window);
@@ -467,6 +511,10 @@ void main(){
 function initGL(){
  if(!gl)throw Error('WebGL 2');
  multi=gl.getExtension('WEBGL_multi_draw');
+ const viewport=gl.getParameter(gl.MAX_VIEWPORT_DIMS),edge=gl.getParameter(gl.MAX_RENDERBUFFER_SIZE);
+ deviceLimitX=min(viewport[0],edge);deviceLimitY=min(viewport[1],edge);
+ anisotropy=gl.getExtension('EXT_texture_filter_anisotropic');
+ if(anisotropy)textureSharpness=min(4,gl.getParameter(anisotropy.MAX_TEXTURE_MAX_ANISOTROPY_EXT));
  program=gl.createProgram();
  for(let [type,src] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]){
   const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
@@ -488,8 +536,8 @@ function texture(id,source,repeat=true){
  for(let i of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,i,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
  gl.generateMipmap(gl.TEXTURE_2D);
  if(id.startsWith('live')){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);return}
- const af=gl.getExtension('EXT_texture_filter_anisotropic');
- if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,2);
+ if(anisotropy&&repeat&&source.width>8&&source.height>8&&id!=='rays'&&id!=='glow')
+  gl.texParameterf(gl.TEXTURE_2D,anisotropy.TEXTURE_MAX_ANISOTROPY_EXT,textureSharpness);
 }
 function paint(id,w,h,draw,repeat=true){
  const a=document.createElement('canvas');a.width=w;a.height=h;draw(a.getContext('2d'),w,h);texture(id,a,repeat);
@@ -504,7 +552,14 @@ function norm(a,b,c){
  let x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],i=c[0]-a[0],j=c[1]-a[1],k=c[2]-a[2];
  let X=y*k-z*j,Y=z*i-x*k,Z=x*j-y*i,m=hypot(X,Y,Z)||1;return [X/m,Y/m,Z/m];
 }
-let batch,model=null,figureMaterial=false;
+let batch,model=null,figureMaterial=false,streaming=false;
+// Pool scratch space for changing poses and particles. Some meshes edit
+// the last quad's UVs by index, so keep ordinary arrays for those materials.
+const scratch=Object.create(null);
+function vertexList(mat){
+ if(!streaming||mat==='face'||mat==='friarSkin')return [];
+ return (scratch[mat]??=[]).pop()||{length:0,data:new Float32Array(72*32)}
+}
 function xf(p){if(!model)return p;let [x,y,z,c,s]=model;return [x+p[0]*c-p[2]*s,y+p[1],z+p[0]*s+p[2]*c]}
 function quad(a,b,c,d,mat='plain',col=white,e=0,u=1,v=1,s=0,t=0){
  if(figureMaterial&&e<.5)e+=16;
@@ -523,7 +578,17 @@ function quad(a,b,c,d,mat='plain',col=white,e=0,u=1,v=1,s=0,t=0){
  let nx=j*o-k*m,ny=k*l-i*o,nz=i*m-j*l;
  const inv=1/(sqrt(nx*nx+ny*ny+nz*nz)||1);
  nx*=inv;ny*=inv;nz*=inv;
- const R=(col>>16&255)/255,G=(col>>8&255)/255,B=(col&255)/255,ar=batch[mat]??=[];
+ const R=(col>>16&255)/255,G=(col>>8&255)/255,B=(col&255)/255,ar=batch[mat]??=vertexList(mat);
+ if(ar.data){
+  let j=ar.length,p=ar.data;
+  if(j+72>p.length){const grown=new Float32Array(p.length*2);grown.set(p);ar.data=p=grown}
+  p[j++]=ax;p[j++]=ay;p[j++]=az;p[j++]=nx;p[j++]=ny;p[j++]=nz;p[j++]=s;p[j++]=t;p[j++]=R;p[j++]=G;p[j++]=B;p[j++]=e;
+  p[j++]=bx;p[j++]=by;p[j++]=bz;p[j++]=nx;p[j++]=ny;p[j++]=nz;p[j++]=u;p[j++]=t;p[j++]=R;p[j++]=G;p[j++]=B;p[j++]=e;
+  p[j++]=cx;p[j++]=cy;p[j++]=cz;p[j++]=nx;p[j++]=ny;p[j++]=nz;p[j++]=u;p[j++]=v;p[j++]=R;p[j++]=G;p[j++]=B;p[j++]=e;
+  for(let k=0;k<12;k++){p[j+k]=p[j-36+k];p[j+12+k]=p[j-12+k]}
+  j+=24;p[j++]=dx;p[j++]=dy;p[j++]=dz;p[j++]=nx;p[j++]=ny;p[j++]=nz;p[j++]=s;p[j++]=v;p[j++]=R;p[j++]=G;p[j++]=B;p[j++]=e;
+  ar.length=j;return
+ }
  ar.push(ax,ay,az,nx,ny,nz,s,t,R,G,B,e,bx,by,bz,nx,ny,nz,u,t,R,G,B,e,cx,cy,cz,nx,ny,nz,u,v,R,G,B,e);
  ar.push(ax,ay,az,nx,ny,nz,s,t,R,G,B,e,cx,cy,cz,nx,ny,nz,u,v,R,G,B,e,dx,dy,dz,nx,ny,nz,s,v,R,G,B,e);
 }
@@ -534,20 +599,46 @@ function box(x,y,z,w,h,d,m='plain',col=white,e=0){
  for(let i of [a,b])quad([i,k,c],[i,k,f],[i,y,f],[i,y,c],m,col,e,W,V);
  for(let i of [y,k])quad([a,i,c],[b,i,c],[b,i,f],[a,i,f],m,col,e,U,W);
 }
+const circleTable=new Map(),ovalTable=new Map();
+function circlePoints(n){
+ let points=circleTable.get(n);
+ if(!points){
+  points=[];
+  for(let i=0;i<=n;i++)points.push([cos(i*TAU/n),sin(i*TAU/n)]);
+  circleTable.set(n,points)
+ }
+ return points
+}
 function rod(a,b,r,s,m='plain',col=white,e=0,n=12){
  let v=b.map((p,i)=>p-a[i]),len=hypot(...v)||1;v=v.map(p=>p/len);
  let one=norm([0,0,0],v,abs(v[1])>.98?[0,0,1]:[0,1,0]),two=norm([0,0,0],v,one);
- const p=(o,rad,i)=>o.map((q,j)=>q+rad*(cos(i*TAU/n)*one[j]+sin(i*TAU/n)*two[j]));
+ const ring=circlePoints(n);
+ const p=(o,rad,i)=>{
+  const c=ring[i][0],s=ring[i][1];
+  return [o[0]+rad*(c*one[0]+s*two[0]),o[1]+rad*(c*one[1]+s*two[1]),o[2]+rad*(c*one[2]+s*two[2])]
+ };
  let A=p(a,r,0),B=p(b,s,0);
  for(let i=1;i<=n;i++){let C=p(b,s,i),D=p(a,r,i);
  quad(B,C,D,A,m,col,e,i/n,1,(i-1)/n,0);A=D;B=C}
 }
 function cyl(x,y,z,r,h,m,col,e=0,n=16,s=r){rod([x,y,z],[x,y+h,z],r,s,m,col,e,n)}
 function oval(x,y,z,w,h,d,m,col,e=0,n=10){
- const at=(i,j)=>[x+w*cos(i)*sin(j),y+h*sin(i),z+d*cos(i)*cos(j)];
+ let grid=ovalTable.get(n);
+ if(!grid){
+  const ring=circlePoints(n);
+  grid=[];
+  for(let i=0;i<=6;i++){
+   const a=(i/6-.5)*3.1414;
+   for(const p of ring)grid.push([cos(a)*p[1],sin(a),cos(a)*p[0]])
+  }
+  ovalTable.set(n,grid)
+ }
+ const pts=[];
+ for(const a of grid)pts.push([x+w*a[0],y+h*a[1],z+d*a[2]]);
  for(let i=0;i<6;i++)for(let j=0;j<n;j++){
- let a=(i/6-.5)*3.1414,b=((i+1)/6-.5)*3.1414,c=TAU*j/n,f=TAU*(j+1)/n;
- quad(at(b,c),at(b,f),at(a,f),at(a,c),m,col,e,(j+1)/n,1-i/6,j/n,1-(i+1)/6)}
+  const a=i*(n+1)+j,b=a+n+1;
+  quad(pts[b],pts[b+1],pts[a+1],pts[a],m,col,e,(j+1)/n,1-i/6,j/n,1-(i+1)/6)
+ }
 }
 function hoop(x,y,z,r,thick,col,e=0,n=20){
  for(let i=0;i<n;i++){let at=k=>[x+cos(k*TAU/n)*r,y+sin(k*TAU/n)*r,z];rod(at(i),at(i+1),thick,thick,'plain',col,e,5)}
@@ -571,7 +662,7 @@ function framePlanes(cam,fx,fy,fz,rx,rz,ux,uy,uz,zx,zy){
  // Conservative extents, including the open sightlines at the sacristy,
  // organ gallery, inner staircase and chapel window.
  if(y<18.5){
-  if(x>=-5.22&&y<10&&z<19.42){xmin=-18.25;zmax=27;ymax=16}
+  if(x>=-5.22&&y<10&&z<19.42){xmin=-21.8;ymax=16}
   else if(x< -35.9&&y<8.6){xmax=-9.85;ymax=11.2}
   else if(x< -7.3&&z<11.2&&y<4.2){ymax=14.9;xmin=-17.8}
   // Stay behind the sanctuary wall when the old sacristy door is closed
@@ -581,6 +672,11 @@ function framePlanes(cam,fx,fy,fz,rx,rz,ux,uy,uz,zx,zy){
    if(passage&&passage.angle<.001&&!passage.open||!visibleSphere(-5.24,1.56,-14.92,1.68)){
     xmax=-4.38;ymax=5.28
    }
+  }
+  if(x< -7.3&&x> -14.1&&z>=-7.08&&z<11.2&&y<4.2){
+   // The corridor has a solid side wall. The tall end rooms still
+   // extend beyond it, so keep everything up to the sanctuary door.
+   xmax=-4.38;ymax=8.95
   }
   if(y>9.6&&z>19.47){ymin=3.8;zmin=9.7}
   if(y>9.6&&x< -4.1){ymin=3.8;zmin=9.7}
@@ -600,8 +696,8 @@ function inView(c){
  return true
 }
 function packStatic(src,b,key){
- const groups=new Map(),city=key.startsWith('vt')||key.startsWith('town');
- const grid=city?44:6;
+ const groups=new Map(),city=key.startsWith('vt')||key.startsWith('town')||key==='vranovSky'||(key==='plain'&&src.length>12*160000);
+ const grid=city?35:5;
  const isolate=src.length>12*288;
  // Group triangles, including textured non-rectangular roof panels.
  for(let i=0;i<src.length;i+=36){
@@ -615,12 +711,33 @@ function packStatic(src,b,key){
   c.offsets.push(i)
  }
  const cells=b.cells=Array.from(groups.values()).sort((a,b)=>a.code-b.code);
- const dest=new Float32Array(src.length);let q=0;
+ // Quads are emitted as ABC, ACD. Share the common edge within each
+ // visibility cell, preserving hard edges, tint changes and UV seams.
+ const dest=new Float32Array(src.length),idx=new Uint32Array(src.length/12);
+ let q=0,t=0;
  for(let c of cells){
-  c.start=q/12;
-  for(let offset of c.offsets){for(let j=offset;j<offset+36;j++)dest[q++]=src[j]}
-  c.count=q/12-c.start;c.offsets=null
+  c.start=t;
+  let previous=-72;
+  for(let offset of c.offsets){
+   let pair=offset===previous+36;
+   if(pair)for(let k=0;k<12;k++)if(src[offset+k]!==src[previous+k]||src[offset+12+k]!==src[previous+24+k]){pair=false;break}
+   if(pair){idx[t]=idx[t-3];idx[t+1]=idx[t-1];t+=2}
+   else{idx[t++]=q/12;idx[t++]=q/12+1}
+   idx[t++]=q/12+(pair?0:2);
+   for(let j=offset+(pair?24:0);j<offset+36;j++)dest[q++]=src[j];
+   previous=offset
+  }
+  c.count=t-c.start;c.offsets=null
  }
+ b.count=t;b.vertices=q/12;
+ const short=b.vertices<=65535;
+ b.type=short?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT;b.bytes=short?2:4;
+ b.index??=gl.createBuffer();
+ gl.bindVertexArray(b.vao);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.index);
+ const indices=idx.subarray(0,t);
+ gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,short?new Uint16Array(indices):indices,gl.STATIC_DRAW);
+ gl.bindVertexArray(null);
  if(rangeStart.length<cells.length){rangeStart=new Int32Array(cells.length+64);rangeSize=new Int32Array(rangeStart.length)}
  return dest.subarray(0,q)
 }
@@ -636,14 +753,19 @@ function flush(mesh={},stream=true){
    gl.bindVertexArray(null)
   }else gl.bindBuffer(gl.ARRAY_BUFFER,b.buf);
   if(stream){
-   if(!b.stage||b.stage.length<src.length){
-    b.stage=new Float32Array(Math.ceil(src.length*1.14/96)*96);
-    gl.bufferData(gl.ARRAY_BUFFER,b.stage.byteLength,gl.DYNAMIC_DRAW)
+   if(!b.capacity||b.capacity<src.length){
+    b.capacity=Math.ceil(src.length*1.14/96)*96;
+    gl.bufferData(gl.ARRAY_BUFFER,b.capacity*4,gl.DYNAMIC_DRAW)
    }
-   b.stage.set(src);gl.bufferSubData(gl.ARRAY_BUFFER,0,b.stage,0,src.length);
-   b.count=src.length/12
+   if(!src.data){
+    if(!b.stage||b.stage.length<src.length)b.stage=new Float32Array(b.capacity);
+    b.stage.set(src)
+   }
+   gl.bufferSubData(gl.ARRAY_BUFFER,0,src.data||b.stage,0,src.length);
+   b.count=src.length/12;
+   if(src.data){src.length=0;scratch[key].push(src)}
   }else{
-   const a=packStatic(src,b,key);b.count=a.length/12;
+   const a=packStatic(src,b,key);
    gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW)
   }
  }
@@ -663,14 +785,24 @@ function draw(mesh){
   gl.bindTexture(gl.TEXTURE_2D,(!cctv?.on&&(k.startsWith('live')||k==='deskInfo'))?tex.dead:tex[k]);
   gl.bindVertexArray(b.vao);
   if(!n)gl.drawArrays(gl.TRIANGLES,0,b.count);
-  else if(n>1&&multi)multi.multiDrawArraysWEBGL(gl.TRIANGLES,rangeStart,0,rangeSize,0,n);
-  else for(let j=0;j<n;j++)gl.drawArrays(gl.TRIANGLES,rangeStart[j],rangeSize[j])
+  else if(n>1&&multi){
+   for(let j=0;j<n;j++)rangeStart[j]*=b.bytes;
+   multi.multiDrawElementsWEBGL(gl.TRIANGLES,rangeSize,0,b.type,rangeStart,0,n)
+  }else for(let j=0;j<n;j++)gl.drawElements(gl.TRIANGLES,rangeSize[j],b.type,rangeStart[j]*b.bytes)
  }
  gl.bindVertexArray(null)
 }
 function resize(){
- let scale=min(devicePixelRatio,1.55,Math.sqrt((detailMode==='auto'&&touch?1140000:1760000)/(innerWidth*innerHeight)))*factor;
- let w=max(1,Math.round(innerWidth*scale)),h=max(1,Math.round(innerHeight*scale));
+ // Work in physical panel pixels, including Windows display scaling. The HUD
+ // stays in CSS pixels. Native is limited only by the actual graphics context.
+ const wCss=max(1,innerWidth),hCss=max(1,innerHeight);
+ let scale=min(devicePixelRatio||1,deviceLimitX/wCss,deviceLimitY/hCss);
+ if(detailMode!=='native'){
+  const budget=detailMode==='auto'?(touch?2100000:8294400):
+   detailMode==='1'?5760000:detailMode==='.78'?6100000:5760000;
+  scale=min(scale,sqrt(budget/(wCss*hCss)))*clamp(factor,.32,1);
+ }
+ const w=max(1,Math.round(wCss*scale)),h=max(1,Math.round(hCss*scale));
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
 }
 let screenBuffer=null,feedFlip=0;
@@ -706,7 +838,7 @@ function render(cam,g,monitor=false,tile=null){
  gl.uniform1f(loc.lamp,cam.lamp);gl.uniform1f(loc.exposure,exposure*(cam.monitor?1.52:1));
  gl.uniform3f(loc.guard,g.x,groundAt(g.x,g.z,g.floor),g.z);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.field);gl.activeTexture(gl.TEXTURE0);
- batch={};animatedScene(g,cam);dynamicMesh=flush(dynamicMesh);
+ streaming=true;batch={};animatedScene(g,cam);dynamicMesh=flush(dynamicMesh);streaming=false;
  gl.uniform3fv(loc.light,lantern);gl.uniform1i(loc.add,0);
  const real=tex[monitor];
  if(monitor)tex[monitor]=tex.plain;
@@ -718,9 +850,11 @@ function render(cam,g,monitor=false,tile=null){
  drawBuildings(cam,monitor);
  if(o)gl.uniform1f(loc.inside,0);
  drawCachedScene();
+ if(typeof drawExit==='function')drawExit(cam);
+ if(typeof drawFriends==='function')drawFriends(cam);
  draw(dynamicMesh);
  if(o)drawShelter(o);
- effects(cam,g);easyLights(cam);transMesh=flush(transMesh);
+ streaming=true;effects(cam,g);easyLights(cam);transMesh=flush(transMesh);streaming=false;
  gl.depthMask(false);gl.enable(gl.BLEND);gl.uniform1i(loc.add,1);draw(transMesh);
  gl.disable(gl.BLEND);gl.depthMask(true);
  if(monitor){
@@ -728,6 +862,7 @@ function render(cam,g,monitor=false,tile=null){
   tex[monitor]=real
  }
 }
+
 
 
 
@@ -1018,7 +1153,10 @@ function basilica(){
  vault(14,20,6.99,8.76,'fresco');
  vault(-24,-17.36,5.08,8.8,'vault1');vault(-17.36,-10,5.08,8.8,'apseVault');arch(-17.36,5.06);arch(-10.2,5.06);
  box(0,0,-24.14,24,15,.58,'plaster');
- box(0,0,19.82,14,4.299,.7,'plaster');
+ // The doorway is a real opening. Its moving panels are drawn with their locks.
+ for(let i of [-1,1])box(i*4.33,0,19.82,5.34,4.299,.7,'plaster');
+ box(0,3.47,19.82,3.32,.829,.7,'plaster');
+ box(0,3.465,19.184,3.752,.21,.65,'stone',0xbea58d);
  box(0,6.795,19.82,14,8.21,.7,'plaster');
  for(let i of [-1,1])box(i*3.93,4.282,19.82,6.14,2.553,.7,'plaster');
  for(let b of plan.booths)booth(...b);
@@ -1122,13 +1260,7 @@ function gallery(){
   solid(x,14.67,1.029,1.011);
   box(4.64*i,0,19.03,4.2,3.42,.62,'plaster');solid(4.64*i,19.08,4.35,.76);
   trim(1.69*i,0,19.13,.34,3.31,.482,'stone',0xbea58d);
-  box(.763*i,0,19.32,1.515,3.48,.238,'wood',0x7d5842);
-  for(let a of [.23,1.16,2.409]){
-   box(.765*i,a,19.162,1.274,.827,.103,'wood',0xcbb2a2);
-   box(.765*i,a+.079,19.098,1.086,.66,.05,'wood',0x775a46)
-  }
-  for(let y of [.05,1.031,2.23,3.31])box(i*.779,y,19.115,1.547,.084,.093,'wood',0xffdfbc);
-  hoop(.239*i,1.217,19.016,.087,.018,gold,.17,14);
+  box(1.603*i,0,19.19,.166,3.48,.24,'wood',0x7d5842);
   let x1=2.11*i;cyl(x1,0,18.95,.075,1.47,'plain',bronze,.08,9);
   candle(x1,1.449,18.95,.318)
  }
@@ -2242,7 +2374,7 @@ function doorInWay(x,z,f,r){
 function openPassage(d,manual=false){
  if(d.type==='arch')return;
  if(manual&&d.open){
-  if(distance(d.x,d.z)<1.07||keeperVisible&&[guard,priest].some(a=>d.f===a.floor&&a._distance(d.x,d.z)<1.04)){notice('Odstúp od dverí.',1);return}
+  if(teamPlayers().some(p=>p.floor===d.f&&hypot(p.x-d.x,p.z-d.z)<1.07)||keeperVisible&&[guard,priest].some(a=>d.f===a.floor&&a._distance(d.x,d.z)<1.04)){notice('Odstúp od dverí.',1);return}
   d.open=false
  }else if(!d.open)d.open=true;
  else return;
@@ -2252,7 +2384,7 @@ function openPassage(d,manual=false){
 function animatePassages(dt){
  for(let d of passages){
   if(d.type==='arch')continue;
-  if(keeperVisible&&!d.open&&[guard,priest].some(a=>a.floor===d.f&&a._distance(d.x,d.z)<1.38&&a.owns(d.x,d.z,d.f)))openPassage(d);
+  if(keeperVisible&&!guest()&&!d.open&&[guard,priest].some(a=>a.floor===d.f&&a._distance(d.x,d.z)<1.38&&a.owns(d.x,d.z,d.f)))openPassage(d);
   d.angle=clamp(d.angle+(d.open?1:-1)*dt*2.15)
  }
 }
@@ -2371,6 +2503,7 @@ function stairGate(d,a){
  }
  model=null
 }
+
 
 
 </script><script>
@@ -2801,11 +2934,25 @@ function drawBuildings(cam,monitor){
  const church=x>-7.36||z< -8.7&&x>-21.1||z>12&&x>-14.45;
  if(church||monitor&&!cam.wing){draw(staticMesh);draw(choirMesh)}
  if(monitor){if(cam.wing){draw(sharedBuilding);draw(groundMesh)}draw(upperMesh);return}
+ // In the nave, the only ground floor sight line into the adjacent
+ // rooms is the sacristy door. Upstairs there is a window and choir door.
+ if(x>=-5.20&&z<19.42&&y<9.5){
+  const door=passages.find(d=>d.type==='existing'),gallery=passages.find(d=>d.f===1&&d.x===-7&&d.z===17.1);
+  const downstairs=(!door||door.open||door.angle>.0001)&&visibleSphere(-5.24,1.56,-14.92,1.75);
+  const upstairs=visibleSphere(-5.24,6.21,-16.37,2.4)||(!gallery||gallery.open||gallery.angle>.0001)&&visibleSphere(-7,5.55,17.1,1.83);
+  const before=xmin;
+  if(!upstairs&&!downstairs)xmin=-7.55;
+  draw(sharedBuilding);xmin=before;
+  if(downstairs)draw(groundMesh);
+  if(upstairs)draw(upperMesh);
+  return
+ }
  draw(sharedBuilding);
  const stair=onFlight(x,z,player.floor);
  if(y<4.48||stair||x< -38&&z>=10&&z<21||x< -7&&x> -14&&z>=-8&&z<=8)draw(groundMesh);
  if(y>3.44||stair||x< -38&&z>=10&&z<21||x< -7&&x> -14&&z>=-8&&z<=8||church&&xmax>0)draw(upperMesh)
 }
+
 
 
 
@@ -3612,10 +3759,26 @@ class Pursuit {
     let cached=patrolMaps.get(blocks);
     if(!cached)patrolMaps.set(blocks,cached=[]);
     const role=+isPriest;
+    this._across=false;
     if(!cached[role])cached[role]=this._bake();
-    Object.assign(this,cached[role]);
-    this._queue=new Int32Array(this._grid.length);
-    this._prevCell=new Int32Array(this._grid.length);
+    // The full grid is shared by the two pursuers, but only selected during
+    // confirmed pursuit and the walk home. Sight still checks the real doors.
+    this._homeMap=cached[role];
+    if(this.level&&!cached[2]){
+      this._across=true;cached[2]=this._bake();this._across=false;
+    }
+    this._crossMap=cached[2];
+    Object.assign(this,this._homeMap);
+    const capacity=this._crossMap?._grid.length||this._grid.length;
+    // Searches are synchronous and only their completed paths are retained.
+    // Reuse the two large scratch buffers between guards and restarts.
+    if(!cached.queue||cached.queue.length<capacity){
+      cached.queue=new Int32Array(capacity);cached.prev=new Int32Array(capacity);
+    }
+    this._queue=cached.queue;this._prevCell=cached.prev;
+    this.prey=this.caughtPlayer=null;
+    this.awareness=this._lockLook=this._pending=this._relay=0;
+    this._doorDue=34+Math.random()*29;
     this.floor=spawn[2]||0;
     [this.x,this.z,this.floor]=this._snap(...spawn);
     this.mode='patrol'; this.caught=false;
@@ -3644,7 +3807,13 @@ class Pursuit {
     this._advance();
     if(this._path.length)this.yaw=this._bearing(...this._path[0]);
   }
-  owns(x,z,f=0){return this.isPriest===isMonastery(x,z,f)}
+  atHome(x,z,f=0){return this.isPriest===isMonastery(x,z,f)}
+  owns(x,z,f=0){return this._across||this.atHome(x,z,f)}
+  _travel(yes){
+    if(!this.level||this._across===yes)return;
+    this._across=yes;
+    Object.assign(this,yes?this._crossMap:this._homeMap);
+  }
   _distance(x,z){return Math.hypot(x-this.x,z-this.z)}
   _bearing(x,z){return Math.atan2(x-this.x,this.z-z)}
   _free(x,z,f=this.floor){
@@ -3655,7 +3824,7 @@ class Pursuit {
   }
   _bake(){
     const [l,t,b,d]=this._limits,cell=.15,ox=l-cell+.0013,oz=t-cell+.0021;
-    const layers=this.isPriest?2:storeys.length;
+    const layers=this.isPriest&&!this._across?2:storeys.length;
     const right=Math.floor((b-ox)/cell),bottom=Math.floor((d-oz)/cell);
     // Keep the original lattice coordinates and omit the empty margins of
     // each floor. The tower in particular only spans a few metres per run.
@@ -3829,7 +3998,7 @@ class Pursuit {
     // Uniform-cost four-neighbour search avoids clipping tiny furniture corners.
     // Breadth-first expansion stops at first discovery of the goal.
     const parent=this._prevCell,queue=this._queue,free=this._grid,bridge=this._bridge,stride=this._stride;
-    parent.fill(0);parent[source]=-1;queue[0]=source;
+    parent.fill(0,0,this._grid.length);parent[source]=-1;queue[0]=source;
     let head=0,tail=1;
     while(!parent[target]&&head<tail){
       const k=queue[head++],W=stride[k];
@@ -3865,6 +4034,15 @@ class Pursuit {
   _advance(){
     this.mode='patrol';this._wait=0;this._target=null;
     this.inspection=0;this.checking='';
+    if(!this.atHome(this.x,this.z,this.floor)){
+      this.mode='return';
+      const cost=([x,z,f])=>this._distance(x,z)+22*Math.abs(this.floor-f);
+      for(const pt of this._patrol.slice().sort((a,b)=>cost(a)-cost(b))){
+        if(this._route(...pt))return;
+      }
+      return;
+    }
+    this._travel(false);
     if(this.floor!==this._lastLevel){
       this._floorChecks=0;this._lastLevel=this.floor;
       this._budget=3+Math.floor(Math.random()*5);
@@ -3891,6 +4069,12 @@ class Pursuit {
         if(!this.isPriest&&f===0&&d<17&&((room?.num===11)!==(dest?.num===11)))weight*=.16;
       }else if(!change&&dest?.num===room?.num)weight*=.26;
       if(this.floor>1&&dest?.num===6)weight*=9;
+      // Watch the entrance more often after spotting tampering. The schedule
+      // depends only on what was seen, including when all locks are intact.
+      if(this._focus[i]?.kind==='locks'&&this.floor===0){
+        weight*=2+this.awareness*2;
+        if(this._doorDue<=0)weight=1e6;
+      }
       // Weighted shuffle without replacement, so a failed path cannot loop.
       choices.push([i,-Math.log(1-Math.random())/weight]);
     }
@@ -3912,7 +4096,9 @@ class Pursuit {
     this.mode='search';this._wait=0;return true;
   }
   _hears(x,z,range,f){
-    if(!range||!this.owns(x,z,f)||this._distance(x,z)>range)return false;
+    if(!range||(!this.atHome(x,z,f)&&!(this.mode==='chase'&&this.level)))return false;
+    range*=1+.065*this.awareness;
+    if(this._distance(x,z)>range)return false;
     if(f===this.floor)return true;
     if(Math.abs(f-this.floor)>1)return range>36&&this._distance(x,z)+Math.abs(groundAt(x,z,f)-groundAt(this.x,this.z,this.floor))<range;
     // A sound directly overhead is muffled. It can carry along either stairwell.
@@ -3934,9 +4120,10 @@ class Pursuit {
     this.speed=0;
     if(!this._path.length){
       if(this.mode==='chase')return;
+      if(this.mode==='return'){this._advance();return}
       const searching=this.mode==='search', t=searching?null:this._target;
       if(this._wait<=0){
-        this._duration=t?.kind==='monitors'&&cctv?.on?7+Math.random()*4:searching?2.45+1.6*Math.random():t?1.9+1.92*Math.random():.52+1.46*Math.random();
+        this._duration=t?.kind==='monitors'&&cctv?.on?7+Math.random()*4:searching?2.45+1.6*Math.random()+this.awareness*.34:t?1.9+1.92*Math.random():.52+1.46*Math.random();
         this._base=t?this._bearing(t.x,t.z):this.yaw;
         // Give the actor enough time to turn before leaning forward.
         this._wait=this._duration+(t?Math.acos(Math.cos(this._base-this.yaw))/3.26:0);
@@ -3967,70 +4154,143 @@ class Pursuit {
     }
     this.speed=step/dt;this.stride+=step*(this.isPriest?3.48:3.81);
   }
-  tick(dt,p){
-    if(this.caught||!(dt>0))return;
-    dt=Math.min(.1,dt);
-    const k=this.level,keys=Math.max(0,Math.min(5,+p.keys||0)),f=p.floor||0;
-    this._steps-=dt;this._replan-=dt;this._lost+=dt;this._grace-=dt;
+  _inspectLocks(dt){
+    if(this._pending>this.awareness&&(this._relay-=dt)<=0)this.awareness=this._pending;
+    this._doorDue-=dt;
+    if(this.floor!==0||this._distance(0,18.86)>7.8||
+        Math.cos(this._bearing(0,18.86)-this.yaw)<.58){
+      this._lockLook=0;return;
+    }
+    if((this._lockLook+=dt)<.16)return;
+    this._lockLook=0;
+    if(!this._sight(0,18.86,0,1.48))return;
+    const n=locksOpen();
+    // Interruptions (including an urgent visit to the monitors) do not count
+    // as a door check. Reset the schedule only after a clear view of it.
+    if(this._doorDue<30||n>this.awareness)this._doorDue=76+Math.random()*25-6*n;
+    if(n<=this.awareness)return;
+    this.awareness=n;
+    notice((this.isPriest?'Kňaz':'Kostolník')+' si všimol otvorené zámky. Ostražitosť  '+n+' / 5',3);
+  }
+  // Score only evidence available to this actor. A sprint can divert a
+  // search, but cannot pull him off someone in plain sight.
+  _sense(p){
+    const k=this.level,a=this.awareness,f=p.floor||0,inside=this.atHome(p.x,p.z,f);
     const d=this._distance(p.x,p.z),heading=this._bearing(p.x,p.z);
     const look=Math.cos(heading-this.yaw),chasing=this.mode==='chase';
-    const reach=([6.7,8.6,10.5][k]+keys*.37+(p.lamp?6.7:0)+(chasing?2.2:0))*
+    const reach=([6.7,8.6,10.5][k]+a*.55+(p.lamp?6.7:0)+(chasing?2.2:0))*
                  (p.crouch?(p.lamp?.72:.52):1);
-    const inside=this.owns(p.x,p.z,f);
-    if(!inside)this._witness=null;
-    const visible=inside&&this._grace<=0&&!p.hidden&&d<reach&&
-      (look>(chasing?-.11:.48)||d<1.28)&&this._sight(p.x,p.z,f,p.crouch?.77:1.60);
-    // Only the last place the keeper actually saw the player is remembered.
-    const old=this._prev;
-    if(!p.hidden)this._witness=null;
-    else if(inside&&old&&old.seen&&old.d<[3.7,5.1,6.2][k]){
+    const visible=(inside||k>0)&&this._grace<=0&&!p.hidden&&d<reach&&
+      (look>(chasing?-.11:.48)-.032*a||d<1.28)&&this._sight(p.x,p.z,f,p.crouch?.77:1.60);
+    const same=samePrey(this.prey,p);
+    const witnessed=p.hidden&&same&&(inside||k>0)&&(this._witness||
+      (this._prev?.seen&&this._prev.d<[3.7,5.1,6.2][k]+.25*a));
+    const radius=p.crouch||p.hidden||!(p.speed>=.32)?0:
+      (p.speed>3.1?[7.6,10.4,12.4][k]:[2.4,3.3,4.1][k]);
+    const audible=!visible&&this._steps<=0&&this._grace<=0&&this._hears(p.x,p.z,radius,f);
+    const grab=visible&&d<.72&&this._sight(p.x,p.z,f,0);
+    const score=grab?200:witnessed?140:visible?100-d+(same?1.4:0):
+      audible?45+radius-d:(same?1:0);
+    return {p,d,f,heading,reach,visible,audible,witnessed,grab,same,score};
+  }
+  tick(dt,p,roster){
+    if(this.caught||!(dt>0))return;
+    dt=Math.min(.1,dt);
+    this._steps-=dt;this._replan-=dt;this._lost+=dt;this._grace-=dt;
+    this._inspectLocks(dt);
+    let best=this._sense(p);
+    for(let i=1;i<(roster?.length||0);i++){
+      const other=this._sense(roster[i]);
+      if(other.score>best.score)best=other;
+    }
+    p=best.p;
+    const {d,f,heading,reach,visible,audible,witnessed,grab,same}=best;
+    const k=this.level,a=this.awareness,chasing=this.mode==='chase';
+    const old=same?this._prev:null;
+    if(!same)this._replan=0;
+    this.prey=visible||audible||witnessed||same&&(chasing||this.alert>0||this.mode==='search')?p:null;
+    // Keep the last actually seen position, never a hidden player's current
+    // coordinates. With multiple players, each witness belongs to one target.
+    if(!witnessed)this._witness=null;
+    else if(old.seen){
       this._witness=[old.x,old.z,old.f];this._replan=0;
     }
     this._prev={x:p.x,z:p.z,f,d,seen:visible};
-    if(visible&&d<.72&&this._sight(p.x,p.z,f,0)){
-      this.caught=true;this.speed=0;return;
+    if(grab){
+      this.caughtPlayer=p;this.caught=true;this.speed=0;return;
     }
     let freeze=false;
     if(visible||this._witness){
       this._lost=0;
       if(this._witness||chasing)this.alert=1;
       else{
-        const rate=[.78,1,1.29][k]*(p.lamp?1.36:1)*(p.crouch?.78:1);
+        const rate=[.78,1,1.29][k]*(1+.085*a)*(p.lamp?1.36:1)*(p.crouch?.78:1);
         this.alert=Math.min(1,this.alert+dt*rate*(.58+1.64*(1-d/reach)**1.35+(d<2?.9:0)));
       }
       if(this.alert>=1){
         this.inspection=0;this.checking='';this._target=null;
         this.mode='chase';this._wait=0;
-        if(this._replan<=0||!chasing){
-          this._route(...(this._witness||[p.x,p.z,f]));this._replan=.16;
+        // Replan immediately when a target steps through a connecting door.
+        if(this._replan<=0||!chasing||!this.owns(p.x,p.z,f)){
+          const goal=this._witness||[p.x,p.z,f];
+          if(!this.atHome(...goal))this._travel(true);
+          this._route(...goal);this._replan=.16;
         }
       }else{
         this.inspection=0;this.checking='';
         this._turn(heading,dt,3.5);freeze=true;
       }
     }else{
-      if(old&&old.seen&&!chasing&&this.alert>.17)this._search(old.x,old.z,old.f);
-      this.alert=Math.max(0,this.alert-dt*(chasing?.34:.73));
-      const radius=p.crouch||p.hidden||p.speed<.32?0:
-        (p.speed>3.1?[7.6,10.4,12.4][k]:[2.4,3.3,4.1][k]);
-      if(this._steps<=0&&this._grace<=0&&this._hears(p.x,p.z,radius,f)){
+      if(old?.seen&&!chasing&&this.alert>.17)this._search(old.x,old.z,old.f);
+      this.alert=Math.max(0,this.alert-dt*(chasing?.34:.73)/(1+.095*a));
+      if(audible){
         this._steps=.55;
-        if(chasing)this._route(p.x,p.z,f);
-        else this._search(p.x,p.z,f);
+        if(chasing){
+          if(!this.atHome(p.x,p.z,f))this._travel(true);
+          this._route(p.x,p.z,f);
+        }else this._search(p.x,p.z,f);
       }
-      if(chasing&&(this._lost>[1.7,2.4,3.1][k]||(!this._path.length&&this._lost>.58))){
+      if(chasing&&(this._lost>[1.7,2.4,3.1][k]+.32*a||(!this._path.length&&this._lost>.58+.1*a))){
         this.mode='search';this._wait=0;
       }
     }
-    const pace=this.mode==='chase'?[2.88,3.33,3.77][k]+keys*.052:
-      this.mode==='search'?[1.86,2.24,2.67][k]:([1.49,1.70,1.94][k]+keys*.042)*(this._walkFactor||1);
+    const pace=this.mode==='chase'?[2.88,3.33,3.77][k]+a*.089:
+      this.mode==='search'?[1.86,2.24,2.67][k]+a*.088:([1.49,1.70,1.94][k]+a*.065)*(this._walkFactor||1);
     if(freeze||(this._grace>0&&d<4.2&&f===this.floor))this.speed=0;
     else this._move(dt,pace);
     if(this._witness&&this._distance(...this._witness)<.77&&
        this._sight(...this._witness,0)&&this._sight(...this._witness,1.6)){
-      this.caught=true;this.speed=0;
+      this.caughtPlayer=p;this.caught=true;this.speed=0;
     }
   }
+}
+
+function samePrey(a,b){
+  return !!a&&!!b&&(a===b||a.netId!=null&&a.netId===b.netId);
+}
+function stepGuards(dt,players){
+  guard.tick(dt,players[0],players);
+  if(!guard.caught)priest.tick(dt,players[0],players);
+  // One spots the damage first. Give the other a moment to get the warning.
+  const source=guard.awareness>priest.awareness?guard:priest;
+  const other=source===guard?priest:guard;
+  if(source.awareness>Math.max(other.awareness,other._pending)){
+    other._pending=source.awareness;other._relay=1.6;
+  }
+}
+function threatGuard(p=player){
+  const home=isMonastery(p.x,p.z,p.floor)?priest:guard;
+  const away=home===guard?priest:guard;
+  const priority=a=>{
+    const tracked=samePrey(a.prey,p);
+    if(!tracked&&a.prey&&a._distance(p.x,p.z)>10)return 0;
+    return (a.mode==='chase'?3:a.mode==='search'?1:0)+(tracked&&a.alert>0?5:0)+a.alert;
+  };
+  const here=priority(home),there=priority(away);
+  if(there>here)return away;
+  if(there===here&&here>0&&
+     away._distance(p.x,p.z)<home._distance(p.x,p.z))return away;
+  return home;
 }
 
 
@@ -6877,11 +7137,13 @@ function drawKeysAndLocks(cam){
   if(k.taken||abs(k.y-cam.y)>6||hypot(cam.x-k.x,cam.z-k.z)>15||!visibleSphere(k.x,k.y,k.z,.21))continue;
   cacheScenePart(keyModels[k.id],k,keyGeometry,k)
  }
- if(cam.z<8||cam.y>4.5||abs(cam.x)>7.1||!visibleSphere(0,1.43,18.96,1.5))return;
+ if(visibleSphere(0,1.73,19.86,2.95))cacheScenePart(exitPanels,exitAngle,buildExitPanels);
+ if(exitAngle>0&&!cam.monitor)cacheScenePart(exitPorch,0,buildExitPorch);
+ if(cam.z<8||cam.y>4.5||abs(cam.x)>7.1||!visibleSphere(0,1.43,19.56,2.28))return;
  let state=0,turning=-1;
  for(let k of keys)if(k.used){state|=1<<k.id;if(time-k.when<.41)turning=k.id}
  // Only the lock that is currently turning has moving geometry.
- cacheScenePart(lockModel,state+32*(turning+1),fixedLocks,turning);
+ cacheScenePart(lockModel,state+32*(turning+1)+exitAngle*.25,fixedLocks,turning);
  if(turning!==-1)buildLock(turning)
 }
 function keyGeometry(k){
@@ -6906,16 +7168,20 @@ function keyGeometry(k){
 function fixedLocks(turning){
  // Brass hasps fixed across both leaves. A separate shackle lifts with each turn.
  const iron=0x433937;
- box(0,1.437,19.007,2.66,.214,.1,'plain',iron,.084);
- for(let y of [1.435,1.623])box(0,y,18.95,2.702,.028,.05,'plain',bronze,.083);
- for(let i of [-1,1])for(let n=0;n<3;n++)oval(i*(1.15+n*.07),1.544,18.952,.025,.025,.021,'plain',gold,.115,7);
+ for(let i of [-1,1]){
+  model=exitMount(i*.675,0,19.007);
+  box(0,1.437,0,1.324,.214,.153,'plain',iron,.084);
+  for(let y of [1.435,1.623])box(0,y,-.079,1.344,.028,.05,'plain',bronze,.083);
+  for(let n=0;n<3;n++)oval(i*(.475+n*.07),1.544,-.078,.025,.025,.021,'plain',gold,.115,7)
+ }
+ model=null;
  for(let id=0;id<5;id++)if(id!==turning)buildLock(id)
 }
 function buildLock(id){
    const k=keys.find(k=>k.id===id);if(!k)return;
-   const a=k.used?clamp((time-k.when)/.41):0,x=(2-id)*.415;
+   const a=k.used?clamp((time-k.when)/.41):0,x=(2-id)*.415+.132;
    const drop=.094*a,tint=k.used?0x746749:0xc79549;
-   model=[x,1.539,18.879,1,0];
+   model=exitMount(x,1.539,18.879);
    box(0,-.071,.029,.094,.116,.13,'plain',0x5c4a36,.11);
    const sh=(j)=>[.072*cos(j*PI/12),-.008+.079*sin(j*PI/12),-.014];
    for(let j=0;j<12;j++)rod(sh(j),sh(j+1),.018,.018,'plain',0xb7af9f,.16,7);
@@ -6938,10 +7204,12 @@ function buildLock(id){
      rod(pt(n),pt(n+1),.006,.006,'plain',gold,.17,6);
     }
    }
+   box(0,.124,.001,.218,.148,.038,'plain',bronze,.09);
+   box(0,.152,.108,.096,.088,.184,'plain',ironMount,.08);
    wall(0,.132,-.023,-.205,.133,'roman'+id,white,.21);
    model=null
 }
-const edgeMetal=0xf5d591;
+const edgeMetal=0xf5d591,ironMount=0x433937;
 function numberPlates(){
  paint('latch',192,144,(c,w,h)=>{
   const t=c.createLinearGradient(0,0,w,h);
@@ -6998,6 +7266,7 @@ function cameraSetup(){
  on('cancelOff',()=>{$('confirmOff').hidden=true;$('shutdown').focus()});
  on('doOff',()=>{
    if(mode!=='play'||feed<0||$('confirmOff').hidden||!cctv.on)return;
+   if(requestUse({kind:'power'}))return;
    cctv.on=false;cctv.checking=false;cctv.glimpse=0;
    changeCam(-1);audio.fx('lamp');disturb(player.x,player.z,6.8);
    notice('Počítač je vypnutý. Kostolník už nemá obraz.',4.5)
@@ -7143,7 +7412,7 @@ function visibleOnCamera(v,p){
  return guard._segment(v.x,v.z,p.x,p.z,p.floor,v.y-ground,dh+v.y-groundAt(p.x,p.z,p.floor));
 }
 function supervise(dt){
- const g=guard,p=player,o=cctv;
+ const g=guard,o=cctv;let p=player;
  if(!o.on||!keeperVisible)return;
  if(time>o.next&&g.mode==='patrol'&&!g.alert&&g.checking!=='monitors'&&g._target?.kind!=='monitors'){
   if(g._route(-8.05,-20.82,0)){
@@ -7159,12 +7428,15 @@ function supervise(dt){
   if(!p.hidden)notice('Kostolník kontroluje kamery.',2.4)
  }
  if(o.redirected||time-o.watchFrom<.58)return;
- const i=cameras.findIndex(v=>visibleOnCamera(v,p));
+ let i=-1;
+ for(let member of teamPlayers()){
+   i=cameras.findIndex(v=>visibleOnCamera(v,member));if(i>=0){p=member;break}
+ }
  if(i<0){o.glimpse=0;o.seen=-1;return}
- if(i!==o.seen){o.seen=i;o.glimpse=0}
+ if(i!==o.seen||o.who!==p.netId){o.who=p.netId;o.seen=i;o.glimpse=0}
  o.glimpse+=dt*(p.lamp?1.32:p.crouch?.56:.91);
  if(o.glimpse<[1.42,.9,.57][level])return;
- const watcher=localGuard();
+ const watcher=localGuard(p.x,p.z,p.floor);
  if(watcher.mode!=='chase'&&watcher._search(p.x,p.z,p.floor)){
    notice('Kamera 0'+(i+1)+' · '+(watcher===priest?'Kostolník upozornil kňaza.':'Kostolník ťa zbadal na kamere.'),3.7);
    o.redirected=true
@@ -7182,7 +7454,7 @@ function logBook(){
  if(cctv.book===1){
   audio.fx('hide');notice('Našiel si kroniku. Vráť ju na stôl v pracovni na prízemí.',5);
  }else{
-  player.ammo+=3;audio.fx('exitHide');notice('Kronika je na mieste. V zásuvke si našiel 3 kamienky.',4)
+  for(let p of teamPlayers())p.ammo+=3;audio.fx('exitHide');notice('Kronika je na mieste. V zásuvke si našiel 3 kamienky.',4)
  }
 }
 function drawBook(){
@@ -7224,6 +7496,7 @@ function goalLog(){
 function localGuard(x=player.x,z=player.z,f=player.floor){return isMonastery(x,z,f)?priest:guard}
 function disturb(x,z,range,f=player.floor){
  if(!keeperVisible)return false;
+ if(guest()){if(range===22)broadcast({t:'noise',n:party.round,p:pose(player),x,z});return false}
  return localGuard(x,z,f).noise(x,z,range,f)
 }
 function lensMounts(){
@@ -7266,6 +7539,7 @@ function ambush(who,finish){
  }
  shot(start);setTimeout(stop,1740)
 }
+
 
 
 
@@ -7400,6 +7674,484 @@ function drawShelter(o){
 
 </script><script>
 'use strict';
+const exitPanels={},exitPorch={};
+const exitHalos=[-2.02,2.02].map(x=>[x,2.661,23.98,2.83,0xffac4d,1.04]);
+let escapeStart=-1,exitAge=0,exitAngle=0,exitOrigin=null;
+function resetEscape(){
+ for(const halo of exitHalos){
+  const idx=glints.indexOf(halo);
+  if(idx>=0)glints.splice(idx,1)
+ }
+ escapeStart=-1;exitAge=exitAngle=0;exitOrigin=null
+}
+function beginEscape(){
+ if(escapeStart>=0)return;
+ escapeStart=time;exitAge=exitAngle=0;
+ glints.push(...exitHalos);
+ // A distant teammate (including one in a hide or CCTV) sees the same exit.
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const p=player,local=!quiet&&!p.hidden&&p.floor===0&&abs(p.x)<1.9&&p.z>=16.8&&p.z<18.7;
+ const turn=atan2(sin(p.yaw-PI),cos(p.yaw-PI));
+ exitOrigin={x:local?p.x:0,y:local?height:1.6,z:local?p.z:17.08,
+   yaw:local&&abs(turn)<1.3?turn:0,pitch:local?clamp(p.pitch,-.54,.46):-.062,quiet};
+ if(feed>=0)changeCam(-1);
+ $('hud').hidden=true;$('slits').hidden=true;$('red').style.opacity=0;
+}
+function exitEase(v){v=clamp(v);return v*v*(3-2*v)}
+function advanceEscape(dt){
+ if(escapeStart<0)return false;
+ exitAge+=dt;
+ exitAngle=1.521*exitEase((exitAge-.32)/1.34);
+ return exitAge>=3.28
+}
+function escapeView(){
+ const o=exitOrigin,a=exitEase(exitAge/.69);
+ // Let the doors do the moving for reduced-motion players, then cut outside.
+ const walk=o.quiet?Number(exitAge>2.26):exitEase((exitAge-.96)/2.31);
+ const sway=o.quiet?0:sin(walk*PI);
+ return {x:o.x*(1-a)+.032*sin(walk*PI*7)*sway,y:mix(o.y,1.598,a)+.021*sin(walk*PI*14)*sway,
+   z:mix(mix(o.z,17.08,a),21.57,walk),yaw:PI+o.yaw*(1-a),pitch:mix(o.pitch,-.065,a)+.097*walk,
+   lamp:mix(flash,.67,a)*(1-walk),fov:1.174+(innerWidth<innerHeight?.19:0)}
+}
+// All fittings, including the opened padlocks, orbit their respective hinge.
+function exitMount(x,y,z){
+ const side=x<0?-1:1,hinge=side*1.52;
+ const c=cos(exitAngle),s=-side*sin(exitAngle);
+ return [hinge+(x-hinge)*c-(z-19.32)*s,y,19.32+(x-hinge)*s+(z-19.32)*c,c,s]
+}
+function buildExitPanels(){
+ for(let i of [-1,1]){
+  model=exitMount(.76*i,0,19.32);
+  box(0,0,0,1.52,3.478,.238,'wood',0x88624d);
+  for(let a of [.172,1.237,2.369]){
+   box(0,a,-.158,1.27,.894,.103,'wood',0xcbb2a2);
+   box(0,a+.078,-.222,1.102,.736,.05,'wood',0x775a46)
+  }
+  for(let y of [.05,1.098,2.23,3.31])box(0,y,-.169,1.514,.084,.093,'wood',0xffdfbc);
+  for(let y of [.315,2.861]){
+   box(i*.618,y,-.226,.271,.101,.042,'plain',bronze,.14);
+   cyl(i*.724,y-.062,-.229,.042,.224,'plain',bronze,.116,9);
+   for(let j of [.52,.62])oval(j*i,y+.051,-.25,.013,.013,.011,'plain',gold,.115,7)
+  }
+  box(-.434*i,.718,-.255,.097,.241,.046,'plain',bronze,.128);
+  oval(-.434*i,.896,-.316,.05,.05,.059,'plain',gold,.198,9);
+  hoop(-.434*i,.804,-.345,.096,.018,gold,.17,14)
+ }
+ model=null
+}
+function buildExitPorch(){
+ // Dressed stone flags continue through the sill into the square.
+ box(0,-.074,21.852,10.82,.077,4.87,'stone',0x33394d,.18);
+ for(let j=0;j<8;j++)for(let i=-5;i<=5;i++){
+  const lit=clamp(1.23-.13*(8-j)-.15*abs(abs(i)-2));
+  box(i*.923+(j%2)*.461,-.102,19.777+j*.6,.917,.108,.592,'stone',
+      [0x9ca6ba,0xb4bdc8,0x939eb3,0xadb4c3][(i+j*3+9)%4],.24+.38*lit)
+ }
+ box(0,.005,19.315,3.2,.018,.411,'stone',0xd6c2a8,.16);
+ for(let i of [-1,1]){
+  let col=i*2.52;
+  for(let [y,w,h] of [[-.27,.692,.56],[.28,.573,.136],[.416,.464,2.46],[2.872,.581,.133],[3.005,.662,.176]])
+   box(col,y,26.06,w,h,w,'stone',0xd3c2a9,.41);
+  box(col,-.32,25.15,.774,.318,2.57,'stone',0xb7b0a7,.48);
+  box(i*2.59,3.763,23.419,.47,.473,6.14,'stone',0xbcad98,.29);
+  box(i*2.55,3.544,23.419,.56,.177,6.14,'stone',0xffe6c6,.35);
+  let x=2.02*i;
+  model=[0,0,.78,1,0];
+  for(let [y,w,h] of [[0,.615,.125],[.125,.524,.096],[.22,.447,.753],[.97,.516,.078],[1.046,.58,.087]])
+   box(x,y,23.5,w,h,w,'stone',0xc7bdb4,.38+y*.22);
+  for(let [y,r,h,u] of [[1.13,.161,.102,.107],[1.23,.078,.115,.036],[1.34,.039,1.006,.032],[2.34,.091,.145,.2],[2.482,.186,.388,.235],[2.868,.313,.163,.072],[3.031,.066,.136,.011]])
+   cyl(x,y,23.5,r,h,'plain',y===2.482?0xffcc79:0x303443,y===2.482?1.51:.054,8,u);
+  for(let j=0;j<4;j++){
+   let a=PI*j/2+PI*.25;
+   rod([x+.189*cos(a),2.483,23.5+.189*sin(a)],[x+.25*cos(a),2.877,23.5+.25*sin(a)],.019,.019,'plain',0x292635,.08,6)
+  }
+  model=null
+ }
+ for(let j=0;j<36;j++){
+  const p=(n,z,depth=0)=>[2.264*cos(n*PI/36),3.124+(.704+depth)*sin(n*PI/36),z];
+  const l=p(j,25.79),r=p(j+1,25.79);
+  quad(l,r,[r[0],4.22,r[2]],[l[0],4.22,l[2]],'stone',0xd3c2a9,.35);
+  quad(l,r,p(j+1,26.4),p(j,26.4),'stone',0xaca59c,.24);
+  quad(p(j,25.762),p(j+1,25.762),p(j+1,25.762,.128),p(j,25.762,.128),'stone',0xffe6c6,.45);
+ }
+ box(0,4.104,23.53,5.597,.076,5.945,'plank',0xc7a480,.363)
+}
+function drawExit(cam){
+ if(escapeStart<0||!exitAngle||cam.monitor)return;
+ // The town survey includes the basilica's exterior shell. Align its outside
+ // with the short playable vestibule, retaining 1:1 parallax down the street.
+ const oldX=xmin,oldZ=zmax,oldY=ymax;
+ xmin=-2000;zmax=ymax=2000;
+ gl.uniform3f(loc.eye,cam.x+.6,cam.y+.194,cam.z+9.13);
+ gl.uniform1i(loc.city,1);draw(cityMesh);streetMovement(cam);gl.uniform1i(loc.city,0);
+ gl.uniform3f(loc.eye,cam.x,cam.y,cam.z);
+ xmin=oldX;zmax=oldZ;ymax=oldY
+}
+
+</script><script>
+'use strict';
+// A code names a signalling endpoint only. The host owns the round, without a game server.
+let party=null,brokerScript=null;
+const jackets=[0x60b1cc,0xe39c4c,0x93bd69,0xb18bcd];
+const roomAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const codeFor=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>roomAlphabet[x%32]).join('');
+const guest=()=>party&&!party.host;
+const roomMessage=s=>doText($('onlineStatus'),s);
+function transmit(c,o){
+ if(!c?.open)return;
+ try{if(o.t==='state'&&(c.dataChannel?.bufferedAmount||0)>49152)return;c.send(o)}catch{}
+}
+function broadcast(data){if(party)for(let c of party.links.values())transmit(c,data)}
+function disband(){
+ let old=party;party=null;
+ if(!old)return;
+ old.peer?.destroy();for(let c of old.links.values())c.close();
+ old.direct.forEach(pc=>pc.close());clearTimeout(old.timer);
+ $('squad').textContent='';$('again').hidden=false
+}
+function lobbyUI(note=''){
+ $('creation').hidden=!!party;$('members').hidden=!party;$('launch').hidden=!party?.host;
+ $('roomInfo').hidden=!party?.code||!party.host||!party.ready;
+ $('manual').hidden=!!party&&(!party.host||party.links.size>=3);
+ $('roster').textContent='';$('ticket').value='';$('directCopy').hidden=true;
+ $('directUse').hidden=false;$('offerBtn').hidden=false;$('manual').open=false;
+ if(party)$('roomCode').value=party.code;
+ roomMessage(note)
+}
+function leaveRoom(note){
+ disband();if(mode!=='menu')menu();
+ show('lobby','Hra s priateľmi');lobbyUI(note)
+}
+function newRoom(host,code=''){
+ disband();
+ party={host,code,id:host?0:-1,links:new Map(),direct:new Set(),roster:[0],team:[],round:0,last:0,level:+$('partyLevel').value};
+ lobbyUI('Pripájam…');return party
+}
+function presentRoster(ids,level){
+ party.roster=ids;party.level=level;
+ $('roster').replaceChildren(...ids.map(i=>{
+   let node=document.createElement('span');node.style.color='#'+jackets[i].toString(16);
+   node.textContent='Hráč '+(i+1)+(party.id===i?' · ty':'');return node
+ }));
+ $('launch').disabled=ids.length<2;
+ roomMessage($('partyLevel').options[level].text+' · '+(ids.length<2?'Čaká sa na priateľov…':party.host?'Môžeš začať hru.':'Čaká sa na hostiteľa…'))
+}
+function roomList(){
+ let ids=[0,...party.links.keys()];
+ if(mode==='menu')presentRoster(ids,party.level);
+ for(let [id,c] of party.links)transmit(c,{t:'room',ids,id,d:party.level})
+}
+function linkPlayer(r,c){
+ let slot=-1;
+ function openLink(){
+  if(slot!==-1)return;
+  if(party!==r||mode!=='menu'||r.links.size>=3||(!r.host&&r.links.size)){c.close();return}
+  clearTimeout(r.timer);
+  slot=r.host?[1,2,3].find(i=>!r.links.has(i)):0;
+  r.links.set(slot,c);r.offer=null;lobbyUI('Vstupujem do hry…');
+  if(r.host)roomList()
+ }
+ c.on('data',m=>{
+   if(party!==r||slot<0||r.links.get(slot)!==c||!m||typeof m!=='object')return;
+   if(!r.host&&m.t==='room'&&mode==='menu'&&Array.isArray(m.ids)&&m.ids.length<=4&&m.ids.every(i=>Number.isInteger(i)&&i>=0&&i<4)&&m.ids.includes(m.id)&&m.d>=0&&m.d<=3){
+    r.id=m.id;presentRoster(m.ids,m.d);return
+   }
+   if(r.host)hostInput(m,slot);else receiveWorld(m)
+ });
+ const left=()=>{
+  if(party!==r)return;
+  if(!r.host){leaveRoom(mode==='menu'?'Spojenie sa skončilo. Skontroluj kód, počet hráčov a či už nezačala hra.':'Hostiteľ ukončil hru alebo sa prerušilo spojenie.');return}
+  if(r.links.get(slot)!==c)return;
+  r.links.delete(slot);r.team=r.team.filter(p=>p.netId!==slot);r.roster=r.roster.filter(id=>id!==slot);
+  if(mode==='menu'){lobbyUI();roomList()}
+  else if(mode==='play'||mode==='paused')notice('Hráč '+(slot+1)+' sa odpojil.')
+ };
+ c.on('open',openLink);c.on('error',left);c.on('close',left);
+ if(c.open)openLink()
+}
+function loadBroker(){
+ if(window.Peer)return Promise.resolve();
+ if(!brokerScript)brokerScript=(async()=>{
+   for(let base of ['https://cdn.jsdelivr.net/npm/','https://unpkg.com/']){
+    let ok=await new Promise(resolve=>{
+     let el=document.createElement('script'),timer=setTimeout(()=>{el.remove();resolve(false)},7500);
+     el.onload=()=>{clearTimeout(timer);resolve(!!window.Peer)};el.onerror=()=>{clearTimeout(timer);resolve(false)};
+     el.src=base+'peerjs@1.5.5/dist/peerjs.min.js';el.crossOrigin='anonymous';document.head.appendChild(el)
+    });
+    if(ok)return
+   }
+   brokerScript=null;throw Error('offline')
+ })();
+ return brokerScript
+}
+async function connectRoom(host){
+ let code=host?codeFor(9):$('joinId').value.trim().toUpperCase();
+ if(!/^[A-HJ-NP-Z2-9]{9}$/.test(code)){roomMessage('Zadaj deväťmiestny kód od hostiteľa.');return}
+ let r=newRoom(host,code),name='kostolnik-09-'+code;
+ function fail(s='Spojenie zlyhalo. Skús priame spojenie alebo inú sieť.'){
+  if(party===r&&mode==='menu'&&!r.links.size)leaveRoom(s)
+ }
+ r.timer=setTimeout(()=>fail(),28000);
+ try{
+  await loadBroker();if(party!==r)return;
+  let peer=r.peer=new Peer(host?name:'kv09-'+codeFor(20),{debug:0,secure:true});
+  peer.on('connection',c=>{if(host)linkPlayer(r,c);else c.close()});
+  peer.on('open',()=>{
+   if(r!==party||r.ready)return;
+   r.ready=true;
+   if(host){clearTimeout(r.timer);lobbyUI();roomList()}
+   else linkPlayer(r,peer.connect(name,{serialization:'json',reliable:true}))
+  });
+  peer.on('error',e=>fail(e.type==='peer-unavailable'?'Taká hra nie je otvorená. Over kód u hostiteľa.':undefined));
+  peer.on('disconnected',()=>{if(party===r&&mode==='menu'&&r.host)roomMessage('Kód je offline. Už pripojení hráči môžu začať.')})
+ }catch{fail()}
+}
+async function copyRoomText(s,el){
+ try{await navigator.clipboard.writeText(s);roomMessage('Skopírované. Pošli správu priateľovi.')}
+ catch{el.focus();el.select();roomMessage('Skopíruj označený text.') }
+}
+// Optional native data channel with a human exchange of SDP for networks that block the lobby.
+function localLink(r,pc,dc){
+ let api={get open(){return dc.readyState==='open'},dataChannel:dc,send:o=>dc.send(JSON.stringify(o)),close:()=>pc.close(),
+ on:(k,fn)=>{if(k==='data')dc.onmessage=e=>{if(typeof e.data!=='string'||e.data.length>32768)return;let v;try{v=JSON.parse(e.data)}catch{return}fn(v)};else dc.addEventListener(k,fn)}};
+ linkPlayer(r,api)
+}
+async function ticketExchange(creating){
+ let msg=$('ticket').value.trim(),r=party;
+ try{
+  if(!creating){
+   if(msg.length>50000)throw Error();
+   let data=JSON.parse(atob(msg));
+   if(r?.offer&&data.type==='answer'){
+    await r.offer.setRemoteDescription(data);roomMessage('Čakám na spojenie…');return
+   }
+   if(r||data.type!=='offer')throw Error();
+   r=newRoom(false);r.request=data
+  }else if(!r)r=newRoom(true);
+  if(!r||r.host!==creating)return;
+  $('manual').hidden=false;$('manual').open=true;$('ticket').value='';$('offerBtn').hidden=true;
+  $('directUse').hidden=true;$('directCopy').hidden=true;roomMessage('Pripravujem spojenie…');
+  let pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});r.direct.add(pc);
+  pc.onconnectionstatechange=()=>{if(party===r&&pc.connectionState==='failed'&&mode==='menu')roomMessage('Priame spojenie zlyhalo. Skús inú sieť.')};
+  if(creating){r.offer=pc;localLink(r,pc,pc.createDataChannel('kostolnik'))}
+  else{pc.ondatachannel=e=>localLink(r,pc,e.channel);await pc.setRemoteDescription(r.request)}
+  await pc.setLocalDescription(creating?await pc.createOffer():await pc.createAnswer());
+  if(pc.iceGatheringState!=='complete')await new Promise(done=>{let t=setTimeout(done,3200);pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);done()}}});
+  if(party!==r||mode!=='menu'||pc.connectionState==='connected')return;
+  $('ticket').value=btoa(JSON.stringify(pc.localDescription));$('directCopy').hidden=false;$('directUse').hidden=!creating;
+  roomMessage(creating?'Pošli ponuku. Potom ju v poli nahraď odpoveďou.':'Pošli odpoveď hostiteľovi a počkaj na spojenie.')
+ }catch{roomMessage('Neplatné údaje. Skontroluj, či si vložil celú správu.')}
+}
+function setupLobby(){
+ $('partyLevel').innerHTML=$('level').innerHTML;
+ function open(){
+   $('partyLevel').value=$('level').value;show('lobby','Hra s priateľmi');lobbyUI()
+ }
+ on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',()=>connectRoom(false));
+ on('invite',()=>copyRoomText(location.protocol==='https:'?location.origin+location.pathname+'?v=0.9#join='+party.code:party.code,$('roomCode')));
+ on('offerBtn',()=>ticketExchange(true));on('directUse',()=>ticketExchange(false));
+ on('directCopy',()=>copyRoomText($('ticket').value,$('ticket')));
+ on('launch',()=>{if(party?.host&&party.links.size)start()});on('quitRoom',back);
+ $('joinId').addEventListener('keydown',e=>{if(e.key==='Enter')connectRoom(false)});
+ $('together').disabled=false;
+ let code=location.hash.match(/^#join=([A-HJ-NP-Z2-9]{9})$/);
+ if(code){open();$('joinId').value=code[1];roomMessage('Prišla ti pozvánka. Pripoj sa ku skupine.')}
+}
+
+
+</script><script>
+'use strict';
+// Rendering stays local. Only the host simulates pursuers and accepts changes to the shared world.
+const teamPlayers=()=>party?.team.length?party.team:[player];
+const teamMember=id=>party.team.find(p=>p.netId===id);
+const quant=n=>Math.round((n||0)*1000)/1000;
+function pose(p){
+ return [p.netId,quant(p.x),quant(p.z),p.floor,quant(rad(p.yaw)),quant(p.speed),+!!p.crouch,+!!p.lamp,+!!p.hidden]
+}
+function setPose(p,v,immediate=false){
+ if(!Array.isArray(v)||v.length!==9||!v.every(Number.isFinite)||abs(v[1])>55||abs(v[2])>40||!Number.isInteger(v[3])||storeys[v[3]]===undefined)return false;
+ const [,x,z,f,yaw,s,c,l,h]=v;
+ p.tx=x;p.tz=z;p.ty=yaw;
+ if(immediate||!Number.isFinite(p.x)||p.floor!==f||hypot(x-p.x,z-p.z)>2.6){p.x=x;p.z=z;p.yaw=yaw}
+ p.floor=f;p.speed=clamp(s,0,4.7);p.crouch=!!c;p.lamp=!!l;p.hidden=!!h;return true
+}
+function packGuard(a){
+ return [quant(a.x),quant(a.z),a.floor,quant(a.yaw),quant(a.speed),quant(a.alert),a.mode,quant(a.inspection),a.awareness,a.prey?.netId??-1]
+}
+function applyGuard(a,v,snap){
+ if(!Array.isArray(v)||!['patrol','chase','search','return'].includes(v[6]))return;
+ let [x,z,f,yaw,s,alert,mode,inspection,awareness,id]=v;
+ if(![x,z,f,yaw,s,alert,inspection,awareness].every(Number.isFinite)||!Number.isInteger(f)||storeys[f]===undefined)return;
+ a.tx=x;a.tz=z;a.ty=yaw;
+ if(snap||a.floor!==f||hypot(a.x-x,a.z-z)>2.6){a.x=x;a.z=z;a.yaw=yaw}
+ a.floor=f;a.speed=s;a.alert=alert;a.mode=mode;a.inspection=inspection;a.awareness=awareness;a.prey=teamMember(id)
+}
+function startTeam(packet){
+ const r=party;r.last=r.nextLock=0;r.round=r.host?r.round+1:packet.n;
+ r.team=r.roster.map((id,i)=>{
+  let p=r.id===id?player:{speed:0,yaw:0,floor:0,lamp:true,hidden:false,crouch:false,keys:0,ammo:3};
+  p.netId=id;p.x=plan.start[0]+(i-(r.roster.length-1)/2)*.65;p.z=plan.start[1];return p
+ });
+ if(r.host)broadcast({t:'start',n:r.round,ids:r.roster,d:level,k:keys.map(k=>[k.id,k.floor,k.x,k.y,k.z,k.angle]),g:[packGuard(guard),packGuard(priest)]});
+ else{
+  keys=packet.k.map(([id,floor,x,y,z,angle])=>({id,floor,x,y,z,angle,taken:false,used:false}));
+  applyGuard(guard,packet.g[0],true);applyGuard(priest,packet.g[1],true)
+ }
+}
+function sendFrame(force=false){
+ if(!party||mode!=='play')return;
+ let r=party,now=performance.now();if(!force&&now-r.last<54)return;
+ r.last=now;
+ if(!r.host){broadcast({t:'move',n:r.round,p:pose(player)});return}
+ broadcast({t:'state',n:r.round,s:quant(time),p:r.team.map(pose),g:[packGuard(guard),packGuard(priest)],
+   d:passages.map(a=>+a.open).join(''),k:keys.map(k=>k.used?2:k.taken?1:0),b:cctv.book,o:+cctv.on,l:lastPeal,e:escapeStart>=0})
+}
+function blendTeam(dt){
+ const smooth=1-Math.exp(-dt*23);
+ function blend(a){
+   if(a.tx==null)return;
+   a.x=mix(a.x,a.tx,smooth);a.z=mix(a.z,a.tz,smooth);a.yaw+=rad(a.ty-a.yaw)*smooth
+ }
+ for(let p of party.team)if(p!==player){blend(p);p.walkStep=(p.walkStep||0)+p.speed*dt*3.47}
+ if(!party.host){blend(guard);blend(priest)}
+}
+function requestUse(a){
+ if(guest()&&a.kind==='exit'&&!spare()&&locksOpen()<5){
+  audio.fx('locked');notice('Zamknuté. Chýbajúce kľúče   ·   '+(5-player.keys)+' / 5')
+ }
+ if(!guest()||!['door','key','exit','record','organ','peal','power'].includes(a.kind))return false;
+ broadcast({t:'use',n:party.round,p:pose(player),a:a.kind,i:a.k?.id??passages.indexOf(a.d),open:!a.d?.open});
+ return true
+}
+function hostInput(m,id){
+ if(m.n!==party.round||escapeStart>=0)return;
+ if(m.t==='pause'){if(m.y)pause();else resume(true);return}
+ if(mode!=='play')return;
+ let p=teamMember(id);if(!p||!setPose(p,m.p,m.t!=='move'))return;
+ if(m.t==='move'||p.hidden)return;
+ if(m.t==='noise'){
+  if(p.ammo>0&&Number.isFinite(m.x)&&Number.isFinite(m.z)&&hypot(m.x-p.x,m.z-p.z)<15){
+    p.ammo--;disturb(m.x,m.z,22,p.floor)
+  }
+  return
+ }
+ if(m.t!=='use')return;
+ // Check the same proximity, heading and visibility rules used by the local E key.
+ const local=player,monitor=feed;player=p;feed=-1;
+ try{
+  let a=near();
+  if(!a)return;
+  if(m.a==='power'&&a.kind==='camera'&&cctv.on){
+   cctv.on=false;cctv.checking=false;cctv.glimpse=0;disturb(p.x,p.z,6.8);notice('Spoluhráč vypol kamery.')
+  }else if(a.kind===m.a){
+   switch(a.kind){
+    case 'key':if(a.k.id===m.i){a.k.taken=true;disturb(p.x,p.z,9.7);audio.fx('key');notice('Hráč '+(id+1)+' našiel kľúč '+numbers[a.k.id]+'.')}break;
+    case 'door':if(passages.indexOf(a.d)===m.i&&a.d.open!==m.open)openPassage(a.d,true);break;
+    case 'record':logBook();break;
+    case 'organ':playOrgan();break;
+    case 'peal':if(time-lastPeal>4.5){lastPeal=time;audio.fx('bell');if(keeperVisible)guard.noise(p.x,p.z,112,p.floor)}break;
+    case 'exit':if(time>=(p.turningUntil||0)&&time>=(party.nextLock||0)){
+     let k=spare();
+     if(k){k.used=true;k.when=time;p.turningUntil=party.nextLock=time+.41;disturb(p.x,p.z,15);audio.fx('key');notice('Odomknuté   ·   '+locksOpen()+' / 5')}
+     else if(locksOpen()===5){player=local;feed=monitor;beginEscape()}
+     else disturb(p.x,p.z,8)
+    }break
+   }
+  }
+ }finally{
+  player=local;feed=monitor;if(feed>=0&&(!cctv.on||escapeStart>=0))changeCam(-1);
+  syncKeys();sendFrame(true)
+ }
+}
+function syncKeys(){
+ const total=keys.reduce((n,k)=>n+Number(k.taken),0);
+ for(let p of party.team)p.keys=total
+}
+function receiveWorld(m){
+ let r=party;
+ if(m.t==='start'&&['menu','end'].includes(mode)&&m.n>r.round&&m.ids?.includes(r.id)&&m.k?.length===5&&m.g?.length===2){
+  if(!m.k.every(v=>Array.isArray(v)&&v.length===6&&v.every(Number.isFinite)&&v[0]>=0&&v[0]<=4&&storeys[v[1]]!==undefined))return;
+  r.roster=m.ids;r.level=m.d;start(m);return
+ }
+ if(m.n!==r.round||!['play','paused'].includes(mode))return;
+ if(m.t==='pause'){if(m.y)pause(true);else resume(true);return}
+ if(m.t==='end'){
+   if(mode==='paused')resume(true);
+   const who=m.pr?priest:guard;who.caught=!m.w;who.caughtPlayer=teamMember(m.id);
+   if(m.w&&escapeStart>=0&&exitAge<3.2){r.won=true;return}
+   end(!!m.w);return
+ }
+ if(m.t!=='state'||!Array.isArray(m.p)||!m.k||!m.g||typeof m.d!=='string')return;
+ if(escapeStart<0&&Number.isFinite(m.s)&&abs(time-m.s)>.25)time=m.s;
+ if(m.p.length!==r.team.length)r.team=r.team.filter(p=>p===player||m.p.some(v=>v[0]===p.netId));
+ for(let v of m.p){const p=teamMember(v[0]);if(p&&p!==player)setPose(p,v)}
+ applyGuard(guard,m.g[0]);applyGuard(priest,m.g[1]);
+ for(let i=0;i<passages.length;i++)passages[i].open=m.d[i]==='1';
+ keys.forEach((k,i)=>{
+  if(!k.taken&&m.k[i]){k.taken=true;audio.fx('key');notice('Kľúč '+numbers[k.id]+' je váš.',1.8)}
+  if(!k.used&&m.k[i]===2){k.used=true;k.when=time;audio.fx('key');notice('Odomknuté   ·   '+locksOpen()+' / 5',1.8)}
+ });
+ syncKeys();
+ if(m.l>lastPeal){lastPeal=m.l;audio.fx('bell')}
+ if(cctv.on&&!m.o){cctv.on=false;if(feed>=0)changeCam(-1);notice('Kamery sú vypnuté.')}
+ if(m.b>cctv.book)logBook();
+ if(m.e&&escapeStart<0){if(mode==='paused')resume(true);beginEscape()}
+}
+function partyPause(y,remote){
+ if(party&&!remote)broadcast({t:'pause',y,n:party.round})
+}
+let friendsMesh={};
+function drawFriends(cam){
+ if(!party||escapeStart>=0||cam.captor)return;
+ let prevBatch=batch,prevModel=model;batch={};
+ for(let p of party.team){
+  if(p===player||p.hidden)continue;
+  const h=groundAt(p.x,p.z,p.floor),d=hypot(cam.x-p.x,cam.z-p.z);
+  if(d<.32||d>39||!visibleSphere(p.x,h+.85,p.z,1.14))continue;
+  model=[p.x,h,p.z,cos(p.yaw),sin(p.yaw)];
+  let cloth=jackets[p.netId],skin=0xc19a80,low=p.crouch?.49:0,w=Math.sin(p.walkStep||0)*Math.min(p.speed/2,1);
+  const hip=.86-low,top=hip+.52+.021*abs(w);
+  for(let i of [-1,1]){
+    let z=i*w*(p.crouch?.15:.31),knee=(hip+.08)/2;
+    rod([i*.115,hip,0],[i*.117,knee,z*.6-(p.crouch?.34:.045)],.11,.087,'plain',0x2d3440,.13,7);
+    rod([i*.117,knee,z*.6-(p.crouch?.34:.045)],[i*.12,.085,z],.086,.072,'plain',0x303745,.12,7);
+    oval(i*.12,.069,z-.044,.093,.076,.154,'plain',0x211c1a,.08,6);
+    rod([i*.19,top,.005],[i*.269,top-.283,-z*.62],.092,.078,'plain',cloth,.18,7);
+    const handZ=-z-(p.lamp&&i===1?.32:.13),handY=top-(p.lamp&&i===1?.26:.49);
+    rod([i*.269,top-.275,-z*.62],[i*.245,handY,handZ],.08,.056,'plain',cloth,.14,7);
+    oval(i*.245,handY,handZ,.061,.084,.064,'plain',skin,.12,6);
+    if(p.lamp&&i===1){rod([.245,handY+.04,handZ+.05],[.245,handY+.04,handZ-.16],.042,.059,'plain',0x171b22,.11,7);oval(.245,handY+.04,handZ-.16,.049,.049,.009,'plain',0xffe6be,1.8,7)}
+  }
+  rod([0,hip-.075,0],[0,top,0],.22,.243,'plain',cloth,.157,10);
+  oval(0,top-.006,.039,.249,.116,.18,'plain',cloth,.17,8);
+  oval(0,top+.206,-.02,.134,.176,.144,'plain',skin,.118,9);
+  oval(0,top+.278,.011,.141,.129,.15,'plain',0x36271f,.108,8);
+  for(let i of [-1,1])oval(i*.053,top+.209,-.154,.017,.012,.008,'plain',0x2b221f,.12,5);
+  const bag=0x323336;
+  // Small canvas daypack, contrasting webbing, shirt collar and hood.
+  oval(0,top-.179,.217,.196,.243,.107,'plain',bag,.105,9);
+  box(0,top-.38,.248,.313,.353,.128,'plain',bag,.12);
+  box(0,top-.367,.312,.27,.15,.068,'plain',0x494647,.12);
+  box(0,top-.228,.353,.266,.011,.008,'plain',0xaba795,.21);
+  oval(0,top+.018,.136,.208,.112,.123,'plain',cloth,.14,9);
+  box(0,hip-.01,-.229,.011,top-hip+.044,.022,'plain',0x332f2c,.133);
+  for(let i of [-1,1]){
+    rod([i*.137,top+.075,.132],[i*.135,top+.05,-.164],.034,.033,'plain',bag,.13,7);
+    rod([i*.135,top+.05,-.164],[i*.188,hip+.107,-.133],.034,.023,'plain',bag,.125,7);
+    box(i*.102,top-.197,.317,.029,.126,.012,'plain',0x171d1f,.12);
+    box(i*.102,top-.162,.324,.037,.036,.012,'plain',0x949e95,.173);
+    oval(i*.133,top+.185,-.015,.026,.046,.026,'plain',skin,.12,6)
+  }
+  box(0,top-.136,.324,.099,.047,.01,'plain',cloth,.32);
+  oval(0,top+.181,-.156,.027,.039,.037,'plain',skin,.121,6);
+  oval(0,top+.242,.093,.132,.12,.079,'plain',0x39271f,.083,8);
+ }
+ model=prevModel;if(Object.keys(batch).length)draw(friendsMesh=flush(friendsMesh,true));batch=prevBatch
+}
+
+
+</script><script>
+'use strict';
 let mode='menu',dialog='',player,guard,held={},moveX=0,moveY=0,last=0,noticeUntil=0,level=1;
 let step=0,height=1.6,sprint=0,flash=0,fpsTime=0,frames=0,action=null,lookId=null,stickId=null,lookX=0,lookY=0,hideYaw=0;
 let dragging=false,locked=false,touch=matchMedia('(pointer:coarse),(hover:none)').matches;
@@ -7419,23 +8171,23 @@ function measureFrame(gap){
  fpsTime+=gap;frames++;
  if(fpsTime<.88)return;
  const rate=frames/fpsTime;fpsTime=frames=0;
- if(!$('fps').hidden)doText($('fps'),Math.round(rate)+' FPS');
+ if(!$('fps').hidden)doText($('fps'),Math.round(rate)+' FPS · '+canvas.width+'×'+canvas.height);
  if(feed>=0||detailMode!=='auto')return;
- headroom=rate>56?headroom+1:0;lowFrames=rate<46?lowFrames+1:0;
+ headroom=rate>56?headroom+1:0;lowFrames=rate<43?lowFrames+1:0;
  // React to sustained pressure, not the occasional shader, focus or map transition.
  const prev=factor;
- if(rate<32||lowFrames>=2){
-   factor=max(.46,Math.round(factor*(rate<30?.78:.89)*100)/100);lowFrames=0
- }else if(headroom>=7){
-   factor=min(touch?.91:1,factor+.055);headroom=0
+ if(rate<27||lowFrames>=2){
+   factor=max(touch?.46:innerWidth*innerHeight*devicePixelRatio**2>=7000000?.67:.55,Math.round(factor*(rate<27?.84:.9)*100)/100);lowFrames=0
+ }else if(headroom>=5){
+   factor=min(touch?.86:1,factor+.06);headroom=0
  }
- if(factor!==prev)settle=.23
+ if(factor!==prev)settle=1.2
 }
 function prefs(){
  exposure=+$('brightness').value*.01;$('fps').hidden=!$('meter').checked;
  const value=$('quality').value||'auto';
  if(detailMode!==value){
-  detailMode=value;factor=value==='auto'?(touch?.74:.89):+value;
+  detailMode=value;factor=value==='auto'?(touch?.86:1):value==='native'?1:+value;
   resetTiming()
  }
  try{localStorage.setItem('vranov.keep.2',JSON.stringify(optionIds.map(id=>id==='scare'||id==='meter'?$(id).checked:$(id).value)))}catch{}
@@ -7458,7 +8210,7 @@ function setup(){
 function show(id='',title=''){
  dialog=id;$('veil').hidden=!id;
  $('veil').classList.toggle('atlas',id==='atlas');$('atlas').hidden=id!=='atlas';if(!id)return;
- for(let k of ['prefs','tutorial','pauseView','result'])$(k).hidden=k!==id;
+ for(let k of ['prefs','tutorial','pauseView','result','lobby'])$(k).hidden=k!==id;
  $('close').hidden=id==='result';
  $('heading').textContent=title||({tutorial:'Ako hrať',prefs:'Nastavenia',pauseView:'Pauza'})[id];
  $('level').disabled=mode!=='menu';
@@ -7469,58 +8221,69 @@ function show(id='',title=''){
  }
  $('veil').querySelector('.panel').scrollTop=0;
 }
-function back(){if(mode==='paused'){if(dialog==='pauseView'||dialog==='atlas'&&mapReturn)resume();else show('pauseView')}else if(mode==='end')menu();else show()}
+function back(){if(dialog==='lobby'){disband();show();return}if(mode==='paused'){if(dialog==='pauseView'||dialog==='atlas'&&mapReturn)resume();else show('pauseView')}else if(mode==='end')menu();else show()}
 function clearInput(){held={};moveX=moveY=0;stickId=lookId=null;dragging=false;$('stick').firstChild.style.transform=''}
 function capture(){
  if(!touch&&canvas.requestPointerLock)try{let r=canvas.requestPointerLock();r?.catch(()=>{})}catch{}
 }
 function release(){if(document.pointerLockElement)document.exitPointerLock();locked=false;clearInput()}
 function menu(){
+ disband();resetEscape();
  mode='menu';release();audio.pause(true);show();$('menu').hidden=false;$('hud').hidden=true;$('pauseBtn').hidden=true;
  $('red').style.opacity=0;$('slits').hidden=true;$('scareView').hidden=true
 }
 function notice(s,d=3){doText($('message'),s);$('message').style.opacity=1;noticeUntil=time+d}
-function start(){
- if($('start').disabled)return;
+function start(packet){
+ if($('start').disabled||guest()&&packet?.t!=='start')return;
+ resetEscape();canvas.style.filter='';$('scareView').style.opacity='';$('again').hidden=!!guest();$('scareView').hidden=true;
  resetTiming();
- $('start').blur();clearInput();level=+$('level').value;resetSecurity();keeperVisible=level!==3;
- lastCapture=-2;lastPeal=-30;player={floor:0,x:plan.start[0],z:plan.start[1],yaw:0,pitch:.115,crouch:false,hidden:false,lamp:true,speed:0,keys:0,stamina:1,ammo:3,spent:false};
+ $('start').blur();clearInput();level=party?party.level:+$('level').value;resetSecurity();keeperVisible=level!==3;
+ lastCapture=-2;lastPeal=-30;player={netId:party?.id||0,floor:0,x:plan.start[0],z:plan.start[1],yaw:0,pitch:.115,crouch:false,hidden:false,lamp:true,speed:0,keys:0,stamina:1,ammo:3,spent:false};
  const side=level!==0&&Math.random()<.5?-1:1;
  guard=new Pursuit({bounds:plan.bounds,blocks,patrol:patrolTour(side),spawn:[-3.77*side,-11.46,0],level});
  priest=createPriest(level);changeCam(-1);keys=freshKeys();
  passages.forEach(d=>{d.open=d.type==='arch';d.angle=d.open?1:0});time=step=stride=sprint=fpsTime=frames=0;flash=1;height=1.6;stones=[];last=performance.now();action=null;
+ if(party){party.won=false;startTeam(packet)}
  mode='play';show();$('menu').hidden=true;$('pauseBtn').hidden=false;$('hud').hidden=false;$('slits').hidden=true;$('red').style.opacity=0;
  $('action').classList.remove('leaving');$('action').hidden=true;$('threat').hidden=true;$('hints').style.opacity=1;
- audio.start();audio.pause(false);audio.fx('start');capture();
- notice(keeperVisible?'Nájdi päť kľúčov. Dávaj si pozor na kostolníka aj kňaza.':'Voľná prehliadka baziliky a kláštora.',4.4);
+ audio.start();audio.pause(false);audio.fx('start');if(!guest())capture();
+ notice(guest()&&!touch?'Klikni do hry a rozhliadni sa myšou.':keeperVisible?'Nájdi päť kľúčov. Dávaj si pozor na kostolníka aj kňaza.':'Voľná prehliadka baziliky a kláštora.',4.4);
  updateHUD();frameView()
 }
-function pause(){
- if(mode!=='play')return;
+function pause(remote=false){
+ if(mode!=='play'||escapeStart>=0)return;
+ partyPause(true,remote===true);
  mode='paused';release();audio.pause(true);$('hud').hidden=true;
  $('task').textContent='Kľúče  '+player.keys+' / 5   ·   Odomknuté zámky  '+locksOpen()+' / 5';
  goalLog();show('pauseView')
 }
-function resume(){
+function resume(remote=false){
  if(mode!=='paused')return;
+ partyPause(false,remote===true);
  resetTiming();
- mode='play';show();$('hud').hidden=false;clearInput();if(feed<0)capture();last=performance.now();audio.start();audio.pause(false)
+ mode='play';show();$('hud').hidden=false;clearInput();if(feed<0&&remote!==true)capture();last=performance.now();audio.start();audio.pause(false)
 }
 function end(win){
  if(mode!=='play')return;
  mode='end';release();$('hud').hidden=true;$('pauseBtn').hidden=true;$('red').style.opacity=0;$('slits').hidden=true;
  let scare=!win&&$('scare').checked;
  const captor=priest.caught?priest:guard;
+ const loser=captor.caughtPlayer?.netId;
+ const other=party&&!win&&loser!=null&&loser!==player.netId;
+ if(party?.host)broadcast({t:'end',w:win,pr:!!captor.isPriest,id:loser,n:party.round});
+ if(other)scare=false;
  audio.fx(win?'win':scare&&!captor.isPriest?'caught':'quietEnd');
  let best='';
  if(win&&keeperVisible)try{
-   let k='vranov.record.v5.'+level,t=Number(localStorage.getItem(k));
+   let k='vranov.record.v5.'+(party?'coop.':'')+level,t=Number(localStorage.getItem(k));
    if(!t||time<t){localStorage.setItem(k,time);best='  ·  Osobný rekord'}else best='  ·  Rekord '+stamp(t)
  }catch{}
  $('stats').textContent=player.keys+' / 5   ·   '+stamp(time)+'   ·   Úlohy '+(Number(!cctv.on)+Number(cctv.book===2))+' / 2'+best;
  $('again').textContent=win?'Hrať znova':'Skúsiť znova';
  $('reason').textContent=win?'Zámky povolili. Za dverami je už len ticho.':player.hidden?'Videl, kde si sa skryl. Nabudúce sa mu najprv strať z dohľadu.':captor.isPriest?'„Prepáčte, kláštor je už zatvorený. Odprevadím vás k východu.“':player.lamp?'Svetlo baterky ťa prezradí aj z diaľky. Keď sa blíži lampáš, skús ju zhasnúť.':'Skús sa prikrčiť za lavicou a odlákať ho hodeným kamienkom.';
- const finish=()=>{if(mode!=='end')return;$('scareView').hidden=true;show('result',win?'Si vonku':captor.isPriest?'Našiel ťa kňaz':'Kostolník ťa chytil')};
+ if(other)$('reason').textContent=(captor.isPriest?'Kňaz našiel':'Kostolník chytil')+' hráča '+(loser+1)+'.';
+ if(guest())$('reason').textContent+=' Ďalšie kolo spúšťa hostiteľ.';
+ const round=party?.round;const finish=()=>{if(mode!=='end'||party?.round!==round)return;$('scareView').hidden=true;show('result',win?(party?'Ste vonku':'Si vonku'):other?'Koniec hry':captor.isPriest?'Našiel ťa kňaz':'Kostolník ťa chytil')};
  if(scare)ambush(captor,finish);else finish()
 }
 function near(){
@@ -7552,8 +8315,8 @@ function near(){
  return result
 }
 function interact(){
- if(mode!=='play')return;
- const a=near();if(!a)return;
+ if(mode!=='play'||escapeStart>=0)return;
+ const a=near();if(!a||requestUse(a))return;
  switch(a.kind){
   case 'key':
    a.k.taken=true;player.keys++;audio.fx('key');disturb(player.x,player.z,9.7,player.floor);
@@ -7565,16 +8328,16 @@ function interact(){
   case 'record':logBook();break;
   case 'switch': nextCam();break;
   case 'exit':{
-   if(time<(player.turningUntil||0))break;
+   if(time<(player.turningUntil||0)||time<(party?.nextLock||0))break;
    let k=spare();
    if(k){
-     player.turningUntil=time+.41;k.used=true;k.when=time;
+     player.turningUntil=time+.41;if(party)party.nextLock=player.turningUntil;k.used=true;k.when=time;
      audio.fx('key');disturb(player.x,player.z,15);
      const n=locksOpen();
      notice(n===5?'Posledný zámok povolil. Uteč!':'Odomknuté   ·   '+n+' / 5',1.7);
      break
    }
-   if(locksOpen()===5){end(true);return}
+   if(locksOpen()===5){beginEscape();sendFrame(true);return}
    audio.fx('locked');notice('Zamknuté. Chýbajúce kľúče   ·   '+(5-player.keys)+' / 5');disturb(player.x,player.z,8);break
   }
   case 'gate':
@@ -7603,17 +8366,18 @@ function interact(){
    player.hidden=false;player.crouch=!!player.booth.pew;height=player.crouch?.77:1.6;
    $('slits').hidden=true;$('action').classList.remove('leaving');audio.fx('exitHide');notice('',0);break
  }
+ if(party?.host){syncKeys();sendFrame(true)}
  updateHUD()
 }
-function toggleLight(){if(mode==='play'&&!player.hidden){player.lamp=!player.lamp;audio.fx('lamp');updateHUD()}}
-function crouch(){if(mode==='play'&&!player.hidden){player.crouch=!player.crouch;updateHUD()}}
+function toggleLight(){if(mode==='play'&&escapeStart<0&&!player.hidden){player.lamp=!player.lamp;audio.fx('lamp');updateHUD()}}
+function crouch(){if(mode==='play'&&escapeStart<0&&!player.hidden){player.crouch=!player.crouch;updateHUD()}}
 function clearAt(x,z,r=.22,h=0,floor=player.floor){
  const f=floorFor(x,z,floor);
  if(!walkable(x,z,f)||doorInWay(x,z,f,r))return false;
  return !blocks.some(a=>a[5]===f&&a[4]>h&&x>a[0]-r&&x<a[2]+r&&z>a[1]-r&&z<a[3]+r)
 }
 function throwStone(){
- if(mode!=='play'||player.hidden||feed>=0)return;
+ if(mode!=='play'||escapeStart>=0||player.hidden||feed>=0)return;
  if(!player.ammo){notice('Už nemáš kamienky.',1.4);return}
  player.ammo--;
  let {x,z,yaw,pitch}=player;
@@ -7665,20 +8429,25 @@ function updateHUD(){
  $('action').classList.toggle('viewing',!!p.peeking||action?.kind==='key'||action?.kind==='lookout'||p.hidden);
  if(action)doText($('action').querySelector('span'),action.label);
  doText($('where'),(inAttic(p.x,p.z,p.floor)?'III':inTower(p.x,p.z,p.floor)?'Veža':p.floor?'II':'I')+'  ·  '+locationOf(p.x,p.z,p.floor));
- let watcher=localGuard();
+ let watcher=threatGuard();
+ const vigilance=keeperVisible?max(guard.awareness,priest.awareness):0;
+ doText($('squad'),[(party?'Hráč '+(p.netId+1)+' · '+party.team.length+' v hre':''),vigilance?'Ostražitosť '+vigilance+'/5':''].filter(Boolean).join('   ·   '));
  let chasing=watcher.mode==='chase',watch=keeperVisible&&(chasing||watcher.alert>.01||watcher.mode==='search'&&distance(watcher.x,watcher.z)<11);
  let threat=$('threat');threat.hidden=!watch;
  if(watch){
-  let txt=chasing?'Utekaj!':watcher.alert>.06?'Vidí ťa':'Hľadá ťa';
+  let txt=party&&watcher.prey&&watcher.prey!==p?'Hráč '+(watcher.prey.netId+1)+(chasing?' uteká':' je v ohrození'):chasing?'Utekaj!':watcher.alert>.06?'Vidí ťa':'Hľadá ťa';
   doText(threat.querySelector('span'),txt);threat.style.color=chasing?'#ff8b79':'#ffce87';
   threat.style.setProperty('--pct',(chasing?100:watcher.alert*100)+'%')
  }
  $('red').style.opacity=chasing?.61+.21*sin(time*8):watcher.alert*.41
 }
 function tick(dt){
- time+=dt;animatePassages(dt);walk(dt);
- const watcher=localGuard(),old=watcher.mode;
- if(keeperVisible){guard.tick(dt,player);priest.tick(dt,player);supervise(dt)}
+ time+=dt;
+ if(escapeStart>=0){if(advanceEscape(dt)&&(!guest()||party.won))end(true);return}
+ if(party)blendTeam(dt);
+ animatePassages(dt);walk(dt);
+ const watcher=threatGuard(),old=watcher.mode;
+ if(keeperVisible&&!guest()){stepGuards(dt,teamPlayers());supervise(dt)}
  if(old!==watcher.mode){if(watcher.mode==='chase')audio.fx('alert');else if(old==='chase')audio.fx('lost')}
  if(guard.caught||priest.caught){end(false);return}
  stride+=dt*guard.speed*3.81;
@@ -7686,6 +8455,7 @@ function tick(dt){
  audio.tick(dt,{distance:d,pan,danger:max(watcher.alert,clamp((8-d)/8)*.83),chasing:watcher.mode==='chase',speed:player.speed,crouch:player.crouch,keeperSpeed:watcher.speed,stamina:player.stamina,hidden:player.hidden})
 }
 function frameView(){
+ if(escapeStart>=0){render(escapeView(),guard);return}
  if(feed>=0){drawWall();return}
  let p=player,bob=clamp(p.speed/3),x=p.x,z=p.z;
  if(p.hidden){x=p.booth.x;z=p.booth.z}
@@ -7698,7 +8468,7 @@ function frameView(){
   camera.y=mix(camera.y,23.53,k);camera.fov=mix(camera.fov,innerWidth<innerHeight?1.08:.854,k)
  }
  if(p.hidden&&!p.booth.pew)hideCamera(p,camera);
- render(camera,localGuard())
+ render(camera,threatGuard())
 }
 function frame(now){
  requestAnimationFrame(frame);
@@ -7707,16 +8477,18 @@ function frame(now){
  let dt=min(.12,gap),n=Math.ceil(dt/.025);
  for(let j=0;j<n&&mode==='play';j++)tick(dt/n);
  if(mode!=='play')return;
- updateHUD();frameView();
+ if(party)sendFrame();
+ if(escapeStart<0)updateHUD();frameView();
  measureFrame(gap);
 }
 function turn(dx,dy){
- if(mode!=='play'||feed>=0)return;
+ if(mode!=='play'||feed>=0||escapeStart>=0)return;
  let p=player;p.yaw+=dx;p.pitch=clamp(p.pitch+dy,-1.34,1.44);
  if(p.lookout){let y=p.windowSeat.yaw;p.yaw=y+clamp(rad(p.yaw-y),-1.42,1.42);p.pitch=clamp(p.pitch,-1.34,.87)}
  else if(p.peeking){p.yaw=clamp(p.yaw,.66,2.77);p.pitch=clamp(p.pitch,-1.19,1.05)}else if(p.hidden&&p.booth.pew){p.pitch=clamp(p.pitch,-.39,.38)}else if(p.hidden){p.yaw=hideYaw+clamp(rad(p.yaw-hideYaw),-1.37,1.37);p.pitch=clamp(p.pitch,-.735,.756)}
 }
 document.addEventListener('keydown',e=>{
+ if(escapeStart>=0&&mode==='play')return;
  if(e.code==='KeyM'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&(mode==='play'||mode==='paused')){if(dialog==='atlas')back();else openMap();return}
  if(mode==='play'&&feed>=0){
   if(e.ctrlKey||e.altKey||e.metaKey)return;
@@ -7771,7 +8543,7 @@ async function boot(){
   await Promise.all(['loft.jpg','church.jpg','altar.jpg','keeper.webp','priest.webp','okna.webp','surfaces.webp','wall.webp','vault.webp','reredos.webp','fresco42.jpg','parish35.jpg','altarArt.webp','details.webp'].map(async name=>{
    let img=new Image();img.src=name==='keeper.webp'?$('scareView').firstElementChild.src:assets[name];await img.decode();images[name.split('.')[0]]=img
   }));
-  initWall();drawDeskStatus();bookTexture();basilica();$('start').disabled=false;$('start').firstChild.textContent='Vstúpiť do baziliky';
+  initWall();drawDeskStatus();bookTexture();basilica();setupLobby();$('start').disabled=false;$('start').firstChild.textContent='Vstúpiť do baziliky';
   requestAnimationFrame(frame)
  }catch(e){console.error(e);$('error').hidden=false;$('error').textContent=gl?'Hru sa nepodarilo načítať. Obnov stránku.':'Hra vyžaduje WebGL 2. Otvor ju v prehliadači Chrome alebo Edge so zapnutou hardvérovou akceleráciou.';$('start').hidden=true}
 }
@@ -7779,7 +8551,9 @@ boot();
 
 
 
+
 </script>
 </body></html>
+
 
 
