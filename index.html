@@ -196,10 +196,32 @@ kbd{padding:3px 6px;margin-right:3px;font:14px 'Segoe UI',sans-serif;color:var(-
 #mapCredit{position:absolute;bottom:1.6%;right:1.3%;font:11px system-ui;color:#eee9d9cf;text-shadow:0 1px 3px #000;pointer-events:none}.panel .credit{font:12px/1.6 system-ui;color:#bfae97}
 
 #hud.scenery :is(.bag,#dot,#where,#condition,#hints){visibility:hidden}#hud.scenery #action{opacity:.63;font-size:13px}#hud.scenery + .tools{opacity:.62}#hud.scenery + .tools:hover{opacity:1}
+
+#prefs .version{color:#c3b699;font-size:10px;display:block;text-align:center;letter-spacing:.2em}
+#fps{font:600 11px/1.35 Consolas,monospace;letter-spacing:.035em;white-space:nowrap;position:absolute;left:calc(100% + 15px);padding:4px 7px;background:#0c1419bf;border:1px solid #ebcd9c59;border-radius:4px;color:#eddfca}
+@media(max-width:520px){#fps{left:0;top:calc(var(--edge) + 99px)}}
+
+@media(max-height:700px){
+ .panel:has(#prefs:not([hidden])){padding:18px 26px}
+ .panel:has(#prefs:not([hidden])) h2{margin:8px 0}
+ #prefs label{margin:8px 0 3px}
+ #prefs .primary{margin-top:12px;min-height:44px}
+ #prefs .check{margin-bottom:5px}
+}
+@media(min-width:635px) and (max-height:510px){
+ .panel:has(#prefs:not([hidden])){width:min(640px,98vw);padding:14px 22px}
+ #prefs:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;align-items:center}
+ #prefs .version{grid-column:1/3}
+ #prefs select{padding:5px 8px}
+ #prefs .primary{grid-column:1/3;margin-top:6px;min-height:38px}
+ .panel:has(#prefs:not([hidden])) .location{display:none}
+ .panel:has(#prefs:not([hidden])) h2{font-size:23px;margin:0 0 4px}
+}
+
 </style>
 </head>
 <body>
-<!-- KOSTOLNÍK | Version 0.7, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.8, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -239,7 +261,7 @@ Character, title artwork and decorative materials created for the game using the
  <div class="footnote"><svg><use href="#headphones"/></svg>Odporúčame hrať so slúchadlami</div>
 </main>
 <div id="hud" hidden>
- <div class="bag"><svg><use href="#key"/></svg><b id="found">0</b><span>/</span>5</div>
+ <div class="bag"><svg><use href="#key"/></svg><b id="found">0</b><span>/</span>5<small id="fps" hidden></small></div>
  <div id="tv" hidden>
    <div id="consoleView">
     <div class="tvHeader">
@@ -284,10 +306,12 @@ Character, title artwork and decorative materials created for the game using the
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
+  <small class="version">KOSTOLNÍK · v0.8</small>
   <label for="level">Náročnosť</label><select id="level"><option value="0">Ľahká</option><option value="1" selected>Normálna</option><option value="2">Ťažká</option><option value="3">Prehliadka bez strážcov</option></select>
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
   <label for="sensitivity">Citlivosť pohľadu</label><input id="sensitivity" type="range" min="25" max="180" value="92">
-  <label for="quality">Rozlíšenie</label><select id="quality"><option value="1">Vysoké</option><option value=".78">Stredné</option><option value=".56">Nízke</option></select>
+  <label for="quality">Rozlíšenie</label><select id="quality"><option value="auto" selected>Automatické</option><option value="1">Vysoké</option><option value=".78">Stredné</option><option value=".56">Nízke · vyšší výkon</option></select>
+  <label for="meter" class="check"><input id="meter" type="checkbox">Zobraziť FPS</label>
   <label for="scare" class="check"><input id="scare" type="checkbox" checked>Scéna pri dolapení</label>
   <button class="primary back">Hotovo</button>
  </div>
@@ -306,7 +330,7 @@ Character, title artwork and decorative materials created for the game using the
 'use strict';
 const $=s=>document.getElementById(s), PI=Math.PI,TAU=PI*2, {sin,cos,hypot,sqrt,max,min,abs,atan2}=Math;
 const clamp=(x,a=0,b=1)=>max(a,min(b,x)), mix=(a,b,t)=>a+(b-a)*t;
-const canvas=$('scene'), gl=canvas.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});
+const canvas=$('scene'), gl=canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
 let time=0, exposure=1.1,factor=.98,staticMesh,dynamicMesh,transMesh,program;
 const tex={},loc={},images={};
 const vert=`#version 300 es
@@ -331,7 +355,7 @@ uniform sampler2D skin,map;
 uniform vec3 eye,front,light,guard;
 uniform float time,lamp,exposure;
 uniform vec2 size;
-uniform bool add,city;
+uniform bool add,city,economy;
 uniform vec4 cutout;
 uniform float inside;
 in vec3 P,N;
@@ -376,7 +400,7 @@ void main(){
  window*=(1.-wing)*smoothstep(-16.,-11.,P.z)*(1.-smoothstep(13.,17.,P.z));
  float altar=(1.-wing)*exp(-.018*(P.z+18.)*(P.z+18.));
  float ambient=(.204+field.b*.16+.049*high+.257*smoothstep(4.,10.,levelY))*crosslight;
- float flick=.98+.025*sin(8.*time+P.z)+.018*sin(time*13.47+P.x);
+ float flick=economy?.98:.98+.025*sin(8.*time+P.z)+.018*sin(time*13.47+P.x);
  vec3 L=vec3(.45,.7,1.06)*ambient;
  L+=vec3(.22,.122,.042)*smoothstep(6.,12.,levelY)*(.63+.37*cos(P.z*1.047+1.04));
  L+=vec3(.19,.34,.55)*window*max(.13,dot(norm,vec3(.66,.7,-.12)));
@@ -411,6 +435,7 @@ void main(){
  if(figure)L*=vec3(.86,.91,.98)/(1.+.65*dot(L,vec3(.29,.60,.11)));
  vec3 albedo=base*(L*ao+emission);
  if(C.a<-.01)albedo=base*(L*ao+.094+smoothstep(.085,.29,texel.b-texel.r)*1.44);
+ if(!economy){
  float spec=pow(max(0.,dot(reflect(D,norm),normalize(g))),34.);
  albedo+=vec3(1.,.53,.16)*spec*(figure?.06:.75)/(1.+.21*dg);
  float shiny=smoothstep(.48,.99,texel.r)*.15+.04;
@@ -423,6 +448,7 @@ void main(){
   if(floor2<.5 && P.z < -12. && P.x > -17.)streak=max(exp(-1.75*pow(abs(P.x+8.71+wav),2.)),exp(-1.65*pow(abs(P.x+13.92+wav),2.)))*exp(-.35*abs(P.z+23.8));
   if(floor2<.5 && P.z >20. && P.x> -25. && P.x< -14.)streak=max(exp(-2.65*pow(abs(P.x+21.75+wav),2.)),exp(-3.2*pow(abs(P.x+16.25+wav),2.)))*exp(-.3*abs(P.z-28.));
   albedo+=vec3(.118,.23,.484)*(gleam*.48+streak*.67)*ao*(.28+texel.r);
+ }
  }
  if(levelY<.53 && abs(norm.y)>.9 && abs(P.y-guard.y)<1.9){
   vec2 rel=P.xz-guard.xz;
@@ -440,6 +466,7 @@ void main(){
 }`;
 function initGL(){
  if(!gl)throw Error('WebGL 2');
+ multi=gl.getExtension('WEBGL_multi_draw');
  program=gl.createProgram();
  for(let [type,src] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]){
   const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
@@ -449,7 +476,7 @@ function initGL(){
  gl.linkProgram(program);
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);
- for(let k of 'eye front right up focus time lamp size guard light skin map exposure add city cutout inside'.split(' '))loc[k]=gl.getUniformLocation(program,k);
+ for(let k of 'eye front right up focus time lamp size guard light skin map exposure add city cutout inside economy'.split(' '))loc[k]=gl.getUniformLocation(program,k);
  gl.uniform1i(loc.skin,0);gl.uniform1i(loc.map,1);gl.enable(gl.DEPTH_TEST);
  gl.clearColor(.008,.015,.022,1);gl.blendFunc(gl.ONE,gl.ONE);
 }
@@ -460,8 +487,9 @@ function texture(id,source,repeat=true){
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
  for(let i of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,i,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);
  gl.generateMipmap(gl.TEXTURE_2D);
+ if(id.startsWith('live')){gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);return}
  const af=gl.getExtension('EXT_texture_filter_anisotropic');
- if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);
+ if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,2);
 }
 function paint(id,w,h,draw,repeat=true){
  const a=document.createElement('canvas');a.width=w;a.height=h;draw(a.getContext('2d'),w,h);texture(id,a,repeat);
@@ -480,10 +508,24 @@ let batch,model=null,figureMaterial=false;
 function xf(p){if(!model)return p;let [x,y,z,c,s]=model;return [x+p[0]*c-p[2]*s,y+p[1],z+p[0]*s+p[2]*c]}
 function quad(a,b,c,d,mat='plain',col=white,e=0,u=1,v=1,s=0,t=0){
  if(figureMaterial&&e<.5)e+=16;
- if(model){a=xf(a);b=xf(b);c=xf(c);d=xf(d)}
- let n=norm(a,b,c),tint=rgb(col),ar=batch[mat]??=[];
- function vertex(pos,i,j){ar.push(pos[0],pos[1],pos[2],n[0],n[1],n[2],i,j,tint[0],tint[1],tint[2],e)}
- vertex(a,s,t);vertex(b,u,t);vertex(c,u,v);vertex(a,s,t);vertex(c,u,v);vertex(d,s,v);
+ let ax=a[0],ay=a[1],az=a[2];
+ let bx=b[0],by=b[1],bz=b[2];
+ let cx=c[0],cy=c[1],cz=c[2];
+ let dx=d[0],dy=d[1],dz=d[2];
+ if(model){
+  const x=model[0],y=model[1],z=model[2],co=model[3],si=model[4];
+  ax=x+a[0]*co-a[2]*si;ay+=y;az=z+a[0]*si+a[2]*co;
+  bx=x+b[0]*co-b[2]*si;by+=y;bz=z+b[0]*si+b[2]*co;
+  cx=x+c[0]*co-c[2]*si;cy+=y;cz=z+c[0]*si+c[2]*co;
+  dx=x+d[0]*co-d[2]*si;dy+=y;dz=z+d[0]*si+d[2]*co;
+ }
+ const i=bx-ax,j=by-ay,k=bz-az,l=cx-ax,m=cy-ay,o=cz-az;
+ let nx=j*o-k*m,ny=k*l-i*o,nz=i*m-j*l;
+ const inv=1/(sqrt(nx*nx+ny*ny+nz*nz)||1);
+ nx*=inv;ny*=inv;nz*=inv;
+ const R=(col>>16&255)/255,G=(col>>8&255)/255,B=(col&255)/255,ar=batch[mat]??=[];
+ ar.push(ax,ay,az,nx,ny,nz,s,t,R,G,B,e,bx,by,bz,nx,ny,nz,u,t,R,G,B,e,cx,cy,cz,nx,ny,nz,u,v,R,G,B,e);
+ ar.push(ax,ay,az,nx,ny,nz,s,t,R,G,B,e,cx,cy,cz,nx,ny,nz,u,v,R,G,B,e,dx,dy,dz,nx,ny,nz,s,v,R,G,B,e);
 }
 function wall(x,y,z,w,h,mat,col,e=0){quad([x-w/2,y+h,z],[x+w/2,y+h,z],[x+w/2,y,z],[x-w/2,y,z],mat,col,e)}
 function box(x,y,z,w,h,d,m='plain',col=white,e=0){
@@ -510,34 +552,135 @@ function oval(x,y,z,w,h,d,m,col,e=0,n=10){
 function hoop(x,y,z,r,thick,col,e=0,n=20){
  for(let i=0;i<n;i++){let at=k=>[x+cos(k*TAU/n)*r,y+sin(k*TAU/n)*r,z];rod(at(i),at(i+1),thick,thick,'plain',col,e,5)}
 }
+// The static model is partitioned once. Each material stays in one VAO, with a
+// list of local bounds so walls, furniture and whole floors can be skipped.
+let multi=null,rangeStart=new Int32Array(512),rangeSize=new Int32Array(512);
+const planes=new Float32Array(20);
+let xmin,xmax,ymin,ymax,zmin,zmax;
+function framePlanes(cam,fx,fy,fz,rx,rz,ux,uy,uz,zx,zy){
+ const x=cam.x,y=cam.y,z=cam.z;
+ function plane(i,a,b,c){
+  const inv=1/Math.sqrt(a*a+b*b+c*c);
+  a*=inv;b*=inv;c*=inv;
+  planes[i]=a;planes[i+1]=b;planes[i+2]=c;planes[i+3]=-a*x-b*y-c*z+.07
+ }
+ plane(0,fx,fy,fz);
+ plane(4,fx+rx*zx,fy,fz+rz*zx);plane(8,fx-rx*zx,fy,fz-rz*zx);
+ plane(12,fx+ux*zy,fy+uy*zy,fz+uz*zy);plane(16,fx-ux*zy,fy-uy*zy,fz-uz*zy);
+ xmin=-2000;xmax=2000;ymin=-2000;ymax=2000;zmin=-2000;zmax=2000;
+ // Conservative extents, including the open sightlines at the sacristy,
+ // organ gallery, inner staircase and chapel window.
+ if(y<18.5){
+  if(x>=-5.22&&y<10&&z<19.42){xmin=-18.25;zmax=27;ymax=16}
+  else if(x< -35.9&&y<8.6){xmax=-9.85;ymax=11.2}
+  else if(x< -7.3&&z<11.2&&y<4.2){ymax=14.9;xmin=-17.8}
+  // Stay behind the sanctuary wall when the old sacristy door is closed
+  // or outside the view. Keep the wall itself and all of its trim.
+  if(x< -5.58&&x> -17.2&&z< -7.08&&y<4.2){
+   const passage=passages.find(d=>d.type==='existing');
+   if(passage&&passage.angle<.001&&!passage.open||!visibleSphere(-5.24,1.56,-14.92,1.68)){
+    xmax=-4.38;ymax=5.28
+   }
+  }
+  if(y>9.6&&z>19.47){ymin=3.8;zmin=9.7}
+  if(y>9.6&&x< -4.1){ymin=3.8;zmin=9.7}
+ }
+}
+function visibleSphere(x,y,z,r){
+ if(x+r<xmin||x-r>xmax||z+r<zmin||z-r>zmax||y+r<ymin||y-r>ymax)return false;
+ for(let i=0;i<20;i+=4)if(planes[i]*x+planes[i+1]*y+planes[i+2]*z+planes[i+3]<-r)return false;
+ return true
+}
+function inView(c){
+ if(c.bx<xmin||c.ax>xmax||c.bz<zmin||c.az>zmax||c.by<ymin||c.ay>ymax)return false;
+ for(let i=0;i<20;i+=4){
+  const a=planes[i],b=planes[i+1],d=planes[i+2];
+  if(a*(a<0?c.ax:c.bx)+b*(b<0?c.ay:c.by)+d*(d<0?c.az:c.bz)+planes[i+3]<0)return false
+ }
+ return true
+}
+function packStatic(src,b,key){
+ const groups=new Map(),city=key.startsWith('vt')||key.startsWith('town');
+ const grid=city?44:6;
+ const isolate=src.length>12*288;
+ // Group triangles, including textured non-rectangular roof panels.
+ for(let i=0;i<src.length;i+=36){
+  const x=src[i],y=src[i+1],z=src[i+2],x1=src[i+12],y1=src[i+13],z1=src[i+14],x2=src[i+24],y2=src[i+25],z2=src[i+26];
+  if(x===x1&&y===y1&&z===z1||x===x2&&y===y2&&z===z2||x1===x2&&y1===y2&&z1===z2)continue;
+  const gx=Math.floor((x+x1+x2+3)/(grid*3)),gy=Math.floor((y+y1+y2+.03)/(city?60:12.9)),gz=Math.floor((z+z1+z2)/(grid*3));
+  const code=isolate?gy*1048576+gx*1024+gz:0;
+  let c=groups.get(code);
+  if(!c){c={ax:x,bx:x,ay:y,by:y,az:z,bz:z,offsets:[],code};groups.set(code,c)}
+  c.ax=min(c.ax,x,x1,x2);c.bx=max(c.bx,x,x1,x2);c.ay=min(c.ay,y,y1,y2);c.by=max(c.by,y,y1,y2);c.az=min(c.az,z,z1,z2);c.bz=max(c.bz,z,z1,z2);
+  c.offsets.push(i)
+ }
+ const cells=b.cells=Array.from(groups.values()).sort((a,b)=>a.code-b.code);
+ const dest=new Float32Array(src.length);let q=0;
+ for(let c of cells){
+  c.start=q/12;
+  for(let offset of c.offsets){for(let j=offset;j<offset+36;j++)dest[q++]=src[j]}
+  c.count=q/12-c.start;c.offsets=null
+ }
+ if(rangeStart.length<cells.length){rangeStart=new Int32Array(cells.length+64);rangeSize=new Int32Array(rangeStart.length)}
+ return dest.subarray(0,q)
+}
 function flush(mesh={},stream=true){
  for(let key in mesh)mesh[key].count=0;
  for(let key in batch){
-  let b=mesh[key]??={buf:gl.createBuffer()};let a=new Float32Array(batch[key]);b.count=a.length/12;
-  gl.bindBuffer(gl.ARRAY_BUFFER,b.buf);gl.bufferData(gl.ARRAY_BUFFER,a,stream?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
+  const src=batch[key];if(!src.length)continue;
+  let b=mesh[key];
+  if(!b){
+   b=mesh[key]={buf:gl.createBuffer(),vao:gl.createVertexArray(),count:0};
+   gl.bindVertexArray(b.vao);gl.bindBuffer(gl.ARRAY_BUFFER,b.buf);
+   for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,[3,3,2,4][i],gl.FLOAT,false,48,[0,12,24,32][i])}
+   gl.bindVertexArray(null)
+  }else gl.bindBuffer(gl.ARRAY_BUFFER,b.buf);
+  if(stream){
+   if(!b.stage||b.stage.length<src.length){
+    b.stage=new Float32Array(Math.ceil(src.length*1.14/96)*96);
+    gl.bufferData(gl.ARRAY_BUFFER,b.stage.byteLength,gl.DYNAMIC_DRAW)
+   }
+   b.stage.set(src);gl.bufferSubData(gl.ARRAY_BUFFER,0,b.stage,0,src.length);
+   b.count=src.length/12
+  }else{
+   const a=packStatic(src,b,key);b.count=a.length/12;
+   gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW)
+  }
  }
- batch={};return mesh;
+ batch={};return mesh
 }
 function draw(mesh){
  for(let k in mesh){
   let b=mesh[k];if(!b.count)continue;
-  gl.bindTexture(gl.TEXTURE_2D,(!cctv?.on&&(k.startsWith('live')||k==='deskInfo'))?tex.dead:tex[k]);gl.bindBuffer(gl.ARRAY_BUFFER,b.buf);
-  for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,[3,3,2,4][i],gl.FLOAT,false,48,[0,12,24,32][i])}
-  gl.drawArrays(gl.TRIANGLES,0,b.count);
+  let n=0;
+  if(b.cells){
+   for(let c of b.cells)if(inView(c)){
+    if(n&&rangeStart[n-1]+rangeSize[n-1]===c.start)rangeSize[n-1]+=c.count;
+    else{rangeStart[n]=c.start;rangeSize[n++]=c.count}
+   }
+   if(!n)continue
+  }
+  gl.bindTexture(gl.TEXTURE_2D,(!cctv?.on&&(k.startsWith('live')||k==='deskInfo'))?tex.dead:tex[k]);
+  gl.bindVertexArray(b.vao);
+  if(!n)gl.drawArrays(gl.TRIANGLES,0,b.count);
+  else if(n>1&&multi)multi.multiDrawArraysWEBGL(gl.TRIANGLES,rangeStart,0,rangeSize,0,n);
+  else for(let j=0;j<n;j++)gl.drawArrays(gl.TRIANGLES,rangeStart[j],rangeSize[j])
  }
+ gl.bindVertexArray(null)
 }
 function resize(){
- let scale=min(devicePixelRatio,1.55,Math.sqrt(1760000/(innerWidth*innerHeight)))*factor;
- let w=Math.round(innerWidth*scale),h=Math.round(innerHeight*scale);
+ let scale=min(devicePixelRatio,1.55,Math.sqrt((detailMode==='auto'&&touch?1140000:1760000)/(innerWidth*innerHeight)))*factor;
+ let w=max(1,Math.round(innerWidth*scale)),h=max(1,Math.round(innerHeight*scale));
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
 }
 let screenBuffer=null,feedFlip=0;
 function render(cam,g,monitor=false,tile=null){
  if(!monitor){
   resize();
-  if(mode==='play'&&cctv.on&&!cam.monitor&&!player.floor&&cam.x< -5.3&&hypot(cam.x+6.115,cam.z+20.96)<9.5&&(time-lastCapture>.105||time<lastCapture)){
-   let cold=lastCapture<0||time-lastCapture>1.5;lastCapture=time;
-   refreshWall(cold?6:1);
+  if(mode==='play'&&cctv.on&&!cam.monitor&&!player.floor&&cam.x< -5.32&&hypot(cam.x+6.115,cam.z+20.96)<7.8&&
+    (-6.115-cam.x)*sin(cam.yaw)-(-20.96-cam.z)*cos(cam.yaw)>-.24&&(signal.length<6||time-lastCapture>.084||time<lastCapture)){
+   lastCapture=time;
+   refreshWall(1);
   }
   if(tile)gl.viewport(...tile);else gl.viewport(0,0,canvas.width,canvas.height)
  }else{
@@ -554,10 +697,12 @@ function render(cam,g,monitor=false,tile=null){
  const {x,y,z,yaw,pitch}=cam,aspect=monitor?16/9:tile?tile[2]/tile[3]:canvas.width/canvas.height,
  zoom=1/Math.tan(cam.fov*.5),sy=sin(yaw),cy=cos(yaw),cp=cos(pitch),sp=sin(pitch);
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ framePlanes(cam,sy*cp,sp,-cy*cp,cy,sy,-sy*sp,cp,cy*sp,zoom/aspect,zoom);
  gl.uniform3f(loc.eye,x,y,z);gl.uniform3f(loc.front,sy*cp,sp,-cy*cp);
  gl.uniform3f(loc.right,cy,0,sy);gl.uniform3f(loc.up,-sy*sp,cp,cy*sp);
  gl.uniform2f(loc.focus,zoom/aspect,zoom);
  gl.uniform2f(loc.size,monitor?512:canvas.width,monitor?288:canvas.height);gl.uniform1f(loc.time,time);
+ gl.uniform1i(loc.economy,(monitor||factor<=.6)?1:0);
  gl.uniform1f(loc.lamp,cam.lamp);gl.uniform1f(loc.exposure,exposure*(cam.monitor?1.52:1));
  gl.uniform3f(loc.guard,g.x,groundAt(g.x,g.z,g.floor),g.z);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.field);gl.activeTexture(gl.TEXTURE0);
@@ -572,6 +717,7 @@ function render(cam,g,monitor=false,tile=null){
  }
  drawBuildings(cam,monitor);
  if(o)gl.uniform1f(loc.inside,0);
+ drawCachedScene();
  draw(dynamicMesh);
  if(o)drawShelter(o);
  effects(cam,g);easyLights(cam);transMesh=flush(transMesh);
@@ -579,9 +725,10 @@ function render(cam,g,monitor=false,tile=null){
  gl.disable(gl.BLEND);gl.depthMask(true);
  if(monitor){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-  tex[monitor]=real;gl.bindTexture(gl.TEXTURE_2D,real);gl.generateMipmap(gl.TEXTURE_2D)
+  tex[monitor]=real
  }
 }
+
 
 
 </script><script>
@@ -1314,7 +1461,54 @@ function presbytery(){
 </script><script>
 'use strict';
 let lantern=[0,0,0],stride=0,keys=[],stones=[],keeperVisible=true;
+// GPU buffers are shared across the player's view and all six CCTV feeds.
+// The list of visible objects changes on each pass, their meshes rarely do.
+const queuedModels=[],actorModels=[{},{}],bookModel={},bellModel={};
+function cacheScenePart(slot,revision,make,arg){
+ if(!slot.mesh||slot.revision!==revision){
+  const prev=batch,transform=model;
+  batch={};model=null;make(arg);
+  slot.mesh=flush(slot.mesh,true);
+  model=transform;batch=prev;slot.revision=revision
+ }
+ queuedModels.push(slot.mesh)
+}
+function drawCachedScene(){
+ for(let i=0;i<queuedModels.length;i++)draw(queuedModels[i])
+}
+function lightPosition(g,base){
+ // Evaluate the hand independently so a keeper outside the viewport still
+ // casts moving light, even when his entire character mesh is skipped.
+ const arm=sin(g.stride||0),walking=clamp(g.speed*.93),pace=clamp(g.speed/3.3),inspect=g.inspection||0;
+ const y=.669+.024*walking*abs(arm)+sin(time*2.7)*.006+.091*pace+.041*arm*walking+.238*inspect;
+ const z=-.24+arm*walking*.097-(g.mode==='chase'?.104:0)-.154*inspect;
+ const c=cos(g.yaw),s=sin(g.yaw);
+ return [g.x+.312*c-z*s,base+y,g.z+.312*s+z*c]
+}
+let figureTier=0;
+const ovalRings=[];
+function figureOval(x,y,z,w,h,d,m,col,e,n=10){
+ if(!figureTier&&n>6)return oval(x,y,z,w,h,d,m,col,e,n);
+ const nx=figureTier===2?6:figureTier===1?8:6,ny=figureTier===1?4:3;
+ if(!ovalRings[figureTier]){
+  const rings=ovalRings[figureTier]=[];
+  for(let i=0;i<=ny;i++){
+   const a=(i/ny-.5)*PI;
+   for(let j=0;j<nx;j++)rings.push([cos(a)*sin(j*TAU/nx),sin(a),cos(a)*cos(j*TAU/nx)])
+  }
+ }
+ const ring=ovalRings[figureTier],p=[];
+ for(const a of ring)p.push([x+w*a[0],y+h*a[1],z+d*a[2]]);
+ for(let i=0;i<ny;i++)for(let j=0;j<nx;j++){
+  const a=i*nx+j,b=i*nx+(j+1)%nx;
+  quad(p[a+nx],p[b+nx],p[b],p[a],m,col,e,(j+1)/nx,1-i/ny,j/nx,1-(i+1)/ny)
+ }
+}
+function figureRod(a,b,r,s,m,col,e,n=12){
+ rod(a,b,r,s,m,col,e,figureTier?min(n,figureTier===2?5:7):n)
+}
 function keeper(g,grab=0){
+ const oval=figureOval,rod=figureRod;
  const stride=g.stride||0,inspect=grab?0:g.inspection||0;
  const y=groundAt(g.x,g.z,g.floor),s=sin(g.yaw),c=cos(g.yaw),pace=clamp(g.speed/3.3),walking=clamp(g.speed*.93),chase=g.mode==='chase'?1:0;
  const spring=.024*walking*abs(sin(stride)),breath=sin(time*2.7)*.006,h=.924+spring+breath;
@@ -1325,12 +1519,13 @@ function keeper(g,grab=0){
  cyl(0,h+.026,0,.158,.071,'plain',shoe,.09,14,.18);
  box(0,h+.056,-.164,.092,.057,.024,'plain',bronze,.13);
  let body=[[.086,.184,.146,0],[.178,.224,.175,-.016],[.325,.229,.173,-.026],[.532,.235,.133,-.047],[.604,.215,.126,-.063],[.63,.118,.098,-.068]];
- for(let i=1;i<body.length;i++)for(let j=0;j<20;j++){
-  const p=(b,k)=>[b[1]*sin(TAU*k/20),h+b[0],b[3]-b[2]*cos(TAU*k/20)];
-  let a=body[i-1],b=body[i];quad(p(b,j),p(b,j+1),p(a,j+1),p(a,j),'shirt',coat,.127,2*(j+1)/20,1-a[0],2*j/20,1-b[0])
+ const segments=figureTier===2?10:20;
+ for(let i=1;i<body.length;i++)for(let j=0;j<segments;j++){
+  const p=(b,k)=>[b[1]*sin(TAU*k/segments),h+b[0],b[3]-b[2]*cos(TAU*k/segments)];
+  let a=body[i-1],b=body[i];quad(p(b,j),p(b,j+1),p(a,j+1),p(a,j),'shirt',coat,.127,2*(j+1)/segments,1-a[0],2*j/segments,1-b[0])
  }
  quad([.014,h+.515,-.215],[-.014,h+.515,-.215],[-.014,h+.338,-.21],[.014,h+.338,-.21],'shirt',white,.132,.434,.49,.384,.2);
- for(let q=1;q<=4;q++)oval(0,h+q*.097+.057,q>1?-.216:-.193,.009,.009,.008,'plain',0xe8c3b4,.16,5);
+ if(!figureTier)for(let q=1;q<=4;q++)oval(0,h+q*.097+.057,q>1?-.216:-.193,.009,.009,.008,'plain',0xe8c3b4,.16,5);
  cyl(0,h+.59,-.083,.076,.155,'plain',flesh,.13,12);
  for(let i of [-1,1]){
   let a=i*sin(stride)*walking,forward=a*(.195+.17*pace),lift=max(0,i*cos(stride))*walking;
@@ -1358,10 +1553,10 @@ function keeper(g,grab=0){
   let [x,yy,z]=hand;
   oval(x,yy,z,.047,.076,.05,'plain',flesh,.145,8);
   if(i<0&&grab)grabbingHand(x,yy,z,i,flesh,grab);
-  else for(let f=0;f<4;f++)oval(x-i*.018,yy-.029,z-.033+f*.02,.032,.039,.012,'plain',flesh,.103,6);
+  else if(!figureTier)for(let f=0;f<4;f++)oval(x-i*.018,yy-.029,z-.033+f*.02,.032,.039,.012,'plain',flesh,.103,6);
   if(i===1){
    let ly=yy-.225;
-   hoop(x,yy-.069,z,.079,.007,bronze,.15,10);
+   if(figureTier!==2)hoop(x,yy-.069,z,.079,.007,bronze,.15,10);
    lantern=xf([x,ly,z]);
    cyl(x,ly-.107,z,.088,.027,'plain',bronze,.19,10);cyl(x,ly+.076,z,.098,.061,'plain',bronze,.124,10,.037);
    oval(x,ly,z,.069,.094,.069,'plain',0xffd385,1.63,9);
@@ -1383,7 +1578,7 @@ function keeper(g,grab=0){
     scowl=grab*(abs(t)-.39)*.047*Math.exp(-((u-.35)**2)*169),
     lip=grab*(.23-abs(t))*.019*Math.exp(-((u-.624)**2)*215);
   return [-row[1]*sin(a)*.938,hi+row[2]*1.018+scowl+lip,shift-.021-row[3]*cos(a)-nose]}
- const cuts=grab?42:14;
+ const cuts=grab?42:figureTier===2?6:14;
  const prof=grab?profile.flatMap((p,i)=>{
    let a=profile[i-1];if(!a)return [p];
    return Array.from({length:6},(_,k)=>a.map((v,j)=>mix(v,p[j],(k+1)/6)))
@@ -1456,11 +1651,12 @@ function friarFinish(){
 // Project an original, fictional portrait over the cheekbones, brow and nose.
 // Rows follow the hairline, jaw and chin in source image space (480 units).
 function friarHead(height,z,tilt,close,caught){
+ const oval=figureOval;
  const profile=[[2,.2,0,0],[4,39,9,10],[13,77,43,62],[32,110,66,84],[58,137,89,101],
   [89,149,101,110],[132,156,107,115],[177,151,108,119],[216,148,105,117],
   [243,139,106,111],[277,137,108,103],[312,133,106,84],[350,126,104,62],
   [381,112,102,36],[405,94,101,13],[423,75,97,-19],[431,49,89,-51],[434,14,76,-72],[435,.1,74,-74]];
- const points=caught?48:close?28:12,segments=caught?4:close?2:1,ct=cos(tilt),st=sin(tilt);
+ const points=caught?48:close?18:figureTier===2?6:12,segments=caught?4:1,ct=cos(tilt),st=sin(tilt);
  function rotate(x,y,d){
    const Y=y*ct+d*st,roll=caught?.047:0;
    return [x-Y*roll,height+Y+x*roll,z+d*ct-y*st]
@@ -1468,7 +1664,7 @@ function friarHead(height,z,tilt,close,caught){
  function vertex([v,width,depth,back],i){
    const angle=PI*(i/points-.5),u=sin(angle),rad=cos(angle),x=width*u;
    function bump(px,py,w,h){return Math.exp(-(((abs(x)-px)/w)**2+((v-py)/h)**2))}
-   const relief=.017*bump(0,261,19,58)+.018*bump(0,287,25,24)+.006*bump(24,294,16,13)
+   const relief=figureTier===2?0:.017*bump(0,261,19,58)+.018*bump(0,287,25,24)+.006*bump(24,294,16,13)
       +.006*bump(55,195,43,16)-.006*bump(60,221,29,19)+.007*bump(87,263,31,34)
       +.005*bump(18,346,40,20)-.003*bump(0,377,42,11)+.004*bump(0,401,42,18);
    const shift=max(0,-back)*.001;
@@ -1494,33 +1690,39 @@ function friarHead(height,z,tilt,close,caught){
    }
    old=strip
  }
- for(let i of[-1,1]){
+ if(figureTier!==2)for(let i of[-1,1]){
    oval(...rotate(i*.084,-.031,0),.014,.034,.019,'plain',0xc98e72,.151,9);
    oval(...rotate(i*.09,-.03,-.011),.005,.017,.007,'plain',0x895746,.13,7);
    oval(...rotate(i*.085,-.055,-.005),.009,.011,.01,'plain',0xc4896a,.154,7)
  }
 }
 function whiteHabit(g,cam){
+ const oval=figureOval,rod=figureRod;
  friarFinish();
  const y=groundAt(g.x,g.z,g.floor),s=sin(g.yaw),c=cos(g.yaw);
  const caught=!!cam.captor,travel=caught?0:clamp(g.speed*.75),phase=g.stride||0,pace=caught?0:clamp(g.speed*.29),
        walk=travel*sin(phase),breath=.005*sin(time*2.7),h=.023*abs(walk)+breath,
-       chase=!caught&&g.mode==='chase'?1:0,close=hypot(g.x-cam.x,g.z-cam.z)<6.2,
+       chase=!caught&&g.mode==='chase'?1:0,close=!figureTier,
        inspect=caught?0:g.inspection||0,q=caught?clamp((cam.elapsed-.04)/.5):0,signal=q*q*(3-2*q);
  const skin=0xd49d7f,shoe=0x251d1b,linen='habitLinen';
  model=[g.x,y,g.z,c,s];
  // Weighted folds shift with the legs and taper into a cord at the waist.
  const rings=[[.098,.273,.223,.022],[.126,.276,.225,.022],[.18,.272,.219,.015],[.42,.253,.194,.01],[.748,.228,.175,.006],[.989,.207,.158,.0],[1.046,.186,.139,0],[1.104,.198,.151,-.009],[1.344,.214,.16,-.024],[1.473,.24,.147,-.046],[1.549,.209,.12,-.054],[1.593,.087,.082,-.068]];
- const n=close?48:30;
+ const n=caught?48:close?36:figureTier===2?16:30;
  function garment([height,a,b,d],k){
   const u=k*TAU/n,co=cos(u),si=sin(u),f=clamp((1.08-height)/.9);
   let pleat=clamp((1.59-height)*12)*(.008+f*.023)*(sin(10*u+.73*f)+.46*sin(17*u+f));
   let forward=f*walk*(.116+.116*pace)*si,foot=max(0,-co*forward);
   return [si*(a+pleat),height+h*(1-f)+f*(.013*cos(6*u)+foot*.182),d-co*(b+pleat)-forward-co*f*.039*abs(walk)]
  }
- for(let j=1;j<rings.length;j++)for(let k=0;k<n;k++){
-   let a=rings[j-1],b=rings[j];
-   quad(garment(b,k),garment(b,k+1),garment(a,k+1),garment(a,k),linen,j===2?0xc2b7a3:j===1?0x9d8e76:0xfdf9ef,.089,4*(k+1)/n,1-a[0],4*k/n,1-b[0])
+ let lower=Array.from({length:n},(_,k)=>garment(rings[0],k));
+ for(let j=1;j<rings.length;j++){
+   const a=rings[j-1],b=rings[j],upper=Array.from({length:n},(_,k)=>garment(b,k));
+   for(let k=0;k<n;k++){
+    const next=(k+1)%n;
+    quad(upper[k],upper[next],lower[next],lower[k],linen,j===2?0xc2b7a3:j===1?0x9d8e76:0xfdf9ef,.089,4*(k+1)/n,1-a[0],4*k/n,1-b[0])
+   }
+   lower=upper
  }
  for(let i of[-1,1]){
   const a=walk*i,lift=max(0,i*cos(phase))*travel,ankle=[.115*i,.087+.108*lift,-a*(.154+.109*pace)+.064*lift];
@@ -1542,6 +1744,7 @@ function whiteHabit(g,cam){
   rod(cuff,hand,.037,.032,'plain',skin,.156,9);
   const x=hand[0],Y=hand[1],z=hand[2],stretch=PI*(.083+.89*halt);
   oval(x,Y,z,.033+.011*halt,.057,.046-.022*halt,'plain',skin,.135,12);
+  if(figureTier){oval(x,Y-.05,z,.032,.045,.042,'plain',skin,.132,8);continue}
   const palm=(a,b,d)=>[x+a*halt+i*d*(1-halt),Y-b*cos(stretch),z-i*a*(1-halt)-b*sin(stretch)+d*halt];
   for(let j=0;j<4;j++){
    let q=j-1.5,len=[.064,.079,.085,.075][j];
@@ -1553,8 +1756,9 @@ function whiteHabit(g,cam){
   rod(palm(.012,-.021,-.007),palm(.051,.016,-.016),.021,.013,'plain',skin,.17,7);
   rod(palm(.051,.016,-.016),palm(.064,.046,-.024),.014,.009,'plain',skin,.17,7)
  }
- for(let j=0;j<2;j++)for(let i=0;i<24;i++){
-   let knot=k=>[.201*sin(k*TAU/24),1.048+h+j*.018-.021*cos(k*TAU/24),-.153*cos(k*TAU/24)];
+ const knots=figureTier===2?10:24;
+ for(let j=0;j<(figureTier===2?1:2);j++)for(let i=0;i<knots;i++){
+   let knot=k=>[.201*sin(k*TAU/knots),1.048+h+j*.018-.021*cos(k*TAU/knots),-.153*cos(k*TAU/knots)];
    rod(knot(i),knot(i+1),.012,.012,'plain',0xb7a58d,.131,5)
  }
  for(let u of [.102,.125])rod([.092,1.041+h,-.155],[u,.671,-.179-walk*.035],.011,.009,'plain',0xc6b7a0,.11,6);
@@ -1575,25 +1779,52 @@ function whiteHabit(g,cam){
  model=null
 }
 function animatedScene(g,cam){
- drawPassages(cam);if(cam.z>16&&cam.y>11)ringingBell();
+ queuedModels.length=0;
+ drawPassages(cam);
+ if(cam.z>16&&cam.y>11&&visibleSphere(0,24.96,23.08,2.38)){
+  if(time-lastPeal<10)ringingBell();
+  else cacheScenePart(bellModel,0,ringingBell)
+ }
  lantern=[-40,-40,-40];
  if(keeperVisible){
   figureMaterial=true;
   for(let a of [guard,priest]){
    if(!a||cam.captor&&cam.captor!==a)continue;
-   if(!cam.captor&&(hypot(cam.x-a.x,cam.z-a.z)>46||abs(cam.y-groundAt(a.x,a.z,a.floor))>10))continue;
-   let actor=cam.captor?{...a,yaw:cam.faceYaw}:a;
-   if(a.isPriest)whiteHabit(actor,cam);
-   else keeper(actor,cam.grab||0)
+   if(cam.captor){
+    const actor={...a,yaw:cam.faceYaw};
+    if(a.isPriest)whiteHabit(actor,cam);else keeper(actor,cam.grab||0);
+    continue
+   }
+   const base=groundAt(a.x,a.z,a.floor),dx=cam.x-a.x,dz=cam.z-a.z,d2=dx*dx+dz*dz;
+   if(d2>46*46||abs(cam.y-base)>10)continue;
+   if(!a.isPriest)lantern=lightPosition(a,base);
+   if(!visibleSphere(a.x,base+.95,a.z,1.22))continue;
+   const slot=actorModels[a.isPriest?1:0];
+   const tier=cam.monitor||d2>144?2:d2>30?1:0;
+   const interval=a.speed<.03&&!(a.inspection>0)?1/28:tier===2?1/32:tier===1?1/63:1/76;
+   if(slot.owner!==a||slot.tier!==tier||time<slot.stamp||time-slot.stamp>=interval){
+    slot.owner=a;slot.tier=tier;slot.stamp=time;slot.revision=-1;
+   }
+   figureTier=tier;
+   cacheScenePart(slot,slot.stamp,makeActor,{a,cam});
+   figureTier=0
   }
   figureMaterial=false
  }
- drawKeysAndLocks(cam);drawBook();
+ drawKeysAndLocks(cam);
+ if(cctv&&cctv.book!==1){
+  const p=cctv.book?studyBook:lostBook;
+  if(hypot(player.x-p[0],player.z-p[2])<24&&visibleSphere(p[0],p[1],p[2],.32))cacheScenePart(bookModel,cctv.book,drawBook)
+ }
  for(let t of stones)oval(t.x,t.y,t.z,.031,.018,.031,'stone',0xd1cdc9,.23,5)
+}
+function makeActor({a,cam}){
+ if(a.isPriest)whiteHabit(a,cam);else keeper(a)
 }
 function effects(cam,g){
  let c=cos(cam.yaw),s=sin(cam.yaw),v=cos(cam.pitch),r=sin(cam.pitch);
  function sparkle(x,y,z,w,col,e,h=w){
+  if(!visibleSphere(x,y,z,max(w,h)*.72))return;
   let u=w*c*.5,t=w*s*.5,f=-s*r*h*.5,k=v*h*.5,l=c*r*h*.5;
   quad([x-u+f,y+k,z-t+l],[x+u+f,y+k,z+t+l],[x+u-f,y-k,z+t-l],[x-u-f,y-k,z-t-l],'glow',col,e)
  }
@@ -1601,7 +1832,8 @@ function effects(cam,g){
   sparkle(x,y+f*.12,z,1.57,0xff892f,.495+f);sparkle(x,y,z,.29,0xffce73,.797+f)
  }
  for(let p of glints)if(cctv?.on||p[4]!==0x6799e9)sparkle(...p);moonReflections(cam);
- for(let z of [-13,-7,-1,5,11]){
+ if(cam.x>-21.1&&cam.y<14.1)for(let z of [-13,-7,-1,5,11]){
+   if(!visibleSphere(1.6,2,z+.93,8.8))continue;
    let x=z===-13?4.8:6.82, y=z===-13?8.23:8.18;
    for(let b of [-.67,-.29,.08,.56]){
     let v=z+b,u=x-10.43;
@@ -2026,11 +2258,20 @@ function animatePassages(dt){
 }
 function drawPassages(cam=player){
  for(let d of passages){
-  if(d.type==='arch'||hypot(cam.x-d.x,cam.z-d.z)>38)continue;
+  if(d.type==='arch')continue;
+  const dx=cam.x-d.x,dz=cam.z-d.z;
+  if(dx*dx+dz*dz>38*38||abs(cam.y-storeys[d.f]-1.4)>8.5)continue;
+  if(!visibleSphere(d.x,storeys[d.f]+1.4,d.z,d.type==='quiet'?2.35:2.08))continue;
+  // Keep the sacristy and chapel sightlines through the sanctuary openings.
+  if(cam.x>=-5.22&&cam.z<19.39&&d.x< -7.01&&d.z> -6)continue;
+  cacheScenePart(d.display??={},d.angle,doorGeometry,d)
+ }
+}
+function doorGeometry(d){
   const a=d.angle*d.angle*(3-2*d.angle)*1.555,k=cos(a),l=sin(a),B=d.axis==='z'?PI/2:0,
     base=groundAt(d.x,d.z,d.f),h=d.type==='existing'?2.409:2.464,w=d.w*.5-.026;
-  if(d.type==='quiet'){quietDoor(d,a);continue}
-  if(d.type==='grille'){stairGate(d,a);continue}
+  if(d.type==='quiet'){quietDoor(d,a);return}
+  if(d.type==='grille'){stairGate(d,a);return}
   for(let i of [-1,1]){
    const off=i*(w+.014-w*.5*k),s=w*.5*l,ang=B-i*a;
    model=[d.x+off*cos(B)-s*sin(B),base,d.z+off*sin(B)+s*cos(B),cos(ang),sin(ang)];
@@ -2045,7 +2286,6 @@ function drawPassages(cam=player){
    }
   }
   model=null
- }
 }
 function specialAction(p){
  if(p.floor===1&&p.z>=-17.96&&p.z<=-14.78&&p.x>-7.65&&p.x<-5.1)return {kind:'peek',label:p.peeking?'Odstúpiť od okna':'Pozrieť sa do kostola'};
@@ -2564,8 +2804,9 @@ function drawBuildings(cam,monitor){
  draw(sharedBuilding);
  const stair=onFlight(x,z,player.floor);
  if(y<4.48||stair||x< -38&&z>=10&&z<21||x< -7&&x> -14&&z>=-8&&z<=8)draw(groundMesh);
- if(y>3.44||stair||x< -38&&z>=10&&z<21||x< -7&&x> -14&&z>=-8&&z<=8||church)draw(upperMesh)
+ if(y>3.44||stair||x< -38&&z>=10&&z<21||x< -7&&x> -14&&z>=-8&&z<=8||church&&xmax>0)draw(upperMesh)
 }
+
 
 
 </script><script>
@@ -3348,6 +3589,7 @@ function inspectionSites(priest){
 }
 // Nav cells are for planning only. Every step in the world follows a continuous
 // segment. The two maps meet only across the physical centre line of a stair.
+const patrolMaps=new WeakMap();
 class Pursuit {
   constructor({bounds,blocks,patrol,spawn,level=1,isPriest=false}){
     this.isPriest=isPriest;
@@ -3365,7 +3607,15 @@ class Pursuit {
       const length=Math.hypot(bx-ax,bz-az);
       return {f,x:(ax+bx)/2,z:(az+bz)/2,dx:(bx-ax)/length,dz:(bz-az)/length,half:w/2};
     });
-    this._bake();
+    // The building stays fixed between rounds. Patrols, perception and open
+    // doors stay per round. Only the immutable walking map is reused.
+    let cached=patrolMaps.get(blocks);
+    if(!cached)patrolMaps.set(blocks,cached=[]);
+    const role=+isPriest;
+    if(!cached[role])cached[role]=this._bake();
+    Object.assign(this,cached[role]);
+    this._queue=new Int32Array(this._grid.length);
+    this._prevCell=new Int32Array(this._grid.length);
     this.floor=spawn[2]||0;
     [this.x,this.z,this.floor]=this._snap(...spawn);
     this.mode='patrol'; this.caught=false;
@@ -3404,68 +3654,109 @@ class Pursuit {
     return true;
   }
   _bake(){
-    const [l,t,b,d]=this._limits, cell=this._cell=.15;
-    // A row of blocked cells around each level removes neighbour boundary checks.
-    const W=this._W=Math.ceil((b-l)/cell)+3,H=Math.ceil((d-t)/cell)+3;
+    const [l,t,b,d]=this._limits,cell=.15,ox=l-cell+.0013,oz=t-cell+.0021;
     const layers=this.isPriest?2:storeys.length;
-    const N=this._N=W*H,total=layers*N;
-    this._ox=l-cell+.0013; this._oz=t-cell+.0021;
-    const free=this._grid=new Uint8Array(total),bridge=this._bridge=new Int32Array(total);
-    this._queue=new Int32Array(total);this._prevCell=new Int32Array(total);
-    this._directions=[1,-1,W,-W];
+    const right=Math.floor((b-ox)/cell),bottom=Math.floor((d-oz)/cell);
+    // Keep the original lattice coordinates and omit the empty margins of
+    // each floor. The tower in particular only spans a few metres per run.
+    const tiles=[];
+    let total=0;
     for(let f=0;f<layers;f++){
-      for(let j=1;j<H-1;j++){
-        const z=this._oz+j*cell;if(z>d)break;if(f>=2&&z<(f<=5?11.2:19.3))continue;
-        for(let i=1;i<W-1;i++){
-          const x=this._ox+i*cell;if(x>b)break;
-          if(f>=2&&Math.abs(x)>5&&(f>5||x< -36.1||x>0))continue;
-          if(this.owns(x,z,f)&&walkable(x,z,f)&&floorFor(x,z,f)===f)free[N*f+j*W+i]=1;
+      let i0=right,i1=1,j0=bottom,j1=1;
+      const spans=[];
+      for(const r of rooms[f]){
+        const left=Math.max(1,Math.ceil((r.x0-ox)/cell));
+        const top=Math.max(1,Math.ceil((r.z0-oz)/cell));
+        const end=Math.min(right,Math.floor((r.x1-ox)/cell));
+        const low=Math.min(bottom,Math.floor((r.z1-oz)/cell));
+        if(left>end||top>low)continue;
+        // The parish boundary is monotone in x and z on each floor.
+        // Skip rooms entirely in the other wing before sizing the grid.
+        if(!this.owns(r.x0,r.z0,f)&&!this.owns(r.x0,r.z1,f)&&
+           !this.owns(r.x1,r.z0,f)&&!this.owns(r.x1,r.z1,f))continue;
+        spans.push([left,top,end,low]);
+        i0=Math.min(i0,left);j0=Math.min(j0,top);
+        i1=Math.max(i1,end);j1=Math.max(j1,low);
+      }
+      // A blocked border keeps four-neighbour traversal branch-free at edges.
+      const W=i1-i0+3,H=j1-j0+3;
+      tiles.push({i0,i1,j0,j1,W,base:total+(1-j0)*W+1-i0,start:total,spans});
+      total+=W*H;
+    }
+    const free=new Uint8Array(total),bridge=new Int32Array(total),stride=new Uint16Array(total);
+    for(let f=0;f<layers;f++){
+      const {i0,i1,j0,j1,W,base,spans}=tiles[f];
+      // The room extents already define the walkable surface. Stair ownership
+      // changes only between the two floors of each physical flight.
+      const flights=runs.filter(s=>s.f===f||s.f+1===f);
+      for(const [left,top,end,low] of spans){
+        for(let j=top;j<=low;j++){
+          const z=oz+j*cell,row=base+j*W;
+          for(let i=left;i<=end;i++){
+            const x=ox+i*cell;
+            if(!this.owns(x,z,f))continue;
+            let belongs=true;
+            for(let k=0;k<flights.length;k++){
+              const s=flights[k];
+              if(Math.abs(across(s,x,z))>=s.w*.5)continue;
+              const a=along(s,x,z);
+              if(a<0||a>s.len)continue;
+              belongs=(s.f+Number(a>=s.len*.5)===f);break;
+            }
+            if(belongs){free[row+i]=1;stride[row+i]=W}
+          }
         }
       }
       for(const a of this._walls[f]){
-        let i=Math.max(1,Math.ceil((a[0]-this._ox)/cell-1e-7));
-        let j=Math.max(1,Math.ceil((a[1]-this._oz)/cell-1e-7));
-        const right=Math.min(W-2,Math.floor((a[2]-this._ox)/cell+1e-7));
-        const end=Math.min(H-2,Math.floor((a[3]-this._oz)/cell+1e-7));
-        if(i>right)continue;
-        for(;j<=end;j++)free.fill(0,f*N+j*W+i,f*N+j*W+right+1);
+        let i=Math.max(i0,Math.ceil((a[0]-ox)/cell-1e-7));
+        let j=Math.max(j0,Math.ceil((a[1]-oz)/cell-1e-7));
+        const stop=Math.min(i1,Math.floor((a[2]-ox)/cell+1e-7));
+        const end=Math.min(j1,Math.floor((a[3]-oz)/cell+1e-7));
+        if(i>stop)continue;
+        for(;j<=end;j++)free.fill(0,base+j*W+i,base+j*W+stop+1);
       }
     }
-    // Ignore coincident cells on other floors. A bridge edge joins the last
-    // lower tread to the first upper tread of the same flight, in both directions.
+    // A bridge edge joins the lower and upper treads in both directions.
     for(const s of this._ramps){
+      const a=tiles[s.f],b=tiles[s.f+1];if(!a||!b)continue;
       const di=Math.round(s.dx),dj=Math.round(s.dz);
-      const x0=Math.round((s.x-this._ox)/cell),z0=Math.round((s.z-this._oz)/cell);
+      const x0=Math.round((s.x-ox)/cell),z0=Math.round((s.z-oz)/cell);
       const span=Math.ceil(s.half/cell);
       for(let j=z0-span;j<=z0+span;j++)for(let i=x0-span;i<=x0+span;i++){
-        const id=s.f*N+j*W+i,up=id+di+dj*W+N;
+        if(j<a.j0||j>a.j1||i<a.i0||i>a.i1||
+           j+dj<b.j0||j+dj>b.j1||i+di<b.i0||i+di>b.i1)continue;
+        const id=a.base+j*a.W+i,up=b.base+(j+dj)*b.W+i+di;
         if(!free[id]||!free[up])continue;
-        const x=this._ox+i*cell-s.x,z=this._oz+j*cell-s.z;
+        const x=ox+i*cell-s.x,z=oz+j*cell-s.z;
         const along=x*s.dx+z*s.dz,across=x*s.dz-z*s.dx;
         if(Math.abs(across)>s.half-.16||along>.0001||along<-cell-.0001)continue;
         bridge[id]=up;bridge[up]=id;
       }
     }
+    return {_grid:free,_bridge:bridge,_stride:stride,_tiles:tiles,_ox:ox,_oz:oz,_cell:cell};
   }
   _point(id){
-    const local=id%this._N;
-    return [this._ox+local%this._W*this._cell,
-            this._oz+Math.floor(local/this._W)*this._cell,Math.floor(id/this._N)];
+    let f=this._tiles.length-1;
+    while(f>0&&this._tiles[f].start>id)f--;
+    const {W,base,i0}=this._tiles[f],local=id-base-i0;
+    return [this._ox+(i0+local%W)*this._cell,
+            this._oz+Math.floor(local/W)*this._cell,f];
   }
   _cellAt(x,z,f,visible){
-    const W=this._W,H=this._N/W,n=f*this._N,c=this._cell;
-    const a=Math.max(1,Math.min(W-2,Math.round((x-this._ox)/c)));
-    const b=Math.max(1,Math.min(H-2,Math.round((z-this._oz)/c)));
+    const tile=this._tiles[f];if(!tile)return 0;
+    const {W,base,i0,i1,j0,j1}=tile,c=this._cell;
+    const a=Math.round((x-this._ox)/c);
+    const b=Math.round((z-this._oz)/c);
     let best=Infinity,index=0;
     // Connect exact start/end coordinates to a nearby unobstructed cell.
     // Sounds in furniture are snapped to the closest walkable floor instead.
-    const rings=visible?4:Math.max(W,H);
+    const rings=visible?4:Math.max(Math.abs(a-i0),Math.abs(a-i1),Math.abs(b-j0),Math.abs(b-j1));
     for(let r=0;r<=rings;r++){
-      for(let j=Math.max(1,b-r);j<=Math.min(H-2,b+r);j++){
+      for(let j=Math.max(j0,b-r);j<=Math.min(j1,b+r);j++){
         const hop=(j===b-r||j===b+r)?1:2*r;
         for(let i=a-r;i<=a+r;i+=hop){
-          if(i<1||i>=W-1)continue;
-          const id=n+j*W+i;
+          if(i<i0||i>i1)continue;
+          const id=base+j*W+i;
           if(!this._grid[id])continue;
           const u=this._ox+i*c,v=this._oz+j*c,dd=(x-u)**2+(z-v)**2;
           if(dd>=best||visible&&!this._clear(x,z,u,v,0,f))continue;
@@ -3537,13 +3828,13 @@ class Pursuit {
     if(!source||!target)return false;
     // Uniform-cost four-neighbour search avoids clipping tiny furniture corners.
     // Breadth-first expansion stops at first discovery of the goal.
-    const parent=this._prevCell,queue=this._queue,free=this._grid,bridge=this._bridge,dirs=this._directions;
+    const parent=this._prevCell,queue=this._queue,free=this._grid,bridge=this._bridge,stride=this._stride;
     parent.fill(0);parent[source]=-1;queue[0]=source;
     let head=0,tail=1;
     while(!parent[target]&&head<tail){
-      const k=queue[head++];
+      const k=queue[head++],W=stride[k];
       for(let i=0;i<4;i++){
-        const j=k+dirs[i];
+        const j=k+(i===0?1:i===1?-1:i===2?W:-W);
         if(free[j]&&!parent[j]){parent[j]=k;queue[tail++]=j}
       }
       const j=bridge[k];
@@ -3741,6 +4032,7 @@ class Pursuit {
     }
   }
 }
+
 
 
 </script><script>
@@ -6578,11 +6870,23 @@ function keyAction(p){
 }
 function spare(){return keys.find(k=>k.taken&&!k.used)}
 function locksOpen(){return keys.filter(k=>k.used).length}
+const keyModels=Array.from({length:5},()=>({})),lockModel={};
 function drawKeysAndLocks(cam){
  model=null;
  for(let k of keys){
-  if(k.taken||abs(k.y-cam.y)>6||hypot(cam.x-k.x,cam.z-k.z)>15)continue;
-  const easy=level===0,shine=easy?.83+.17*sin(time*3.1):.104;
+  if(k.taken||abs(k.y-cam.y)>6||hypot(cam.x-k.x,cam.z-k.z)>15||!visibleSphere(k.x,k.y,k.z,.21))continue;
+  cacheScenePart(keyModels[k.id],k,keyGeometry,k)
+ }
+ if(cam.z<8||cam.y>4.5||abs(cam.x)>7.1||!visibleSphere(0,1.43,18.96,1.5))return;
+ let state=0,turning=-1;
+ for(let k of keys)if(k.used){state|=1<<k.id;if(time-k.when<.41)turning=k.id}
+ // Only the lock that is currently turning has moving geometry.
+ cacheScenePart(lockModel,state+32*(turning+1),fixedLocks,turning);
+ if(turning!==-1)buildLock(turning)
+}
+function keyGeometry(k){
+  // The Easy pulse is drawn separately by easyLights, so even these keys can be cached.
+  const shine=level===0?.85:.104;
   const patina=[0xc9a058,0xcbc5af,0xbd8142,0xdfb66c,0xa9a090][k.id],edge=0xffeac0,black=0x493823;
   model=[k.x,k.y,k.z,cos(k.angle),sin(k.angle)];
   // Warded bit, tubular shank, collars, pierced bow and a contact shadow.
@@ -6598,15 +6902,17 @@ function drawKeysAndLocks(cam){
   for(let j=0;j<3;j++)box(.073+j*.014,-.006,.017,.011,.014,(j===1?.021:.033)+.003*((j+k.id)%3),'plain',patina,shine);
   box(.087,-.006,.013,.043,.012,.014,'plain',patina,shine);
   model=null
- }
- if(cam.z<8||cam.y>4.5||abs(cam.x)>7.1)return;
+}
+function fixedLocks(turning){
  // Brass hasps fixed across both leaves. A separate shackle lifts with each turn.
  const iron=0x433937;
  box(0,1.437,19.007,2.66,.214,.1,'plain',iron,.084);
  for(let y of [1.435,1.623])box(0,y,18.95,2.702,.028,.05,'plain',bronze,.083);
  for(let i of [-1,1])for(let n=0;n<3;n++)oval(i*(1.15+n*.07),1.544,18.952,.025,.025,.021,'plain',gold,.115,7);
- for(let id=0;id<5;id++){
-   const k=keys.find(k=>k.id===id);if(!k)continue;
+ for(let id=0;id<5;id++)if(id!==turning)buildLock(id)
+}
+function buildLock(id){
+   const k=keys.find(k=>k.id===id);if(!k)return;
    const a=k.used?clamp((time-k.when)/.41):0,x=(2-id)*.415;
    const drop=.094*a,tint=k.used?0x746749:0xc79549;
    model=[x,1.539,18.879,1,0];
@@ -6634,7 +6940,6 @@ function drawKeysAndLocks(cam){
    }
    wall(0,.132,-.023,-.205,.133,'roman'+id,white,.21);
    model=null
- }
 }
 const edgeMetal=0xf5d591;
 function numberPlates(){
@@ -6792,8 +7097,8 @@ function drawWall(){
  if(feed!==overview){
   let c=cameras[feed];render(c,localGuard(c.x,c.z,c.y>6?1:0),false,squares[feed]);return
  }
- if(signal.length!==6||min(...signal)<time-2.4)refreshWall(6);
- else if(time-lastCapture>.026||time<lastCapture){lastCapture=time;refreshWall()}
+ if(signal.length!==6){refreshWall(1);lastCapture=time}
+ else if(time-lastCapture>.036||time<lastCapture){lastCapture=time;refreshWall()}
  gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.disable(gl.DEPTH_TEST);gl.useProgram(displayPass);gl.activeTexture(gl.TEXTURE0);
  gl.uniform1f(tileWidthUniform,Math.min(1,squares[0][2]*9/(16*squares[0][3])));
@@ -6963,6 +7268,7 @@ function ambush(who,finish){
 }
 
 
+
 </script><script>
 'use strict';
 // A cutaway in the specific furniture only. The room beyond the panels is live.
@@ -7099,16 +7405,44 @@ let step=0,height=1.6,sprint=0,flash=0,fpsTime=0,frames=0,action=null,lookId=nul
 let dragging=false,locked=false,touch=matchMedia('(pointer:coarse),(hover:none)').matches;
 const audio=new NightSound(),on=(id,f)=>$(id).addEventListener('click',f);
 const doText=(el,str)=>{if(el.textContent!==str)el.textContent=str};
-const optionIds=['level','sensitivity','quality','brightness','scare'];
+const optionIds=['level','sensitivity','quality','brightness','scare','meter'];
 const distance=(x,z)=>hypot(x-player.x,z-player.z),rad=a=>atan2(sin(a),cos(a));
 const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+let detailMode='',settle=0,headroom=0,lowFrames=0;
+function resetTiming(){
+ frames=0;fpsTime=0;headroom=lowFrames=0;settle=.45;
+ doText($('fps'),'… FPS')
+}
+function measureFrame(gap){
+ if(gap>.6){resetTiming();return}
+ if(settle>0){settle-=gap;return}
+ fpsTime+=gap;frames++;
+ if(fpsTime<.88)return;
+ const rate=frames/fpsTime;fpsTime=frames=0;
+ if(!$('fps').hidden)doText($('fps'),Math.round(rate)+' FPS');
+ if(feed>=0||detailMode!=='auto')return;
+ headroom=rate>56?headroom+1:0;lowFrames=rate<46?lowFrames+1:0;
+ // React to sustained pressure, not the occasional shader, focus or map transition.
+ const prev=factor;
+ if(rate<32||lowFrames>=2){
+   factor=max(.46,Math.round(factor*(rate<30?.78:.89)*100)/100);lowFrames=0
+ }else if(headroom>=7){
+   factor=min(touch?.91:1,factor+.055);headroom=0
+ }
+ if(factor!==prev)settle=.23
+}
 function prefs(){
- exposure=+$('brightness').value*.01;factor=+$('quality').value;
- try{localStorage.setItem('vranov.keep.1',JSON.stringify(optionIds.map(id=>id==='scare'?$(id).checked:$(id).value)))}catch{}
+ exposure=+$('brightness').value*.01;$('fps').hidden=!$('meter').checked;
+ const value=$('quality').value||'auto';
+ if(detailMode!==value){
+  detailMode=value;factor=value==='auto'?(touch?.74:.89):+value;
+  resetTiming()
+ }
+ try{localStorage.setItem('vranov.keep.2',JSON.stringify(optionIds.map(id=>id==='scare'||id==='meter'?$(id).checked:$(id).value)))}catch{}
  if(mode==='paused')frameView()
 }
 function setup(){
- try{let old=JSON.parse(localStorage.getItem('vranov.keep.1'));if(old)optionIds.forEach((id,i)=>{$(id)[id==='scare'?'checked':'value']=old[i]})}catch{}
+ try{let old=JSON.parse(localStorage.getItem('vranov.keep.2'));if(!old){old=JSON.parse(localStorage.getItem('vranov.keep.1'));if(old&&old[2]==='1')old[2]='auto'}if(old)optionIds.forEach((id,i)=>{if(old[i]===undefined)return;$(id)[id==='scare'||id==='meter'?'checked':'value']=old[i]})}catch{}
  optionIds.forEach(id=>$(id).oninput=prefs);prefs();
  for(let i=0;i<64;i++){let p=document.createElement('i');let size=rnd()*2.2+.65;p.style.cssText='width:'+size+'px;height:'+size+'px;left:'+rnd()*100+'%;top:'+(rnd()*104+10)+'%;animation-delay:-'+rnd()*17+'s;animation-duration:'+(7+12*rnd())+'s';$('particles').appendChild(p)}
  on('start',start);on('again',start);on('resume',resume);on('pauseBtn',pause);
@@ -7130,7 +7464,7 @@ function show(id='',title=''){
  $('level').disabled=mode!=='menu';
  if(id==='tutorial'){
   let dest=$('tutorial');
-  let cmds=touch?[['Ľavý ovládač','Pohyb'],['Potiahni prstom','Rozhliadanie'],['Tlačidlo na obraze','Vziať alebo použiť'],['Bežiaca postava','Podrž na šprint'],['Postava v drepe','Prikrčenie'],['Baterka','Zapnúť alebo zhasnúť'],['Mapa','Plán oboch podlaží'],['Oblúk','Hodiť kamienok']]:[['W A S D','Pohyb'],['Myš / šípky','Rozhliadanie'],['E','Vziať, ukryť sa, otvoriť'],['Shift / C','Šprint / prikrčenie'],['L (F) / Q','Baterka / kamienok'],['M','Mapa oboch podlaží'],['Esc','Pauza']];
+  let cmds=touch?[['Ľavý ovládač','Pohyb'],['Potiahni prstom','Rozhliadanie'],['Tlačidlo na obraze','Vziať alebo použiť'],['Bežiaca postava','Podrž na šprint'],['Postava v drepe','Prikrčenie'],['Baterka','Zapnúť alebo zhasnúť'],['Mapa','Plán budovy'],['Oblúk','Hodiť kamienok']]:[['W A S D','Pohyb'],['Myš / šípky','Rozhliadanie'],['E','Vziať, ukryť sa, otvoriť'],['Shift / C','Šprint / prikrčenie'],['L (F) / Q','Baterka / kamienok'],['M','Mapa budovy'],['Esc','Pauza']];
   dest.querySelector('.commands').innerHTML=cmds.map(([a,b])=>'<b>'+a+'</b><span>'+b+'</span>').join('')
  }
  $('veil').querySelector('.panel').scrollTop=0;
@@ -7148,6 +7482,7 @@ function menu(){
 function notice(s,d=3){doText($('message'),s);$('message').style.opacity=1;noticeUntil=time+d}
 function start(){
  if($('start').disabled)return;
+ resetTiming();
  $('start').blur();clearInput();level=+$('level').value;resetSecurity();keeperVisible=level!==3;
  lastCapture=-2;lastPeal=-30;player={floor:0,x:plan.start[0],z:plan.start[1],yaw:0,pitch:.115,crouch:false,hidden:false,lamp:true,speed:0,keys:0,stamina:1,ammo:3,spent:false};
  const side=level!==0&&Math.random()<.5?-1:1;
@@ -7168,6 +7503,7 @@ function pause(){
 }
 function resume(){
  if(mode!=='paused')return;
+ resetTiming();
  mode='play';show();$('hud').hidden=false;clearInput();if(feed<0)capture();last=performance.now();audio.start();audio.pause(false)
 }
 function end(win){
@@ -7372,11 +7708,7 @@ function frame(now){
  for(let j=0;j<n&&mode==='play';j++)tick(dt/n);
  if(mode!=='play')return;
  updateHUD();frameView();
- fpsTime+=gap;frames++;
- if(fpsTime>2.66){
-   if(frames/fpsTime<26&&factor>.48)factor=max(.46,factor*.8);
-   fpsTime=frames=0
- }
+ measureFrame(gap);
 }
 function turn(dx,dy){
  if(mode!=='play'||feed>=0)return;
@@ -7446,6 +7778,8 @@ async function boot(){
 boot();
 
 
+
 </script>
 </body></html>
+
 
