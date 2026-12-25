@@ -184,7 +184,7 @@ kbd{padding:3px 6px;margin-right:3px;font:14px 'Segoe UI',sans-serif;color:var(-
 #confirmOff h3{margin:.35em 0;font:28px Georgia,serif}
 #confirmOff p{color:#d7d2c8;font-size:16px;line-height:1.5;margin:1em 0 1.7em}
 #confirmOff>div>div{display:flex}
-#hud.watching :is(.bag,#where,#dot,#condition,#hints,#mobile,#action,#message),#hud.watching:not([hidden])+.tools{display:none!important}
+#hud.watching :is(.bag,#where,#dot,#condition,#hints,#mobile,#action,#message),#hud.watching:not([hidden])~.tools{display:none!important}
 #hud.watching #threat{top:12%;background:#000c;padding:6px;border-radius:4px;z-index:4;font-size:11px}
 #hud.watching #threat svg,#hud.watching #threat i{display:none}
 #pauseStatus{display:flex;justify-content:center;align-items:center;gap:12px}#pauseFace{width:53px;height:76px;flex-shrink:0}#pauseStatus #task{margin:0}#sideGoals{margin:1em 0 1.3em;padding:1em 0 0;border-top:1px solid #ebc88e4a;text-align:left}
@@ -630,7 +630,36 @@ body.inspecting22 #hud,body.inspecting22 #pauseBtn{visibility:hidden!important;p
 
 
 </style>
-</head>
+<style>
+#hud.watching>:not(#tv):not(#threat){display:none!important}
+#hud.watching #tv{isolation:isolate;z-index:2;overscroll-behavior:contain}
+#consoleView{min-width:0;grid-template-columns:minmax(0,1fr)}
+#tv :is(.tvHeader,.tvFooter){position:relative;min-width:0;z-index:1}
+#tv .tvHeader>div:first-of-type{min-width:0;flex:1}
+#tv .tvHeader :is(small,strong){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tv :is(.tvHeader,.tvFooter) button{flex-shrink:0;touch-action:manipulation}
+#tv #leaveCamera{background:#38241e;border-color:#956a4e;color:#ffe4ce;min-width:44px;min-height:44px}
+#tv #leaveCamera svg{flex:none}
+#tv #feeds{min-width:0;min-height:0}
+#tv #confirmOff{z-index:5}
+#hud.watching #threat{pointer-events:none}
+#tv #confirmOff:not([hidden])~*{pointer-events:none}
+.atlas .panel #atlasPause25{position:absolute;top:7px;left:8px;min-width:43px;min-height:43px;font:18px Georgia;color:#ffe4b2;border-radius:50%;border:1px solid #e6ce9a66;background:#120d09a8}
+#atlasPause25 svg{width:18px;height:18px}
+#atlas .floors{padding-inline:41px}
+#atlas .mapSide #live25{color:#e6c78f;font:12px/1.35 'Segoe UI',sans-serif;letter-spacing:.03em;margin:4px 0}
+#atlas .mapSide #live25.danger{color:#ffac94}
+@media(max-width:600px),(max-height:520px){
+ #tv #consoleView{gap:6px;padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ #tv .tvHeader button:not(.screenTile),#tv #leaveCamera{width:44px;height:44px;min-height:44px;padding:0}
+ #tv #tvtime,#tv #tvLive,#tv #tvHelp,#tv #leaveCamera span{display:none}
+ #tv .tvHeader{gap:5px}
+ #tv .tvFooter button:not(.screenTile){max-width:49%;min-height:42px;padding:4px 8px;line-height:1.15}
+ #tv .tvFooter{gap:4px}
+ #tv #confirmOff>div{max-height:90dvh;overflow-y:auto;touch-action:pan-y}
+ #atlas .mapSide #live25{font-size:11px}
+}
+</style></head>
 <body>
 <!-- KOSTOLNÍK | Version 0.21.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
@@ -704,7 +733,7 @@ Character, title artwork and decorative materials created for the game using the
  <div id="mapCredit" hidden>© OpenStreetMap contributors</div><div id="dot"></div><div id="message" aria-live="polite"></div>
  <button id="action" hidden><kbd>E</kbd><svg aria-hidden="true"><use id="actionSign" href="#handIcon"/></svg><span></span></button>
  <div id="condition"><svg id="isLow"><use href="#crouch"/></svg><svg id="lit"><use href="#lamp"/></svg><svg><use href="#stone"/></svg><b id="ammo">3</b><i><b id="stamina"></b></i></div>
- <div id="hints"><span><kbd>M</kbd> mapa</span><span><kbd>WASD</kbd> pohyb</span><span><kbd>Shift</kbd> beh</span><span><kbd>C</kbd> prikrčiť sa</span><span><kbd>E</kbd> akcia</span><span><kbd>L</kbd> baterka</span><span><kbd>Q</kbd> hod / výstrel</span></div>
+ <div id="hints"><span><kbd>K</kbd> pauza</span><span><kbd>M</kbd> mapa</span><span><kbd>WASD</kbd> pohyb</span><span><kbd>Shift</kbd> beh</span><span><kbd>C</kbd> prikrčiť sa</span><span><kbd>E</kbd> akcia</span><span><kbd>L</kbd> baterka</span><span><kbd>Q</kbd> hod / výstrel</span></div>
  <div id="gear13"><button id="bag13" title="Batoh" aria-label="Batoh a výbava">I · Batoh</button><button id="useKit" hidden aria-label="Vystreliť paintballovú guľôčku">Výstrel</button></div><div id="memo13"></div><div id="mobile">
   <div id="stick"><i></i></div>
   <button id="flash" aria-label="Baterka"><svg><use href="#lamp"/></svg></button>
@@ -737,7 +766,7 @@ Character, title artwork and decorative materials created for the game using the
  <div id="alarm22" hidden role="status"></div>
 </section>
 
-<section hidden id="kitLayer" role="dialog" aria-modal="true" aria-labelledby="kitTitle"><div id="kitCard"><header><h2 id="kitTitle"></h2><button id="closeKit" aria-label="Zavrieť">×</button></header><div id="kitBody"></div></div></section><div class="tools"><button id="audio" aria-label="Zvuk" title="Zvuk"><svg><use href="#speaker"/></svg></button><button id="screen" aria-label="Celá obrazovka" title="Celá obrazovka"><svg><use href="#full"/></svg></button><button id="mapBtn" aria-label="Mapa" title="Mapa (M)" hidden><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></svg></button><button id="pauseBtn" aria-label="Pauza" title="Pauza" hidden><svg><use href="#pause"/></svg></button></div>
+<section hidden id="kitLayer" role="dialog" aria-modal="true" aria-labelledby="kitTitle"><div id="kitCard"><header><h2 id="kitTitle"></h2><button id="closeKit" aria-label="Zavrieť">×</button></header><div id="kitBody"></div></div></section><div class="tools"><button id="audio" aria-label="Zvuk" title="Zvuk"><svg><use href="#speaker"/></svg></button><button id="screen" aria-label="Celá obrazovka" title="Celá obrazovka"><svg><use href="#full"/></svg></button><button id="mapBtn" aria-label="Mapa" title="Mapa (M)" hidden><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></svg></button><button id="pauseBtn" aria-label="Pauza" title="Pauza (K)" hidden><svg><use href="#pause"/></svg></button></div>
 <div id="veil" hidden>
  <section class="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
  <button id="close" aria-label="Zavrieť"><svg><use href="#closeIcon"/></svg></button>
@@ -771,11 +800,12 @@ Character, title artwork and decorative materials created for the game using the
 </div><div id="tutorial" hidden>
  <p>Päť kľúčov sa zakaždým ukrýva inde. Hľadaj na laviciach, na stoloch aj na zemi. Niektoré sa môžu ukrývať v zásuvkách a skriniach. Iba na ľahkej úrovni svietia. Každý kľúč otvorí jeden zámok na hlavných dverách pod organom. Môžeš sa k nim priebežne vracať.</p>
  <div class="commands"></div>
- <p>V kostole hliadkuje kostolník, v kláštore kňaz. V starej sakristii si pri stole otvor kamery a ťuknutím alebo kliknutím zväčši ktorýkoľvek zo záberov. Na ľahkej obtiažnosti je aktívnych 6 kamier, na strednej 8 a na ťažkej 12. Kostolník môže na kamerách zbadať aj teba. Keď vypneš počítač, obraz stratíte obaja. Zhasni baterku a odlákaj ich hodeným kamienkom. Skry sa pod lavicu či posteľ, do spovednice alebo do skrine. Keď sa strážca priblíži na dosah, vyraz z úkrytu. Dvere skrine ho omráčia na 5 sekúnd, odstrčenie na 3 sekundy.</p>
- <p>S každým nájdeným kľúčom strážcovia trochu zrýchlia a dlhšie pátrajú. Keď si všimnú odomknuté zámky, ešte viac spozornejú.</p>
+ <p>V kostole hliadkuje kostolník, v kláštore kňaz. V starej sakristii si pri stole otvor kamery a ťuknutím alebo kliknutím zväčši ktorýkoľvek zo záberov. Na ľahkej obtiažnosti je aktívnych 6 kamier, na strednej 8 a na ťažkej 12. Kostolník môže na kamerách zbadať aj teba. Keď vypneš počítač, obraz stratíte obaja. Zhasni baterku a odlákaj ich hodeným kamienkom. Skry sa pod lavicu či posteľ, do spovednice alebo do skrine. Keď sa strážca priblíži na dosah, vyraz z úkrytu. Dvere skrine ho omráčia na 3 sekundy, odstrčenie na 1,5 sekundy.</p>
+ <p>S každým nájdeným kľúčom strážcovia trochu zrýchlia a dlhšie pátrajú. Všímajú si odomknuté dvere a zámky. Keď nazbieraš všetkých päť kľúčov, obaja spozornejú, aj keď si ešte neotvoril žiadny zámok.</p>
  <p><b>Ľahká</b> · V úkryte si vždy v bezpečí, aj keď ťa videli vojsť.<br><b>Normálna</b> · Najprv sa im strať z dohľadu. Keď po tebe pátrajú, môžu skontrolovať aj úkryt.<br><b>Ťažká</b> · Strážcovia kontrolujú úkryty aj pri bežnej obchôdzke. Na normálnej a ťažkej úrovni ťa môžu prenasledovať aj do druhého krídla.</p>
  <p>Na chóre vedľa organu je nástenný prehrávač. Nahrávka na 40 sekúnd prehluší chôdzu pred kostolníkom v bazilike. Beh a výstrely počuje aj cez hudbu. V sakristii sa postav pred ornát a stlač E alebo ťukni na výzvu. Ak chceš prehľadať skriňu za ním, prikrč sa.</p>
- <p>Keď ťa v spoločnej hre chytia, strážca opäť schová kľúče, ktoré si niesol. Odomknuté zámky ostanú otvorené.</p>
+ <p>Keď ťa v spoločnej hre chytia, strážca opäť schová kľúče, ktoré si niesol. Odomknuté zámky ostanú otvorené. Každý uzol uvoľňuj zvlášť klávesom E alebo ťuknutím. Jeden trvá 18 sekúnd. Spoluhráč ťa môže vyslobodiť rýchlejšie, najmä nožom alebo zapaľovačom.</p>
+ <p>Pri otvorení mapy počas hry sa čas nezastaví. Hru pozastavíš klávesom K alebo tlačidlom pauzy.</p>
  <p>V pauze nájdeš voliteľné úlohy a svoje označené kľúče. Vchod do katakomb je pod chórom oproti spovednici. Zostúpiť môžeš kedykoľvek. V hrobkách hľadaj zapečatený zvitok. Pri otvorenom hrobe si môžeš ľahnúť na kosti a pritiahnuť kamennú dosku. Na normálnej a ťažkej úrovni môže kostolník nazrieť dnu.</p>
  <p>Skriňu alebo zásuvku otvor klávesom E alebo ťuknutím na výzvu. Pri zamknutej zásuvke sa objaví planžeta. Keď hrot prechádza cez zlatú výseč, stlač E alebo ťukni na ciferník. Chybný pokus počuť. V niektorých zásuvkách sú aj farebné guľôčky. Zbierať ich môžeš už pred otvorením schránky. Ťahaj predmety nabok a kliknutím alebo ťuknutím vezmi odhalený kľúč. Knihy listuj šípkami, ťuknutím na okraj alebo potiahnutím prsta. V dvoch knihách na lavici alebo na stole a v jednej knižke medzi odloženými vecami hľadaj modrý rukopis pri dolnom okraji. Fajka označuje nájdený kľúč. Kým hľadáš alebo čítaš, hliadky pokračujú. Pozor na padajúce predmety. Niektoré kľúče môže mať pri sebe kostolník. Prikrč sa za ním a vezmi mu kľúč z opaska. Kľúče M-03 a K-08 zamknú mrežu pri schodoch a dvere zo sakristie do kláštora. Použi ich v drepe pri zatvorených dverách.</p>
  <p>Pri zatvorených dverách podrž tlačidlo dverí alebo kláves R. Každý úder má inú silu. Lišta ukazuje, koľko ešte dvere vydržia. Poškodenie zostane aj po ich otvorení. V online hre podrž vysielačku alebo kláves V a hovor potichu. Ak sa zobrazí žiadosť o mikrofón, povoľ ho a podrž tlačidlo znova.</p>
@@ -785,7 +815,7 @@ Character, title artwork and decorative materials created for the game using the
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · v0.22.0</small>
+  <small class="version">KOSTOLNÍK · v0.23.0</small>
   
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
   <label for="sensitivity">Citlivosť pohľadu</label><input id="sensitivity" type="range" min="25" max="180" value="92">
@@ -869,42 +899,6 @@ float footShade(vec4 actor,vec2 axis){
  return 1.-(1.-smoothstep(.028,.28,h))*max(contact,.55*soft*(1.-t*t));
 }
 
-float rainLayer(vec3 ray,float z,float density,float seed){
- vec3 pos=eye+ray*z;
- vec2 wind=vec2(.124+.051*sin(time*.89+z*.074),-.078+.036*cos(time*.62));
- vec2 slant=pos.xz+pos.y*wind;
- vec2 tangent=seed>40.?vec2(.526,.85):vec2(-.839,.544);
- float col=dot(slant,tangent)*density;
- float h=noise(vec2(floor(col)+seed,seed));
- float fall=pos.y*1.35+time*(10.3+6.6*h)+h*67.;
- vec2 f=fract(vec2(col,fall));
- float q=noise(vec2(floor(col)+seed,floor(fall)));
- float delta=abs(f.x-(.14+.72*fract(45.25*q)));
- float px=max(.011,density*z/max(260.,size.y)*1.48);
- float w=(.012+.019*h);
- float line=1.-smoothstep(max(.0,w-px),w+px,delta);
- float tail=smoothstep(.04,.081,f.y)*(1.-smoothstep(.083,.184+.20*h,f.y));
- return line*tail*smoothstep(.32,.93,q)*min(1.,1.72*w/px);
-}
-// Raindrop wavelets on actual wet paving. Each short-lived ring has a
-// scatter of light near its crest and a darker trough immediately behind.
-float splashes24(vec2 at,float dist){
- vec2 p=at*3.1,i=floor(p);
- float s=noise(i+1.),k=time*(1.97+s)+16.3*s;
- float e=fract(k),phase=floor(k);
- vec2 center=vec2(noise(i+phase),noise(i.yx+phase*1.34+.86));
- float r=length(fract(p)-(.305+.39*center));
- float t=r-.293*e;
- float w=.012+.0022*dist;
- float ring=1.-smoothstep(.0,w,abs(t));
- return ring*(1.-e)*step(.53,center.x)+max(0.,1.-r*17.)*(1.-smoothstep(.04,.19,e));
-}
-float storm24(vec3 dir,float dist){
- float a=rainLayer(dir,2.38,4.7,13.)*smoothstep(1.,3.,dist);
- a+=rainLayer(dir,5.64,6.32,71.)*.78*smoothstep(2.6,6.,dist);
- if(!economy)a+=rainLayer(dir,11.31,7.36,34.)*.57*smoothstep(5.5,12.,dist);
- return a*(1.-smoothstep(.74,.999,abs(dir.y))*.81);
-}
 void main(){
  if(inside>0.){
    vec2 offset=P.xz-cutout.xy;
@@ -948,7 +942,7 @@ void main(){
     float cloud=pow(1.-min(1.,abs(D.y)),3.);
     if(d<389.)night+=vec3(.031,.055,.084)*roof*cloud*(.39+town.b)*(1.-.7*distant);
     night+=vec3(.006,.011,.021)*distant;
-    float rain=storm24(D,d);
+
     float flash=max(0.,skyFlash);
 if(flash>.13&&d>835.&&D.y>.024){
   float epoch=floor(time*.1);
@@ -964,7 +958,7 @@ if(flash>.13&&d>835.&&D.y>.024){
   float core=smoothstep(.024,.093,h)*(1.-smoothstep(.325,.52,h));
   night+=vec3(.72,.86,1.)*flash*max(0.,u)*core*(spark+.44*exp(-abs(channel)*5.8));
 }
-    night+=vec3(.51,.73,1.)*((.39+.72*flash)*rain+flash*(.134+.23*distant+.19*max(D.y,0.)));
+    night+=vec3(.51,.73,1.)*(flash*(.134+.23*distant+.19*max(D.y,0.)));
   }
   color=vec4((night+.006*(noise(gl_FragCoord.xy)-.5))*vign*exposure,1.);return;
  }
@@ -1336,11 +1330,6 @@ if(skyFlash>.001){
    float graze=pow(1.-incidence,3.);
    float sheen=.67+.33*sin(dot(P.xz,vec2(2.17,.77))+3.9*lum);
    result+=wet*vec3(.052,.098,.153)*graze*sheen;
-   if(!economy && d<14. && P.y<.09 && wet>.1){
-      float ring=splashes24(P.xz,d);
-      result+=vec3(.39,.55,.72)*wet*ring*(.34+.56*skyFlash+.39*beam)*(1.-smoothstep(6.,14.,d));
-   }
-   result+=vec3(.51,.73,1.)*(.39+.72*skyFlash+.24*beam)*storm24(D,d);
  }
  result+=vec3(.03,.034,.037)*beam*fog;
  result=max(result*exposure*vign,vec3(0.));
@@ -1353,6 +1342,35 @@ if(skyFlash>.001){
  result+=.005*(noise(gl_FragCoord.xy+fract(time)*293.)-.5);
  color=vec4(max(vec3(.003),result),1.);
 }`;
+let shower25,weatherLoc25={};
+function prepareRain25(){
+ shower25=gl.createProgram();
+ for(const [type,src] of [[gl.VERTEX_SHADER,"#version 300 es\nprecision highp float;\nuniform vec3 origin,forward25,side25,up25;\nuniform vec4 view25,clock25;\nout vec2 st;\nflat out vec2 data25;\nconst vec2 corners[6]=vec2[](vec2(0,0),vec2(1,0),vec2(1,1),vec2(0,0),vec2(1,1),vec2(0,1));\nvec3 hash25(float n){\n vec3 v=fract(vec3(n)*vec3(.1031,.1030,.0973));\n v+=dot(v,v.yzx+33.33);\n return fract((v.xxy+v.yxx)*v.zyx);\n}\nvoid main(){\n int id=gl_VertexID/6;\n st=corners[gl_VertexID%6];\n vec3 p;\n if(id==0){\n  p=vec3(6.971,5.08+2.54*st.y,14.99+2.20*st.x)-origin;\n  data25=vec2(-1.,abs(p.x));\n }else{\n  vec3 r=hash25(float(id)),h=hash25(float(id)+2368.7);\n  float radius=id%3==0?6.6:16.5;\n  float t=clock25.x;\n  vec3 wind=vec3(1.02+.42*h.x,-6.8-3.85*h.z,-.47-.43*h.y);\n  // Wrap a fixed field around the eye. Rotation never moves a drop. The\n  // movement and the blur use the same world direction, including gusts.\n  vec3 drift=wind*t+vec3(clock25.y,0.,clock25.y*.28);\n  wind.xz+=clock25.zz*vec2(1.,.28);\n  p=mod((2.*r-1.)*radius+drift-origin+radius,2.*radius)-radius;\n  vec3 cell=origin+p;\n  float z=dot(p,forward25);\n  bool outside=origin.y>18.6\n    ? abs(cell.x)>3.14 || abs(cell.z-23.08)>3.74\n    : cell.x>7.44 || (cell.x>5.47&&cell.z< -10.36) || (cell.z< -24.59&&cell.x> -17.25);\n  float dist=length(p);\n  if(!outside||cell.y<.032||z<.48||dist>=radius||abs(dot(p,side25))*view25.x>z+.43||abs(dot(p,up25))*view25.y>z+.43){\n   gl_Position=vec4(0.,0.,2.,1.);data25=vec2(0.);return;\n  }\n  float fade=(1.-smoothstep(.76*radius,radius,dist))*smoothstep(.52,1.84,dist);\n  vec3 perp=cross(wind,p);\n  float perplen=length(perp);\n  float pixel=z*view25.z;\n  float a=clamp(.0043/pixel,.35,1.)*min(1.,perplen/(dist*3.2));\n  float bright=(.153+.31*h.y)*(.74+clock25.w*.95+.38*view25.w);\n  data25=vec2(fade*a*bright,h.z);\n  p+=wind*((st.y-.5)*(.012+.013*h.x));\n  p+=perp*((2.*st.x-1.)*max(.0047,1.18*pixel)/max(.0001,perplen));\n }\n float depth=dot(p,forward25);\n gl_Position=vec4(vec2(dot(p,side25),dot(p,up25))*view25.xy,1.000061*depth-.065,depth);\n}"],[gl.FRAGMENT_SHADER,"#version 300 es\nprecision highp float;\nuniform vec4 view25,clock25;\nin vec2 st;\nflat in vec2 data25;\nout vec4 color;\nfloat hash2(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))));}\nvoid main(){\n if(data25.x>=0.){\n  float u=2.*st.x-1.;\n  float cut=1.-u*u;\n  float head=st.y*(1.-smoothstep(.82,1.,st.y));\n  color=vec4(vec3(.58,.78,1.)*data25.x*cut*cut*head,0.);\n }else{\n  vec2 uv=st*vec2(39.,7.);\n  float lane=hash2(vec2(floor(uv.x),5.));\n  uv.y+=clock25.x*(.52+.75*lane)+lane*57.;\n  vec2 r=fract(uv);\n  float j=hash2(floor(uv)+103.);\n  float dx=abs(r.x-.15-.68*fract(j*27.3));\n  float water=max(0.,1.-dx*27.)*max(0.,1.-abs(r.y-.15)*2.);\n  water*=smoothstep(.56,.93,j)*smoothstep(.04,.16,r.y);\n  vec2 f=abs(st-.5);\n  float edge=smoothstep(.417,.495,max(f.x,f.y));\n  float gleam=max(0.,1.-abs(st.x-.73*st.y-.122)*2.65);\n  float a=.099+.068*gleam*gleam+.134*edge;\n  float reflection=.017+.022*gleam*gleam+.025*edge+water*.17+.095*clock25.w;\n  color=vec4(vec3(.62,.79,1.)*reflection,a);\n }\n}"]]){
+  const sh=gl.createShader(type);
+  gl.shaderSource(sh,src);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+  gl.attachShader(shower25,sh);gl.deleteShader(sh)
+ }
+ gl.linkProgram(shower25);
+ if(!gl.getProgramParameter(shower25,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(shower25));
+ for(const n of ['origin','forward25','side25','up25','view25','clock25'])weatherLoc25[n]=gl.getUniformLocation(shower25,n)
+}
+function weatherPass25(cam,zoom,aspect,sy,cy,sp,cp,monitor){
+ const u=weatherLoc25;
+ const small=monitor||cam.monitor||factor<.7||touch;
+ gl.useProgram(shower25);
+ gl.uniform3f(u.origin,cam.x,cam.y,cam.z);
+ gl.uniform3f(u.forward25,sy*cp,sp,-cy*cp);gl.uniform3f(u.side25,cy,0,sy);gl.uniform3f(u.up25,-sy*sp,cp,cy*sp);
+ gl.uniform4f(u.view25,zoom/aspect,zoom,2/(zoom*(monitor?288:canvas.height)),cam.lamp||0);
+ gl.uniform4f(u.clock25,time,.435*sin(time*.89),.38715*cos(time*.89),stormFlash14);
+ gl.drawArrays(gl.TRIANGLES,6,(small?1260:2520)*6);
+ if(cam.y<9.5&&visibleSphere(6.971,6.35,16.09,1.75)){
+  gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  gl.drawArrays(gl.TRIANGLES,0,6);
+  gl.blendFunc(gl.ONE,gl.ONE)
+ }
+ gl.useProgram(program)
+}
 function initGL(){
  if(!gl)throw Error('WebGL 2');
  multi=gl.getExtension('WEBGL_multi_draw');
@@ -1371,7 +1389,7 @@ function initGL(){
  gl.useProgram(program);
  for(let k of 'eye front right up focus time lamp size guard prior shadeAxis visitors visitor light skin map irradiance echo naveDepth rose patina surface exposure add city yard23 cutout inside economy skyFlash'.split(' '))loc[k]=gl.getUniformLocation(program,k);
  gl.uniform1i(loc.skin,0);gl.uniform1i(loc.map,1);gl.uniform1i(loc.irradiance,2);gl.uniform1i(loc.echo,3);gl.uniform1i(loc.naveDepth,5);gl.uniform1i(loc.rose,6);gl.uniform1i(loc.patina,7);initOutages15();gl.enable(gl.DEPTH_TEST);
- gl.clearColor(.008,.015,.022,1);gl.blendFunc(gl.ONE,gl.ONE);
+ prepareRain25();gl.clearColor(.008,.015,.022,1);gl.blendFunc(gl.ONE,gl.ONE);
 }
 function texture(id,source,repeat=true){
  if(tex[id])gl.deleteTexture(tex[id]);
@@ -1757,7 +1775,7 @@ function render(cam,g,monitor=false,tile=null){
    gl.uniform4f(loc.cutout,o.cx,o.cz,o.s,-o.co);
    gl.uniform1f(loc.inside,o.booth?.785:o.linen?1.06:o.beech?.773:.594)
  }
- drawBuildings(cam,monitor);gardenDraw23(cam,monitor);
+ drawBuildings(cam,monitor);const wet25=gardenDraw23(cam,monitor);
  if(o)gl.uniform1f(loc.inside,0);
  drawCachedScene();
  if(typeof drawExit==='function')drawExit(cam);
@@ -1766,6 +1784,7 @@ function render(cam,g,monitor=false,tile=null){
  if(o)drawShelter(o);
  streaming=true;if(!cryptView(cam))effects(cam,g);else cryptEffects(cam);easyLights(cam);transMesh=flush(transMesh);streaming=false;
  gl.depthMask(false);gl.enable(gl.BLEND);gl.uniform1i(loc.add,1);draw(transMesh);
+ if(wet25||!monitor&&x>-8&&z>12&&y>18.6)weatherPass25(cam,zoom,aspect,sy,cy,sp,cp,monitor);
  gl.disable(gl.BLEND);gl.depthMask(true);
  if(monitor){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
@@ -3789,7 +3808,7 @@ function gardenPosts23(){
 }
 function gardenDraw23(cam,monitor){
  const inYard=cam.y<4.2&&inPark23(cam.x,cam.z,0);
- const window24=cam.y>4.3&&cam.y<8.6&&cam.x>-10.55&&cam.z>=10&&cam.z<19.52&&visibleSphere(7,6.36,16.09,1.81);
+ const window24=cam.x<7&&((6.971-cam.x)*sin(cam.yaw)-(16.09-cam.z)*cos(cam.yaw)+1.1*abs(cos(cam.yaw))>-.03||abs(cam.pitch)>.65)&&cam.y>4.3&&cam.y<8.6&&cam.x>-10.55&&cam.z>=10&&cam.z<19.52&&visibleSphere(7,6.36,16.09,1.81);
  const portal=window24||cam.y<4.7&&parkDoors23.some(d=>d.angle>.003&&hypot(cam.x-d.x,cam.z-d.z)<36&&visibleSphere(d.x,1.445,d.z,1.752));
  if(!inYard&&(!portal||escapeStart>=0)||cryptView(cam)||!parkMesh23)return;
  const clip=[xmin,xmax,ymin,ymax,zmin,zmax];
@@ -3801,7 +3820,7 @@ function gardenDraw23(cam,monitor){
  gl.uniform3f(loc.eye,cam.x,cam.y+.18,cam.z);draw(cityMesh);
  gl.uniform3f(loc.eye,cam.x,cam.y,cam.z);
  gl.uniform1i(loc.city,0);gl.uniform1i(loc.yard23,0);
- [xmin,xmax,ymin,ymax,zmin,zmax]=clip
+ [xmin,xmax,ymin,ymax,zmin,zmax]=clip;return true
 }
 
 
@@ -5273,6 +5292,31 @@ function loft(){
      box(u,y,-.235,2.512,.126,.92,'stone',0xd5c3a5,.081);
      box(u,y-.052,.094,2.649,.082,.211,'plaster',tint,.071);
     }
+
+    for(const dir of [-1,1]){
+     // Two housed oak leaves. The small beads sit slightly proud of the glass.
+     for(const m of [.045,1.008]){
+      box(u+dir*m,.757,-.106,.084,1.978,.151,'wood',0x885738,.072);
+      box(u+dir*m,.785,-.023,.053,1.91,.022,'oak',0xc49261,.079);
+      const rim=u+dir*(m===.045?.097:.956);
+      box(rim,.791,-.118,.024,1.916,.062,'wood',0xc89b6c,.071)
+     }
+     for(const m of [.772,2.724,3.257]){
+      box(u+dir*.521,m,-.101,1.043,.072,.149,'wood',0x83532e,.069);
+      box(u+dir*.521,m+.014,-.019,1.043,.016,.027,'oak',0xb68b66,.082)
+     }
+     box(u+dir*.523,1.845,-.122,.886,.033,.068,'wood',0xa16e41,.074);
+     box(u+dir*.523,1.848,-.087,.886,.013,.014,'oak',0xd1a071,.065)
+    }
+    box(u,.762,-.024,.027,1.97,.086,'oak',0xad7e4f,.078);
+    box(u,1.385,.029,.074,.204,.031,'brass',0xb78349,.15);
+    for(const y of [1.409,1.558])oval(u,y,.049,.008,.008,.006,'brass',0x764e22,.087,6);
+    rod([u,1.479,.044],[u,1.479,.121],.019,.016,'brass',gold,.135,9);
+    rod([u,1.479,.12],[u-.129,1.469,.123],.022,.013,'brass',gold,.137,10);
+    oval(u-.125,1.469,.123,.022,.021,.022,'brass',gold,.135,8);
+    const pane=[0,1,2,0,2,3].flatMap(n=>[6.971,n>=2?7.62:5.08,n===1||n===2?17.19:14.99]);
+    surfaces14.push({ax:6.971,bx:6.971,ay:5.08,by:7.62,az:14.99,bz:17.19,
+     m14:2,d14:new Int16Array(pane.map(v=>Math.round(v*500)))});
     box(u,2.732,-.081,2.212,.061,.123,'wood',0xaf8956,.061);
     for(let k=-2;k<=2;k++)box(u+.35*k,2.793,-.081,.042,.529,.11,'wood',0x9c7d54,.053);
     for(const sign of [-1,1]){
@@ -5685,7 +5729,7 @@ function drawBuildings(cam,monitor){
  const {x,z,y}=cam;
  if(y<4.2&&inPark23(x,z)){
    const clip=[xmin,xmax,ymin,ymax,zmin,zmax];
-   if(z>2&&visibleSphere(7,6.36,16.09,1.86)){
+   if(visibleSphere(7,6.36,16.09,1.86)){
       xmin=-7.65;xmax=7.6;zmin=13.95;zmax=19.59;ymin=4.05;ymax=9.35;
       draw(choirMesh);draw(organMesh);
       [xmin,xmax,ymin,ymax,zmin,zmax]=clip
@@ -7023,6 +7067,7 @@ class Pursuit {
     this.prey=this.caughtPlayer=null;
     this.awareness=this._lockLook=this._pending=this._relay=0;
     this._doorDue=34+Math.random()*29;
+    this.allKeys25=false;this.latches25=0;this.nextLatch25=0;this.checked25=0;
     this.floor=spawn[2]||0;
     [this.x,this.z,this.floor]=this._snap(...spawn);
     this.mode='patrol'; this.caught=false;
@@ -7053,7 +7098,8 @@ class Pursuit {
   }
   get pressure(){
     // Both solo and network play keep this shared count even after using a key.
-    return clamp((3*(player?.keys||0)+this.awareness)/20);
+    if(this.allKeys25)return 1;
+    return clamp((3*(player?.keys||0)+this.awareness+(this.latches25?1:0))/20);
   }
   _tune(stat){
     const pair=this.tuning[stat];return mix(pair[0],pair[1],this.pressure);
@@ -7493,17 +7539,37 @@ class Pursuit {
     }
     this.speed=step/dt;this.stride+=step*(this.isPriest?3.48:3.81);
   }
+  _checkLatches25(){
+    if(time<this.nextLatch25||this.mode==='chase')return;
+    this.nextLatch25=time+.21;
+    for(let i=0;i<serviceKeys.length;i++){
+      const k=serviceKeys[i],d=k.door;
+      if(d.f!==this.floor||d.tagLocked||!d.unlocked25||this.checked25&(1<<i))continue;
+      const r=this._distance(d.x,d.z);
+      if(r>6.8||r>1.75&&Math.cos(this._bearing(d.x,d.z)-this.yaw)<.52)continue;
+      const t=r>.46?1-.40/r:0,x=this.x+(d.x-this.x)*t,z=this.z+(d.z-this.z)*t;
+      if(!this._sight(x,z,d.f,1.15))continue;
+      this.checked25|=1<<i;this.latches25|=1<<i;
+      if(this.mode==='patrol'&&this._grace<=0)this._search(x,z,d.f);
+      notice((this.isPriest?'Kňaz':'Kostolník')+' si všimol odomknuté dvere · '+k.code,2.6);
+      return
+    }
+  }
   _inspectLocks(dt){
+    this._checkLatches25();
+    const opened=locksOpen();
+    if(opened>this.awareness&&this._doorDue>5)this._doorDue=5;
+
     if(this._pending>this.awareness&&(this._relay-=dt)<=0)this.awareness=this._pending;
     this._doorDue-=dt;
-    if(this.floor!==0||this._distance(0,18.86)>7.8||
-        Math.cos(this._bearing(0,18.86)-this.yaw)<.58){
+    if(this.floor!==0||this._distance(0,18.86)>9.2||
+        this._distance(0,18.86)>2.35&&Math.cos(this._bearing(0,18.86)-this.yaw)<.38){
       this._lockLook=0;return;
     }
     if((this._lockLook+=dt)<.16)return;
     this._lockLook=0;
     if(!this._sight(0,18.86,0,1.48))return;
-    const n=locksOpen();
+    const n=opened;
     // Interruptions (including an urgent visit to the monitors) do not count
     // as a door check. Reset the schedule only after a clear view of it.
     if(this._doorDue<30||n>this.awareness)this._doorDue=[88,74,63][this.level]+Math.random()*21-[10,18,24][this.level]*this.pressure;
@@ -7623,6 +7689,13 @@ function samePrey(a,b){
 }
 function stepGuards(dt,players){
   players=players.filter(p=>!p.tied&&!(p.safeUntil>time));if(!players.length)return;
+  const full=keys.length===5&&keys.every(k=>k.taken);
+  if(full&&!guard.allKeys25){
+    // Full pressure, without disclosing anybody's position or forcing a chase.
+    guard._doorDue=0;priest._doorDue=0;
+    notice('Strážcovia vedia, že máte všetkých päť kľúčov. K hlavnému vchodu!',3.6)
+  }
+  guard.allKeys25=priest.allKeys25=full;
   guardStep(guard,dt,players);
   if(!guard.caught)guardStep(priest,dt,players);
   // One spots the damage first. Give the other a moment to get the warning.
@@ -7650,9 +7723,13 @@ function threatGuard(p=player){
 </script>
 <script>
 'use strict';
-let mapFloor=0,mapReturn=false,clues=false;
+let mapFloor=0,clues=false,atlasStamp25='';
 function setupMap(){
  $('atlas').innerHTML='<div class="floors"><button id="lower">I · Prízemie</button><button id="higher">II · Poschodie</button></div><div class="mapBody"><div id="chart"></div><div class="mapSide"><div id="you"></div><ol id="legend"></ol><button id="clueBtn">Zobraziť nápovedu</button></div></div><button id="fold">Zavrieť mapu</button>';
+ const pauseMap25=document.createElement('button');pauseMap25.id='atlasPause25';
+ pauseMap25.setAttribute('aria-label','Pauza');pauseMap25.title='Pauza (K)';pauseMap25.innerHTML='<svg><use href="#pause"/></svg>';pauseMap25.onclick=()=>pause();
+ const status=document.createElement('div');status.id='live25';$('you').before(status);
+ $('atlas').append(pauseMap25);
  const tab=document.createElement('button');tab.id='rooftop';tab.textContent='III · Povala';$('higher').after(tab);
  const cat=document.createElement('button');cat.id='cryptMap';cat.textContent='Krypta';tab.after(cat);
  cat.onclick=()=>paintMap(3);
@@ -7666,10 +7743,26 @@ function setupMap(){
  on('mapBtn',openMap);on('pauseMap',openMap);on('fold',back);on('lower',()=>paintMap(0));on('higher',()=>paintMap(1));on('rooftop',()=>paintMap(2));on('clueBtn',()=>{clues=!clues;paintMap(mapFloor)});
  new MutationObserver(()=>$('mapBtn').hidden=$('pauseBtn').hidden).observe($('pauseBtn'),{attributes:true,attributeFilter:['hidden']})
 }
+function liveMap25(){
+ const live=mode==='play',danger=live&&keeperVisible&&threatGuard().mode==='chase';
+ $('atlasPause25').hidden=!live;
+ const el=$('live25');
+ el.classList.toggle('danger',danger);
+ doText(el,live?(danger?'Utekaj!':'Hra pokračuje')+'   ·   '+stamp(time):'Hra je pozastavená');
+ // The map stays live without rebuilding the SVG every frame.
+ const mark=player.keys+':'+locksOpen()+':'+(kitWorld?.confiscated24||0)+':'+serviceKeys.map(k=>+!!k.door.tagLocked).join('');
+ if(atlasStamp25&&atlasStamp25!==mark)paintMap(mapFloor);
+ atlasStamp25=mark
+}
 function openMap(){
- mapReturn=mode==='play';if(mapReturn)pause();
- if(mode!=='paused')return;
- clues=false;show('atlas','Mapa');paintMap(inCrypt(player.x,player.z,player.floor)?3:inAttic(player.x,player.z,player.floor)?2:Math.min(1,player.floor))
+ if(mode!=='play'&&mode!=='paused'||escapeStart>=0||kitOpen()||dialog==='atlas')return;
+ if(mode==='play'){release();$('hud').hidden=true}
+ clues=false;atlasStamp25='';show('atlas','Mapa');paintMap(inCrypt(player.x,player.z,player.floor)?3:inAttic(player.x,player.z,player.floor)?2:Math.min(1,player.floor));
+ liveMap25();$('fold').blur()
+}
+function closeAtlas25(recapture=true){
+ show();clearInput();$('hud').hidden=false;geometryStamp='';
+ if(recapture&&feed<0)capture()
 }
 // Give the underground route its own scale. Never project it onto the nave,
 // or a key in the attic onto an upstairs bedroom directly below it.
@@ -7871,7 +7964,16 @@ class NightSound {
     limiter.threshold.value=-16; limiter.knee.value=12; limiter.ratio.value=5;
     limiter.attack.value=.004; limiter.release.value=.24;
     this.out = this._filter('highpass',29,.7);
-    this.out.connect(limiter); limiter.connect(this.master);
+    this.out.connect(limiter);
+    this.radioDuck25=this._gain(1,this.master);limiter.connect(this.radioDuck25);
+    // Keep dialogue dry and present, outside the church's long reverb.
+    const level=c.createDynamicsCompressor();
+    level.threshold.value=-7;level.knee.value=6;level.ratio.value=8;
+    level.attack.value=.003;level.release.value=.12;level.connect(this.master);
+    this.speech25=this._filter('peaking',2550,.84);
+    this.speech25.gain.value=2.7;
+    const roll=this._filter('lowpass',Math.min(6650,sr*.44),.71);
+    this.speech25.connect(roll);roll.connect(level);
     // Independent early reflections, then a diffuse tail whose highs decay faster.
     const ir = c.createBuffer(2,Math.floor(sr*3.1),sr);
     for (let k=0;k<2;k++) {
@@ -10874,7 +10976,7 @@ function feedKey(e){
   else changeCam(feed===overview?-1:overview);
   return true
  }
- if(e.code==='KeyP'){pause();return true}
+ 
  if(!$('confirmOff').hidden)return false;
  if(e.repeat)return !e.code.startsWith('Key');
  if(['KeyW','KeyS','KeyA','KeyD'].includes(e.code)){changeCam(-1);return false}
@@ -11450,6 +11552,7 @@ function resetEscape(){
 }
 function beginEscape(){
  if(escapeStart>=0)return;
+ if(dialog==='atlas')closeAtlas25(false);
  if(kitOpen())closeKit();
  escapeStart=time;exitAge=exitAngle=0;
  glints.push(...exitHalos);
@@ -11574,7 +11677,7 @@ function broadcast(data){if(party)for(let c of party.links.values())if(!party.ho
 const iceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});
 const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
-const worldProtocol=22101;
+const worldProtocol=23101;
 const roomCodes={
  version:['Každý máte inú verziu hry.','Otvorte obaja najnovšiu pozvánku a obnovte stránku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
@@ -12256,14 +12359,19 @@ const teamPlayers=()=>party?.team.length?party.team:[player];
 const teamMember=id=>party.team.find(p=>p.netId===id);
 const quant=n=>Math.round((n||0)*1000)/1000;
 function pose(p){
- return [p.netId,quant(p.x),quant(p.z),p.floor,quant(rad(p.yaw)),quant(p.speed),+!!p.crouch,+!!p.lamp,+!!p.hidden,p.brace??-1,quant(p.talk),...p.look,p.item||0,p.robe||0,coverCode(p),p.seatRev||0,quant(p.pitch),p.seq=(p.seq||0)+1,+(p===player?aiming15():!!p.aim15),sandbox15?p.testWeapon??-1:-1,+!!p.infinite15]
+ return [p.netId,quant(p.x),quant(p.z),p.floor,quant(rad(p.yaw)),quant(p.speed),+!!p.crouch,+!!p.lamp,+!!p.hidden,p.brace??-1,quant(p.talk),...p.look,p.item||0,p.robe||0,coverCode(p),p.seatRev||0,quant(p.pitch),p.seq=(p.seq||0)+1,+(p===player?aiming15():!!p.aim15),sandbox15?p.testWeapon??-1:-1,+!!p.infinite15,p.gift25||0]
 }
 function setPose(p,v,immediate=false){
- if(!Array.isArray(v)||v.length!==25||!v.every(Number.isFinite)||abs(v[1])>55||abs(v[2])>40||!Number.isInteger(v[3])||storeys[v[3]]===undefined)return false;
+ if(!Array.isArray(v)||v.length!==26||!v.every(Number.isFinite)||abs(v[1])>55||abs(v[2])>40||!Number.isInteger(v[3])||storeys[v[3]]===undefined)return false;
  const [,x,z,f,yaw,s,c,l,h]=v;
  if(!guest()&&(p.tied||v[19]!==p.seatRev||v[21]<=p.lastSeq&&!immediate))return false;
- p.lastSeq=v[21];p.aim15=!!v[22];p.testWeapon=sandbox15?clamp(v[23]|0,-1,2):-1;p.infinite15=sandbox15&&!!v[24];p.pitch=clamp(v[20],-1.5,1.5);
- p.item=clamp(v[16]|0,0,4);p.robe=clamp(v[17]|0,0,4);
+ p.lastSeq=v[21];p.pitch=clamp(v[20],-1.5,1.5);
+ if(guest()||v[25]===p.gift25){
+  p.aim15=!!v[22];p.testWeapon=sandbox15?clamp(v[23]|0,-1,2):-1;p.infinite15=sandbox15&&!!v[24];
+  p.item=clamp(v[16]|0,0,4);
+  if(!guest()&&p.item===4&&!hasItem(p,4))p.item=0
+ }
+ p.robe=clamp(v[17]|0,0,4);
  p.look=cleanLook(v.slice(11,16));p.brace=Number.isInteger(v[9])&&v[9]>=0&&v[9]<passages.length?v[9]:-1;
  p.talk=clamp(v[10]);p.lastPose=time;
  const changed=!!h!==!!p.hidden;
@@ -12272,14 +12380,14 @@ function setPose(p,v,immediate=false){
  p.floor=f;p.speed=clamp(s,0,4.7);p.crouch=!!c;p.lamp=!!l;p.hidden=!!h;return true
 }
 function packGuard(a){
- return [quant(a.x),quant(a.z),a.floor,quant(a.yaw),quant(a.speed),quant(a.alert),a.mode,quant(a.inspection),a.awareness,a.prey?.netId??-1,+!!a.sitting,+!!a.sleeping,quant(a.stunUntil),quant(a.stunYaw),a.exam?.p.netId??-1,a.hitWeapon15??0,a.stunLength24||15]
+ return [quant(a.x),quant(a.z),a.floor,quant(a.yaw),quant(a.speed),quant(a.alert),a.mode,quant(a.inspection),a.awareness,a.prey?.netId??-1,+!!a.sitting,+!!a.sleeping,quant(a.stunUntil),quant(a.stunYaw),a.exam?.p.netId??-1,a.hitWeapon15??0,a.stunLength24||15,+!!a.allKeys25,a.latches25|0]
 }
 function applyGuard(a,v,snap){
  if(!Array.isArray(v)||!['patrol','chase','search','return'].includes(v[6]))return;
  let [x,z,f,yaw,s,alert,mode,inspection,awareness,id]=v;
  if(![x,z,f,yaw,s,alert,inspection,awareness].every(Number.isFinite)||!Number.isInteger(f)||storeys[f]===undefined)return;
  sampleMotion(a,x,z,yaw,f,snap);a.sitting=!!v[10];a.sleeping=!!v[11];a.stunUntil=v[12];a.stunYaw=v[13];a.checkId=v[14];a.hitWeapon15=clamp(v[15]|0,0,2);
- a.stunLength24=[3,5,15,20].includes(v[16])?v[16]:15;
+ a.stunLength24=[1.5,3,15,20].includes(v[16])?v[16]:15;a.allKeys25=!!v[17];a.latches25=v[18]|0;
  a.floor=f;a.speed=s;a.alert=alert;a.mode=mode;a.inspection=inspection;a.awareness=awareness;a.prey=teamMember(id)
 }
 function makeMember(r,id,x,z,incarnation=0){
@@ -12325,6 +12433,8 @@ function forgetMember(r,id){
  if(!p)return;
  if(r.host&&kitWorld?.open&&kitWorld.owner24===id){
    kitWorld.owner24=player.netId;player.rounds=p.rounds;
+   player.testWeapon=p.testWeapon;player.infinite15=p.infinite15;player.firedAt15=p.firedAt15;
+   kitWorld.pass25=(kitWorld.pass25||0)+1;player.gift25=kitWorld.pass25;
    notice('Spoluhráč ti nechal vystreľovač.',2.5)
  }
  r.team=r.team.filter(q=>q!==p);
@@ -12445,6 +12555,7 @@ function receiveWorld(m){
   stopJoin(r);r.roster=m.ids;r.level=m.d;start(m);return
  }
  if(m.n!==r.round||!['play','paused'].includes(mode))return;
+ if(m.t==='miss25'){notice('Odovzdanie sa nepodarilo. Pristúp bližšie.');return}
  if(m.t==='pause'){if(m.y)pause(true);else resume(true);return}
  if(m.t==='end'){
    if(m.w&&Number.isFinite(m.elapsed))r.winTime=m.elapsed;
@@ -12454,7 +12565,7 @@ function receiveWorld(m){
    end(!!m.w);return
  }
  if(m.t!=='state'||!Array.isArray(m.p)||!m.k||!m.g||typeof m.d!=='string')return;
- if(!Number.isFinite(m.s)||r.netAt>m.s||!reconcileTeam(r,m))return;
+ if(!Number.isFinite(m.s)||r.netAt>m.s||m.extra?.[11]<(kitWorld.pass25||0)||!reconcileTeam(r,m))return;
  const initial=r.arriving;
  if(escapeStart<0){if(initial||m.s-time>.65)time=m.s;r.drift=m.s-time}r.netAt=m.s;
  // Read old events as state, without ringing bells, playing past shots or
@@ -12468,7 +12579,7 @@ function receiveWorld(m){
   const p=teamMember(v[0]);
   if(p&&p!==player&&p.lastSeq<v[21]&&(!p.tied||p.seatRev!==v[19]))setPose(p,v,initial||!p.lastSeq)
  }
- readFlags(m.extra);settleKeys24(m.loot24,initial);if(Number.isFinite(m.music24))kitWorld.track24=m.music24;
+ readFlags(m.extra,m.p);settleKeys24(m.loot24,initial);if(Number.isFinite(m.music24))kitWorld.track24=m.music24;
  applyGuard(guard,m.g[0],initial);applyGuard(priest,m.g[1],initial);
  for(let i=0;i<passages.length;i++){
   const d=passages[i];d.open=m.d[i]==='1';
@@ -12578,6 +12689,89 @@ async function radioRoom(code){
  return {location,key,seq:0,out:[],phones:new Map()}
 }
 let radioActive=false,micSession=null,radioUntil=0;
+// 16 kHz mono, independent IMA ADPCM blocks. Each block carries its own predictor
+// and index. Even a dropped poll won't corrupt later consonants. Keep the same
+// 800-byte payload and ~100 ms cadence as the original 8 kHz voice packets.
+const hz25=16000,speechBlock25=1593;
+const stepRadio25=[7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767];
+const shiftRadio25=[-1,-1,-1,-1,2,4,6,8];
+function nextSample25(pred,k,step){
+ const v=(step>>3)+((k&1)?step>>2:0)+((k&2)?step>>1:0)+((k&4)?step:0);
+ return Math.min(32767,Math.max(-32768,pred+(k&8?-v:v)))
+}
+function packVoice25(m,pcm){
+ const block=new Uint8Array(4+(pcm.length>>1));
+ let pred=Math.round(clamp(pcm[0],-1,1)*32767),i=m.step25??32;
+ block[0]=0xa4|(pcm.length&1);block[1]=i;block[2]=pred&255;block[3]=pred>>8;
+ for(let j=1;j<pcm.length;j++){
+  const step=stepRadio25[i],v=pcm[j]*32767-pred;
+  const k=(v<0?8:0)|Math.min(7,Math.floor(Math.abs(v)*4/step));
+  block[4+((j-1)>>1)]|=k<<((j&1)?0:4);
+  pred=nextSample25(pred,k,step);
+  i=clamp(i+shiftRadio25[k&7],0,88)
+ }
+ m.step25=i;
+ return block
+}
+function unpackVoice25(data){
+ if(data.length<5||data.length>800||(data[0]&254)!==0xa4||data[1]>88)return;
+ let pred=((data[2]|data[3]<<8)<<16)>>16,i=data[1];
+ const pcm=new Float32Array(((data.length-4)<<1)+(data[0]&1));
+ pcm[0]=pred/32768;
+ for(let j=1;j<pcm.length;j++){
+  const k=(data[4+((j-1)>>1)]>>((j&1)?0:4))&15;
+  pred=nextSample25(pred,k,stepRadio25[i]);pcm[j]=pred/32768;
+  i=clamp(i+shiftRadio25[k&7],0,88)
+ }
+ return pcm
+}
+function capture25(m,samples,sr){
+ // Exact fractional-rate box integration after the anti-alias filters.
+ // Use the unboosted signal for the in-game guard hearing meter.
+ for(let j=0;j<samples.length;j++){
+  let span=hz25;
+  while(span>0){
+   const take=Math.min(span,sr-m.phase);
+   m.sum+=samples[j]*take;m.phase+=take;span-=take;
+   if(m.phase<sr)break;
+   const x=m.sum/sr;m.sum=m.phase=0;
+   m.energy+=x*x;m.buf[m.at++]=x;
+   if(m.at===speechBlock25){
+    player.talk=Math.max(clamp(sqrt(m.energy/m.at)*8),(player.talk||0)*.66);
+    sealSpeech(m,packVoice25(m,m.buf));m.at=m.energy=0
+   }
+  }
+ }
+}
+function playSpeech25(ph,pcm){
+ const c=audio.c,now=c.currentTime;
+ // A single short queue per speaker. Do not layer two copies after a stall.
+ if(ph.until>now+.84)return;
+ const fresh=!(ph.until>now+.004);
+ if(fresh)ph.until=now+clamp(.104+(party.replyMs||100)*.00044,.128,.26);
+ const buf=c.createBuffer(1,pcm.length,hz25),ch=buf.getChannelData(0);
+ let power=0;
+ for(const x of pcm)power+=x*x;
+ const rms=Math.sqrt(power/pcm.length);
+ // Lift quiet talkers but avoid turning the gaps between words into static.
+ const level=rms<.0018?Math.min(ph.level25||1,6):clamp(.147/rms,.34,20);
+ const old=fresh?level:ph.level25;
+ const next=level<old?level:Math.min(level,old*1.65+.22);
+ ph.level25=next;
+ for(let j=0;j<ch.length;j++){
+  const g=old+(next-old)*Math.min(1,j/(next<old?86:450));
+  ch[j]=.69*Math.tanh(g*pcm[j]/.69)
+ }
+ const src=c.createBufferSource();src.buffer=buf;src.connect(audio.speech25);
+ src.start(ph.until);ph.until+=buf.duration;
+ radioUntil=performance.now()+1000*(ph.until-now)+158;
+ if(rms>.0018){
+  const d=audio.radioDuck25.gain;
+  audio.duckUntil25=Math.max(audio.duckUntil25||0,ph.until+.08);
+  d.cancelScheduledValues(now+.03);
+  d.setTargetAtTime(.42,now,.046);d.setTargetAtTime(1,audio.duckUntil25,.19)
+ }
+}
 function radioSupported(){return mode==='play'&&party?.online&&party.radio&&feed<0&&escapeStart<0}
 function setupRadio(){
  holdButton('radio',talk,stopTalking);
@@ -12603,39 +12797,23 @@ function stopTalking(){
  m.src?.disconnect();m.node?.disconnect();m.silence?.disconnect();
  if(m.node?.port){m.node.port.onmessage=null;m.node.port.close()}
  if(m.node&&'onaudioprocess' in m.node)m.node.onaudioprocess=null;
- if(m.at>120&&party?.radio===m.r&&mode==='play'&&!document.hidden)sealSpeech(m,m.buf.slice(0,m.at))
+ if(m.at>32&&party?.radio===m.r&&mode==='play'&&!document.hidden)sealSpeech(m,packVoice25(m,m.buf.subarray(0,m.at)))
 }
 async function talk(){
  if(!radioSupported()||radioActive)return;
  if(!navigator.mediaDevices?.getUserMedia||!audio.c||audio.muted){notice('Povoľ zvuk a mikrofón pre túto stránku.');return}
  radioActive=true;
- const m=micSession={r:party.radio,at:0,buf:new Uint8Array(800),sum:0,count:0,phase:0,energy:0};
+ const m=micSession={r:party.radio,at:0,buf:new Float32Array(speechBlock25),sum:0,phase:0,energy:0};
  try{
   const c=audio.c;c.resume().catch(()=>{});
-  const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false,channelCount:1}});
+  const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false,channelCount:1}});
   if(micSession!==m||!radioSupported()){stream.getTracks().forEach(t=>t.stop());if(m===micSession)stopTalking();return}
   m.stream=stream;m.src=c.createMediaStreamSource(stream);
   stream.getAudioTracks()[0].onended=()=>{if(micSession===m)stopTalking()};
-  const write=samples=>{
-   if(micSession!==m)return;
-   for(let v of samples){
-    m.sum+=v;m.count++;m.phase+=8000;
-    if(m.phase<c.sampleRate)continue;
-    m.phase-=c.sampleRate;
-    let x=m.sum/m.count;m.sum=m.count=0;m.energy+=x*x;
-    // Logarithmic companding keeps a whisper intelligible at 8 kHz.
-    m.buf[m.at++]=(x<0?128:0)|Math.round(127*Math.log1p(255*Math.min(1,abs(x)))/Math.log(256));
-    if(m.at===800){
-     const peak=clamp(sqrt(m.energy/800)*8);
-     player.talk=Math.max(peak,(player.talk||0)*.66);
-     sealSpeech(m,m.buf.slice());
-     m.at=0;m.energy=0
-    }
-   }
-  };
+  const write=samples=>{if(micSession===m)capture25(m,samples,c.sampleRate)};
   if(c.audioWorklet){
    if(!talk.ready){
-    const src="class Tap extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.i=0}process(ins){const a=ins[0]?.[0];if(a)for(const x of a){this.b[this.i++]=x;if(this.i===2048){this.port.postMessage(this.b);this.i=0}}return true}}registerProcessor('radio-tap',Tap)";
+    const src="class Tap extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1024);this.i=0}process(ins){const a=ins[0]?.[0];if(a)for(const x of a){this.b[this.i++]=x;if(this.i===1024){this.port.postMessage(this.b);this.i=0}}return true}}registerProcessor('radio-tap',Tap)";
     const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
     talk.ready=c.audioWorklet.addModule(url).then(()=>true,()=>false).finally(()=>URL.revokeObjectURL(url))
    }
@@ -12645,8 +12823,13 @@ async function talk(){
    }
   }
   if(m!==micSession)return;
-  if(!m.node){m.node=c.createScriptProcessor(2048,1,1);m.node.onaudioprocess=e=>write(e.inputBuffer.getChannelData(0))}
-  m.silence=c.createGain();m.silence.gain.value=0;m.src.connect(m.node);m.node.connect(m.silence);m.silence.connect(c.destination)
+  if(!m.node){m.node=c.createScriptProcessor(1024,1,1);m.node.onaudioprocess=e=>write(e.inputBuffer.getChannelData(0))}
+  m.silence=c.createGain();m.silence.gain.value=0;
+  const cut=Math.min(c.sampleRate*.45,6840);
+  m.src.connect(audio._filter('highpass',125,.7))
+   .connect(audio._filter('lowpass',cut,.5412))
+   .connect(audio._filter('lowpass',cut,1.3066))
+   .connect(m.node);m.node.connect(m.silence);m.silence.connect(c.destination)
  }catch(e){if(m===micSession){stopTalking();notice(touch?'Skontroluj povolenie mikrofónu a podrž vysielačku znova.':'Mikrofón sa nepodarilo zapnúť. Skontroluj povolenie a podrž V znova.',4)}}
 }
 const radioHeader=(pid,n)=>new TextEncoder().encode(pid+'-'+n);
@@ -12667,10 +12850,10 @@ function outgoingRadio(r){
 function receiveRadio(r,packets){
  if(!r||!Array.isArray(packets)||mode!=='play')return;
  for(let {pid,frames} of packets){
-  if(!Array.isArray(frames))continue;
+  if(!Array.isArray(frames)||pid===r.pid)continue;
   if(!r.phones.has(pid))r.phones.set(pid,{last:0,until:0,line:Promise.resolve()});
   const ph=r.phones.get(pid);
-  for(const {n,b} of frames){
+  for(const {n,b} of frames.slice(0,8).sort((a,b)=>a.n-b.n)){
    if(!Number.isSafeInteger(n)||n<=ph.last||typeof b!=='string'||b.length>1480)continue;
    ph.last=n;
    if(audio.muted||!audio.c)continue;
@@ -12678,11 +12861,8 @@ function receiveRadio(r,packets){
     const bytes=Uint8Array.from(atob(b),ch=>ch.charCodeAt(0));
     const data=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:radioHeader(pid,n)},r.key,bytes.slice(12)));
     if(party?.radio!==r||mode!=='play'||audio.muted||!data.length)return;
-    const c=audio.c,buf=c.createBuffer(1,data.length,8000),ch=buf.getChannelData(0);
-    for(let i=0;i<ch.length;i++){let x=data[i];ch[i]=(x&128?-1:1)*(Math.exp((x&127)*Math.log(256)/127)-1)/255}
-    const src=c.createBufferSource(),gain=c.createGain();gain.gain.value=1.28;src.buffer=buf;src.connect(gain);gain.connect(audio.master);
-    if(ph.until<c.currentTime||ph.until>c.currentTime+.7)ph.until=c.currentTime+.095;
-    src.start(ph.until);ph.until+=buf.duration;radioUntil=performance.now()+470
+    const pcm=unpackVoice25(data);
+    if(pcm)playSpeech25(ph,pcm)
    }).catch(()=>{})
   }
  }
@@ -13892,7 +14072,7 @@ function resetCabinets(roundSeed){
  // These service keys are optional. No exit key depends on a random event.
  const spareDoors=searchFurniture.slice();
  for(let i=0;i<serviceKeys.length;i++){
-  const k=serviceKeys[i];k.carrier24=null;k.taken=k.belt=false;k.door.tagLocked=!!k.door.garden23;
+  const k=serviceKeys[i];k.carrier24=null;k.taken=k.belt=false;k.door.tagLocked=!!k.door.garden23;k.door.unlocked25=false;
   if(i===1&&chance()<.27)continue;
   if(!i&&keeperVisible&&chance()<.29){k.belt=true;continue}
   const a=spareDoors.splice(Math.floor(chance()*spareDoors.length),1)[0];
@@ -13935,7 +14115,7 @@ function cabinetNear(p){
  if(!nearest)return null;
  const a=nearest,obj=a.press?'skriňu':'zásuvku';
  if(a.locked24)return act('Zamknutá zásuvka · použiť planžetu',{piece:a});
- const msg=(a.searched&&!paintReady24(a)&&(!a.exitKey||a.exitKey.taken)&&(!a.tag||a.tag.taken)?'Znovu prezrieť ':'Prehľadať ')+obj;
+ const msg='Prehľadať '+obj;
  return act(msg,{piece:a})
 }
 // Include the requested action as well as the object so delayed packets
@@ -13956,7 +14136,7 @@ function useCabinet(action,p){
   const d=lock.door;
   if(!lock.taken){if(p===player){audio.fx('locked');notice('Kľúč '+lock.code+' hľadaj v skrini alebo v zásuvke.')}return}
   if(d.braced||d.open||d.angle>.02||d.busted)return;
-  d.tagLocked=!d.tagLocked;
+  d.tagLocked=!d.tagLocked;d.unlocked25=!d.tagLocked;
   if(d.garden23&&!d.tagLocked)openPassage(d,false);
   audio.fx('locked');notice(lock.code+' · '+(d.tagLocked?'Zamknuté':'Odomknuté'),1.8);
   disturb(d.x,d.z,8,d.f);return
@@ -15049,7 +15229,7 @@ function fallRoom15(a,dx,dz,maxD,r){
 function fallFrame15(a){
  if(a.rigAt===time&&a.rig15&&a.rig15.until===a.stunUntil)return a.rig15;
  const age=max(0,(a.stunLength24||15)+time-a.stunUntil),left=a.stunUntil-time;
- const wake=fallEase15(left/1.49);
+ const wake=fallEase15(left/(a.stunLength24===1.5?.56:1.49));
  const twist=sin(2.98*a.stunYaw+a.stunUntil*.7+(a.isPriest?4.7:0));
  const flight=watchImpactYaw(a)+twist*.115;
  let score=-1000,aim=flight,front=0,back=0;
@@ -15844,7 +16024,7 @@ function coverTransition(p,hidden){
  if(hidden){p.coverSince=time;return}
  const a=lashTarget24(p);
  if(a){
-   const door=coverCode(p)===3,duration=door?5:3,dx=a.x-p.x,dz=a.z-p.z,angle=Math.atan2(dx,-dz);
+   const door=coverCode(p)===3,duration=door?3:1.5,dx=a.x-p.x,dz=a.z-p.z,angle=Math.atan2(dx,-dz);
    p.lash24={at:time,door,x:p.x,z:p.z,f:p.floor,yaw:angle};
    if(!guest()){
      rise(a);
@@ -15870,7 +16050,7 @@ function guardStep(g,dt,list){
    // Authoritative horizontal impulse, swept in short steps to keep even
    // fast contacts inside the current walkable space. Bounce once per axis.
    if(g.fallStamp15!==g.stunUntil){
-    const kick=g.stunLength24===3?.95:g.stunLength24===5?1.26:([1.57,1.09,1.32][g.hitWeapon15??weapon15()]||1.3);
+    const kick=g.stunLength24===1.5?.95:g.stunLength24===3?1.26:([1.57,1.09,1.32][g.hitWeapon15??weapon15()]||1.3);
     g.fallStamp15=g.stunUntil;g.fallX15=kick*sin(g.stunYaw);g.fallZ15=-kick*cos(g.stunYaw)
    }
    const drag=Math.exp(-dt*(age<.54?1.95:8.1));
@@ -15894,8 +16074,8 @@ const rescueRow23=[-14.39,-12.97,-9.61,-8.22],chairX=id=>rescueRow23[id],chairZ=
 function takeSeat(p){
  Object.assign(p,{tied:true,hidden:false,lamp:false,crouch:true,brace:-1,floor:0,x:chairX(p.netId),z:chairZ,yaw:PI,pitch:-.19,speed:0,rope:0,working:false,helping:null,peeking:false,lookout:false,viewBlend:0,lean:0,tx:null,netMotion:null});
  if(p===player){
-  if(cryptNote)cryptNote.hidden=true;closeKit();if(feed>=0)changeCam(-1);clearInput();$('slits').hidden=true;$('action').classList.remove('leaving');flash=0;height=1.18;
-  notice('Si priviazaný v starej sakristii. Začni uvoľňovať uzol.',4)
+  if(dialog==='atlas'&&mode==='play')closeAtlas25(false);if(cryptNote)cryptNote.hidden=true;closeKit();if(feed>=0)changeCam(-1);clearInput();$('slits').hidden=true;$('action').classList.remove('leaving');flash=0;height=1.18;
+  notice('Si priviazaný v starej sakristii. Každý uzol uvoľni zvlášť.',4)
  }else notice('Hráč '+(p.netId+1)+' je priviazaný v starej sakristii.',5)
 }
 function releaseSeat(p){
@@ -15923,7 +16103,7 @@ function hideLoot24(p){
  const roll=()=>Math.random();
  for(const k of [...keys,...serviceKeys]){
   if(k.used||!k.taken||k.carrier24!==p.netId||k.life24!==(p.incarnation||0))continue;
-  const tier=a=>(a.open?16:0)+(a.searched?8:0)+(a.locked24?1:0)+(party.team.some(u=>u.floor===a.f&&hypot(u.x-a.x,u.z-a.z)<2)?4:0);
+  const tier=a=>(a.open?16:0)+(party.team.some(u=>u.floor===a.f&&hypot(u.x-a.x,u.z-a.z)<2)?4:0);
   const score=Math.min(...candidates.map(tier)),best=candidates.filter(a=>tier(a)===score);
   if(!best.length)continue;
   const a=best[Math.floor(roll()*best.length)];
@@ -15959,16 +16139,35 @@ function captureOne(g){
  sendFrame(true);return true
 }
 function helpAction(p){
- if(p.tied)return {kind:'knot',label:(p.working?'Uvoľňuješ uzol · ':'Uvoľniť uzol · ')+Math.floor(p.rope*100)+' %'};
+ if(p.tied){
+   const n=knotCount25(),k=min(n,1+Math.floor(p.rope*n+.0051));
+   return {kind:'knot',label:(p.working?'Uvoľňuješ':'Uvoľniť')+' uzol '+k+'/'+n+' · '+Math.floor(p.rope*100)+' %'}
+ }
  if(!party||p.floor!==0||p.z>chairZ+2)return;
  const q=party.team.find(q=>q.tied&&hypot(q.x-p.x,q.z-p.z)<1.76);
  if(!q)return;
  return {kind:'rescue',id:q.netId,label:(p.helping===q.netId?'Vyslobodzuješ':p.item===2?'Prerežať lano':p.item===3?'Prepáliť lano':'Rozviazať lano')+' · '+Math.floor(q.rope*100)+' %'}
 }
+function knotCount25(){return [6,8,10][level]||6}
+function startKnot25(p){
+ if(!p.tied||p.working)return;
+ const count=knotCount25();
+ p.knotEnd25=min(1,(1+Math.floor(p.rope*count+.00001))/count);
+ p.working=true
+}
 function advanceRopes(dt){
  if(!party||guest())return;
  for(let p of party.team){
-   if(p.tied){if(p.working)p.rope+=dt/76;continue}
+   if(p.tied){
+     if(p.working){
+       p.rope+=dt/(18*knotCount25());
+       if(p.rope>=p.knotEnd25-1e-8){
+         p.rope=max(p.knotEnd25,p.rope);p.working=false;
+         if(p===player&&p.rope<1)audio.fx('hide')
+       }
+     }
+     continue
+   }
    if(p.helping==null)continue;
    const q=teamMember(p.helping);
    if(!q?.tied||p.hidden||p.floor!==0||hypot(p.x-q.x,p.z-q.z)>1.8){p.helping=null;continue}
@@ -16075,7 +16274,7 @@ function initKit(){
  clearDamage14();resetProps();resetMember(player);startWatch14()
 }
 function codeLabel(){return kitWorld.code.map((n,i)=>paperLetter15[i]+' '+(kitWorld.pieces&(1<<i)?n:'··')).join('  ')}
-function hasItem(p,i){return i===0||i===1&&p.ammo>0||i===2&&!!(kitWorld.tools&1)||i===3&&!!(kitWorld.tools&2)||i===4&&p.rounds>0}
+function hasItem(p,i){return i===0||i===1&&p.ammo>0||i===2&&!!(kitWorld.tools&1)||i===3&&!!(kitWorld.tools&2)||i===4&&(p.rounds>0||carries25(p))}
 function equip(i){
  if(!hasItem(player,i)||player.tied||player.hidden)return;
  if(i!==player.item){watchFired=-5;resetAim15()}
@@ -16098,13 +16297,20 @@ function gearNear(p){
  return found
 }
 function useGear(a,p,code){
- if(a.kind==='knot'){p.working=true;return}
+ if(a.kind==='give25'){
+  if(!giveMarker25(p,a.id,code)){
+   if(p===player)notice('Odovzdanie sa nepodarilo. Pristúp bližšie.');
+   else transmit(party.links.get(p.netId),{t:'miss25',n:party.round})
+  }
+  return
+ }
+ if(a.kind==='knot'){startKnot25(p);return}
  if(a.kind==='rescue'){p.helping=a.id;return}
  if(a.kind==='shot'){shoot(p);return}
  const q=supplySites[a.id];if(!q||consumed(q))return;
  if(q.type==='case'){
    if(kitWorld.pieces!==7||String(code)!==kitWorld.code.join(''))return;
-   kitWorld.open|=1<<(a.id-5);kitWorld.owner24=p.netId;p.rounds=5+stash24();
+   kitWorld.open|=1<<(a.id-5);kitWorld.owner24=p.netId;kitWorld.pass25=(kitWorld.pass25||0)+1;p.rounds=5+stash24();
    if(p===player){equip(4);notice(shootCue15(p),4)}
    disturb(q.x,q.z,14,q.f)
  }else if(q.type==='slip'){
@@ -16115,7 +16321,7 @@ function useGear(a,p,code){
  audio.fx('key')
 }
 function shoot(p){
- if(!hasItem(p,4)||p.item!==4||p.hidden||p.tied||p.peeking||p.lookout||feed>=0&&p===player)return;
+ if(!p.rounds||!hasItem(p,4)||p.item!==4||p.hidden||p.tied||p.peeking||p.lookout||feed>=0&&p===player)return;
  if(!fireReady15(p))return;
  if(!unlimited15(p))p.rounds--;
  kitWorld.noise++;
@@ -16195,12 +16401,14 @@ const shortName=s=>String(s||'').replace(/[^a-zA-Z0-9 À-ž_.-]/g,'').trim().sli
 function myAlias(){return shortName($('alias13').value)}
 function playerTag(p){return p.alias||'Hráč '+(p.netId+1)}
 function closeKit(){
+ showingPass25=null;
  if(scan22){leave22(false);return}
  if(!kitOpen())return;
  $('kitLayer').hidden=true;$('kitBody').replaceChildren();clearInput();
  if(mode==='play'&&feed<0)capture()
 }
 function sheet(title,text){
+ showingPass25=null;
  release();$('kitLayer').hidden=false;doText($('kitTitle'),title);
  const body=$('kitBody');body.replaceChildren();body.scrollTop=0;kitNote(text);
  return body
@@ -16214,6 +16422,70 @@ function kitBtn(text,fn,selected=false){
  $('kitBody').appendChild(b);return b
 }
 const difficulty13=['Ľahká','Normálna','Ťažká','Prehliadka'];
+// Giving a marker moves ownership and all its remaining ammunition. Only
+// the host chooses the next holder. A per-seat stamp prevents old movement
+// packets or queued clicks from re-equipping a marker after it changes hands.
+function carries25(p){
+ return !!kitWorld&&!!p&&(kitWorld.open?kitWorld.owner24===p.netId:sandbox15&&p.rounds>0)
+}
+function nearGift25(p,q){
+ if(!party||mode!=='play'||escapeStart>=0||!p||!q||p===q||p.floor!==q.floor||p.hidden||q.hidden||p.tied||q.tied)return false;
+ const a=p.netMotion||p,b=q.netMotion||q,f=p.floor;
+ return hypot(a.x-b.x,a.z-b.z,groundAt(a.x,a.z,f)-groundAt(b.x,b.z,f))<=2&&guard._clear(a.x,a.z,b.x,b.z,1.3,f)
+}
+function gearChange25(p,stamp){
+ const before=p.gift25||0;
+ p.gift25=stamp;
+ if(!stamp||before===stamp)return;
+ p.aim15=false;
+ if(stamp<0){if(p.item===4)p.item=0}
+ else if(!p.tied&&!p.hidden&&p.helping==null)p.item=4;
+ if(p!==player||party.arriving)return;
+ watchFired=-5;resetAim15();
+ if(showingPass25)closeKit();
+ audio.fx('lamp');
+ notice(stamp>0?'Teraz máš vystreľovač · '+label15(p)+' · '+(unlimited15(p)?'∞':p.rounds):'Vystreľovač odovzdaný.',2.6)
+}
+function giveMarker25(p,id,token){
+ const q=teamMember(id);
+ if(!party.host||!Array.isArray(token)||!q||token[0]!==p.gift25||token[1]!==p.incarnation||token[2]!==q.incarnation||
+    token[3]!==q.seatRev||!carries25(p)||!nearGift25(p,q))return false;
+ const stamp=kitWorld.pass25=(kitWorld.pass25||0)+1;
+ if(kitWorld.open)kitWorld.owner24=id;
+ q.rounds=p.rounds;q.testWeapon=p.testWeapon;q.infinite15=p.infinite15;q.firedAt15=p.firedAt15;
+ p.rounds=0;p.testWeapon=-1;p.infinite15=false;
+ gearChange25(p,-stamp);gearChange25(q,stamp);return true
+}
+let showingPass25=null;
+function panelPass25(){
+ if(!party)return;
+ const label=kitNote('Odovzdať vystreľovač aj s guľôčkami · do 2 m');
+ showingPass25={label,buttons:[],updated:-1};
+ refreshPass25()
+}
+function refreshPass25(){
+ const ui=showingPass25;if(!ui||!party||time<ui.updated)return;
+ ui.updated=time+.16;
+ const can=carries25(player),team=party.team.filter(p=>p!==player);
+ ui.label.hidden=!can||!team.length;
+ if(ui.label.hidden)return;
+ for(let i=0;i<Math.max(team.length,ui.buttons.length);i++){
+  const q=team[i];let btn=ui.buttons[i];
+  if(!q){if(btn)btn.style.display='none';continue}
+  if(!btn){
+   btn=ui.buttons[i]=document.createElement('button');btn.type='button';
+   btn.style.minHeight='44px';ui.label.appendChild(document.createElement('br'));ui.label.appendChild(btn)
+  }
+  btn.style.display='inline-flex';btn.disabled=!nearGift25(player,q);
+  const title=q.alias?q.alias+' (#'+(q.netId+1)+')':playerTag(q);
+  doText(btn,(btn.disabled?title+' · '+(q.tied?'priviazaný':q.hidden?'v úkryte':'príď bližšie'):'Odovzdať · '+title));
+  btn.onclick=()=>{
+    if(!party||showingPass25!==ui||teamMember(q.netId)!==q||!carries25(player)||!nearGift25(player,q))return;
+    const token=[player.gift25,player.incarnation,q.incarnation,q.seatRev];
+    closeKit();pushKit({kind:'give25',id:q.netId},token)
+  }
+ }
+}
 function showPack(){
  if(mode!=='play'||feed>=0||escapeStart>=0)return;
  if(kitOpen()){closeKit();return}
@@ -16224,6 +16496,7 @@ function showPack(){
   itemNames.forEach((name,i)=>{
    if(hasItem(p,i))kitBtn((i===4?'Vystreľovač · '+label15(p):name)+(i===1?' × '+p.ammo:i===4?unlimited15(p)?'  ∞':' × '+p.rounds:''),()=>{equip(i);closeKit()},p.item===i)
   });
+  panelPass25();
   kitNote('Odev · '+robeNames[p.robe]+'. Obleč alebo vyzleč si ornát priamo pri vešiaku v sakristii.');
  }
  if(p.tied)kitBtn('Uvoľniť uzol',()=>{closeKit();pushKit({kind:'knot'})});
@@ -16256,6 +16529,7 @@ function equipmentAction(a){
  else pushKit(a)
 }
 function updatePack(){
+ if(showingPass25)refreshPass25();
  const p=player;
  $('useKit').hidden=p.tied||p.hidden||p.item!==4;
  doText($('useKit'),unlimited15(p)?'Výstrel ∞':p.rounds?'Výstrel  '+p.rounds:'Minuté');
@@ -16264,7 +16538,7 @@ function updatePack(){
  doText($('bag13'),(touch?'':'I  ·  ')+(p.tied||p.item===0||touch&&p.item===4?'Batoh':p.item===4?label15(p):itemNames[p.item]||'Batoh')+(p.robe?' · '+robeNames[p.robe].split(' ')[0]:''));
  const timer=[guard,priest].find(g=>g.stunUntil>time);
  const warning=level>0&&p.hidden&&[guard,priest].find(g=>g.exam?.p===p||g.checkId===p.netId);
- let text=labStill?'Hliadky stoja':warning?'Kontroluje úkryt! Von!':p.hidden&&level===0?'V úkryte si v bezpečí.':p.tied?'Stará sakristia · priviazaný':timer?(timer.isPriest?'Kňaz':'Kostolník')+' · späť o '+Math.ceil(timer.stunUntil-time)+' s':inVestry(p)?'Pristúp k ornátu · pre skriňu sa prikrč':party?.team.some(q=>q.tied)?'Zachráň spoluhráča v starej sakristii':'';
+ let text=labStill?'Hliadky stoja':warning?'Kontroluje úkryt! Von!':p.hidden&&level===0?'V úkryte si v bezpečí.':p.tied?(p.working?'Stará sakristia · priviazaný':'Každý uzol uvoľni zvlášť'):timer?(timer.isPriest?'Kňaz':'Kostolník')+' · späť o '+Math.ceil(timer.stunUntil-time)+' s':inVestry(p)?'Pristúp k ornátu · pre skriňu sa prikrč':party?.team.some(q=>q.tied)?'Zachráň spoluhráča v starej sakristii':'';
  doText($('memo13'),text);
  $('gear13').hidden=feed>=0||escapeStart>=0
 }
@@ -16314,9 +16588,9 @@ function blendTeam(dt){
  if(!party.host){moveSmooth(guard,now,smooth);moveSmooth(priest,now,smooth)}
 }
 function worldFlags(){
- return [kitWorld.pieces,kitWorld.open,kitWorld.tools,kitWorld.noise,party.team.map(p=>[p.netId,p.seatRev||0,+!!p.tied,quant(p.rope),+!!p.working,p.helping??-1,p.rounds||0,p.alias||'',p.ammo]),networkFalls(),shots14.slice(-3),bellDown14?quant(bellStart14):-1,deviceState15(),+sealed15]
+ return [kitWorld.pieces,kitWorld.open,kitWorld.tools,kitWorld.noise,party.team.map(p=>[p.netId,p.seatRev||0,+!!p.tied,quant(p.rope),+!!p.working,p.helping??-1,p.rounds||0,p.alias||'',p.ammo]),networkFalls(),shots14.slice(-3),bellDown14?quant(bellStart14):-1,deviceState15(),+sealed15,kitWorld.owner24??-1,kitWorld.pass25||0]
 }
-function readFlags(v){
+function readFlags(v,poses25=[]){
  if(!Array.isArray(v)||!Array.isArray(v[4]))return;
  let [pieces,open,tools,noise,rows,fallen]=v;
  const hadLauncher24=!!kitWorld.open;
@@ -16324,7 +16598,7 @@ function readFlags(v){
  if(v[7]>=0&&!bellDown14)dropBell14(v[7]);
  readDevices15(v[8]);if(v[9]&&!sealed15)seal15(party.arriving);
  if(noise>kitWorld.noise)receiveDamage14(v[6],noise-kitWorld.noise);
- Object.assign(kitWorld,{pieces,open,tools,noise});
+ Object.assign(kitWorld,{pieces,open,tools,noise,owner24:v[10],pass25:v[11]||0});
  if(!party.arriving&&changed)notice('Časti kódu · '+codeLabel(),2.8);if(!party.arriving&&foundTool)notice("Nový nástroj v spoločnom batohu.",2.2);restoreFalls(fallen);
  for(let [id,rev,tied,rope,working,help,shots,name,ammo] of rows){
    const p=teamMember(id);if(!p)continue;
@@ -16333,7 +16607,14 @@ function readFlags(v){
     if(tied)takeSeat(p);else if(p.tied)releaseSeat(p);
     p.seatRev=rev
    }
-   if(shots>(p.rounds||0)&&p===player&&!party.arriving){
+   const peer=poses25.find(a=>a[0]===id);
+   if(peer&&p.gift25!==peer[25]){
+     p.rounds=shots;
+     if(p===player){
+       p.testWeapon=sandbox15?clamp(peer[23]|0,-1,2):-1;p.infinite15=sandbox15&&!!peer[24];
+       gearChange25(p,peer[25])
+     }else p.gift25=peer[25]
+   }else if(shots>(p.rounds||0)&&p===player&&!party.arriving){
      if(!hadLauncher24){p.rounds=shots;equip(4);closeKit();notice(shootCue15(p),4)}
      else notice('Guľôčky   +'+(shots-p.rounds),1.8)
    }
@@ -16343,7 +16624,9 @@ function readFlags(v){
 }
 function acceptCommand(p,m){
  if(m.rev!==(p.seatRev||0))return;
- if(m.a==='knot'){if(p.tied)p.working=true;return}
+ if(m.a==='give25'){useGear({kind:'give25',id:m.i},p,m.code);return}
+ if(m.a==='shot'&&m.p?.[25]!==p.gift25)return;
+ if(m.a==='knot'){startKnot25(p);return}
  if(p.hidden||p.tied||!setPose(p,m.p,true))return;
  if(m.a==='shot'){shoot(p);return}
  const a=helpAction(p)||gearNear(p);
@@ -16356,7 +16639,7 @@ function pushKit(a,code){
  broadcast({t:'use',kit:true,n:party.round,a:a.kind,i:a.id,rev:player.seatRev||0,p:pose(player),code})
 }
 function resetMember(p){
- Object.assign(p,{seatRev:0,tied:false,rope:0,rounds:sandbox15?5:0,robe:0,item:sandbox15?4:0,testWeapon:-1,infinite15:sandbox15,firedAt15:-3,alias:p===player?myAlias():'',lastSeq:0,seq:0})
+ Object.assign(p,{seatRev:0,tied:false,rope:0,gift25:0,rounds:sandbox15?5:0,robe:0,item:sandbox15?4:0,testWeapon:-1,infinite15:sandbox15,firedAt15:-3,alias:p===player?myAlias():'',lastSeq:0,seq:0})
 }
 
 </script>
@@ -16816,7 +17099,7 @@ const strikeTimes14=[5.7,23.1,50.6,63.4,86.2,110.5,124.4];
 function stepStorm14(dt){
  let p=player,target=0;
  if(inPark23(p.x,p.z,p.floor))target=.96;
- if(p.floor===1&&p.z>=14.38&&p.x>1.3)target=max(target,.89*clamp(1-hypot(p.x-7,p.z-16.09)/6.7));
+ if(p.floor===1&&p.z>=14.38&&p.x>1.3)target=max(target,.43*clamp(1-hypot(p.x-7,p.z-16.09)/6.7));
  if(inTower(p.x,p.z,p.floor))target=p.floor===13?.93:p.floor>=11?.53:.15;
  if(!inCrypt(p.x,p.z,p.floor)){
   const ear=groundAt(p.x,p.z,p.floor)+1.55;
@@ -17495,7 +17778,7 @@ function thumbTap(id){
  },true)
 }
 function setupTouch(){
- for(let id of ['flash','duck','toss','action','mapBtn','pauseBtn','audio','screen'])thumbTap(id);
+ for(let id of ['flash','duck','toss','action','mapBtn','pauseBtn','audio','screen','leaveCamera','tvMap','tvPause','allCams','shutdown','cancelOff','doOff'])thumbTap(id);
  document.addEventListener('pointerdown',e=>{
   if(e.pointerType==='touch'||e.pointerType==='pen'){
    if(!touchSeen){touchSeen=true;chooseControls()}
@@ -17552,16 +17835,18 @@ function show(id='',title=''){
  $('level').disabled=mode!=='menu';
  if(id==='tutorial'){
   let dest=$('tutorial');
-  let cmds=touch?[['Ľavý kruh','Pohyb, za okrajom šprint'],['Ťah po obraze','Rozhliadanie'],['Ťukni na výzvu','Použiť, vziať alebo ukryť sa'],['Bežec','Podrž na šprint'],['Drep','Prikrčiť sa alebo vstať'],['Baterka','Zapnúť alebo zhasnúť'],['Mapa','Plán budovy a nápoveda'],['Batoh','Rýchly presun a výbava'],['Oblúk','Hodiť kamienok'],['Pauza','Úlohy a kľúče']]:[['W A S D','Pohyb'],['Myš / šípky','Rozhliadanie'],['E','Vziať, ukryť sa, otvoriť'],['Shift / C','Šprint / prikrčenie'],['Q','Výstrel alebo hod'],['G','Vybrať vystreľovač'],['T / I','Skúšobňa / batoh'],['L (F)','Baterka'],['M','Mapa budovy'],['Esc','Pauza']];
+  let cmds=touch?[['Ľavý kruh','Pohyb, za okrajom šprint'],['Ťah po obraze','Rozhliadanie'],['Ťukni na výzvu','Použiť, vziať alebo ukryť sa'],['Bežec','Podrž na šprint'],['Drep','Prikrčiť sa alebo vstať'],['Baterka','Zapnúť alebo zhasnúť'],['Mapa','Plán budovy a nápoveda'],['Batoh','Rýchly presun a výbava'],['Oblúk','Hodiť kamienok'],['Pauza','Úlohy a kľúče']]:[['W A S D','Pohyb'],['Myš / šípky','Rozhliadanie'],['E','Vziať, ukryť sa, otvoriť'],['Shift / C','Šprint / prikrčenie'],['Q','Výstrel alebo hod'],['G','Vybrať vystreľovač'],['T / I','Skúšobňa / batoh'],['L (F)','Baterka'],['M','Mapa počas hry'],['K','Pauza / pokračovať']];
   cmds.push([touch?'Batoh':'I','Výbava'],[touch?'Výstrel':'Q / klik','Vystreliť paintballovú guľôčku'],[touch?'Mieriť':'Pravé tlačidlo','Zamieriť'],[touch?'Podrž dvere':'Podrž R','Držať dvere zavreté'],[touch?'Podrž vysielačku':'Podrž V','Hovoriť v online hre']);
+  cmds.push(['Spoluhráči','V batohu môžeš odovzdať vystreľovač aj so všetkými guľôčkami hráčovi do 2 m.']);
   cmds.push(['Účinok','Farba zastaví hliadku na 15 s. Zásah hlavy na 20 s.']);
   dest.querySelector('.commands').innerHTML=cmds.map(([a,b])=>'<b>'+a+'</b><span>'+b+'</span>').join('')
  }
  $('veil').querySelector('.panel').scrollTop=0;
 }
-function back(){if(dialog==='wardrobe'){closeLooks();return}if(dialog==='lobby'){disband();show();return}if(mode==='paused'){if(dialog==='pauseView'||dialog==='atlas'&&mapReturn)resume();else show('pauseView')}else if(mode==='end')menu();else show()}
+function back(){if(dialog==='wardrobe'){closeLooks();return}if(dialog==='lobby'){disband();show();return}if(mode==='paused'){if(dialog==='pauseView')resume();else show('pauseView')}else if(mode==='play'&&dialog==='atlas')closeAtlas25();else if(mode==='end')menu();else show()}
 function clearInput(){resetAim15();stopTalking();if(player)player.brace=-1;held={};endStick();lookId=null;dragging=false}
 function capture(){
+ if(dialog==='atlas')return;
  if(!touch&&canvas.requestPointerLock)try{let r=canvas.requestPointerLock();r?.catch(()=>{})}catch{}
 }
 function release(){if(document.pointerLockElement)document.exitPointerLock();locked=false;clearInput()}
@@ -17635,7 +17920,7 @@ function end(win){
 function near(){
  const p=player;
  if(p.tied)return helpAction(p);
- if(p.hidden&&lashTarget24(p))return {label:p.booth.closet?'Vyraziť dverami · 5 s':'Vybehnúť a odstrčiť · 3 s',kind:'out'};
+ if(p.hidden&&lashTarget24(p))return {label:p.booth.closet?'Vyraziť dverami · 3 s':'Vybehnúť a odstrčiť · 1,5 s',kind:'out'};
  if(p.hidden)return {label:p.booth.grave?'Vyliezť z hrobu':p.booth.bed?'Vyliezť spod postele':p.booth.pew?'Vyliezť spod lavice':p.booth.closet?'Vyjsť zo skrine':'Vyjsť zo spovednice',kind:'out'};
  if(feed>=0)return null;
  const help=helpAction(p);if(help)return help;
@@ -17737,7 +18022,7 @@ function interact(){
    if(player.booth.grave){player.yaw=player.booth.before;player.pitch=-.11}
    coverTransition(player,false);player.hidden=false;player.crouch=!!player.booth.pew||!!player.booth.grave;height=player.crouch?.77:1.6;
    $('slits').hidden=true;$('action').classList.remove('leaving');audio.fx('exitHide');
-   if(player.lash24?.at===time)notice(player.lash24.door?'Úder dverami · 5 s':'Odstrčenie · 3 s',1.25);
+   if(player.lash24?.at===time)notice(player.lash24.door?'Úder dverami · 3 s':'Odstrčenie · 1,5 s',1.25);
    else notice('',0);break
  }
  if(party?.host){syncKeys();sendFrame(true)}
@@ -17823,7 +18108,7 @@ function updateHUD(){
  doText($('where'),(inCrypt(p.x,p.z,p.floor)?'−I':inAttic(p.x,p.z,p.floor)?'III':inTower(p.x,p.z,p.floor)?'Veža':p.floor?'II':'I')+'  ·  '+locationOf(p.x,p.z,p.floor));
  let watcher=threatGuard();
  const vigilance=keeperVisible?max(guard.awareness,priest.awareness):0;
- doText($('squad'),[(party?'Hráč '+(p.netId+1)+' · '+party.team.length+' v hre':''),vigilance?'Odhalené zámky '+vigilance+'/5':''].filter(Boolean).join('   ·   '));
+ doText($('squad'),[(party?'Hráč '+(p.netId+1)+' · '+party.team.length+' v hre':''),keeperVisible&&guard.allKeys25?'Strážcovia vedia o kľúčoch':vigilance?'Odhalené zámky '+vigilance+'/5':keeperVisible&&(guard.latches25||priest.latches25)?'Odhalené odomknuté dvere':''].filter(Boolean).join('   ·   '));
  const teammate=party&&watcher.prey&&watcher.prey!==p;
  const covered=p.hidden||p.coverUntil>time;
  let chasing=watcher.mode==='chase',watch=keeperVisible&&(!covered||level>0||teammate)&&(chasing||watcher.alert>.01||watcher.mode==='search'&&distance(watcher.x,watcher.z)<11);
@@ -17884,6 +18169,7 @@ function frame(now){
  for(let j=0;j<n&&mode==='play';j++)tick(dt/n);
  if(mode!=='play')return;
  if(party)sendFrame();
+ if(dialog==='atlas'){liveMap25();return}
  if(escapeStart<0)updateHUD();if(scan22)update22();frameView();
  measureFrame(gap);
 }
@@ -17897,6 +18183,13 @@ function turn(dx,dy){
 }
 document.addEventListener('keydown',e=>{
  if(escapeStart>=0&&mode==='play')return;
+ if(e.code==='KeyK'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&(mode==='play'||mode==='paused')&&!/INPUT|TEXTAREA/.test(e.target?.tagName||'')){
+  e.preventDefault();if(!e.repeat){if(mode==='play')pause();else resume()}return
+ }
+ if(dialog==='atlas'){
+   if((e.code==='KeyM'||e.code==='Escape')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();if(!e.repeat)back()}
+   return
+ }
  if(scan22){keys22(e);return}
  if(kitOpen()){if(e.code==='Escape'||e.code==='KeyI'||(e.code==='KeyT'&&e.target?.tagName!=='INPUT')){e.preventDefault();closeKit()}return}
  if(mode==='play'&&feed<0&&e.code==='KeyI'&&!e.repeat){e.preventDefault();showPack();return}
@@ -17906,19 +18199,19 @@ document.addEventListener('keydown',e=>{
   if(feedKey(e)){e.preventDefault();return}
   if(feed>=0)return
  }
- if(e.code==='Escape'){if(e.repeat)return;if(mode==='play')pause();else if(dialog)back();return}
+ if(e.code==='Escape'){if(!e.repeat&&dialog&&dialog!=='pauseView')back();return}
  if(e.code==='Enter'&&mode==='menu'&&!dialog&&document.activeElement===document.body){e.preventDefault();start();return}
  if(mode!=='play'||e.ctrlKey||e.altKey||e.metaKey)return;
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code))e.preventDefault();
  held[e.code]=true;if(e.repeat)return;
  if(e.code==='KeyE'||e.code==='Space')interact();
  if(e.code==='KeyL'||e.code==='KeyF')toggleLight();if(e.code==='KeyC')crouch();if(e.code==='KeyQ'){if(player.item===4)useEquipped();else throwStone()}
- if(e.code==='KeyP')pause();
+ 
  if(e.code==='KeyT')labPanel();if(e.code==='KeyG')equip(4);
  if(e.code.startsWith('Shift'))player.crouch=false
 });
 document.addEventListener('keyup',e=>{held[e.code]=false});
-document.addEventListener('pointerlockchange',()=>{const had=locked;locked=document.pointerLockElement===canvas;if(had&&!locked&&mode==='play'&&feed<0&&!kitOpen())pause();if(locked&&(mode!=='play'||feed>=0||kitOpen()))release()});
+document.addEventListener('pointerlockchange',()=>{const had=locked;locked=document.pointerLockElement===canvas;if(had&&!locked&&mode==='play'&&feed<0&&!kitOpen()&&!dialog){clearInput();notice('Klikni do hry pre ovládanie myšou. Pauza · K',2.4)}if(locked&&(mode!=='play'||feed>=0||kitOpen()||dialog==='atlas'))release()});
 document.addEventListener('mousemove',e=>{if(locked){let f=+$('sensitivity').value*.000025;turn(e.movementX*f,-e.movementY*f)}});
 canvas.onpointerdown=e=>{
  if(kitOpen())return;
