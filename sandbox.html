@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="sk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#060b10"><meta name="robots" content="noindex,nofollow"><title>Kostolník · Skúšobňa</title><meta name="description" content="Skúšobná verzia hry Kostolník. Tri zbrane, voľba munície a rýchly presun.">
+<meta name="theme-color" content="#060b10"><meta name="robots" content="noindex,nofollow"><title>Kostolník · Skúšobňa</title><meta name="description" content="Skúšobná verzia hry Kostolník. Tri vystreľovače gumových loptičiek a rýchly presun.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 11v19h7m-7-5h5' stroke='%23dfb672' stroke-width='3'/%3E%3Ccircle cx='16' cy='8' r='6' fill='none' stroke='%23dfb672' stroke-width='3'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--gold:#e4bf80;--ink:#f7ecd5;--serif:'Times New Roman','Liberation Serif',serif;--pad:clamp(20px,3vw,54px);--edge:max(env(safe-area-inset-top),var(--pad))}
@@ -522,9 +522,17 @@ html,body{overscroll-behavior:none}
  #lookOptions .dye[aria-pressed=true]:after{content:'';height:4px;width:9px;transform:translateY(-2px) rotate(-45deg);border-bottom:2px solid white;border-left:2px solid white;filter:drop-shadow(0 1px 2px black)}
  @media(max-width:500px){#dollMode{font-size:13px}#dollStand{align-self:start}}
  @media(max-height:460px){#dollStand{align-self:start}#dollMode{min-height:25px}}
- </style><style>#ranks13{display:flex;align-items:center;text-decoration:none}#ranks13:hover{color:white;border-color:#d6b581}#kitBody .labEntry{display:flex;width:calc(100% - 6px);justify-content:center;color:#ffdfa3;background:#bb965e21;border-color:#b59762;margin:6px 3px 12px}.labStops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}#kitBody .labStops button{display:flex;align-items:center;justify-content:center;margin:0;padding:7px;line-height:1.15;font-size:16px}#kitBody .labStops button:hover,#kitBody .labEntry:hover{background:#a67a3f44}@media(max-width:500px){#gear13 #useKit{max-width:29vw;white-space:nowrap}#kitBody .labStops button{font-size:15px}}</style><style>#tv .screenTile.noSignal15{background:#050a0d}#tv .noSignal15::after{content:"BEZ SIGNÁLU";position:absolute;inset:30% 3% 39%;text-align:center;display:grid;place-items:center;letter-spacing:.13em;color:#d7816e;font:clamp(10px,1.3vw,16px) monospace}</style><style>#mobile #focus15{bottom:calc(var(--base,25px) + 2 * var(--thumb,55px) + 2 * var(--space,9px));right:var(--right,32px)}#mobile #focus15[hidden]{display:none!important}@media(max-height:300px){#mobile #focus15{bottom:var(--base,20px);right:calc(var(--right,20px) + 2 * var(--thumb,48px) + 2 * var(--space,8px))}}#hud.sighting15 #dot{width:3px;height:3px;box-shadow:0 0 3px #000,0 0 5px #ffe2af}</style><style>#kitBody button.chosen{color:#ffeac1;border-color:#deb574;background:#7157326e}#mobile #focus15{touch-action:none}#mobile #focus15 svg{display:block;width:24px;height:24px;stroke-width:1.75} .is-touch #gear13 #bag13{max-width:31vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} @media(max-width:500px){.is-touch #gear13 #useKit{max-width:30vw;padding-inline:5px}}</style></head>
+ </style><style>#ranks13{display:flex;align-items:center;text-decoration:none}#ranks13:hover{color:white;border-color:#d6b581}#kitBody .labEntry{display:flex;width:calc(100% - 6px);justify-content:center;color:#ffdfa3;background:#bb965e21;border-color:#b59762;margin:6px 3px 12px}.labStops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}#kitBody .labStops button{display:flex;align-items:center;justify-content:center;margin:0;padding:7px;line-height:1.15;font-size:16px}#kitBody .labStops button:hover,#kitBody .labEntry:hover{background:#a67a3f44}@media(max-width:500px){#gear13 #useKit{max-width:29vw;white-space:nowrap}#kitBody .labStops button{font-size:15px}}</style><style>#tv .screenTile.noSignal15{background:#050a0d}#tv .noSignal15::after{content:"BEZ SIGNÁLU";position:absolute;inset:30% 3% 39%;text-align:center;display:grid;place-items:center;letter-spacing:.13em;color:#d7816e;font:clamp(10px,1.3vw,16px) monospace}</style><style>#mobile #focus15{bottom:calc(var(--base,25px) + 2 * var(--thumb,55px) + 2 * var(--space,9px));right:var(--right,32px)}#mobile #focus15[hidden]{display:none!important}@media(max-height:300px){#mobile #focus15{bottom:var(--base,20px);right:calc(var(--right,20px) + 2 * var(--thumb,48px) + 2 * var(--space,8px))}}#hud.sighting15 #dot{width:3px;height:3px;box-shadow:0 0 3px #000,0 0 5px #ffe2af}</style><style>#kitBody button.chosen{color:#ffeac1;border-color:#deb574;background:#7157326e}#mobile #focus15{touch-action:none}#mobile #focus15 svg{display:block;width:24px;height:24px;stroke-width:1.75} .is-touch #gear13 #bag13{max-width:31vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} @media(max-width:500px){.is-touch #gear13 #useKit{max-width:30vw;padding-inline:5px}}</style><style>
+#kitBody .rubberTitle16{color:#e9cb96;margin:19px 0 0;padding-top:14px;border-top:1px solid #dcb47640}
+#gear13 #useKit{background:linear-gradient(180deg,#193a3ce8,#0e2426ed);color:#fff3dd;gap:7px;align-items:center;justify-content:center;display:inline-flex;border-color:#94b1a9ad;font-variant-numeric:tabular-nums}
+#gear13 #useKit:not(:disabled)::before{content:'';flex:none;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#ffe4b2 0%,#ffac4f 23%,#f47325 55%,#a33d1d 100%);box-shadow:inset -1px -1px 2px #641f1244}
+#gear13 #useKit:disabled{opacity:.68}
+#gear13 #useKit[hidden]{display:none}
+@media(max-width:500px){.is-touch #gear13 #useKit{font-size:13px;gap:4px;padding-inline:5px;max-width:31vw}.is-touch #gear13 #useKit:not(:disabled)::before{width:9px;height:9px}}
+@media(max-width:350px){.is-touch #gear13 #useKit:not(:disabled)::before{display:none}}
+</style></head>
 <body>
-<!-- KOSTOLNÍK | Version 0.15.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.15.1, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -562,7 +570,7 @@ Character, title artwork and decorative materials created for the game using the
   <div class="location"><i></i>Skúšobňa<i></i></div>
   <h1>Kostolník</h1>
   <div class="filigree"><i></i><svg viewBox="0 0 116 38"><path d="M39 17H102l3 2-3 2H39M98 21v9h-5v-4h-5v4h-5v-9M48 14v10m4-10v10M79 16v6"/><path d="M38 19c0-6-5-9-9-9C28 1 15 1 14 10a9 9 0 0 0 0 18c1 9 14 9 15 0 4 0 9-3 9-9z"/><path d="m22 11 7 8-7 8-8-8z"/><circle cx="22" cy="19" r="2"/></svg><i></i></div>
-  <p class="intro">Tri zbrane a neobmedzená munícia.<br>Výbavu a presun nájdeš v batohu.</p>
+  <p class="intro">Tri vystreľovače gumových loptičiek.<br>Zásah zastaví hliadku na 15 sekúnd.</p>
   <select hidden id="level"><option value="0">Ľahká</option><option value="1" selected>Normálna</option><option value="2">Ťažká</option><option value="3">Prehliadka bez strážcov</option></select><div role="group" id="difficulty13" aria-label="Náročnosť"></div><button class="primary" id="start" disabled><span>Načítavam…</span></button>
   <button id="together" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.3"/><path d="M2 20v-1a7 5 0 0114 0v1M15 5a3.3 3.3 0 010 6.5M18 14a5 5 0 014 5v1"/></svg>Hrať s priateľmi</button>
   <div class="subnav"><button id="editLook"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-11 16-11 16 0z"/></svg>Postava</button><em></em><button id="how"><svg><use href="#help"/></svg>Ako hrať</button><em></em><button id="settings"><svg><use href="#sliders"/></svg>Nastavenia</button></div>
@@ -597,7 +605,7 @@ Character, title artwork and decorative materials created for the game using the
  <button id="action" hidden><kbd>E</kbd><svg aria-hidden="true"><use id="actionSign" href="#handIcon"/></svg><span></span></button>
  <div id="condition"><svg id="isLow"><use href="#crouch"/></svg><svg id="lit"><use href="#lamp"/></svg><svg><use href="#stone"/></svg><b id="ammo">3</b><i><b id="stamina"></b></i></div>
  <div id="hints"><span><kbd>M</kbd> mapa</span><span><kbd>WASD</kbd> pohyb</span><span><kbd>Shift</kbd> beh</span><span><kbd>C</kbd> prikrčiť sa</span><span><kbd>E</kbd> akcia</span><span><kbd>L</kbd> baterka</span><span><kbd>Q</kbd> hod / výstrel</span></div>
- <div id="gear13"><button id="bag13" title="Batoh" aria-label="Batoh a výbava">I · Batoh</button><button id="useKit" hidden>Výstrel</button></div><div id="memo13"></div><div id="mobile">
+ <div id="gear13"><button id="bag13" title="Batoh" aria-label="Batoh a výbava">I · Batoh</button><button id="useKit" hidden aria-label="Vystreliť gumovú loptičku">Loptička</button></div><div id="memo13"></div><div id="mobile">
   <div id="stick"><i></i></div>
   <button id="flash" aria-label="Baterka"><svg><use href="#lamp"/></svg></button>
   <button id="duck" aria-label="Prikrčiť sa"><svg><use href="#crouch"/></svg></button>
@@ -649,7 +657,7 @@ Character, title artwork and decorative materials created for the game using the
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · v0.15.0</small>
+  <small class="version">KOSTOLNÍK · v0.15.1</small>
   
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
   <label for="sensitivity">Citlivosť pohľadu</label><input id="sensitivity" type="range" min="25" max="180" value="92">
@@ -787,9 +795,9 @@ if(flash>.13&&d>835.&&D.y>.024){
    vec3 R=reflect(D,norm);
    float rail=pow(max(0.,dot(R,vec3(-.529,.837,.137))),14.);
    float edge=pow(1.-clamp(-dot(norm,D),0.,1.),3.);
-   float sheen=surface==8?1.:surface==9?.27:.12;
+   float sheen=surface==8?.52:surface==9?.22:.12;
    float top=clamp(.53*norm.y-.17*norm.x+.45,.15,1.);
-   vec3 pigment=surface==9?C.rgb*mix(vec3(.32,.23,.17),texel.rgb,.47):C.rgb;
+   vec3 pigment=C.rgb;
    vec3 lit=pigment*(vec3(.31,.36,.41)+vec3(.53,.61,.69)*top);
    lit+=vec3(.51,.68,.88)*(rail*.45+.22*edge+.042)*sheen;
    lit+=vec3(1.,.57,.24)*(.037+.16*max(0.,norm.x))*sheen;
@@ -9258,7 +9266,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab2#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab3#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -9297,7 +9305,7 @@ async function connectRoom(host){
  const raw=$('joinId').value.trim().toUpperCase();
  const code=host?codeFor(11):raw.split('#JOIN=').pop().replace(/[\s-]/g,'');
  if(!host&&/^[A-HJ-NP-Z2-9]{9}$/.test(code))return connectDirect(false);
- if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.15.0 a vytvorte novú hru.');return}
+ if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.15.1 a vytvorte novú hru.');return}
  if(location.protocol==='file:'){
   lobbyUI('Na hru cez server otvor zverejnenú verziu. Zo súboru môžeš použiť priame spojenie cez WebRTC.');return
  }
@@ -10994,22 +11002,17 @@ function fallBone15(parent,pivot,pitch=0,roll=0,turn=0){
 }
 function fallPose15(a,f){
  const {age,left,wake,front,back,lx,rx,c,s,twist}=f;
- const body=fallEase15(age/.56)*wake;
+ const body=fallEase15(age/.62)*wake;
  const bounce=fallImpulse15(age-.582,9,24),kick=fallImpulse15(age,3.8,11);
  const gettingUp=left<1.49?sin(PI*wake):0;
  const crouch=left<1.49?sin(PI*fallEase15(left/.83)):0;
  const force=[1,.72,.92][a.hitWeapon15??weapon15()]||1;
- const impact=.559+force*.049,t=clamp(age/impact),u=age-impact;
- const low=a.isPriest?.226:.176;
- const high=.924-low;
- // Ballistic hip path, then two increasingly short rebounds.
- const vy=(4.905*impact*impact-high)/impact;
- const hop=age<impact?max(0,high+vy*age-4.905*age*age):
-    max(0,1.20*u-4.905*u*u)+max(0,.43*(u-.245)-4.905*(u-.245)**2);
- const y=mix(.924,low+hop,wake)-.156*crouch+.005*sin(2.4*time)*body;
+ const low=a.isPriest?.25:.214;
+ const settle=fallEase15(age/.64)*wake;
+ const y=mix(.924,low,settle)-.064*crouch+.006*sin(2.4*time)*body;
  const root=[c,0,s,0,1,0,-s,0,c,0,y-.924,0];
  const bend=max(0,1-back),flex=max(0,.96-front);
- const angle=body*(1.55-bend*1.14)+.23*kick-.14*bounce-.37*gettingUp;
+ const angle=body*(.18+.28*force*(1-fallEase15((age-.56)/.64))-.13*bend+.025*sin(2.7*age))+.12*kick-.04*bounce-.23*gettingUp;
  const bones=[fallBone15(root,[0,.924,0],angle,.08*twist*body+.065*kick,twist*(.16*body+.3*kick))];
  for(let i of [-1,1]){
   const n=i<0?1:3;
@@ -11023,13 +11026,13 @@ function fallPose15(a,f){
   const swing=fallImpulse15(age-.039,3,8.7);
   const shoulder=a.isPriest?[.193*i,1.453,-.055]:[.22*i,1.45,-.047];
   const elbow=a.isPriest?[.261*i,1.205,-.043]:[.291*i,1.188,.017];
-  const swingAngle=.89*swing+.31*gettingUp-.07*body+.135*bounce;
-  const spread=i*reach*((.63+.32*i*twist)*body+1.15*swing+.44*gettingUp);
+  const swingAngle=.42*swing+.26*gettingUp-.59*body+.065*bounce;
+  const spread=i*reach*((.23+.09*i*twist)*body+.5*swing+.44*gettingUp);
   bones[n+4]=fallBone15(bones[0],shoulder,swingAngle,spread,i*.22*body);
   bones[n+5]=fallBone15(bones[n+4],elbow,.51*fallImpulse15(age-.067,3.9,13)+.52*(1-reach)*body-.31*gettingUp,
      i*(.57*fallImpulse15(age-.086,3.7,11)+(.12+.27*i)*body),i*.25*body)
  }
- bones[9]=fallBone15(bones[0],[0,1.58,-.079],-.318*fallImpulse15(age,4.2,14)+.19*body-.33*gettingUp+.26*bounce,-.082*body,twist*.42*body);
+ bones[9]=fallBone15(bones[0],[0,1.58,-.079],-.13*fallImpulse15(age,4.2,14)-.43*body-.17*gettingUp+.12*bounce,-.082*body,twist*.42*body);
  return bones
 }
 function fallRender15(a,base,bones){
@@ -11054,8 +11057,8 @@ function fallDust15(a,base,f){
  const {age,c,s}=f;
  if(age>1.3||figureTier===2||watchReducedMotion?.matches)return;
  // Loose fibres at impact and dust lifted off the floor on landing.
- for(let i=0;i<20;i++){
-  const floor=i>=7,dt=age-(floor?.567:0)-.014*(i%4);
+ for(let i=7;i<15;i++){
+  const floor=true,dt=age-.59-.014*(i%4);
   const expiry=floor?.60:.38;
   if(dt<=0||dt>=expiry)continue;
   const u=dt/expiry,theta=i*2.39;
@@ -11132,64 +11135,68 @@ function setupAim15(){
  window.addEventListener('blur',resetAim15)
 }
 
-function watchShotLight(){
- const age=time-watchFired;
- return age<0||age>.162?0:(watchReducedMotion?.matches?.16:1)*[1.42,.97,1.52][weapon15()]*Math.pow(min(1,(.162-age)/.13),1.4)
-}
-
+function watchShotLight(){return 0}
 const equipView15=[null,null,null];
 function watchBuildGun(kind){
  const old=batch,origin=model,live=streaming,fig=figureMaterial;
  batch={};model=null;streaming=true;figureMaterial=false;
  const steel='watchSteel',walnut='watchWalnut',glove='watchLeather';
  tex[steel]=tex.plain;sheen[steel]=8;
- tex[walnut]=tex.wood;sheen[walnut]=9;
+ tex[walnut]=tex.plain;sheen[walnut]=9;
  tex[glove]=tex.plain;sheen[glove]=10;
- const blue=0x293340,edge=0x7d848a,brass=0xc09052,leather=0x503b33,black=0x151a21;
+ const orange=0xff722c,cream=0xffedc1,blue=0x248da2,edge=0xf5ebca,brass=0xffae33,leather=0x503b33,black=0x182d3b;
+ const shell=[0x28a795,0x459ad3,0x3daeb4][kind],rib=0x156673;
  const line=(a,b,r,s=r,col=blue,m=steel,n=12)=>rod(a,b,r,s,m,col,0,n);
  const inset=(x,y,z,w,h,d,col=blue,m=steel)=>box(x,y,z,w,h,d,m,col,0);
  const detail=(x,y,z,w,h,d,col=blue,m=steel)=>oval(x,y,z,w,h,d,m,col,0,12);
  const parts=equipView15[kind]={};
  const muzzle=[-.72,-.189,-.643][kind];
+ const collar=(x,y,z,r,len)=>{
+  line([x,y,z],[x,y,z+len],r,r*.98,orange,walnut,22);
+  for(let u of [.11,.24,.8])line([x,y,z+u*len],[x,y,z+(u+.055)*len],r*1.04,r*1.04,u===.8?cream:0xf58936,glove,22);
+  line([x,y,z+len],[x,y,z+len+.012],r*.98,r*.76,orange,walnut,22)
+ };
+ const dots=(x,y,z,r,gap)=>{
+  for(let i=0;i<3;i++)detail(x,y,z-gap*i,r,r,r,0xff963a,walnut)
+ };
  if(kind===0){
- // Blued side-by-side barrels, raised top rib with machined anti-glare
- // grooves, bead sight and stepped receiver with brass fittings.
+ // Twin molded tubes with soft ribbed sleeves and recessed orange balls.
  for(const side of [-1,1]){
-   const x=.016*side;
-   line([x,0,-.72],[x,0,-.065],.0152,.0177,blue,steel,28);
-   for(const z of [-.715,-.212,-.078]){
-     const r=z<-.7?.01585:.018;
-     line([x,0,z],[x,0,z+.006],r,r,edge,steel,24)
-   }
-   line([x,.002,-.107],[x,.002,.001],.0188,.021,0x444a50,steel,24);
-   detail(x,0,0,.021,.022,.023,0x495054);
-   inset(side*.028,-.031,-.018,.007,.034,.074,0x7d7772);
-   detail(side*.032,-.023,-.026,.006,.009,.009,brass)
+   const x=.017*side;
+   line([x,0,-.719],[x,0,-.085],.0157,.018,shell,steel,28);
+   collar(x,0,-.72,.0196,.084);
+   for(const z of [-.61,-.424,-.171])line([x,0,z],[x,0,z+.013],.0188,.0188,cream,glove,22);
+   line([x,0,-.139],[x,0,0],.02,.022,shell,steel,22);
+   detail(x,0,0,.022,.021,.023,rib,walnut);
+   detail(x,0,.009,.017,.017,.018,orange,walnut);
+   inset(side*.032,-.032,-.05,.014,.026,.097,cream,walnut);
+   dots(side*.038,-.014,-.02,.012,.027);
+   for(let j=0;j<4;j++)inset(x,-.009,-.15-.021*j,.036,.012,.007,orange,glove)
  }
- inset(0,.009,-.396,.009,.008,.648,0x64707b);
- for(let k=0;k<44;k++)inset(0,.0171,-.078-k*.01455,.008,.00075,.004,0x23252b);
- detail(0,.019,-.701,.0032,.0042,.0032,0xec9851);
- inset(0,-.042,-.018,.055,.05,.101,0x5c5b5c);
- inset(0,-.007,.014,.025,.023,.082,0x67696a);
- inset(0,.016,-.038,.017,.007,.081,0x22252c);
- for(let k=0;k<8;k++)inset(0,.023,-.013-k*.0053,.016,.001,.0018,edge);
- detail(0,.022,-.079,.004,.002,.004,brass);
- line([0,-.041,-.055],[0,-.057,.196],.031,.055,0xe8a977,walnut,20);
- line([0,-.024,-.408],[0,-.024,-.112],.023,.033,0xfcc187,walnut,22);
- detail(0,-.024,-.406,.024,.024,.023,0x9a5d34,walnut);
- for(let k=0;k<14;k++){
-   const z=-.396+k*.018,r=.024+k*.00064;
-   line([0,-.024,z],[0,-.024,z+.003],r,r,0x784226,walnut,14)
+ inset(0,-.041,-.021,.067,.041,.108,blue);
+ inset(0,.01,-.342,.009,.007,.60,rib);
+ inset(0,.016,-.038,.017,.006,.081,cream);
+ detail(0,.020,-.693,.003,.0035,.003,0xffee62,glove);
+ line([0,-.04,-.055],[0,-.057,.196],.031,.055,shell,walnut,20);
+ line([0,-.024,-.408],[0,-.024,-.112],.023,.033,orange,walnut,22);
+ detail(0,-.024,-.406,.024,.024,.023,cream,walnut);
+ for(let k=0;k<11;k++){
+   const z=-.396+k*.021,r=.024+k*.0008;
+   line([0,-.024,z],[0,-.024,z+.004],r,r,0xffaf3c,walnut,14)
  }
-
-   detail(0,.024,-.701,.0028,.003,.003,0xff8840,glove)
  }else if(kind===1){
-   // Compact square profile, bevelled slide and contrasting notch sights.
-   inset(0,-.01,-.092,.029,.022,.184,0x151d27);
-   inset(0,.012,-.092,.023,.004,.184,0x303641);
+   // Pocket launcher. Rubberized handle, round air chamber and a visible ball feed.
+   inset(0,-.01,-.092,.035,.022,.184,shell,walnut);
+   line([0,-.004,-.18],[0,-.004,-.006],.017,.017,blue);
+   collar(0,-.005,-.191,.019,.042);
+   for(let s of [-1,1]){
+    dots(.017*s,-.005,-.041,.008,.018);
+    inset(.018*s,-.019,-.059,.004,.012,.092,cream,walnut)
+   }
+   inset(0,.012,-.092,.023,.004,.184,cream,glove);
    for(let s of [-1,1]){
     let x=s*.0145;
-    quad([x,.012,-.184],[x,.012,0],[.0115*s,.016,0],[.0115*s,.016,-.184],steel,0x475261,0);
+    quad([x,.012,-.184],[x,.012,0],[.0115*s,.016,0],[.0115*s,.016,-.184],steel,0x4ab6c2,0);
     for(let i=0;i<8;i++)inset(x,-.008,-.008-i*.004,.0015,.018,.00135,black,glove);
     inset(s*.0084,.016,-.014,.009,.006,.009,black,glove);
     detail(s*.0065,.0199,-.009,.0014,.00145,.00077,0xe9e5cd,glove);
@@ -11197,12 +11204,13 @@ function watchBuildGun(kind){
    }
    inset(0,.016,-.173,.004,.0065,.006,black,glove);
    detail(0,.0206,-.17,.0014,.0014,.001,0xffb042,glove);
-   inset(.004,.016,-.056,.016,.001,.031,0x55585a);
-   inset(0,-.008,.0003,.018,.017,.0021,0x262b32,glove);
-   for(let k=0;k<6;k++)inset(0,-.006+k*.0026,.0015,.015,.0007,.0004,0x49515b,glove);
+   inset(.004,.016,-.056,.016,.001,.031,orange);
+   detail(0,.0001,.001,.018,.015,.013,shell);
+   detail(0,-.0002,.006,.013,.012,.011,orange,walnut);
+   
    parts.slide=flush({},true);
    line([0,-.002,-.19],[0,-.002,-.061],.008,.0085,0x51555a);
-   inset(0,-.025,-.091,.028,.015,.166,0x292c2c,glove);
+   inset(0,-.025,-.091,.031,.015,.166,shell,glove);
    inset(0,-.014,-.094,.029,.002,.164,0x484745,glove);
    line([0,-.024,-.032],[0,-.131,-.001],.025,.023,0x222326,glove,8);
    inset(0,-.047,-.098,.013,.024,.008,black);
@@ -11223,22 +11231,21 @@ function watchBuildGun(kind){
    detail(.004,-.05,.004,.032,.029,.029,0x584030,glove);
    line([.031,-.052,-.014],[.017,-.035,-.086],.012,.011,leather,glove)
  }else{
-   // Long walnut stock, bolt and optical sight. Build the scope as an
-   // open annulus: zoom samples exactly the same world as the center ray.
-   line([0,-.017,-.64],[0,-.017,-.125],.009,.014,0x252c32,steel,24);
-   for(let z of [-.637,-.612,-.427,-.239])line([0,-.017,z],[0,-.017,z+.012],.012,.012,black);
-   line([0,-.019,-.245],[0,-.019,.008],.018,.021,0x4d565b,steel,24);
-   line([0,-.039,-.433],[0,-.043,-.042],.022,.032,0xf5a566,walnut,22);
-   line([0,-.043,-.042],[0,-.070,.161],.031,.057,0xc8773f,walnut,20);
+   // Long air chamber, grip rings and open optical sight.
+   line([0,-.017,-.64],[0,-.017,-.125],.017,.021,shell,steel,24);
+   collar(0,-.017,-.643,.023,.082);
+   for(let z of [-.539,-.489,-.427,-.239])line([0,-.017,z],[0,-.017,z+.012],.022,.022,cream,walnut);
+   line([0,-.019,-.245],[0,-.019,.008],.026,.03,blue,steel,24);
+   line([0,-.039,-.433],[0,-.043,-.042],.024,.034,orange,walnut,22);
+   for(let k=0;k<8;k++)line([0,-.04,-.423+.017*k],[0,-.04,-.416+.017*k],.027,.027,0xffad39,walnut);
+   line([0,-.043,-.042],[0,-.070,.161],.035,.051,shell,walnut,20);
    for(let s of [-1,1]){
-    inset(s*.019,-.033,-.105,.005,.015,.19,0xe9a46c,walnut);
-    for(let k=0;k<3;k++)detail(s*.022,-.025,-.06-k*.048,.002,.003,.003,brass)
+    inset(s*.028,-.028,-.098,.009,.024,.172,cream,walnut);
+    dots(s*.034,-.02,-.058,.012,.027)
    }
-   line([.009,-.018,-.016],[.055,-.042,.002],.007,.005,0x72787a);
-   detail(.055,-.042,.002,.014,.014,.014,black);
-   inset(0,-.006,-.093,.032,.011,.197,black);
-   for(let z of [-.035,-.132]){
-    inset(0,.004,z,.025,.026,.016,0x242830);
+   inset(0,-.006,-.093,.037,.011,.197,rib);
+   for(let z of [-.035,-.076]){
+    inset(0,.004,z,.025,.026,.016,rib);
     inset(0,.016,z,.039,.015,.02,blue)
    }
    const cy=.064,ring=(z,inner,outer,col,n=48)=>{
@@ -11249,17 +11256,16 @@ function watchBuildGun(kind){
     const at=(i,R,z)=>[R*cos(i*TAU/48),cy+R*sin(i*TAU/48),z];
     for(let j=0;j<48;j++)quad(at(j,r,near),at(j+1,r,near),at(j+1,t,far),at(j,t,far),steel,colour,0)
    };
-   sleeve(.057,-.132,.047,.044,0x1d2127);
-   sleeve(-.132,-.162,.044,.048,black);
-   for(let z of [.057,.052,.045,.009,-.014,-.132])sleeve(z,z-.003,.048,.048,0x454947);
-   ring(.058,.034,.048,black);ring(.0582,.045,.046,0x66696b);
-   ring(.0584,.034,.035,0x755b37);ring(.0583,.035,.038,0x1d2428);
-   line([0,.1,-.046],[0,.12,-.046],.013,.014,black);
-   line([.038,cy,-.046],[.057,cy,-.046],.014,.014,0x252c32);
-   for(let j=0;j<5;j++)line([.047+.002*j,cy,-.046],[.048+.002*j,cy,-.046],.0145,.0145,edge);
+   sleeve(.057,-.083,.047,.046,blue);
+   sleeve(-.083,-.103,.046,.048,orange);
+   sleeve(.0579,-.103,.034,.044,0x182d3b);
+   for(let z of [.057,.052,.045,.009,-.014,-.083])sleeve(z,z-.003,.048,.048,z>.044?orange:cream);
+   ring(.058,.034,.048,black);ring(.0582,.041,.048,orange);
+   ring(.0584,.034,.035,cream);ring(.0583,.035,.038,0x1d2428);
+   ring(-.103,.044,.048,orange);
    for(let s of [-1,1]){
-    inset(0,cy+s*.018-.016,.057,.00025,.032,.00038,black,glove);
-    inset(s*.018,cy,.057,.032,.00025,.00038,black,glove);
+    inset(0,cy+s*.018-.016,.057,.00041,.032,.00038,black,glove);
+    inset(s*.018,cy,.057,.032,.00041,.00038,black,glove);
     for(let i=1;i<=4;i++){
      inset(s*i*.0055,cy-.001,.057,.00034,.002,.00029,black,glove);
      inset(0,cy+s*i*.0055,.057,.002,.00034,.00029,black,glove)
@@ -11285,20 +11291,7 @@ function watchBuildGun(kind){
 
  }
  parts.body=flush({},true);
- if(!tex.watchSpark){
-  paint('watchSpark',256,256,(c,w,h)=>{
-   c.translate(128,128);
-   const grad=c.createRadialGradient(0,0,0,0,0,127);
-   for(const [k,col] of [[0,'#ffffff'],[.067,'#ffffd3'],[.19,'#ffb654cd'],[.37,'#ff6c2449'],[1,'#fb360000']])grad.addColorStop(k,col);
-   c.fillStyle=grad;c.fillRect(-128,-128,256,256);
-   c.globalCompositeOperation='lighter';
-   for(let j=0;j<20;j++){
-    c.rotate(.31+.19*sin(j*91));let l=57+44*cos(j*2.7),d=2+5*(1+sin(j*3.1));
-    c.beginPath();c.moveTo(-d,0);c.lineTo(1,-l);c.lineTo(d,0);
-    c.fillStyle=j%3?'#ffc672a0':'#fff6bbc6';c.fill();
-    c.fillStyle='#ffae6791';c.fillRect(1,-l-14,1.5,6)
-   }
-  },false);
+ if(!tex.mist15){
   paint('mist15',192,192,c=>{
    // Layered soft eddies with a thin curling trail. All particles share one map.
    const rng=roll14(7236);
@@ -11312,10 +11305,8 @@ function watchBuildGun(kind){
  }
  const scale=kind===1?.59:kind===2?.94:1;
  const y=kind===2?-.017:0;
- wall(0,y-.214*scale,muzzle-.012,.428*scale,.428*scale,'watchSpark',white,1.74);
- parts.flash=flush({},true);
  for(let j=0;j<3;j++){
-   const h=(.19+.106*j)*scale;
+   const h=(.12+.053*j)*scale;
    wall(0,y-.17*h,muzzle-.016,h*.79,h,'mist15',j?0xbec9d9:0xe9e9ee,1);
    parts['mist'+j]=flush({},true)
  }
@@ -11326,13 +11317,13 @@ function watchDrawGun(aspect,burst){
  if(!equipView15[kind])watchBuildGun(kind);
  const parts=equipView15[kind],age=time-watchFired,reduced=watchReducedMotion?.matches;
  const pistol=kind===1,rifle=kind===2,A=aimBlend15*aimBlend15*(3-2*aimBlend15),hip=1-A;
- const kick=age>=0&&age<.52&&!reduced?Math.exp(-age*8)*(pistol?.89:rifle?1.12:1)*sin(21*age):0;
+ const kick=age>=0&&age<.52&&!reduced?Math.exp(-age*8)*(pistol?.22:rifle?.32:.38)*sin(21*age):0;
  const walk=reduced?0:clamp((player.speed||0)/3),sway=reduced?0:.0023*sin(1.87*time);
  const slim=clamp((1.05-aspect)*1.61),zoom=mix(1.53-.36*slim,(rifle?2.36:pistol?2.45:1.88)*(1-.14*slim),A);
  const tilt=-kick*(pistol?.277:.217)*(1-.45*A),co=cos(tilt),si=sin(tilt);
  const yaw=hip*(pistol?-.239:rifle?-.156:-.113),c=cos(yaw),s=sin(yaw);
  const dx=hip*((pistol?-.171:-.181)+.086*slim+.005*walk*sin(step));
- const dz=mix(pistol?.305:.296,pistol?.358:rifle?.185:.27,A)-kick*(pistol?.031:.055);
+ const dz=mix(pistol?.305:.296,pistol?.358:rifle?.185+.033*slim:.27,A)-kick*(pistol?.031:.055);
  const X=dx*c+dz*s,Z=-dx*s+dz*c,Y=mix((pistol?.131:.156)+.041*slim+sway+.005*walk*cos(2*step)+(player.rounds?0:.032),pistol?.022:rifle?.064:.027,A)-.014*kick;
  const eye=(x=0,y=0,z=0)=>gl.uniform3f(loc.eye,X-x,Y-y,Z-z);
  gl.depthRange(0,.006);
@@ -11342,19 +11333,19 @@ function watchDrawGun(aspect,burst){
  gl.uniform1i(loc.add,0);gl.uniform1f(loc.lamp,burst);
  draw(parts.body);
  if(pistol){
-   eye(0,0,age>=0&&age<.132&&!reduced?.03*sin(PI*age/.132):0);
+   eye(0,0,age>=0&&age<.132&&!reduced?.006*sin(PI*age/.132):0);
    draw(parts.slide);eye()
  }
- if(age>=0&&age<1.17){
+ if(age>=0&&age<.46){
    gl.depthMask(false);gl.enable(gl.BLEND);gl.uniform1i(loc.add,1);
    gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE);
-   if(burst>.01){gl.blendColor(0,0,0,min(1,burst));draw(parts.flash)}
+   
    for(let j=0;j<3;j++){
-     let t=(age-.04-j*.12)/(.63+j*.13);
+     let t=(age-.011-j*.04)/(.26+j*.046);
      if(t<=0||t>=1)continue;
      const drift=sin(watchFired*4+j*2.3)*.06;
      eye(t*(drift+.044*sin(j+t*6)),t*(pistol?.113:.196),-.06*t);
-     gl.blendColor(0,0,0,(reduced?.12:.36)*sin(PI*t)*(1-t*.58));
+     gl.blendColor(0,0,0,(reduced?.04:.21)*sin(PI*t)*(1-t*.58));
      draw(parts['mist'+j])
    }
    gl.blendFunc(gl.ONE,gl.ONE);gl.uniform1i(loc.add,0);
@@ -11663,7 +11654,7 @@ function guardStep(g,dt,list){
    // Authoritative horizontal impulse, swept in short steps to keep even
    // fast contacts inside the current walkable space. Bounce once per axis.
    if(g.fallStamp15!==g.stunUntil){
-    const kick=[6.65,4.35,6.03][g.hitWeapon15??weapon15()]||5.86;
+    const kick=[1.57,1.09,1.32][g.hitWeapon15??weapon15()]||1.3;
     g.fallStamp15=g.stunUntil;g.fallX15=kick*sin(g.stunYaw);g.fallZ15=-kick*cos(g.stunYaw)
    }
    const drag=Math.exp(-dt*(age<.54?1.95:8.1));
@@ -11730,7 +11721,7 @@ function advanceRopes(dt){
 let kitWorld=null;
 const robeNames=['Civilné oblečenie','Biely ornát','Zelený ornát','Fialový ornát','Červený ornát'];
 const robeColors=[0,0xf4ead5,0x236452,0x633f78,0x932c32];
-const itemNames=['Baterka','Kamienok','Nôž','Zapaľovač','Brokovnica'];
+const itemNames=['Baterka','Kamienok','Nôž','Zapaľovač','Vystreľovač'];
 // Contacts use the same physical surface coordinates as the rendered items.
 // The three clues are in separate wings and the combination changes each round.
 const supplySites=[
@@ -11770,17 +11761,17 @@ function labMove([label,x,z,floor,yaw,pitch]){
 }
 function labPanel(){
  if(mode!=='play'||feed>=0||escapeStart>=0||player.hidden||player.tied)return;
- sheet('Skúšobňa','Zbraň · '+(player.rounds?label15(player)+(unlimited15(player)?'  ∞':'  × '+player.rounds):'bez nábojov'));
+ sheet('Skúšobňa','Gumové loptičky · '+(player.rounds?label15(player)+(unlimited15(player)?'  ∞':'  × '+player.rounds):'bez loptičiek'));
  const ready=(index,unlimited=unlimited15(player))=>{
   Object.assign(player,{testWeapon:index,rounds:5,infinite15:unlimited,firedAt15:-3});
   watchFired=-5;resetAim15();equip(4);closeKit();updateHUD();if(party)sendFrame(true);
-  notice(label15(player)+(unlimited?' · Neobmedzená munícia':' · 5 nábojov'),1.8)
+  notice(label15(player)+(unlimited?' · Gumové loptičky ∞':' · 5 gumových loptičiek'),2.1)
  };
  weaponNames15.forEach((s,i)=>kitBtn(s,()=>ready(i),player.rounds>0&&weapon15(player)===i));
  if(!party){
-  kitBtn('Nabiť 5 nábojov',()=>ready(player.testWeapon,false),!unlimited15(player)&&player.rounds>0);
+  kitBtn('Doplniť 5 loptičiek',()=>ready(player.testWeapon,false),!unlimited15(player)&&player.rounds>0);
   kitBtn('Neobmedzene',()=>ready(player.testWeapon,true),unlimited15(player));
-  if(!kitWorld.open)kitBtn('Odložiť zbraň a hľadať schránku',()=>{
+  if(!kitWorld.open)kitBtn('Odložiť vystreľovač a hľadať schránku',()=>{
    Object.assign(player,{rounds:0,infinite15:false,testWeapon:-1});resetAim15();equip(0);closeKit();updateHUD();notice('Nájdi tri útržky a schránku.',2.5);
   });
  }
@@ -11792,11 +11783,11 @@ function labPanel(){
   kitBtn(labStill?'Spustiť hliadky':'Zastaviť hliadky',()=>{
    labStill=!labStill;closeKit();notice(labStill?'Hliadky stoja.':'Hliadky pokračujú.',2)
   },labStill);
-  kitBtn('Vyčistiť zásahy',()=>{clearDamage14();closeKit()});
+  kitBtn('Zotrieť stopy',()=>{clearDamage14();closeKit()});
   kitBtn('Opraviť svetlá a kamery',()=>{cctv.on=true;resetDevices15();drawDeskStatus();closeKit();notice('Svetlá a kamery fungujú.',2)});
   if(bellDown14)kitBtn('Vrátiť zvon',()=>{resetBell14();lastPeal=-30;geometryStamp='';closeKit();notice('Zvon je späť na veži.',2)})
  }
- kitNote(touch?'Batoh · vyber výbavu alebo cieľ presunu.':'Q · výstrel    /    G · zbraň    /    T · skúšobňa');
+ kitNote(touch?'Batoh · vyber výbavu alebo cieľ presunu.':'Q · výstrel    /    G · vystreľovač    /    T · skúšobňa');
  kitBtn('Späť do batoha',()=>{ $('kitLayer').hidden=true;showPack() })
 }
 function labButton(){
@@ -11861,16 +11852,16 @@ function shoot(p){
  if(hit){
   rise(hit);
   Object.assign(hit,{stunUntil:time+15,stunYaw:p.yaw,hitWeapon15:weapon15(p),exam:null,caught:false,_witness:null,_prev:null,prey:null,_path:[],speed:0,mode:'patrol',alert:0,inspection:0,checking:''});
-  notice((hit.isPriest?'Kňaz':'Kostolník')+' je omráčený na 15 sekúnd.',2)
+  notice((hit.isPriest?'Kňaz':'Kostolník')+' sa o 15 sekúnd vráti k hliadke.',2)
  }
- for(const a of [guard,priest])if(a!==hit&&keeperVisible)a.noise(p.x,p.z,58,p.floor)
+ for(const a of [guard,priest])if(a!==hit&&keeperVisible)a.noise(p.x,p.z,24,p.floor)
 }
 function useEquipped(){
  if(mode!=='play'||player.tied||player.hidden||feed>=0||escapeStart>=0||kitOpen())return;
  switch(player.item){
  case 0:toggleLight();break;
  case 1:throwStone();break;
- case 4:if(player.rounds)pushKit({kind:'shot'});else notice('Zásobník je prázdny.');break;
+ case 4:if(player.rounds)pushKit({kind:'shot'});else notice('Minuli sa ti gumové loptičky.');break;
  default:if(helpAction(player))interact();else notice('Pristúp k priviazanému spoluhráčovi.')
  }
 }
@@ -11956,7 +11947,7 @@ function showPack(){
  if(!p.tied&&!p.hidden){
   labButton();
   itemNames.forEach((name,i)=>{
-   if(hasItem(p,i))kitBtn((i===4?label15(p):name)+(i===1?' × '+p.ammo:i===4?unlimited15(p)?'  ∞':' × '+p.rounds:''),()=>{equip(i);closeKit()},p.item===i)
+   if(hasItem(p,i))kitBtn((i===4?'Vystreľovač · '+label15(p):name)+(i===1?' × '+p.ammo:i===4?unlimited15(p)?'  ∞':' × '+p.rounds:''),()=>{equip(i);closeKit()},p.item===i)
   });
   if(inVestry(p)||p.robe){
    kitNote('Odev · '+robeNames[p.robe]);
@@ -11971,8 +11962,10 @@ function showPack(){
  if(p.tied)kitBtn('Uvoľniť uzol',()=>{closeKit();pushKit({kind:'knot'})});
  if(party)kitNote('Spoluhráča rozviažeš rukami za 15 s, zapaľovačom z prednej sakristie za 5 s alebo nožom z kuchyne za 3 s. Vyber nástroj a zostaň pri stoličke.');
  if(cabinetInventory())kitNote(cabinetInventory());
+ kitNote('Vystreľovač gumových loptičiek').className='rubberTitle16';
+ kitNote('V hre loptička strážcu nezraní. Na 15 sekúnd ho zastaví, potom pokračuje v hliadke.');
  kitNote('Kód schránky   ·   '+codeLabel());
- kitNote(kitWorld.open?'Schránka je prázdna. V tomto kole už ďalšiu zbraň nenájdeš.':'Nájdi tri útržky s písmenami A, B a C. Zadaj ich čísla v tomto poradí. Jediná schránka je v jednej z izieb kňazov alebo hostí. Obsahuje zbraň a päť nábojov.');
+ kitNote(kitWorld.open?'Schránka je prázdna. Ďalší vystreľovač v tomto kole nie je.':'Nájdi tri útržky s písmenami A, B a C. Zadaj ich čísla v tomto poradí. Jediná schránka je v jednej z izieb kňazov alebo hostí. Je v nej jeden vystreľovač a päť gumových loptičiek.');
  if(!kitWorld.open&&level===0){kitNote('Schránka · '+supplySites[5].name);for(const q of supplySites.slice(0,3))if(!consumed(q))kitNote(clueHint15(q))}
  if(party)for(let q of party.team)kitNote(playerTag(q)+' · '+(q.tied?'priviazaný v starej sakristii':robeNames[q.robe||0]));
  kitNote('Počas prezerania batoha hra pokračuje.')
@@ -11996,11 +11989,13 @@ function equipmentAction(a){
 function updatePack(){
  const p=player;
  $('useKit').hidden=p.tied||p.hidden||p.item!==4;
- doText($('useKit'),unlimited15(p)?'Výstrel ∞':p.rounds?'Výstrel  '+p.rounds:'Bez nábojov');
+ doText($('useKit'),unlimited15(p)?'Loptička ∞':p.rounds?'Loptička  '+p.rounds:'Minuté');
+ $('useKit').disabled=!unlimited15(p)&&!p.rounds;
+ $('useKit').setAttribute('aria-label',(p.rounds?'Vystreliť gumovú loptičku. Zostáva '+(unlimited15(p)?'neobmedzený počet':p.rounds):'Gumové loptičky sa minuli.'));
  doText($('bag13'),(touch?'':'I  ·  ')+(p.tied||p.item===0||touch&&p.item===4?'Batoh':p.item===4?label15(p):itemNames[p.item]||'Batoh')+(p.robe?' · '+robeNames[p.robe].split(' ')[0]:''));
  const timer=[guard,priest].find(g=>g.stunUntil>time);
  const warning=[guard,priest].find(g=>g.exam?.p===p||g.checkId===p.netId);
- let text=labStill?'Hliadky stoja':warning?'Kontroluje úkryt! Von!':p.tied?'Stará sakristia · priviazaný':timer?(timer.isPriest?'Kňaz':'Kostolník')+' · '+Math.ceil(timer.stunUntil-time)+' s':inVestry(p)?'Ornáty nájdeš v batohu':party?.team.some(q=>q.tied)?'Zachráň spoluhráča v starej sakristii':'';
+ let text=labStill?'Hliadky stoja':warning?'Kontroluje úkryt! Von!':p.tied?'Stará sakristia · priviazaný':timer?(timer.isPriest?'Kňaz':'Kostolník')+' · späť o '+Math.ceil(timer.stunUntil-time)+' s':inVestry(p)?'Ornáty nájdeš v batohu':party?.team.some(q=>q.tied)?'Zachráň spoluhráča v starej sakristii':'';
  doText($('memo13'),text);
  $('gear13').hidden=feed>=0||escapeStart>=0
 }
@@ -12229,19 +12224,23 @@ function partyFigure(p,near){
    else if(p.item===3)strip(x,y,z-.033,.033,.081,.017,0x99392a)
   }
  }
- if(shot&&weapon15(p)===1){
-  limb(aim(.12),aim(.346),.043,.036,0x464952);
-  limb(aim(.14),[.115,top-.294,-.32],.039,.028,0x202126)
- }else if(shot&&weapon15(p)===2){
-  limb(aim(-.15),aim(.48),.069,.041,0x693a22);
-  limb(aim(.37),aim(.94),.024,.019,0x57595b);
-  const scope=t=>{let v=aim(t);v[1]+=.083;return v};limb(scope(.083),scope(.41),.041,.034,0x28272a)
- }else if(shot){
-  limb(aim(-.15),aim(.14),.069,.043,0x6a3622);
-  limb(aim(.12),aim(.47),.049,.039,0x985732);
-  for(const i of [-1,1]){
-    let a=aim(.13),b=aim(.89);a[0]+=i*.018;b[0]+=i*.018;a[1]+=.04;b[1]+=.04;
-    limb(a,b,.021,.017,0x737880,.25);ball(...b,.014,.014,.009,0x111215)
+ if(shot){
+  const k=weapon15(p),tint=[0x28a795,0x459ad3,0x3daeb4][k],tip=0xff782e;
+  if(k===1){
+    limb(aim(.12),aim(.326),.044,.034,tint,.35);
+    limb(aim(.14),[.115,top-.294,-.32],.039,.028,0x1d4557);
+    limb(aim(.282),aim(.347),.038,.036,tip,.45)
+  }else{
+    limb(aim(-.15),aim(.16),.069,.043,tint,.29);
+    limb(aim(.12),aim(.47),.049,.039,0xffa73a,.34);
+    if(k===2){
+      limb(aim(.37),aim(.867),.025,.021,tint,.31);
+      limb(aim(.864),aim(.94),.03,.029,tip,.44);
+      const scope=t=>{let v=aim(t);v[1]+=.083;return v};limb(scope(.083),scope(.41),.041,.034,0x213f55)
+    }else for(const i of [-1,1]){
+      const end=t=>{let q=aim(t);q[0]+=i*.019;q[1]+=.04;return q};
+      limb(end(.13),end(.82),.021,.018,tint,.36);limb(end(.806),end(.89),.024,.023,tip,.43)
+    }
   }
  }
  const waist=f?.147:.193,mid=f?.129:.152;
@@ -12787,7 +12786,7 @@ function isolateTower15(g){
 'use strict';
 function roll14(n){return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
 function roundRoll14(k){return roll14((roundSeed^k)>>>0)}
-const weaponNames15=['Brokovnica','Glock','Lovecká puška'];
+const weaponNames15=['Dvojitý','Vreckový','S optikou'];
 const paperLetter15='ABC';
 const sandbox15=true;
 function weapon15(p=player){return sandbox15&&p?.testWeapon>=0?p.testWeapon:kitWorld?.weapon??0}
@@ -12810,7 +12809,9 @@ function drawLetter15(i){
  const forms=[[[0,2],[1,-2],[2,2],[1.68,.7],[.32,.7]],[[0,-2],[0,2],[1.6,2],[2,1.55],[2,.45],[1.4,0],[0,0],[1.4,0],[2,-.44],[2,-1.55],[1.55,-2],[0,-2]],[[2,-1.6],[1.56,-2],[.44,-2],[0,-1.5],[0,1.5],[.44,2],[1.56,2],[2,1.6]]];
  const form=forms[i];for(let j=1;j<form.length;j++)stroke(...form[j-1],...form[j])
 }
-function shootCue15(p){return label15(p)+(unlimited15(p)?' · Neobmedzená munícia. ':' · 5 nábojov. ')+(touch?'Ťukni na Výstrel.':'Pravé tlačidlo mieri, ľavé alebo Q strieľa.')}
+function shootCue15(p){
+ return (unlimited15(p)?'Neobmedzené gumové loptičky':'5 gumových loptičiek')+' · '+(touch?'Ťukni na „Loptička“.':'Pravým tlačidlom mier, ľavým alebo Q vystreľ.')
+}
 function clueHint15(a){return paperLetter15[a.id]+' · '+a.name+(level===0?' · '+a.hint:'')}
 function fireReady15(p){
  const cd=[.64,.225,.84][weapon15(p)];
@@ -12904,7 +12905,7 @@ function invalidateMarks15(){
  towerParts14.planks.revision=NaN;
  }
 function clearDamage14(){
- invalidateMarks15();shots14.length=wounds14.length=chips14fx.length=0;dirty14++;watchFired=-5
+ invalidateMarks15();balls16.length=0;shots14.length=wounds14.length=chips14fx.length=0;dirty14++;watchFired=-5
 }
 function staticTrace14(q){
  const X=1/(q.i||1e-12),Y=1/(q.j||1e-12),Z=1/(q.k||1e-12);
@@ -12961,28 +12962,27 @@ function receiveDamage14(shots,count){
  }
 }
 function acceptShot14(rec){
- const [x,y,z,t,hits,burst]=rec;
+ const [x,y,z,t,hits,burst,kind,ball]=rec;
  shots14.push(rec);if(shots14.length>5)shots14.shift();
  if(wounds14.length+min(9,hits.length)>63){wounds14.splice(0,wounds14.length+min(9,hits.length)-63);invalidateMarks15();dirty14++}
  for(const h of hits.slice(0,9))addWound14(h);
  kitWorld.thump=time;
  if(time-t<1.6){
   report14(x,y,z,rec[6]??0);
-  if(Array.isArray(burst)&&burst.length===7&&burst.every(Number.isFinite))chips14fx.push([time,...burst])
+  if(Array.isArray(ball)&&ball.length===7&&ball.every(Number.isFinite)&&!watchReducedMotion?.matches){
+    if(balls16.length>=8)balls16.shift();
+    balls16.push({x,y,z,stamp:time,kind,ball})
+  }
  }
 }
 function fire14(p){
  const x=p.x,y=groundAt(x,p.z,p.floor)+(p===player?height:p.crouch?.77:1.6),z=p.z;
  const sy=sin(p.yaw),cy=cos(p.yaw),pitch=p.pitch||0,cp=cos(pitch),sp=sin(pitch);
- const rng=roundRoll14(kitWorld.noise*0x3ddba45),rays=[];
+ const rays=[];
  const kind=weapon15(p),aimed=p===player?aiming15():p.aim15,reach=[14,19,32][kind];
- const hits=[];let burst,hit=null,best=reach+1,bell=false;
- for(let s=0;s<(kind===0?9:1);s++){
-   const a=s*2.4+rng()*.52,b=s?(.014+.029*sqrt((s+rng())/9))*(aimed?.72:1):0;
-   let u=cos(a)*b,v=sin(a)*b,k=1/sqrt(1+u*u+v*v);
-   let q={x,y,z,i:(sy*cp+u*cy-v*sy*sp)*k,j:(sp+v*cp)*k,k:(-cy*cp+u*sy+v*cy*sp)*k,r:46};
-   staticTrace14(q);rays.push(q)
- }
+ const hits=[];let burst,hit=null,best=reach+1,bell=false,ball=null;
+ const ray={x,y,z,i:sy*cp,j:sp,k:-cy*cp,r:46};
+ staticTrace14(ray);rays.push(ray);
  castMoving14(rays,p);
  for(const q of rays){
   let r=bellHit14(x,y,z,q.i,q.j,q.k,q.r),target=null;
@@ -12990,13 +12990,18 @@ function fire14(p){
     if(a.stunUntil>time)continue;
     const dx=a.x-x,dz=a.z-z,h=groundAt(a.x,a.z,a.floor),L=q.i*q.i+q.k*q.k;
     const d=(dx*q.i+dz*q.k)/max(.001,L),side=abs(dx*q.k-dz*q.i)/sqrt(max(.001,L));
-    if(side>.347||d<0||d>reach)continue;
-    const u=max(.04,d-sqrt(.347*.347-side*side));
+    const width=kind===0?(aimed?.415:.395):.347;
+    if(side>width||d<0||d>reach)continue;
+    const u=max(.04,d-sqrt(width*width-side*side));
     const level=y+d*q.j-h;
     if(level<.016||level>(a.sitting?1.48:1.91)||u>=min(q.r,r))continue;
     target=a;r=u
   }
-  const device=deviceHit15(q,min(q.r,r));if(device){disable15(device);continue}
+  const device=deviceHit15(q,min(q.r,r));
+  const contact=device?device.r:min(q.r,r);
+  const surface=(!device&&!target&&r===Infinity&&q.n)?q.n:null;
+  if(contact<46)ball=ballPath16(q,contact,surface);
+  if(device){disable15(device);continue}
    if(target){if(r<best){best=r;hit=target}continue}
   if(r<Infinity){bell=true;continue}
   if(!q.n)continue;
@@ -13007,43 +13012,63 @@ function fire14(p){
   burst??=[x+q.i*q.r,y+q.j*q.r,z+q.k*q.r,...q.n,q.mat].map(n=>Math.round(n*1000)/1000)
  }
  if(bell)dropBell14();
- acceptShot14([quant(x),quant(y),quant(z),quant(time),hits,burst||null,kind]);
+ acceptShot14([quant(x),quant(y),quant(z),quant(time),hits,burst||null,kind,ball]);
  if(p===player)watchFired=time;
  return hit
 }
 
-// Chipped rims catch the light; fractures and split fibres lie along the face.
-function pit14([x,y,z,nx,ny,nz,mat,part,seed]){
- const rng=roll14(Math.imul(6625587,seed+7));
- const v=hypot(nx,nz),a=v<.001?1:nz/v,b=v<.001?0:-nx/v;
- const X=ny*b,Y=nz*a-nx*b,Z=-ny*a,glass=mat===2||mat===4,wood=mat===1;
- let w=.016+.016*rng(),h=w*(wood?1.79:1);
- const pos=(u,t,l=.004)=>[x+nx*l+a*u+X*t,y+ny*l+Y*t,z+nz*l+b*u+Z*t];
- const ring=(i,r,l)=>pos(w*r*cos(i*PI*.25),h*r*sin(i*PI*.25),l);
- const chipColor=wood?0xd69e64:glass?0xb9edff:mat===3?0xcbc8aa:0xd9c4a0;
- const darkColor=glass?0x101a24:wood?0x361b11:mat===3?0x373636:0x56493f;
- let rim=[],core=[];
- for(let i=0;i<8;i++){rim.push(ring(i,.77+.55*rng(),.0038));core.push(ring(i,.48+.207*rng(),.006+.004*rng()))}
- const center=pos(0,0,.0029);
- for(let i=0;i<8;i++){
-   let k=(i+1)%8;
-   quad(rim[i],rim[k],core[k],core[i],'plain',rng()<.58?chipColor:darkColor,.087);
-   quad(core[i],core[k],center,center,'plain',0x130e0c,.014)
- }
- const branches=glass?9:wood?4:mat===3?0:3;
- for(let j=0;j<branches;j++){
-   const angle=wood?(j%2?PI:-.08)+PI/2+(rng()-.5)*.355:(j+rng())*TAU/branches;
-   const d=(glass?.214:wood?.096:.062)*(.55+.6*rng()),c=cos(angle),s=sin(angle);
-   let u=w*c,t=h*s;
-   for(let i=1;i<=3;i++){
-    const q=d*(1+.045*rng())/3,r=(rng()-.5)*q*.45,du=u+q*c-r*s,dt=t+q*s+r*c,L=(4-i)*.00096;
-    quad(pos(u-s*L,t+c*L),pos(u+s*L,t-c*L),pos(du+.25*s*L,dt-.25*c*L),pos(du-.25*s*L,dt+.25*c*L),'plain',glass?chipColor:darkColor,glass?.42:.09);
-    u=du;t=dt
+// Soft rubber briefly compresses against the surface, then rebounds.
+const balls16=[];
+function ballPath16(q,r,n){
+ const nx=n?n[0]:-q.i,ny=n?n[1]:-q.j,nz=n?n[2]:-q.k;
+ const x=q.x+q.i*r+nx*.036,y=q.y+q.j*r+ny*.036,z=q.z+q.k*r+nz*.036;
+ const dot=q.i*nx+q.j*ny+q.k*nz;
+ const vx=2.1*(q.i-1.82*dot*nx)+.39*q.k,vy=clamp(2.2*(q.j-1.85*dot*ny)+.56,-2,2.5),vz=2.1*(q.k-1.82*dot*nz)-.39*q.i;
+ const floor={x,y:y+.014,z,i:0,j:-1,k:0,r:4.7};staticTrace14(floor);
+ return [x,y,z,vx,vy,vz,min(y,floor.y-floor.r+.03)].map(quant)
+}
+function drawBalls16(cam){
+ for(let k=balls16.length-1;k>=0;k--){
+  const {x,y,z,stamp,kind,ball}=balls16[k];
+  const [u,v,w,vx,vy,vz,bottom]=ball;
+  const age=time-stamp,dist=hypot(u-x,v-y,w-z),travel=clamp(dist*.013,.065,.185),t=age-travel;
+  if(t>1.16||age<0){balls16.splice(k,1);continue}
+  let a,b,c,squash=1;
+  if(t<0){
+   const f=.04+.96*age/travel;
+   a=mix(x,u,f);b=mix(y-.14,v,f)+.055*sin(PI*f);c=mix(z,w,f)
+  }else{
+   const first=(vy+sqrt(vy*vy+19.62*max(0,v-bottom)))/9.81;
+   const d=min(t,first)+.63*(1-Math.exp(-max(0,t-first)*1.6));
+   a=u+d*vx;c=w+d*vz;
+   let dt=t,h=v,s=vy;
+   for(let i=0;i<3;i++){
+    const end=(s+sqrt(s*s+19.62*max(0,h-bottom)))/9.81;
+    if(dt<end||end<.002)break;
+    dt-=end;h=bottom;s=(9.81*end-s)*.46
    }
+   b=max(bottom,h+s*dt-4.905*dt*dt);
+   squash=1-.19*max(0,1-dt*18)
+  }
+  if(!visibleSphere(a,b,c,.09)||hypot(cam.x-a,cam.y-b,cam.z-c)<.43)continue;
+  const R=(kind===0?.043:.034)*clamp((1.16-t)*6);
+  oval(a,b,c,R,R*squash,R,'plain',0xff8a30,.65,9);
+  oval(a-R*.22,b+R*.45,c,R*.73,R*.16,R*.73,'plain',0xffc15e,.74,8)
  }
+}
+// A rubber transfer mark follows the moving door or drawer it landed on.
+function pit14([x,y,z,nx,ny,nz,mat,part,seed]){
+ const v=hypot(nx,nz),a=v<.001?1:nz/v,b=v<.001?0:-nx/v;
+ const X=ny*b,Y=nz*a-nx*b,Z=-ny*a;
+ const arc=(i,r)=>{
+   const phi=i*.523599+seed*3.1,u=.028*cos(phi)*r,t=.033*sin(phi)*r;
+   return [x+nx*.004+a*u+X*t,y+ny*.004+Y*t,z+nz*.004+b*u+Z*t]
+ };
+ for(let i=0;i<11;i++)quad(arc(i,.66),arc(i+1,.66),arc(i+1,1),arc(i,1),'plain',0xc88d51,.21)
 }
 function fixedDamage14(){for(let a of wounds14)if(!a[7])pit14(a)}
 function drawDamage14(cam){
+ drawBalls16(cam);
  if(wounds14.length)cacheScenePart(marks14slot,dirty14,fixedDamage14);
  for(let k=chips14fx.length-1;k>=0;k--){
   const [stamp,x,y,z,nx,ny,nz,m]=chips14fx[k],dt=time-stamp;
@@ -13065,13 +13090,13 @@ plan.bounds[2]=42; // Include the crypt beneath the basilica in both patrol maps
 </script>
 <script>
 'use strict';
-// Four recorded effects share the game's volume, pause state and limiter.
+// Three recorded effects share the game's volume, pause state and limiter.
 const rec14=Object.create(null);
 function initRecorded14(){
  const c=audio.c;
  if(!c||!audio.out||rec14.ctx===c||typeof fetch!=='function')return;
  rec14.ctx=c;
- for(let name of ['rain','thunder','report','bell']){
+ for(let name of ['rain','thunder','bell']){
   fetch('sfx14/'+name+'.mp3').then(r=>{if(!r.ok)throw Error('Missing '+name);return r.arrayBuffer()})
    .then(b=>c.decodeAudioData(b)).then(buf=>{
     if(c!==rec14.ctx)return;
@@ -13107,7 +13132,7 @@ function crashBell14(){
 }
 function report14(x,y,z,kind=0){
  const d=hypot(x-player.x,y-groundAt(player.x,player.z,player.floor)-1.5,z-player.z);
- sample14('report',[1.35,.96,1.3][kind]/(1+.118*d),[.87,1.26,.785][kind]+.08*Math.random())
+ impactSound('hit',[.55,.39,.5][kind]/(1+.18*d))
 }
 
 </script>
@@ -13242,8 +13267,9 @@ function show(id='',title=''){
  $('level').disabled=mode!=='menu';
  if(id==='tutorial'){
   let dest=$('tutorial');
-  let cmds=touch?[['Ľavý kruh','Pohyb, za okrajom šprint'],['Ťah po obraze','Rozhliadanie'],['Ťukni na výzvu','Použiť, vziať alebo ukryť sa'],['Bežec','Podrž na šprint'],['Drep','Prikrčiť sa alebo vstať'],['Baterka','Zapnúť alebo zhasnúť'],['Mapa','Plán budovy a nápoveda'],['Batoh','Rýchly presun a výbava'],['Oblúk','Hodiť kamienok'],['Pauza','Úlohy a kľúče']]:[['W A S D','Pohyb'],['Myš / šípky','Rozhliadanie'],['E','Vziať, ukryť sa, otvoriť'],['Shift / C','Šprint / prikrčenie'],['Q','Výstrel alebo hod'],['G','Vytiahnuť zbraň'],['T / I','Skúšobňa / batoh'],['L (F)','Baterka'],['M','Mapa budovy'],['Esc','Pauza']];
-  cmds.push([touch?'Batoh':'I','Výbava a ornáty'],[touch?'Výstrel':'Q / klik','Vystreliť'],[touch?'Mieriť':'Pravé tlačidlo','Zamieriť'],[touch?'Podrž dvere':'Podrž R','Držať dvere zavreté'],[touch?'Podrž vysielačku':'Podrž V','Hovoriť v online hre']);
+  let cmds=touch?[['Ľavý kruh','Pohyb, za okrajom šprint'],['Ťah po obraze','Rozhliadanie'],['Ťukni na výzvu','Použiť, vziať alebo ukryť sa'],['Bežec','Podrž na šprint'],['Drep','Prikrčiť sa alebo vstať'],['Baterka','Zapnúť alebo zhasnúť'],['Mapa','Plán budovy a nápoveda'],['Batoh','Rýchly presun a výbava'],['Oblúk','Hodiť kamienok'],['Pauza','Úlohy a kľúče']]:[['W A S D','Pohyb'],['Myš / šípky','Rozhliadanie'],['E','Vziať, ukryť sa, otvoriť'],['Shift / C','Šprint / prikrčenie'],['Q','Výstrel alebo hod'],['G','Vybrať vystreľovač'],['T / I','Skúšobňa / batoh'],['L (F)','Baterka'],['M','Mapa budovy'],['Esc','Pauza']];
+  cmds.push([touch?'Batoh':'I','Výbava a ornáty'],[touch?'Loptička':'Q / klik','Vystreliť gumovú loptičku'],[touch?'Mieriť':'Pravé tlačidlo','Zamieriť'],[touch?'Podrž dvere':'Podrž R','Držať dvere zavreté'],[touch?'Podrž vysielačku':'Podrž V','Hovoriť v online hre']);
+  cmds.push(['Účinok','Zásah v hre strážcu na 15 sekúnd zastaví. Potom opäť hliadkuje.']);
   dest.querySelector('.commands').innerHTML=cmds.map(([a,b])=>'<b>'+a+'</b><span>'+b+'</span>').join('')
  }
  $('veil').querySelector('.panel').scrollTop=0;
@@ -13279,7 +13305,7 @@ function start(packet){
  mode='play';show();$('menu').hidden=true;$('pauseBtn').hidden=false;$('hud').hidden=false;$('slits').hidden=true;$('red').style.opacity=0;
  $('action').classList.remove('leaving');$('action').hidden=true;$('threat').hidden=true;$('hints').style.opacity=1;
  audio.start();audio.pause(false);initRecorded14();warmImpacts();audio.fx('start');if(!guest())capture();
- notice(touch?'Skúšobňa · Ťukni na Výstrel. Výbavu zmeníš v batohu.':'Skúšobňa · Q výstrel · T výbava a presun · G zbraň',5);
+ notice(touch?'Gumové loptičky ∞ · Výbavu zmeníš v batohu.':'Gumové loptičky ∞ · Q výstrel · T výbava a presun',5);
  updateHUD();frameView()
 }
 function pause(remote=false){
