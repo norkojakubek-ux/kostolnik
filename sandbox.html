@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="sk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#060b10"><meta name="robots" content="noindex,nofollow"><title>Kostolník · Skúšobňa</title><meta name="description" content="Skúšobná verzia hry Kostolník. Tri vystreľovače gumových loptičiek a rýchly presun.">
+<meta name="theme-color" content="#060b10"><meta name="robots" content="noindex,nofollow"><title>Kostolník · Skúšobňa</title><meta name="description" content="Skúšobná verzia hry Kostolník. Tri vystreľovače paintballových guľôčok a rýchly presun.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 11v19h7m-7-5h5' stroke='%23dfb672' stroke-width='3'/%3E%3Ccircle cx='16' cy='8' r='6' fill='none' stroke='%23dfb672' stroke-width='3'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--gold:#e4bf80;--ink:#f7ecd5;--serif:'Times New Roman','Liberation Serif',serif;--pad:clamp(20px,3vw,54px);--edge:max(env(safe-area-inset-top),var(--pad))}
@@ -173,6 +173,12 @@ kbd{padding:3px 6px;margin-right:3px;font:14px 'Segoe UI',sans-serif;color:var(-
 #tv #doOff{background:#e8c897;color:#20160e;font-weight:600;min-width:110px}
 #tv #shutdown:hover{background:#482a25}
 #tvHelp{color:#b4bfbb;font-size:14px}
+@media (max-width:880px),(max-height:520px){
+ #tv .many24 .screenTile b{font-size:clamp(9px,1.9vw,12px);bottom:4%;gap:3px;letter-spacing:0;line-height:1.04}
+ #tv .many24 .screenTile em{font-size:10px;padding:.18em .27em}
+ #tv .many24 .screenTile svg{width:12px;height:12px}
+ #tv .many24 .screenTile.noSignal15:after{font-size:10px}
+}
 #confirmOff{position:absolute;inset:0;background:#030609ba;display:grid;place-items:center;backdrop-filter:blur(4px);z-index:3}
 #confirmOff>div{max-width:min(90vw,424px);background:#151919;border:1px solid #635840;padding:clamp(17px,3vw,34px);border-radius:8px}
 #confirmOff h3{margin:.35em 0;font:28px Georgia,serif}
@@ -545,6 +551,19 @@ body.inspecting22 #hud,body.inspecting22 #pauseBtn{visibility:hidden!important;p
 #inspect22{position:fixed;inset:0;isolation:isolate;z-index:102;pointer-events:auto;background:radial-gradient(ellipse at 50% 50%,#150c0245,#0b0607ae 69%,#040304f7);color:#f6e8cd;
  padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;grid-template:100% / 100%;place-items:center;touch-action:none}
 #inspect22:focus{outline:none}
+#pick24{width:min(95vw,680px);height:min(98%,770px);display:flex;flex-flow:column;justify-content:center;align-items:center;gap:clamp(4px,1.3vh,16px);text-align:center;user-select:none;touch-action:none;text-shadow:0 2px 6px black}
+#pick24 h2{color:#ebcda2;font:normal clamp(21px,4.2vh,40px) var(--serif);margin:0}
+#pick24 p{margin:0;padding:0 4px;color:#eddfc9;font:clamp(14px,2.4vh,20px)/1.32 var(--serif)}
+#lockDial24{display:block;width:min(78vw,52vh,420px);height:min(78vw,52vh,420px);cursor:pointer;touch-action:none;filter:drop-shadow(0 6px 16px #000c)}
+#pick24 footer{display:flex;justify-content:center;align-items:stretch;gap:10px}
+#pick24 button{font:clamp(16px,2.25vh,21px) var(--serif);padding:7px 20px;min-height:44px;background:linear-gradient(#3e291b,#21150c);border:1px solid #cfaa6d;border-radius:4px;color:#ffe1a8}
+#pick24 button:focus-visible{outline:2px solid #ffe4a8;outline-offset:3px}
+#pick24 #cancelPick24{color:#ddcfb9;background:#140e0ae0;border-color:#967a51}
+#pick24 button:active{background:#86522b}
+#pick24 #pinState24{font-size:clamp(14px,2vh,18px);color:#e6bc7e;letter-spacing:.04em}
+#pick24 #pinState24.miss24{color:#ff9978}
+@media (max-height:430px){#lockDial24{width:min(49vh,65vw);height:min(49vh,65vw)}#pick24 h2{display:none}#pick24{gap:4px}}
+@media (max-height:284px){#pick24{display:grid;grid-template-columns:37% 1fr;grid-template-rows:auto auto auto;align-content:center}#lockDial24{width:min(70vh,32vw);height:min(70vh,32vw);grid-area:1/1/4/2}#pick24 button{padding:4px 10px}}
 #findUI22{width:min(97%,1140px,151vh);height:min(95%,820px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(5px,1.3vh,17px);user-select:none;touch-action:none}
 #findUI22>header,#findUI22>footer{display:flex;align-items:center;gap:clamp(10px,2.1vw,30px);justify-content:space-between;text-shadow:0 2px 6px #000;align-self:end}
 #findUI22>header{border-bottom:1px solid #e8c99470;padding:0 0 clamp(4px,1.1vh,13px)}
@@ -651,7 +670,7 @@ Character, title artwork and decorative materials created for the game using the
   <div class="location"><i></i>Skúšobňa<i></i></div>
   <h1>Kostolník</h1>
   <div class="filigree"><i></i><svg viewBox="0 0 116 38"><path d="M39 17H102l3 2-3 2H39M98 21v9h-5v-4h-5v4h-5v-9M48 14v10m4-10v10M79 16v6"/><path d="M38 19c0-6-5-9-9-9C28 1 15 1 14 10a9 9 0 0 0 0 18c1 9 14 9 15 0 4 0 9-3 9-9z"/><path d="m22 11 7 8-7 8-8-8z"/><circle cx="22" cy="19" r="2"/></svg><i></i></div>
-  <p class="intro">Tri vystreľovače gumových loptičiek.<br>Zásah zastaví hliadku na 15 sekúnd.</p>
+  <p class="intro">Tri vystreľovače paintballových guľôčok.<br>Zásah na 15 s · hlava na 20 s.</p>
   <select hidden id="level"><option value="0">Ľahká</option><option value="1" selected>Normálna</option><option value="2">Ťažká</option><option value="3">Prehliadka bez strážcov</option></select><div role="group" id="difficulty13" aria-label="Náročnosť"></div><button class="primary" id="start" disabled><span>Načítavam…</span></button>
   <button id="together" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.3"/><path d="M2 20v-1a7 5 0 0114 0v1M15 5a3.3 3.3 0 010 6.5M18 14a5 5 0 014 5v1"/></svg>Hrať s priateľmi</button>
   <div class="subnav"><button id="editLook"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-11 16-11 16 0z"/></svg>Postava</button><em></em><button id="how"><svg><use href="#help"/></svg>Ako hrať</button><em></em><button id="settings"><svg><use href="#sliders"/></svg>Nastavenia</button></div>
@@ -686,7 +705,7 @@ Character, title artwork and decorative materials created for the game using the
  <button id="action" hidden><kbd>E</kbd><svg aria-hidden="true"><use id="actionSign" href="#handIcon"/></svg><span></span></button>
  <div id="condition"><svg id="isLow"><use href="#crouch"/></svg><svg id="lit"><use href="#lamp"/></svg><svg><use href="#stone"/></svg><b id="ammo">3</b><i><b id="stamina"></b></i></div>
  <div id="hints"><span><kbd>M</kbd> mapa</span><span><kbd>WASD</kbd> pohyb</span><span><kbd>Shift</kbd> beh</span><span><kbd>C</kbd> prikrčiť sa</span><span><kbd>E</kbd> akcia</span><span><kbd>L</kbd> baterka</span><span><kbd>Q</kbd> hod / výstrel</span></div>
- <div id="gear13"><button id="bag13" title="Batoh" aria-label="Batoh a výbava">I · Batoh</button><button id="useKit" hidden aria-label="Vystreliť gumovú loptičku">Loptička</button></div><div id="memo13"></div><div id="mobile">
+ <div id="gear13"><button id="bag13" title="Batoh" aria-label="Batoh a výbava">I · Batoh</button><button id="useKit" hidden aria-label="Vystreliť paintballovú guľôčku">Výstrel</button></div><div id="memo13"></div><div id="mobile">
   <div id="stick"><i></i></div>
   <button id="flash" aria-label="Baterka"><svg><use href="#lamp"/></svg></button>
   <button id="duck" aria-label="Prikrčiť sa"><svg><use href="#crouch"/></svg></button>
@@ -696,7 +715,14 @@ Character, title artwork and decorative materials created for the game using the
 </div>
 <section id="inspect22" hidden role="dialog" aria-modal="true" aria-label="Prehľadávanie">
  <button id="waiting22" hidden>Čakám na hostiteľa… &nbsp; Zrušiť ×</button>
- <div id="findUI22">
+  <div id="pick24" hidden>
+   <h2>Zamknutá zásuvka</h2>
+   <p id="pinState24" aria-live="polite"></p>
+   <canvas id="lockDial24" width="656" height="656" aria-label="Páčidlo a pozlátený ciferník zámku"></canvas>
+   <p id="pickHelp24"></p>
+   <footer><button id="hitPick24">Zachytiť</button><button id="cancelPick24">Odísť</button></footer>
+  </div>
+  <div id="findUI22">
   <header><div><span id="area22"></span><h2 id="title22"></h2></div>
     <div id="keyCount22"><svg><use href="#key"/></svg><span></span></div>
     <button id="leave22" aria-label="Zavrieť" title="Zavrieť (Esc)"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
@@ -745,11 +771,13 @@ Character, title artwork and decorative materials created for the game using the
 </div><div id="tutorial" hidden>
  <p>Päť kľúčov sa zakaždým ukrýva inde. Hľadaj na laviciach, na stoloch aj na zemi. Niektoré sa môžu ukrývať v zásuvkách a skriniach. Iba na ľahkej úrovni svietia. Každý kľúč otvorí jeden zámok na hlavných dverách pod organom. Môžeš sa k nim priebežne vracať.</p>
  <div class="commands"></div>
- <p>V kostole hliadkuje kostolník, v kláštore kňaz. V starej sakristii si pri stole otvor kamery a ťuknutím alebo kliknutím zväčši ktorýkoľvek zo šiestich záberov. Kostolník môže na kamerách zbadať aj teba. Keď vypneš počítač, obraz stratíte obaja. Zhasni baterku a odlákaj ich hodeným kamienkom. Skry sa pod lavicu či posteľ, do spovednice alebo do skrine.</p>
+ <p>V kostole hliadkuje kostolník, v kláštore kňaz. V starej sakristii si pri stole otvor kamery a ťuknutím alebo kliknutím zväčši ktorýkoľvek zo záberov. Na ľahkej obtiažnosti je aktívnych 6 kamier, na strednej 8 a na ťažkej 12. Kostolník môže na kamerách zbadať aj teba. Keď vypneš počítač, obraz stratíte obaja. Zhasni baterku a odlákaj ich hodeným kamienkom. Skry sa pod lavicu či posteľ, do spovednice alebo do skrine. Keď sa strážca priblíži na dosah, vyraz z úkrytu. Dvere skrine ho omráčia na 5 sekúnd, odstrčenie na 3 sekundy.</p>
  <p>S každým nájdeným kľúčom strážcovia trochu zrýchlia a dlhšie pátrajú. Keď si všimnú odomknuté zámky, ešte viac spozornejú.</p>
  <p><b>Ľahká</b> · V úkryte si vždy v bezpečí, aj keď ťa videli vojsť.<br><b>Normálna</b> · Najprv sa im strať z dohľadu. Keď po tebe pátrajú, môžu skontrolovať aj úkryt.<br><b>Ťažká</b> · Strážcovia kontrolujú úkryty aj pri bežnej obchôdzke. Na normálnej a ťažkej úrovni ťa môžu prenasledovať aj do druhého krídla.</p>
+ <p>Na chóre vedľa organu je nástenný prehrávač. Nahrávka na 40 sekúnd prehluší chôdzu pred kostolníkom v bazilike. Beh a výstrely počuje aj cez hudbu. V sakristii sa postav pred ornát a stlač E alebo ťukni na výzvu. Ak chceš prehľadať skriňu za ním, prikrč sa.</p>
+ <p>Keď ťa v spoločnej hre chytia, strážca opäť schová kľúče, ktoré si niesol. Odomknuté zámky ostanú otvorené.</p>
  <p>V pauze nájdeš voliteľné úlohy a svoje označené kľúče. Vchod do katakomb je pod chórom oproti spovednici. Zostúpiť môžeš kedykoľvek. V hrobkách hľadaj zapečatený zvitok. Pri otvorenom hrobe si môžeš ľahnúť na kosti a pritiahnuť kamennú dosku. Na normálnej a ťažkej úrovni môže kostolník nazrieť dnu.</p>
- <p>Skriňu alebo zásuvku otvor klávesom E alebo ťuknutím na výzvu. Ťahaj predmety nabok a kliknutím alebo ťuknutím vezmi odhalený kľúč. Knihy listuj šípkami, ťuknutím na okraj alebo potiahnutím prsta. Iba v niektorých nájdeš rukou písanú poznámku na okraji. Kým hľadáš alebo čítaš, hliadky pokračujú. Pozor na padajúce predmety. Niektoré kľúče môže mať pri sebe kostolník. Prikrč sa za ním a vezmi mu kľúč z opaska. Kľúče M-03 a K-08 zamknú mrežu pri schodoch a dvere zo sakristie do kláštora. Použi ich v drepe pri zatvorených dverách.</p>
+ <p>Skriňu alebo zásuvku otvor klávesom E alebo ťuknutím na výzvu. Pri zamknutej zásuvke sa objaví planžeta. Keď hrot prechádza cez zlatú výseč, stlač E alebo ťukni na ciferník. Chybný pokus počuť. V niektorých zásuvkách sú aj farebné guľôčky. Zbierať ich môžeš už pred otvorením schránky. Ťahaj predmety nabok a kliknutím alebo ťuknutím vezmi odhalený kľúč. Knihy listuj šípkami, ťuknutím na okraj alebo potiahnutím prsta. V dvoch knihách na lavici alebo na stole a v jednej knižke medzi odloženými vecami hľadaj modrý rukopis pri dolnom okraji. Fajka označuje nájdený kľúč. Kým hľadáš alebo čítaš, hliadky pokračujú. Pozor na padajúce predmety. Niektoré kľúče môže mať pri sebe kostolník. Prikrč sa za ním a vezmi mu kľúč z opaska. Kľúče M-03 a K-08 zamknú mrežu pri schodoch a dvere zo sakristie do kláštora. Použi ich v drepe pri zatvorených dverách.</p>
  <p>Pri zatvorených dverách podrž tlačidlo dverí alebo kláves R. Každý úder má inú silu. Lišta ukazuje, koľko ešte dvere vydržia. Poškodenie zostane aj po ich otvorení. V online hre podrž vysielačku alebo kláves V a hovor potichu. Ak sa zobrazí žiadosť o mikrofón, povoľ ho a podrž tlačidlo znova.</p>
  <p>Do farskej záhrady vedú dvere vedľa spovednice (Z-01) a dvere v starej sakristii (Z-02). Každé majú vlastný kľúč. Hľadaj ich v zásuvkách a skriniach. Cez záhradu môžeš obísť loď kostola. Uniknúť sa dá iba cez hlavný vchod.</p>
  <p>Z podesty pri izbách kňazov vedie cez povalu skratka na schody do zvonice. Pri okne zvonice sa môžeš vykloniť a rozhliadnuť po Vranove.</p>
@@ -757,7 +785,7 @@ Character, title artwork and decorative materials created for the game using the
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · v0.21.0</small>
+  <small class="version">KOSTOLNÍK · v0.22.0</small>
   
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
   <label for="sensitivity">Citlivosť pohľadu</label><input id="sensitivity" type="range" min="25" max="180" value="92">
@@ -840,19 +868,42 @@ float footShade(vec4 actor,vec2 axis){
  float soft=exp(-dot(across,across)*mix(13.,4.7,t));
  return 1.-(1.-smoothstep(.028,.28,h))*max(contact,.55*soft*(1.-t*t));
 }
-float rainLayer(vec3 direction,float r,float scale,float seed){
-  vec2 p=eye.xz-vec2(0.,23.08);
-  vec2 hit=(sign(direction.xz+1.e-7)*r-p)/(direction.xz+1.e-7);
-  vec3 q=eye+direction*min(300.,min(hit.x,hit.y));
-  float x=hit.x<hit.y?q.z:q.x;
-  vec2 cell=vec2((x+q.y*.123)*scale,q.y*1.63);
-  float rnd=noise(vec2(floor(cell.x),seed));
-  cell.y+=rnd*31.+time*(13.9+5.1*rnd);
-  float drop=noise(floor(cell)+seed);
-  vec2 uv=fract(cell);
-  float width=abs(uv.x-(.18+.64*fract(drop*31.)));
-  float trail=smoothstep(.03,.13,uv.y)*(1.-smoothstep(.13,.41,uv.y));
-  return sat(1.-width*15.)*trail*smoothstep(.38,.93,drop);
+
+float rainLayer(vec3 ray,float z,float density,float seed){
+ vec3 pos=eye+ray*z;
+ vec2 wind=vec2(.124+.051*sin(time*.89+z*.074),-.078+.036*cos(time*.62));
+ vec2 slant=pos.xz+pos.y*wind;
+ vec2 tangent=seed>40.?vec2(.526,.85):vec2(-.839,.544);
+ float col=dot(slant,tangent)*density;
+ float h=noise(vec2(floor(col)+seed,seed));
+ float fall=pos.y*1.35+time*(10.3+6.6*h)+h*67.;
+ vec2 f=fract(vec2(col,fall));
+ float q=noise(vec2(floor(col)+seed,floor(fall)));
+ float delta=abs(f.x-(.14+.72*fract(45.25*q)));
+ float px=max(.011,density*z/max(260.,size.y)*1.48);
+ float w=(.012+.019*h);
+ float line=1.-smoothstep(max(.0,w-px),w+px,delta);
+ float tail=smoothstep(.04,.081,f.y)*(1.-smoothstep(.083,.184+.20*h,f.y));
+ return line*tail*smoothstep(.32,.93,q)*min(1.,1.72*w/px);
+}
+// Raindrop wavelets on actual wet paving. Each short-lived ring has a
+// scatter of light near its crest and a darker trough immediately behind.
+float splashes24(vec2 at,float dist){
+ vec2 p=at*3.1,i=floor(p);
+ float s=noise(i+1.),k=time*(1.97+s)+16.3*s;
+ float e=fract(k),phase=floor(k);
+ vec2 center=vec2(noise(i+phase),noise(i.yx+phase*1.34+.86));
+ float r=length(fract(p)-(.305+.39*center));
+ float t=r-.293*e;
+ float w=.012+.0022*dist;
+ float ring=1.-smoothstep(.0,w,abs(t));
+ return ring*(1.-e)*step(.53,center.x)+max(0.,1.-r*17.)*(1.-smoothstep(.04,.19,e));
+}
+float storm24(vec3 dir,float dist){
+ float a=rainLayer(dir,2.38,4.7,13.)*smoothstep(1.,3.,dist);
+ a+=rainLayer(dir,5.64,6.32,71.)*.78*smoothstep(2.6,6.,dist);
+ if(!economy)a+=rainLayer(dir,11.31,7.36,34.)*.57*smoothstep(5.5,12.,dist);
+ return a*(1.-smoothstep(.74,.999,abs(dir.y))*.81);
 }
 void main(){
  if(inside>0.){
@@ -876,9 +927,9 @@ void main(){
  if(texel.a<.42) discard;
  if(city){
   // Remove only the obsolete trees, shells and kerbs in the playable part of town.
-  if(yard23==2 && P.x> -20. && P.x<25.5 && P.z> -31.8 && P.z<19.75) discard;
+  if(yard23==2 && P.x> -20. && P.x<25. && P.z> -31.4 && P.z<18.85) discard;
   if(yard23==3 && P.y<14. && P.x<25.15 && P.z> -31.46 && (
-     P.x>7.23 && P.z<8.06 || P.x>7.24 && P.x<8.97 && P.z<18.85 ||
+     P.x>7.23 && P.z<18.85 ||
      P.x>5.33 && P.z< -10.16 || P.x> -17. && P.z< -24.13)) discard;
   if(C.a>=5.){color=vec4(texel.rgb*C.rgb*(C.a-5.)*vign*exposure,1.);return;}
   vec3 town=texel.rgb*C.rgb*(C.a==0.?1.:C.a);
@@ -897,8 +948,7 @@ void main(){
     float cloud=pow(1.-min(1.,abs(D.y)),3.);
     if(d<389.)night+=vec3(.031,.055,.084)*roof*cloud*(.39+town.b)*(1.-.7*distant);
     night+=vec3(.006,.011,.021)*distant;
-    float rain=rainLayer(D,4.87,6.1,13.);
-    if(!economy)rain+=rainLayer(D,7.37,5.9,71.)*.63;
+    float rain=storm24(D,d);
     float flash=max(0.,skyFlash);
 if(flash>.13&&d>835.&&D.y>.024){
   float epoch=floor(time*.1);
@@ -914,7 +964,7 @@ if(flash>.13&&d>835.&&D.y>.024){
   float core=smoothstep(.024,.093,h)*(1.-smoothstep(.325,.52,h));
   night+=vec3(.72,.86,1.)*flash*max(0.,u)*core*(spark+.44*exp(-abs(channel)*5.8));
 }
-    night+=vec3(.51,.73,1.)*((.246+.43*flash)*rain+flash*(.134+.23*distant+.19*max(D.y,0.)));
+    night+=vec3(.51,.73,1.)*((.39+.72*flash)*rain+flash*(.134+.23*distant+.19*max(D.y,0.)));
   }
   color=vec4((night+.006*(noise(gl_FragCoord.xy)-.5))*vign*exposure,1.);return;
  }
@@ -1138,6 +1188,7 @@ if(flash>.13&&d>835.&&D.y>.024){
  L+=mix(vec3(.86,.939,1.04),vec3(1.08,.973,.815),halo)*flash;
  bool figure=C.a>15.;
  float emission=figure?C.a-16.:C.a*(1.-outage.g)*(1.-.53*outage.r);
+ if(garden)emission=min(.049,emission*.436);
  if(!figure)base*=1.-.63*outage.g;
  if(figure){
   float rim=1.-incidence;
@@ -1163,7 +1214,7 @@ if(flash>.13&&d>835.&&D.y>.024){
  }
  vec3 albedo=base*(L*mix(ao,1.,min(.58,glow*.23+flash*(groundTile?.19:.39)))*bounce+emission*(.70+.30*ao));
  if(C.a<-.01)albedo=base*(L*ao+.094+smoothstep(.085,.29,texel.b-texel.r)*1.44);
- if(glazed)albedo=base*(1.15+.12*L)+vec3(.035,.052,.082)*lum;
+ if(glazed&&!garden)albedo=base*(1.15+.12*L)+vec3(.035,.052,.082)*lum;
 if(surface==-1){
   float panes=smoothstep(.052,.185,texel.b);
   vec2 q=vec2((P.x+P.z+P.y*.18)*16.2,P.y*2.15);
@@ -1280,11 +1331,16 @@ if(skyFlash>.001){
  float fog=1.-exp(-.01225*d);
  vec3 result=mix(albedo,vec3(.044,.088,.143)+.065*window*vec3(.4,.7,1.),fog);
  if(garden){
-   float wet=max(0.,norm.y)*smoothstep(.15,.43,lum);
-   result+=wet*vec3(.04,.074,.102)*pow(1.-incidence,4.);
-   float drizzle=rainLayer(D,4.87,6.1,13.);
-   if(!economy)drizzle+=rainLayer(D,7.37,5.9,71.)*.61;
-   result+=vec3(.51,.73,1.)*(.213+.41*skyFlash)*drizzle*smoothstep(.8,8.,d);
+
+   float wet=max(0.,norm.y)*smoothstep(.16,.42,lum);
+   float graze=pow(1.-incidence,3.);
+   float sheen=.67+.33*sin(dot(P.xz,vec2(2.17,.77))+3.9*lum);
+   result+=wet*vec3(.052,.098,.153)*graze*sheen;
+   if(!economy && d<14. && P.y<.09 && wet>.1){
+      float ring=splashes24(P.xz,d);
+      result+=vec3(.39,.55,.72)*wet*ring*(.34+.56*skyFlash+.39*beam)*(1.-smoothstep(6.,14.,d));
+   }
+   result+=vec3(.51,.73,1.)*(.39+.72*skyFlash+.24*beam)*storm24(D,d);
  }
  result+=vec3(.03,.034,.037)*beam*fog;
  result=max(result*exposure*vign,vec3(0.));
@@ -1600,7 +1656,7 @@ for(const [i,names] of [
 let lastSurface=-1;
 function draw(mesh){
  for(let k in mesh){
-  let b=mesh[k];if(!b.count)continue;
+  let b=mesh[k];if(!b.count||k==='deskInfo'&&overview>6)continue;
   let n=0;
   if(b.cells){
    for(let c of b.cells)if(inView(c)){
@@ -1609,7 +1665,7 @@ function draw(mesh){
    }
    if(!n)continue
   }
-  gl.bindTexture(gl.TEXTURE_2D,((!cctv?.on&&(k.startsWith('live')||k==='deskInfo'))||(k.startsWith('live')&&cameras[+k[4]]?.broken15))?tex.dead:tex[k]);
+  gl.bindTexture(gl.TEXTURE_2D,((!cctv?.on&&(k.startsWith('live')||k==='deskInfo'))||(k.startsWith('live')&&cameras[+k.slice(4)]?.broken15))?tex.dead:tex[k]);
   const material=sheen[k]||0;
   if(material!==lastSurface){gl.uniform1i(loc.surface,material);lastSurface=material}
   gl.bindVertexArray(b.vao);
@@ -1662,7 +1718,7 @@ function render(cam,g,monitor=false,tile=null){
  if(!monitor){
   resize();
   if(mode==='play'&&cctv.on&&!cam.monitor&&!player.floor&&cam.x< -5.32&&hypot(cam.x+6.115,cam.z+20.96)<7.8&&
-    (-6.115-cam.x)*sin(cam.yaw)-(-20.96-cam.z)*cos(cam.yaw)>-.24&&(signal.length<6||time-lastCapture>(factor<.86?.205:.135)||time<lastCapture)){
+    (-6.115-cam.x)*sin(cam.yaw)-(-20.96-cam.z)*cos(cam.yaw)>-.24&&(signal.length<overview||time-lastCapture>(factor<.86?.205:.135)||time<lastCapture)){
    lastCapture=time;
    refreshWall(1);
   }
@@ -2209,9 +2265,12 @@ function basilica(){
  for(let i of [-1,1]){
   box(i*1.14,0,0,.135,.009,39,'plaster',0xdcd6cb);
   if(i===1){
-    box(7.15,0,2.8375,.32,9.25,25.845,'plaster');
-    box(7.15,0,18.5275,.32,9.25,2.575,'plaster');
-    box(7.15,2.495,16.5,.32,6.755,1.48,'plaster');
+
+    // z 14.99..17.19, y 5.08..7.62. Structural returns around both openings.
+    const build=(lo,hi,z,Z)=>box(7.15,lo,(z+Z)/2,.32,hi-lo,Z-z,'plaster');
+    build(0,9.25,-10.085,14.99);build(0,9.25,17.24,19.815);
+    build(0,2.495,14.99,15.76);build(2.495,5.08,14.99,17.24);
+    build(7.62,9.25,14.99,17.24);build(5.08,7.62,17.19,17.24);
    }else box(i*7.15,8.35,4.87,.32,.94,29.89,'plaster'); 
   for(let [center,length] of i<0?[[4.87,29.89]]:[[2.81,25.79],[18.54,2.48]]){
    box(i*6.92,0,center,.146,.4,length,'stone',0x927d6e);
@@ -2908,9 +2967,9 @@ function glazedBay(y,z,w,h){
 <script>
 'use strict';
 let lantern=[0,0,0],stride=0,keys=[],stones=[],keeperVisible=true;
-// GPU buffers are shared across the player's view and all six CCTV feeds.
+// GPU buffers are shared across the player's view and the active CCTV feeds.
 // The list of visible objects changes on each pass, their meshes rarely do.
-const queuedModels=[],actorModels=[{},{}],bookModel={},bellModel={};
+const queuedModels=[],actorModels=[{},{}],bellModel={};
 function cacheScenePart(slot,revision,make,arg){
  if(!slot.mesh||slot.revision!==revision){
   const prev=batch,transform=model;
@@ -3262,6 +3321,11 @@ function animatedScene(g,cam){
  drawCrypt(cam);
 
  drawKit(cam);drawCabinets(cam);
+ if(overview>6){
+   cacheScenePart(extraMounts24,overview,attach24);
+   if(visibleSphere(-6.07,1.58,-19.86,1.14))cacheScenePart(extraTiles24,overview,extraScreens24)
+ }
+ showSwing24(cam);
  drawPassages(cam);
  drawBell14(cam);
  lantern=[-40,-40,-40];
@@ -3283,7 +3347,7 @@ function animatedScene(g,cam){
    const down=a.stunUntil-time;
    const state=down>0?3:a.sleeping?2:a.sitting?1:0;
    if(slot.state!==state){slot.owner=null;slot.state=state}
-   const interval=down>1.67&&down<13.64?1/10:down>0?1/45:
+   const interval=down>1.67&&down<(a.stunLength24||15)-1.36?1/10:down>0?1/45:
      a.speed<.03&&!(a.inspection>0)?1/18:tier===2?1/18:tier===1?1/32:1/54;
    if(slot.owner!==a||slot.tier!==tier||time<slot.stamp||time-slot.stamp>=interval){
     slot.owner=a;slot.tier=tier;slot.stamp=time;slot.revision=-1;
@@ -3295,10 +3359,7 @@ function animatedScene(g,cam){
   figureMaterial=false
  }
  drawKeysAndLocks(cam);
- if(cctv&&cctv.book!==1){
-  const p=cctv.book?studyBook:lostBook;
-  if(hypot(player.x-p[0],player.z-p[2])<24&&visibleSphere(p[0],p[1],p[2],.32))cacheScenePart(bookModel,cctv.book,drawBook)
- }
+ reels24(cam);
  for(let t of stones)oval(t.x,t.y,t.z,.031,.018,.031,'stone',0xd1cdc9,.23,5)
 }
 function effects(cam,g){
@@ -3531,6 +3592,72 @@ function gardenClue23(){
 function gardenGoal23(){
  return '<p>Farská záhrada · '+parkDoors23.map((d,i)=>d.code+' '+(d.tagLocked?(serviceKeys[2+i].taken?'máš kľúč':'zamknuté'):'odomknuté')).join(' / ')+'</p>'
 }
+
+let exteriorTower24;
+function belfryFacade24(){
+ const trim=0xfff0ce,yellow=0xffc849,bronze=0xd6ac6c,iron=0x1e252e;
+ paint('dial24',384,384,c=>{
+  c.translate(192,192);
+  const circle=(r,col)=>{c.fillStyle=col;c.beginPath();c.arc(0,0,r,0,TAU);c.fill()};
+  circle(190,'#433021');circle(183,'#ddb66c');circle(176,'#282a30');
+  c.font='bold 34px Georgia, serif';c.textAlign='center';c.textBaseline='middle';
+  for(let n=0;n<60;n++){
+   c.fillStyle='#ffedbe';c.fillRect(-1,-172,3,n%5?7:13);
+   if(n%5===0)c.fillText(['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'][n/5],0,-137);
+   c.rotate(PI/30)
+  }
+  c.save();
+  for(let angle of [-.716,-.32]){
+   c.rotate(angle);c.fillRect(-5,-104,10,132);c.rotate(-angle)
+  }
+  c.restore();circle(12,'#eec272')
+ },false);
+ const zc=23.08,R=3.33;
+ for(let j=0;j<4;j++){
+  const a=PI*.5*j;model=[0,0,zc,cos(a),sin(a)];
+  box(0,.01,R-.13,2*R,23.99,.26,'plaster',yellow,.057);
+  box(0,0,R,6.79,.68,.193,'stone',0x907f66,.046);
+  for(const sign of [-1,1]){
+   box(sign*(R-.22),.525,R,.456,23.407,.236,'plaster',trim,.067);
+   for(let i=1;i<=3;i++)box(sign*(R-.45-.326*i),23.67-.92+i*.18,R,.16,1.25-i*.18,.155,'plaster',trim,.051)
+  }
+  for(const [bottom,h,w] of [[4.29,1.8,.89],[11.52,1.72,.81],[16.02,4.995,1.44]]){
+    const y=bottom+h-w*.67;
+    box(0,bottom-.139,R+.079,w+.29,.144,.186,'stone',trim,.077);
+    box(0,bottom,R+.017,w,y-bottom,.08,'wood',0x302725,.018);
+    for(let i=0;i<h*4-2;i++)box(0,bottom+.112+.23*i,R+.083,w-.021,.069,.104,'oak',0x805740,.035);
+    for(const sign of [-1,1]){
+      box(sign*(w/2+.065),bottom,R+.077,.126,y-bottom,.142,'stone',trim,.06);
+      const p=u=>[sign*.5*w*(1-u*u),y+w*.67*u,R+.064];
+      for(let n=0;n<8;n++){
+       const b=p(n/8),d=p((n+1)/8);
+       quad(b,d,[0,d[1],R+.064],[0,b[1],R+.064],'wood',0x543d2f,.027);
+       rod(b,d,.066,.066,'stone',trim,.078,6)
+      }
+    }
+  }
+  wall(0,21.699,R+.106,1.694,1.694,'dial24',white,.106);
+  for(const sign of [-1,1]){
+   quad([0,25.693,R+.037],[sign*1.67,23.833,R+.037],[sign*1.67,23.7,R+.037],[0,23.7,R+.037],'plaster',yellow,.048);
+   rod([0,25.76,R+.012],[sign*1.67,23.989,R+.012],.146,.146,'stone',trim,.063,6);
+   box(sign*2.507,23.882,R,.1+R-1.67,.234,.386,'stone',trim,.076);
+   quad([0,25.706,R],[sign*1.713,24,R],[sign*1.713,24,1.036],[0,25.706,1.036],'vtTin0',0xd6ccc2,.037)
+  }
+  const apex=[0,33.94,0];
+  const coord=i=>[i*3.59/6,24,3.59];
+  for(let n=-6;n<6;n++){
+   quad(coord(n),coord(n+1),apex,apex,'vtTin0',0xc3b4a1,.055,(n+7)/3,7,(n+6)/3,0);
+   rod(coord(n),apex,.026,.014,'plain',0x6a6770,.037,5)
+  }
+ }
+ model=null;
+ cyl(0,33.79,zc,.041,2.77,'plain',bronze,.084,7);
+ for(let i=0;i<3;i++)oval(0,34.04+i*.462,zc,.25-i*.059,.204-i*.052,.25-i*.059,'brass',bronze,.069,8);
+ box(0,35.68,zc,.94,.062,.059,'plain',bronze,.056);
+ const pos=surfaces14.length;
+ exteriorTower24=flush({},false);
+ surfaces14.length=pos
+}
 function gardenPosts23(){
  // Real jamb collision, including the corner where the presbytery steps inward.
  solid(7.138,2.88,.494,25.76);
@@ -3544,13 +3671,20 @@ function gardenPosts23(){
   box(-11.26,h-.021,z-.019,2.014,.038,.348,'stone',0xd1c3aa,.126)
  }
  // Exterior finishes, distinct from the plaster & marble inside.
- const lime=0xf2debd,rose=0xc68854;
+ const lime=0xf9f5e9,rose=0xd6c6a9;
  function elevation(x,z,yaw,w,h,panes,gate){
   model=[x,0,z,cos(yaw),sin(yaw)];
   const slab=(a,b,Y,H,d,t,mat,col,e=.066)=>{if(b>a+.004)box((a+b)*.5,Y,d,b-a,H,t,mat,col,e)};
   const band=(y,dy,d,t,mat,col)=>{
    let a=-w*.5,b=w*.5;
-   if(gate&&y<gate[1]){
+   if(gate&&gate[2]==='Z-01'&&y===gate[1]){
+    slab(a,b,y,5.08-y,-.023,.102,'plaster',lime);
+    slab(a,-12.49,5.08,2.54,-.023,.102,'plaster',lime);
+    slab(-10.29,b,5.08,2.54,-.023,.102,'plaster',lime);
+    slab(a,b,7.62,h-7.62,-.023,.102,'plaster',lime);
+    for(const q of [-1,1])box(-11.39+q*1.15,4.99,.067,.135,2.76,.154,'plaster',0xdccdb0,.067);
+    for(const y0 of [4.951,7.65])box(-11.39,y0,.074,2.533,.139,.24,'stone',0xf3dbba,.065);
+   }else if(gate&&y<gate[1]){
     slab(a,gate[0]-.766,y,dy,d,t,mat,col);slab(gate[0]+.766,b,y,dy,d,t,mat,col)
    }else slab(a,b,y,dy,d,t,mat,col)
   };
@@ -3565,7 +3699,17 @@ function gardenPosts23(){
    wall(u,y,.127,W,H,'leadglass',0x6d799a,.29);
    for(let j of [-.5,0,.5])box(u+W*j,y,.137,.049,H,.065,'wood',0x634928,.041);
    for(let t=0;t<=H;t+=H/(H>3?5:2))box(u,y+t,.145,W,.044,.032,'wood',0x654935,.04);
-   box(u,y-.146,.121,W+.51,.116,.341,'stone',0xe8c99e,.076)
+
+   box(u,y-.146,.121,W+.51,.116,.341,'stone',0xa19a8d,.044);
+   if(H>3)for(const d of [-1,1]){
+    const p=f=>[u+d*W*.5*(1-f*f),y+H+.659*W*f,.12];
+    for(let i=0;i<10;i++){
+     const a=p(i/10),b=p((i+1)/10);
+     quad(a,b,[u,b[1],.12],[u,a[1],.12],'plain',0x283343,.048);
+     rod(a,b,.092,.092,'stone',rose,.054,6)
+    }
+   }
+
   }
   for(const u of [-w/2+.24,w/2-.24]){
    box(u,.06,.034,.445,h,.159,'plaster',0xd3a47e,.084);
@@ -3574,10 +3718,19 @@ function gardenPosts23(){
   }
   if(gate){
     const [u,Y]=gate;
+    if(gate[2]==='Z-01'){
+      const point=t=>[u+.83*cos(t),Y+.565*sin(t),.13];
+      for(let j=0;j<18;j++){
+        const a=point(j*PI/18),b=point((j+1)*PI/18);
+        quad(a,b,[b[0],Y,.13],[a[0],Y,.13],'wood',0x39271f,.018);
+        rod(a,b,.105,.105,'stone',rose,.06,7)
+      }
+      box(u,Y+.757,.189,2.31,.155,.559,'stone',0x797267,.066)
+    }
     for(const i of [-1,1])box(u+i*.86,.01,.056,.179,Y,.201,'stone',0xf3cb8b,.106);
     box(u,Y,.092,2.04,.162,.26,'stone',0xeecfad,.11);
     box(u,Y+.16,.145,1.12,.456,.15,'wood',0x7d673f,.078);
-    wall(u,Y+.19,.23,1.016,.375,gate[2],white,.53);
+    wall(u,Y+.19,.236,1.016,.375,gate[2],white,.116);
     for(let i of [-1,1])box(u+i*.489,Y+.33,.234,.031,.064,.023,'brass',gold,.41)
   }
   model=null
@@ -3591,8 +3744,18 @@ function gardenPosts23(){
  box(-5.44,0,-24.191,.155,11.027,.57,'plaster',lime,.098);
  // Raised reveals and cornices on the street-facing wall of the nave.
  for(const z of [-9.7,-4,2,8,14,18.98]){
-   box(7.41,.462,z,.25,10.241,.379,'plaster',0xd6b896,.063);
-   for(const h of [.60,.78,9.38,10.16,10.39])box(7.45,h,z,.283,.159,.514,'stone',0xd7b98d,.084)
+   
+   // Receding Gothic buttresses. Narrow returns along the playable aisle.
+   const deep=z<=8?.84:.457;
+   box(7.32+deep/2,.014,z,deep,3.167,.787,'plaster',0xd9d3c7,.045);
+   box(7.32+deep/2,3.18,z,deep-.035,.115,.837,'stone',0x615b52,.046);
+   box(7.32+deep*.34,3.295,z,deep*.706,6.355,.731,'plaster',0xf3ebdd,.066);
+   quad([7.24,10.012,z-.43],[7.24,10.012,z+.43],[7.47+deep*.57,9.613,z+.43],[7.47+deep*.57,9.613,z-.43],'stone',0x615b52,.035);
+   if(z<=8)solid(7.32+deep*.5,z,deep,.787);
+
+   
+   for(const h of [.60,.78])box(7.32+deep*.5,h,z,deep+.058,.104,.844,'stone',0xc7baaa,.054)
+
  }
  // Return walls and the end caps keep the nave vault inside the outer roof.
  box(4.49,0,19.615,5.7,11.091,.171,'plaster',lime,.094);
@@ -3626,11 +3789,12 @@ function gardenPosts23(){
 }
 function gardenDraw23(cam,monitor){
  const inYard=cam.y<4.2&&inPark23(cam.x,cam.z,0);
- const portal=cam.y<4.7&&parkDoors23.some(d=>d.angle>.003&&hypot(cam.x-d.x,cam.z-d.z)<36&&visibleSphere(d.x,1.445,d.z,1.752));
+ const window24=cam.y>4.3&&cam.y<8.6&&cam.x>-10.55&&cam.z>=10&&cam.z<19.52&&visibleSphere(7,6.36,16.09,1.81);
+ const portal=window24||cam.y<4.7&&parkDoors23.some(d=>d.angle>.003&&hypot(cam.x-d.x,cam.z-d.z)<36&&visibleSphere(d.x,1.445,d.z,1.752));
  if(!inYard&&(!portal||escapeStart>=0)||cryptView(cam)||!parkMesh23)return;
  const clip=[xmin,xmax,ymin,ymax,zmin,zmax];
  xmin=ymin=zmin=-2000;xmax=ymax=zmax=2000;
- gl.uniform1i(loc.yard23,1);draw(parkMesh23);
+ gl.uniform1i(loc.yard23,1);draw(parkMesh23);draw(exteriorTower24);
  // The belfry and ground view share one distant city. Cut out the old city
  // shell around the playable footprint so neither door opens onto a fake wall.
  gl.uniform1i(loc.yard23,2);gl.uniform1i(loc.city,1);
@@ -3642,16 +3806,15 @@ function gardenDraw23(cam,monitor){
 
 
 // Courtyard, apse walk, and the long gravel path to the sacristy.
-const parkLamps23=[[8.64,12],[8.44,3.72],[11.65,-7],[18.35,-7],[19.9,1.8],[9.6,-17.8],[20.6,-18.5],[14.5,-25.1],[1.8,-25.2],[-9.37,-25.36]];
 const parkSeats23=[[9.7,-9.6,1,0],[20.55,-4.55,-1,0],[12.88,-19,0,1],[-3.4,-28.83,0,1]];
 function buildPark23(){
  const oldModel=model;model=null;
  const initial=Object.fromEntries(Object.keys(batch).map(k=>[k,batch[k]?.length||0]));
  let seed=4370;
  const r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- const trees=[[8.16,-3.42,8.35],[13.2,5.58,8.9],[21.52,5.07,9.3],[23.36,-1.7,7.19],[23.23,-10.65,8.5],[22.34,-16.3,9.97],[23,-23.9,7.4],[8.65,-15.08,7.52],[7.16,-21.5,8.24],[16.77,-22.3,9.1],[-14.64,-26.35,7.74],[-7.29,-29.45,7.9],[.16,-29.86,7.34],[7.7,-29.61,8.2],[17.31,-29.34,8.56],[22.8,-29.27,8.4]];
- const beds=[[12.76,-1.03,2.4,.84],[17.24,-1.03,2.4,.84],[12.76,-12.97,2.4,.84],[17.24,-12.97,2.4,.84],[8.55,-7.12,.86,2.55],[21.16,-8.13,.91,2.88],[18.8,-20.47,3.77,1.0],[-13.65,-24.76,2.37,.78],[-6.38,-24.8,3.61,.76],[4.63,-24.84,3.04,.8]];
- const hedges=[[16.66,6.99,13.66,.72],[24.1,-13,.69,38.91],[4.1,-30.73,39.44,.68],[6.04,-15.39,.64,8.74]];
+ const trees=[[23.03,10.66,8.48],[11.65,-3.42,9.55],[13.2,4.76,9.6],[21.52,3.14,8.2],[23.36,-1.7,7.19],[23.23,-10.65,8.5],[22.34,-16.3,9.97],[23,-23.9,7.4],[8.65,-15.08,7.52],[7.16,-21.5,8.24],[16.77,-22.3,9.1],[-14.64,-26.35,7.74],[-7.29,-29.45,7.9],[.16,-29.86,7.34],[7.7,-29.61,8.2],[17.31,-29.34,8.56],[22.8,-29.27,8.4]];
+ const beds=[[12.76,-1.03,2.4,.84],[17.24,-1.03,2.4,.84],[12.76,-12.97,2.4,.84],[17.24,-12.97,2.4,.84],[18.8,-20.47,3.77,1.0],[-13.65,-24.76,2.37,.78],[-6.38,-24.8,3.61,.76],[4.63,-24.84,3.04,.8]];
+ const hedges=[[4.1,-30.73,39.44,.68]];
  const iron=0x2d393e, bronze=0x75563a, rock=0xc9c3aa, ivory=0xfff0ce;
  const source=images.grove23,size=source?source.width/2:512;
  const atlas=(ctx,i,x,y,w,h)=>{
@@ -3684,7 +3847,11 @@ function buildPark23(){
    for(let k=0;k<155;k++)area(x0+r()*u,z0+r()*v,.25+r()*1.8,.4+r()*2,r()>.6?'#ebaf4f48':'#0a1a1f4c');
    // Continuous loop, cut diagonally by paths toward both thresholds.
    function paths(){
-    c.beginPath();c.moveTo(7.98,20);c.lineTo(7.98,8);c.bezierCurveTo(8,4,15,4,15,-3.12);
+
+    c.beginPath();
+    c.moveTo(7,16.45);c.lineTo(25.01,16.45);
+    c.moveTo(10,18.96);c.lineTo(10,6.42);
+    c.moveTo(7.98,16.46);c.lineTo(7.98,8);c.bezierCurveTo(8,4,15,4,15,-3.12);
     c.moveTo(10.47,4.67);c.bezierCurveTo(19.6,6.34,22.9,-2.14,18.86,-7);
     c.moveTo(11.12,-7);c.bezierCurveTo(10.96,-11,8.96,-17.3,14.7,-17.76);
     c.moveTo(18.9,-7);c.bezierCurveTo(19.22,-12.61,21.14,-17.33,15,-17.76);
@@ -3708,7 +3875,7 @@ function buildPark23(){
    c.restore();repeat.width=repeat.height=1;
    c.beginPath();c.arc(15,-7,3.13,0,TAU);c.strokeStyle='#988664';c.lineWidth=.11;c.stroke();
    const rect=(x,z,a,b)=>{area(x,z,a*.74+.39,b*.74+.39,'#070d0cd9');c.fillStyle='#0f121199';c.fillRect(x-a*.5,z-b*.5,a,b)};
-   rect(15,-7,1.84,1.34);
+   rect(15,-7,1.84,1.34);rect(11.57,13.7,1.08,1.24);
    for(const [x,z,a,b] of [...hedges,...beds])rect(x,z,a,b);
    for(const [x,z,dx] of parkSeats23)rect(x,z,dx?.66:1.9,dx?1.9:.66);
    for(const [x,z] of trees){
@@ -3721,16 +3888,13 @@ function buildPark23(){
       c.fillStyle=r()<.5?'#ba8b42c9':'#583b16d1';c.fill()
      }
    }
-   for(const [x,z] of parkLamps23){
-    area(x,z,2.99,3.6,'#ffc47174');area(x+.1,z,.91,1.24,'#f8e6b153');area(x,z,.44,.49,'#21160cd1')
-   }
    // Contact shadow where the turf meets the masonry and its railings.
    for(const [x,z,X,Z] of [[7,19,7,-10],[5,-10,5,-23.8],[-17,-23.8,5,-23.8],[-17,-31.4,25,-31.4],[25,-31.4,25,8],[25,8,8.96,8],[8.96,8,8.96,19]]){
     c.beginPath();c.moveTo(x,z);c.lineTo(X,Z);
     for(let i=1;i<6;i++){c.lineWidth=i*.29;c.strokeStyle='#0806042b';c.stroke()}
    }
   },false);
-  // Fine grid near the lamps so a warm circle fades into blue moonlight.
+  // Keep texture coordinates continuous across each field.
   const X=Math.ceil(u/.91),Z=Math.ceil(v/.91);
   for(let i=0;i<X;i++)for(let j=0;j<Z;j++){
    const x=x0+u*i/X,z=z0+v*j/Z,b=x0+u*(i+1)/X,d=z0+v*(j+1)/Z;
@@ -3738,8 +3902,7 @@ function buildPark23(){
    quad(a,B,C,D,name,white,0,(i+1)/X,(j+1)/Z,i/X,j/Z)
   }
  }
- paintGround(7,8,8.96,18.85,'walk23');
- paintGround(7,-10,25,8,'lawn23');
+ paintGround(7,-10,25,18.85,'lawn23');
  paintGround(5,-23.8,25,-10,'apse23');
  paintGround(-17,-31.4,25,-23.8,'court23');
  // A little open tracery between the stone piers. The spearheads and
@@ -3763,7 +3926,19 @@ function buildPark23(){
  },false);
  for(const [x,z,X,Z] of [[-17,-23.8,-17,-31.4],[-17,-31.4,25,-31.4],[25,-31.4,25,8],[25,8,8.96,8],[8.96,8,8.96,18.85],[8.96,18.85,7,18.85]]){
   const u=X-x,v=Z-z,d=hypot(u,v),count=Math.round(d/3.15),w=d/count;
-  solid(x+u/2,z+v/2,abs(u)||.212,abs(v)||.212,2.05);
+  const fore=x>7&&X>7&&z>=8&&Z>=8||x===25&&X===25;
+  solid(x+u/2,z+v/2,abs(u)||.212,abs(v)||.212,fore?.82:2.05);
+  if(fore){
+    model=[x,0,z,u/d,v/d];
+    for(let i=0;i<count;i++){
+      const m=(i+.5)*w;
+      box(m,0,0,w,.245,.21,'stone',0xbbbdbf,.045);
+      box(m,.245,0,w,.036,.235,'stone',0xd1d3d4,.038);
+      for(const y of [.425,.712])box(m,y,0,w,.039,.037,'plain',0x767d82,.041);
+      for(let j=0;j<2;j++)box((i+j*.5)*w,.27,0,.043,.464,.043,'plain',0x686f74,.03)
+    }
+    model=null;continue
+  }
   model=[x,0,z,u/d,v/d];
   for(let i=0;i<count;i++){
     const a=w*i,b=w*(i+1),mid=(a+b)/2;
@@ -3781,20 +3956,6 @@ function buildPark23(){
     }
   }
   model=null
- }
- // Amber gas-style lamps with octagonal caps and ribbed iron feet.
- for(const [x,z] of parkLamps23){
-  solid(x,z,.25,.25,3.54);
-  for(let [y,h,a,b,col] of [[0,.09,.207,.198,iron],[.09,.1,.183,.137,iron],[.19,.437,.14,.12,iron],[.623,.105,.156,.089,bronze],[.721,1.765,.081,.052,iron],[2.46,.096,.11,.102,bronze],[2.55,.139,.081,.178,iron],[2.676,.042,.209,.18,bronze],[2.71,.41,.162,.213,0xffdb94],[3.12,.069,.256,.256,iron],[3.189,.137,.231,.062,iron],[3.32,.132,.066,.012,bronze]]){
-   cyl(x,y,z,a,h,'plain',col,col===0xffdb94?2.16:(y>2.42?.25:.046),y>2.54?6:8,b)
-  }
-  for(const [a,b] of circlePoints(6).slice(0,-1)){
-   rod([x+a*.162,2.7,z+.162*b],[x+a*.218,3.146,z+.218*b],.017,.02,'plain',iron,.083,4)
-  }
-  for(let i=0;i<4;i++){
-    const a=TAU*i/4;
-    glints.push([x+.224*cos(a),2.89,z+.224*sin(a),1.87,0xffad5a,.253])
-  }
  }
  for(const [x,z,dx,dz] of parkSeats23){
   model=[x,0,z,dz,-dx];solid(x,z,dx?.66:1.961,dx?1.961:.66,.997);
@@ -3848,7 +4009,7 @@ function buildPark23(){
   });
  for(const [x,z,height] of trees){
    const radius=height*.033;
-   solid(x,z,radius*1.94,radius*1.94,3.8);
+   if(inPark23(x,z,0))solid(x,z,radius*1.94,radius*1.94,3.8);
    const upper=[x+r()*.63-.315,height*.328,z+r()*.75-.37];
    const branch=(start,end,a,b,k)=>rod(start,end,a,b,'bark23',0xd1beb1,.057,k);
    branch([x,0,z],[x,.51,z],radius*1.54,radius,9);branch([x,.51,z],upper,radius,radius*.72,9);
@@ -3910,6 +4071,48 @@ function buildPark23(){
    bloom(x+w*((i+.5)/a-.5)+r()*.091,.28,z+d*((j+.5)/b-.5)+r()*.071,i%3===0?2:(j+i)%2,.18+r()*.12)
   }
  }
+
+
+ paint('oznam24',720,416,c=>{
+   c.fillStyle='#efe9dd';c.fillRect(0,0,720,416);
+   c.font='600 30px Georgia, serif';c.textAlign='center';c.fillStyle='#303949';
+   c.fillText('FARSKÉ OZNAMY',360,47);
+   for(let j=0;j<4;j++){
+    const x=17+j*173;c.fillStyle='#acaa9e';c.fillRect(x+4,72,156,322);
+    c.fillStyle=j%2?'#f3eddd':'#fff';c.fillRect(x,67,156,322);
+    c.fillStyle='#4b4343';c.font='bold 15px Georgia, serif';
+    c.fillText(['Sv. omše','Pobožnosti','Bazilika','Oznamy'][j],x+78,97);
+    for(let i=0;i<24;i++){
+      c.fillStyle=i%6?'#615f59':'#8d5741';
+      c.fillRect(x+11,117+i*10,(i%6?126:63)-19*sin(j+2*i)**2,i%6?2:4)
+    }
+   }
+ },false);
+ model=[11.74,0,10.78,.44,.898];
+ for(const j of [-.67,.67]){
+   box(j,0,0,.066,2.14,.072,'plain',0x5c655c,.036);
+   box(j,0,0,.18,.12,.17,'stone',0xa8aa9d,.041)
+ }
+ box(0,1.05,0,1.816,1.04,.101,'plain',0x4e5e5e,.05);
+ for(const j of [-1,1])wall(0,1.096,.056*j,1.72*j,.95,'oznam24',white,.04);
+ box(0,2.084,0,1.938,.06,.37,'plain',0x39464a,.057);
+ model=null;
+ // The cross on the parish green, with its low iron enclosure and masonry plinth.
+ model=[11.57,0,13.7,.854,-.52];
+ for(const [y,w,h] of [[0,1.18,.19],[.19,.97,.135],[.325,.79,.73],[1.055,.964,.146],[1.201,.633,.118]]){
+  box(0,y,0,w,h,w,'fieldstone23',0xd1bb93,.06)
+ }
+ box(0,1.308,0,.22,2.87,.2,'stone',0xdab275,.078);
+ box(0,3.359,0,1.673,.204,.2,'stone',0xdab275,.078);
+ for(const dir of [-1,1]){
+    for(let i=-5;i<=5;i++)cyl(i*.256,0,1.26*dir,.017,.644,'plain',iron,.03,5);
+    for(let i=-4;i<=4;i++)cyl(dir*1.28,0,i*.252,.017,.644,'plain',iron,.03,5);
+    for(const y of [.12,.543]){
+      box(0,y,dir*1.26,2.56,.027,.025,'plain',iron,.03);
+      box(dir*1.28,y,0,.025,.027,2.52,'plain',iron,.03)
+    }
+ }
+ model=null;
  // Framed Annunciation under a verdigris roof and a sculpted bronze cross.
  solid(15,-7,2.035,1.38,3.52);
  model=[15,0,-7,1,0];
@@ -3966,8 +4169,7 @@ function buildPark23(){
   const h=i%2?.169:.124;
   cyl(i*.156,1.146,.477,.059,h,'plain',0x9a2521,.376,9);
   cyl(i*.156,1.146+h,.477,.061,.021,'brass',gold,.358,9);
-  cyl(i*.156,1.17+h,.477,.017,.066,'plain',0xffd989,2.174,7,.001);
-  glints.push([15+i*.156,1.18+h,-6.462,.86,0xff821f,.587])
+  cyl(i*.156,1.17+h,.477,.008,.024,'plain',0x1d1b19,.021,5,.004);
  }
  model=null;
  for(const j of [-1,1]){
@@ -3977,7 +4179,7 @@ function buildPark23(){
   for(let i=0;i<3;i++)bloom(cx,.322,-6.378-.018*i,i,.15+.028*i);
  }
 
- // Stamp warm pools into the vertex tints before the static mesh is packed.
+ // Bake soft ambient occlusion into the exterior only.
  // The flashlight and lightning illuminate the same geometry in real time.
  for(const [name,list] of Object.entries(batch)){
   if(!list)continue;
@@ -3990,18 +4192,8 @@ function buildPark23(){
    if(!ground){
     list[i+8]*=relief;list[i+9]*=relief;list[i+10]*=relief
    }
-   let light=0;
-   for(const lamp of parkLamps23){
-    let u=x-lamp[0],v=z-lamp[1],d=u*u+v*v;
-    if(d>22)continue;
-    const h=max(0,y-3);
-    light+=Math.exp(-.213*d-.77*h*h)*(1+.295*min(y,2.4))
-   }
-   if(x>12.6&&x<17.4&&z< -4.6&&z> -8.29)light+=.53*Math.exp(-.8*((x-15)**2+(z+6.08)**2));
-   light=min(1.48,light);
-   if(ground){list[i+8]*=.74+.25*light;list[i+9]*=.78-.18*light;list[i+10]*=.87-.52*light}
-   else{list[i+8]*=1+.31*light;list[i+9]*=1+.11*light;list[i+10]*=1-.124*light}
-   list[i+11]+=light*(ground?.64:.29)
+
+   if(ground){list[i+8]*=.86;list[i+9]*=.91;list[i+10]*=.98}
   }
  }
  model=oldModel;
@@ -4701,6 +4893,9 @@ function sacristies(){
   },false)
  }
  function vestment(x,y,z,mat,w=.7,h=1.575){
+  const [xx24,,zz24]=xf([x,y,z+.055]);
+  const dye24={alb:1,greenChasuble:2,purpleChasuble:3,redChasuble:4}[mat];
+  if(dye24&&inVestry({x:xx24,z:zz24,floor:0}))robes24.push([xx24,zz24,dye24]);
   // Hook, broad hanger and gathered shoulders.
   hoop(x,y+.045,z,.046,.006,gold,.154,8);
   for(let i of both)rod([x,y+.011,z],[x+i*w*.452,y-.129,z],.018,.017,'wood',0xb8876a,.052,5);
@@ -5061,7 +5256,30 @@ function loft(){
  for(let i of [-1,1])wall(i*3.965,4.3,19.415,-5.95,2.99,'panel',0xe8cda4,.049);
  for(let i of [-1,1]){
   model=[i*6.831,4.32,16.895,0,i];
-  if(i===1)wall(0,0,.035,4.861,4.38,'panel',white,.095);
+  
+  if(i===1){
+    const u=-.805,w=1.1,tint=0xf4e1b8;
+    const edge=(a,b,y,h)=>wall((a+b)*.5,y,.035,b-a,h,'panel',white,.089);
+    edge(-2.4305,u-w,0,4.38);edge(u+w,2.4305,0,4.38);
+    edge(u-w,u+w,0,.76);edge(u-w,u+w,3.3,1.08);
+    for(const dir of [-1,1]){
+     box(u+dir*1.16,.644,-.049,.227,2.756,.231,'stone',tint,.071);
+     box(u+dir*1.084,.728,-.214,.062,2.608,.676,'wood',0x785333,.052);
+     box(u+dir*1.047,.756,-.056,.058,2.553,.093,'oak',0xc08c4b,.067);
+     box(u+dir*1.252,.727,.092,.057,2.593,.107,'plaster',tint,.042);
+     for(const y of [.943,2.651])box(u+dir*1.052,y,.016,.046,.183,.092,'brass',gold,.075);
+    }
+    for(const y of [.677,3.31]){
+     box(u,y,-.235,2.512,.126,.92,'stone',0xd5c3a5,.081);
+     box(u,y-.052,.094,2.649,.082,.211,'plaster',tint,.071);
+    }
+    box(u,2.732,-.081,2.212,.061,.123,'wood',0xaf8956,.061);
+    for(let k=-2;k<=2;k++)box(u+.35*k,2.793,-.081,.042,.529,.11,'wood',0x9c7d54,.053);
+    for(const sign of [-1,1]){
+     const a=[u+sign*1.038,2.761,-.069],b=[u+sign*.504,3.32,-.069];
+     rod(a,b,.029,.029,'wood',0x886542,.048,6);
+    }
+  }
   wall(0,4.307,.065,4.88,3.032,'apseVault',white,.061);model=null
  }
 }
@@ -5445,7 +5663,7 @@ function extension(){
  activeFloor=0;grille();sacristies();furnishMonastery();model=null;furnishCapture();
  domestic21(0);
  groundMesh=flush({},false);
- activeFloor=1;loft();choirMesh=flush({},false);
+ activeFloor=1;loft();mountRecorder24();choirMesh=flush({},false);
  furnishUpper();model=null;
  organMesh=flush({},false);activeFloor=0;
  for(let f of [0,1])for(let r of rooms[f])if(r.m!=='park')for(let i=0;i<24;i++){
@@ -5456,7 +5674,7 @@ function extension(){
  buildBelfry();
  buildAttic();buildCrypt();
  activeFloor=0;model=null;batch={};
- buildPark23();gardenPosts23();model=null;parkMesh23=flush({},false);
+ buildPark23();gardenPosts23();model=null;parkMesh23=flush({},false);belfryFacade24();
 }
 function lightMap(){
  // Irradiance baked against the actual triangle mesh. Both atlases use map metres.
@@ -5467,6 +5685,11 @@ function drawBuildings(cam,monitor){
  const {x,z,y}=cam;
  if(y<4.2&&inPark23(x,z)){
    const clip=[xmin,xmax,ymin,ymax,zmin,zmax];
+   if(z>2&&visibleSphere(7,6.36,16.09,1.86)){
+      xmin=-7.65;xmax=7.6;zmin=13.95;zmax=19.59;ymin=4.05;ymax=9.35;
+      draw(choirMesh);draw(organMesh);
+      [xmin,xmax,ymin,ymax,zmin,zmax]=clip
+   }
    for(const d of parkDoors23){
      const dist=hypot(d.x-x,d.z-z),nave=d.axis==='z';
      if(dist>1.8&&!visibleSphere(d.x,1.5,d.z,1.83))continue;
@@ -7294,8 +7517,9 @@ class Pursuit {
     const k=this.level,f=p.floor||0,inside=this.atHome(p.x,p.z,f);
     const d=this._distance(p.x,p.z),heading=this._bearing(p.x,p.z);
     const look=Math.cos(heading-this.yaw),chasing=this.mode==='chase';
-    const reach=(this._tune('sight')+(p.lamp?this.tuning.lamp:0)+(chasing?1.5+.4*k:0))*
+    const baseRange24=(this._tune('sight')+(p.lamp?this.tuning.lamp:0)+(chasing?1.5+.4*k:0))*
                  (p.crouch?(p.lamp?.72:.52):1);
+    const reach=visualRange24(this,p,baseRange24);
     const same=samePrey(this.prey,p);
     const visible=(inside||k>0)&&this._grace<=0&&!p.hidden&&!(p.coverUntil>time)&&d<reach&&
       (look>this._tune('cone')-(chasing?.52:0)||d<(p.crouch&&!p.lamp?.88:1.28))&&this._sight(p.x,p.z,f,p.crouch?.77:1.60);
@@ -7307,7 +7531,7 @@ class Pursuit {
       (chasing||this.alert>=(k===1?.54:.19))&&this._sight(prev.x,prev.z,f,prev.eye)));
     const radius=p.crouch||p.hidden||!(p.speed>=.32)?0:
       (p.speed>3.1?[7.6,10.2,11.8][k]:[2.4,3.2,3.9][k]);
-    const audible=!visible&&this._steps<=0&&this._grace<=0&&this._hears(p.x,p.z,radius,f);
+    const audible=!visible&&!masked24(p,this)&&this._steps<=0&&this._grace<=0&&this._hears(p.x,p.z,radius,f);
     const grab=visible&&(k>0||same&&this.alert>=.72)&&d<[.63,.70,.74][k]&&this._sight(p.x,p.z,f,0);
     const score=grab?200:witnessed?140:visible?100-d+(same?1.4:0):
       audible?45+radius-d:(same?1:0);
@@ -7773,7 +7997,7 @@ class NightSound {
       this.stride+=speed*step/(crouch?.49:.64+.067*speed);
       if(this.stride>=1){
         this.stride%=1;
-        this._foot(this.self,t,false,(crouch?.042:.098)*(.78+.15*speed));
+        this._foot(this.self,t,false,(trackOn24()&&speed<=3.1?.23:1)*(crouch?.042:.098)*(.78+.15*speed));
       }
     } else this.stride=.66;
     if(keeperSpeed>.1 && proximity>.01) {
@@ -8663,7 +8887,7 @@ function skyline(){
  for(let i=poles.length-1;i>=0;i--){
   const [x,z]=poles[i];
   if(hypot(x,z)>146)continue;
-  if(roadAt(x,z)||inPlot(x,z)||cars.some(([a,b])=>hypot(x-a,z-b)<2.16)||poles.some(([a,b],k)=>k>i&&hypot(x-a,z-b)<5.92))poles.splice(i,1)
+  if(hypot(x-7,z+25)<51||roadAt(x,z)||inPlot(x,z)||cars.some(([a,b])=>hypot(x-a,z-b)<2.16)||poles.some(([a,b],k)=>k>i&&hypot(x-a,z-b)<5.92))poles.splice(i,1)
  }
  function surface(id,x,z,w,d,size,detail){
   paint(id,size,Math.round(size*d/w),(c)=>{
@@ -8747,7 +8971,7 @@ function skyline(){
     glow(c,cx,cz,2.26*h,col,.46);glow(c,cx,cz,.87*h,col,.24);
     let a=Math.atan2(cz,cx);c.save();c.translate(cx,cz);c.rotate(a);glow(c,-h*.8,0,h*.74,col,.18,1.21);c.restore()
    }
-   glow(c,211,-18,42,0xffaf68,.54);glow(c,-15,2,21,0xffb076,.17);
+   glow(c,211,-18,42,0xffaf68,.54);
    c.globalCompositeOperation='source-over';
    block(15,63.73,5.87,3.26,'#615341',0);
    for(let [cx,cz,a] of cars){
@@ -10580,27 +10804,36 @@ function easyLights(cam){
 <script>
 'use strict';
 let priest,feed=-1;
-const cameras=[
+const feeds24=[
  ['Presbytérium',-5.73,4.39,-4.22,.458,-.198,1.04,false],
  ['Hlavný vchod',2.92,4.75,-10.65,-3.02,-.17,.98,false],
  ['Kláštor',-37.15,3.55,20.78,-.933,-.308,1.21,true],
  ['Kostolná chodba',-11.35,3.57,-6.58,-3.064,-.324,1.16,true],
  ['Izby kňazov',-14.96,7.26,17.13,-1.63,-.225,1.1,true],
- ['Chór',-5.62,7.7,18.55,1.15,-.34,1.25,false]
+ ['Chór',-5.62,7.7,18.55,1.15,-.34,1.25,false],
+ ['Sakristia',-19.65,3.33,26.86,-.59,-.41,1.23,true],
+ ['Horná chodba',-12.31,7.27,-12.88,3.14,-.27,1.14,true],
+ ['Stará sakristia',-15.35,3.57,-9.41,.462,-.29,1.22,true],
+ ['Kaplnka',-8.32,7.34,-15.31,-.973,-.34,1.23,true],
+ ['Pracovňa',-37.26,3.43,7.66,-.294,-.26,1.14,true],
+ ['Chodba kláštora',-34.83,3.38,17.72,1.62,-.271,1.16,true]
 ].map(([label,x,y,z,yaw,pitch,fov,wing])=>({label,x,y,z,yaw,pitch,fov,wing,monitor:true,lamp:0}));
 // The camera desk uses the same scene, doors, keys and moving figures as the player.
-const overview=6;
+const extraMounts24={},extraTiles24={};
+let cameras=feeds24.slice(0,6),overview=6;
 let tileWidthUniform;
 let cctv=null,displayPass=null,signal=[],lastTile=-1,geometryStamp='',squares=[];
 function resetSecurity(){
+ overview=[6,8,12,6][level]||6;
+ cameras=feeds24.slice(0,overview);
  cctv={on:true,checking:false,glimpse:0,seen:-1,watchFrom:0,redirected:false,next:15+Math.random()*14,book:0};
  lastTile=-1;geometryStamp='';signal.length=0;
 }
 function cameraSetup(){
  const parent=$('feeds');
- cameras.forEach((v,i)=>{
+ feeds24.forEach((v,i)=>{
   let b=document.createElement('button');b.type='button';b.className='screenTile';
-  b.innerHTML='<b><em>0'+(i+1)+'</em>'+v.label+'</b><svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg>';
+  b.innerHTML='<b><em>'+String(i+1).padStart(2,'0')+'</em>'+v.label+'</b><svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg>';
   b.onclick=()=>changeCam(feed===i?overview:i);parent.appendChild(b)
  });
  on('allCams',()=>changeCam(overview));
@@ -10625,7 +10858,7 @@ function changeCam(i){
   $('allCams').hidden=i===overview;
   $('tvHelp').hidden=i!==overview;
   Array.from($('feeds').children).forEach((el,k)=>{
-    el.hidden=i!==overview&&i!==k;
+    el.hidden=k>=overview||i!==overview&&i!==k;if(k>=overview)return;
     el.setAttribute('aria-label',i===k?'Zmenšiť záber':cameras[k].label);
     el.querySelector('path').setAttribute('d',i===k?'M3 7h4V3m6 0v4h4M3 13h4v4m6 0v-4h4':'M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4');
   });
@@ -10646,14 +10879,17 @@ function feedKey(e){
  if(e.repeat)return !e.code.startsWith('Key');
  if(['KeyW','KeyS','KeyA','KeyD'].includes(e.code)){changeCam(-1);return false}
  if(e.code==='ArrowRight')nextCam();
- else if(e.code==='ArrowLeft')changeCam(((feed===overview?0:feed)+5)%6);
- else if(/^Digit[1-6]$/.test(e.code))changeCam(+e.code.slice(-1)-1);
+ else if(e.code==='ArrowLeft')changeCam(((feed===overview?0:feed)+overview-1)%overview);
+ else if(/^(Digit[0-9]|Minus|Equal)$/.test(e.code)){
+   const n=e.code==='Equal'?12:e.code==='Minus'?11:(+e.code.slice(-1)||10);
+   if(n<=overview)changeCam(n-1)
+ }
  else if(e.code==='KeyE'||e.code==='Backspace')changeCam(feed===overview?-1:overview);
  else return false;
  return true
 }
 function initWall(){
- for(let i=0;i<6;i++)paint('live'+i,512,288,c=>{c.fillStyle='#04080b';c.fillRect(0,0,512,288)},false);
+ for(let i=0;i<feeds24.length;i++)paint('live'+i,512,288,c=>{c.fillStyle='#04080b';c.fillRect(0,0,512,288)},false);
  paint('dead',32,32,c=>{c.fillStyle='#010204';c.fillRect(0,0,32,32)},false);
  const p=gl.createProgram();
  function attach(type,src){
@@ -10681,7 +10917,7 @@ function initWall(){
 function refreshWall(count=1){
  if(!cctv.on)return;
  for(let j=0;j<count;j++){
-  lastTile=(lastTile+1)%6;let v=cameras[lastTile];
+  lastTile=(lastTile+1)%overview;let v=cameras[lastTile];
   if(!v.broken15)render(v,v.wing?priest:guard,'live'+lastTile);
   signal[lastTile]=time
  }
@@ -10689,7 +10925,11 @@ function refreshWall(count=1){
 function layoutWall(){
  const stamp=[feed,canvas.width,canvas.height,innerWidth,innerHeight].join();
  if(stamp===geometryStamp)return;
- const root=$('feeds'),cols=feed===overview?(innerWidth<innerHeight*1.03?2:3):1,rows=feed===overview?6/cols:1,gap=innerWidth<640?6:11;
+ const root=$('feeds'),many=overview>6,portrait=innerWidth<innerHeight*1.03,
+   cols=feed!==overview?1:portrait?(overview===12&&innerWidth>=620?3:2):(many?4:3),
+   rows=feed===overview?overview/cols:1,
+   gap=innerWidth<640||innerHeight<480?5:many?8:11;
+ root.classList.toggle('many24',many&&feed===overview);
  root.style.cssText='--cols:'+cols+';--rows:'+rows+';--gap:'+gap+'px';
  let b=root.getBoundingClientRect();
  const ratio=cols===2?1.39:16/9;
@@ -10708,15 +10948,27 @@ function drawWall(){
  if(feed!==overview){
   let c=cameras[feed];if(c.broken15){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);return}render(c,localGuard(c.x,c.z,c.y>6?1:0),false,squares[feed]);return
  }
- if(signal.length!==6){refreshWall(1);lastCapture=time}
- else if(time-lastCapture>.056||time<lastCapture){lastCapture=time;refreshWall()}
+ if(signal.length!==overview){refreshWall(1);lastCapture=time}
+ else if(time-lastCapture>max(touch?.056:.033,.336/overview)||time<lastCapture){lastCapture=time;refreshWall()}
  gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.disable(gl.DEPTH_TEST);gl.useProgram(displayPass);gl.activeTexture(gl.TEXTURE0);
  gl.uniform1f(tileWidthUniform,Math.min(1,squares[0][2]*9/(16*squares[0][3])));
- for(let i=0;i<6;i++){
+ for(let i=0;i<overview;i++){
    gl.viewport(...squares[i]);gl.bindTexture(gl.TEXTURE_2D,cameras[i].broken15?tex.dead:tex['live'+i]);gl.drawArrays(gl.TRIANGLES,0,3)
  }
  gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.viewport(0,0,canvas.width,canvas.height)
+}
+function attach24(){lensMounts(cameras.slice(6))}
+function extraScreens24(){
+ // Use the status strip on the smaller physical monitor for the additional images.
+ const w=.928,h=w*9/32,cols=overview===8?2:3,rows=(overview-6)/cols;
+ model=[-6.07,.333,-20.3,0,1];
+ for(let i=6;i<overview;i++){
+   const x=.435-w*.5+((i-6)%cols+.5)*w/cols,y=1.042+(rows-1-Math.floor((i-6)/cols))*h/rows+.005;
+   const X=w/(2*cols)-.003,Y=y+h/rows-.01;
+   quad([x-X,Y,.047],[x+X,Y,.047],[x+X,y,.047],[x-X,y,.047],'live'+i,white,1.08,1,0,0,1)
+ }
+ model=null
 }
 function screens(x,y,w,h,first){
  // Four church cameras on one screen. Two monastery feeds and a status line on the other.
@@ -10742,12 +10994,36 @@ function drawDeskStatus(){
 }
 // The keeper can only inspect a feed while physically at the old sacristy desk.
 // He must finish walking there and turn towards the screens.
+function shade24(p){
+ if(!p.floor&&inPark23(p.x,p.z,0))return 1;
+ if(!volume15||!gone15.size||p.x>=8||inCrypt(p.x,p.z,p.floor))return 0;
+ const x=Math.floor(2*(p.x+54)),z=Math.floor(2*(p.z+30)),h=Math.floor(2*(groundAt(p.x,p.z,p.floor)+2+(p.crouch?.79:1.55)));
+ if(x<0||x>=128||z<0||z>=128||h<0||h>=56)return 0;
+ return volume15[(x+128*(z+h*128))*2]/253
+}
+function visualRange24(g,p,base){
+ const dim=shade24(p);
+ if(!dim)return base;
+ // The keeper's flame is omnidirectional but sight still requires a clear
+ // line and the guard's normal view cone. The priest carries no lantern.
+ let reach=.86;
+ if(guard.stunUntil<=time||!guard.stunUntil){
+   const l=lightPosition(guard,groundAt(guard.x,guard.z,guard.floor)),
+     dy=groundAt(p.x,p.z,p.floor)+(p.crouch?.77:1.38)-l[1],
+     r=(p.crouch?2.16:2.91)+.19*g.level,
+     dx=p.x-l[0],dz=p.z-l[2];
+   if(dx*dx+dz*dz+dy*dy<r*r&&(!g.isPriest||guard._sight(p.x,p.z,p.floor,p.crouch?.77:1.38)))reach=g.isPriest?4.7:r+.55
+ }
+ // Keeping a flashlight on is a tell, but no longer restores full sight.
+ if(p.lamp)reach=max(reach,3.54+.18*g.level);
+ return mix(base,min(base,reach),clamp(dim*2.35))
+}
 function visibleOnCamera(v,p){
  if(v.broken15||p.tied||p.safeUntil>time||p.coverUntil>time||p.hidden||p.floor!==Number(v.y>6))return false;
  const dx=p.x-v.x,dz=p.z-v.z,dh=groundAt(p.x,p.z,p.floor)+(p.crouch?.65:1.35)-v.y;
  const side=dx*cos(v.yaw)+dz*sin(v.yaw),along=dx*sin(v.yaw)-dz*cos(v.yaw);
  const depth=along*cos(v.pitch)+dh*sin(v.pitch),y=dh*cos(v.pitch)-along*sin(v.pitch);
- if(depth<.42||depth>32)return false;
+ if(depth<.42||depth>32||!p.lamp&&depth>3.1&&shade24(p)>.58)return false;
  const half=depth*Math.tan(v.fov/2);
  if(abs(side)>half*16/9||abs(y)>half)return false;
  const ground=groundAt(v.x,v.z,p.floor);
@@ -10774,60 +11050,97 @@ function supervise(dt){
  if(o.glimpse<g._tune('camera'))return;
  const watcher=localGuard(p.x,p.z,p.floor);
  if(!(watcher.stunUntil>time)&&watcher.mode!=='chase'&&watcher._search(p.x,p.z,p.floor)){
-   notice('Kamera 0'+(i+1)+' · '+(watcher===priest?'Kostolník upozornil kňaza.':'Kostolník ťa zbadal na kamere.'),3.7);
+   notice('Kamera '+String(i+1).padStart(2,'0')+' · '+(watcher===priest?'Kostolník upozornil kňaza.':'Kostolník ťa zbadal na kamere.'),3.7);
    if(watcher===guard)rise(guard);o.redirected=true
  }
 }
-const lostBook=[-16.31,11.11,19.16],studyBook=[-38.715,.831,-5.1];
-function missionAction(p){
- let found=cctv.book===1,spot=found?studyBook:lostBook;
- if(cctv.book===2||p.floor!==(found?0:5)||distance(spot[0],spot[2])>1.92)return;
- if((spot[0]-p.x)*sin(p.yaw)-(spot[2]-p.z)*cos(p.yaw)<.16)return;
- return {kind:'record',label:found?'Vrátiť kroniku na stôl':'Vziať kláštornú kroniku'}
+// The recorder on the choir wall plays one timed reel for the whole party.
+const recorder24={x:4.29,z:19.14};
+function trackOn24(){return kitWorld?.track24>time}
+function recorderAction24(p){
+ if(p.floor!==1||p.peeking||p.lookout||p.z>19.47)return;
+ let dx=recorder24.x-p.x,dz=recorder24.z-p.z,r=hypot(dx,dz);
+ if(r<1.78&&dx*sin(p.yaw)-dz*cos(p.yaw)>.25*r)return {kind:'record',label:trackOn24()?'Zastaviť nahrávku · '+Math.ceil(kitWorld.track24-time)+' s':'Prehrať organovú nahrávku'}
 }
-function logBook(){
- cctv.book++;
- if(cctv.book===1){
-  audio.fx('hide');notice('Našiel si kroniku. Vráť ju na stôl v pracovni na prízemí.',5);
- }else{
-  for(let p of teamPlayers())p.ammo+=3;audio.fx('exitHide');notice('Kronika je na mieste. V zásuvke si našiel 3 kamienky.',4)
+function switchReel24(){
+ kitWorld.track24=trackOn24()?0:time+40;
+ audio.fx('lamp');
+ notice(trackOn24()?'Hudba prekryje kroky v bazilike na 40 sekúnd.':'Nahrávka sa zastavila.',2.6)
+}
+function masked24(p,a){
+ return trackOn24()&&!a.isPriest&&p.speed<=3.1&&p.x>=-17&&p.z>=-24.6&&p.z<=19.65&&p.x<7.2&&p.floor<=1&&!inPark23(p.x,p.z,p.floor)&&!inCrypt(p.x,p.z,p.floor)
+}
+function mountRecorder24(){
+ const prior=model;model=[recorder24.x,4.3,recorder24.z,-1,0];
+ box(0,.94,-.098,1.276,.775,.291,'wood',0x815438,.13);
+ box(0,.966,.051,1.219,.72,.027,'plain',0x211e1a,.164);
+ box(-.189,1.164,.068,.798,.487,.027,'plain',0xb7aa86,.131);
+ for(const x of [-.383,.003]){
+   hoop(x,1.425,.09,.158,.019,0x382a1f,.11,24);
+   for(let r of [.115,.131,.17])hoop(x,1.425,.105,r,.008,r>.14?0xd4c59a:0x735532,.175,30)
+   oval(x,1.425,.116,.039,.039,.012,'brass',gold,.173,8)
+ }
+ for(let i=0;i<15;i++)box(.411,1.195+.029*i,.091,.307,.009,.009,'plain',0xab9067,.195);
+ for(let i=0;i<6;i++)box(-.492+i*.099,1.023,.098,.077,.081,.087,'plain',i===4?0xbb542e:0xd9c899,.14);
+ for(let x of [.206,.451]){oval(x,1.08,.121,.07,.07,.039,'brass',0xd3be96,.175,10);box(x,1.094,.157,.012,.042,.011,'plain',0x25231c,.1)}
+ model=prior
+}
+function reels24(cam){
+ if(hypot(cam.x-4.29,cam.z-19.14,cam.y-5.73)>14)return;
+ const prior=model,on=trackOn24();model=[recorder24.x,4.3,recorder24.z,-1,0];
+ for(const x of [-.383,.003])for(let i=0;i<3;i++){
+   const a=(on?time*3.1:0)+i*TAU/3+x;
+   rod([x,1.425,.11],[x+.148*cos(a),1.425+.148*sin(a),.11],.024,.016,'plain',0xcfc5ac,.179,6)
+ }
+ oval(.049,1.08,.114,.022,.022,.019,'plain',on?0x83ff82:0xfb5f1c,on?.94:.34,7);model=prior
+}
+const robes24=[];
+function robeAction24(p){
+ if(p.crouch||!inVestry(p))return;
+ let score=.59,choice=null;
+ for(const [x,z,id] of robes24){
+  const dx=x-p.x,dz=z-p.z,d=hypot(dx,dz);
+  if(d>1.59||d<.04)continue;
+  const align=(dx*sin(p.yaw)-dz*cos(p.yaw))/d-.122*d;
+  if(align>score){score=align;choice={kind:'robe24',robe24:id,label:(p.robe===id?'Vyzliecť':'Obliecť')+' · '+robeNames[id]}}
+ }
+ return choice
+}
+function stopTrack24(){
+ const source=rec14.organVoice;
+ if(source){try{source.stop()}catch{}source.disconnect();rec14.organVoice=null}
+}
+function ambient24(){
+ const c=audio.c,t=kitWorld.track24||0;
+ if(!c||!audio.out||audio.paused||audio.muted)return;
+ const remain=t-time;
+ if(rec14.organVoice&&(remain<=0||rec14.organEnd!==t))stopTrack24();
+ if(remain>0&&rec14.organ24&&!rec14.organVoice){
+   const b=c.createBufferSource(),g=c.createGain();b.buffer=rec14.organ24;
+   g.gain.value=0;b.connect(g);g.connect(audio.out);
+   b.start(0,clamp(40-remain,0,39.97));rec14.organEnd=t;rec14.organVoice=b;rec14.organVol=g
+ }
+ if(rec14.organVoice){
+  const vol=(player.x>=-17&&player.floor<=1&&!inPark23(player.x,player.z,player.floor)?1.07:.21)/(1+.024*hypot(player.x-4,player.z-18));
+  rec14.organVol.gain.setTargetAtTime(vol,c.currentTime,.11)
+ }
+ const now=Math.floor(time);
+ if(kitWorld.clockT===now)return;
+ kitWorld.clockT=now;
+ const minute=Math.floor(now/60);
+ if(now%60!==23+paperRoll23(720+minute)%30)return;
+ const d=Math.min(...[[-5.47,-19.23],[-19.205,20.13],[-45.49,-.88],[-37.45,-9.88]].map(([x,z])=>hypot(player.x-x,player.z-z)))+player.floor*9;
+ if(d>24)return;
+ for(let i=0;i<1+paperRoll23(minute+13)%3;i++){
+  const m=c.currentTime+i*1.29;
+  audio._bell(audio.room,m,622,.069/(1+.17*d),2.6);
+  audio._tone(audio.room,m+.017,195,.088,.04/(1+.13*d),.002,140,'triangle')
  }
 }
-function drawBook(){
- if(!cctv||cctv.book===1)return;
- const [x,y,z]=cctv.book?studyBook:lostBook;
- if(hypot(player.x-x,player.z-z)>24)return;
- const a=cctv.book?.105:-.235;
- model=[x,y+.002,z,cos(a),sin(a)];
- const leather=0x6a281e;
- for(let h of [0,.072])box(0,h,0,.352,.012,.417,'wood',leather,.21);
- box(-.17,.007,0,.024,.067,.412,'wood',0x401712,.17);
- box(.006,.011,0,.321,.061,.394,'plain',0xd6bc83,.186);
- for(let i=1;i<6;i++)box(.006,.011+i*.01,0,.323,.001,.395,'plain',0xb2986c,.126);
- for(let j of [-1,1]){
-  box(j*.146,.084,0,.003,.001,.363,'plain',gold,.21);
-  box(0,.084,j*.18,.296,.001,.003,'plain',gold,.23);
-  for(let k of [-1,1])box(j*.156,.084,k*.183,.032,.003,.042,'plain',0x99703c,.29);
- }
- box(.048,.019,.217,.024,.002,.058,'plain',0x82150e,.29);
- quad([-.144,.086,-.175],[.144,.086,-.175],[.144,.086,.175],[-.144,.086,.175],'recordCover',white,.34);
- model=null
-}
-function bookTexture(){
- paint('recordCover',384,480,(c,w,h)=>{
-   c.fillStyle='#54231d';c.fillRect(0,0,w,h);
-   for(let i=0;i<32000;i++){c.fillStyle=i%3?'#1f110b33':'#d6a86f22';c.fillRect((3571*i+i*i)%w,(2671*i+(i*i/423|0))%h,2,2)}
-   c.strokeStyle=c.fillStyle='#e6bd77';c.lineWidth=2;c.strokeRect(8,8,368,464);c.strokeRect(15,15,354,450);
-   c.textAlign='center';c.font='bold 54px Georgia';c.fillText('KRONIKA',192,140);
-   c.font='24px Georgia';c.fillText('KLÁŠTORA',192,184);
-   c.fillRect(188,233,8,105);c.fillRect(161,260,62,7);
-   c.font='20px Georgia';c.fillText('VRANOV',192,410);
- },false)
-}
+
 function goalLog(){
  const text=(state,name,info)=>'<p class="'+(state?'done':'')+'">'+(state?'✓  ':'◇  ')+'<b>'+name+'</b> · '+info+'</p>';
- $('sideGoals').innerHTML='<h4>VOLITEĽNÉ ÚLOHY</h4>'+text(!cctv.on,'Ticho na linke',cctv.on?'Vypni počítač v starej sakristii. Prídeš tým aj o svoj prístup ku kamerám.':'Kamerový systém je vypnutý.')+
- text(cctv.book===2,'Stratená kronika',['Zo schodiska pri izbách kňazov vyjdi na povalu a nájdi kroniku.','Vráť kroniku na stôl v pracovni pri jedálni.','Kronika je späť v pracovni. +3 kamienky.'][cctv.book])
+ $('sideGoals').innerHTML='<h4>VOLITEĽNÉ ÚLOHY</h4>'+text(!cctv.on,'Ticho na linke',cctv.on?'Vypni počítač v starej sakristii. Prídeš tým aj o svoj prístup ku kamerám.':'Kamerový systém je vypnutý.');
 }
 function localGuard(x=player.x,z=player.z,f=player.floor){return isMonastery(x,z,f)?priest:guard}
 function disturb(x,z,range,f=player.floor){
@@ -10835,8 +11148,8 @@ function disturb(x,z,range,f=player.floor){
  if(guest()){if(range===22)broadcast({t:'noise',n:party.round,p:pose(player),x,z});return false}
  return localGuard(x,z,f).noise(x,z,range,f)
 }
-function lensMounts(){
- for(let {x,y,z,yaw} of cameras){
+function lensMounts(list=feeds24.slice(0,6)){
+ for(let {x,y,z,yaw} of list){
   model=[x-.263*sin(yaw),y+.025,z+.263*cos(yaw),cos(yaw),sin(yaw)];
   box(0,-.073,.121,.207,.142,.318,'plain',0x383633,.055);
   box(0,.058,.096,.224,.029,.36,'plain',0x898581,.078);
@@ -10980,7 +11293,7 @@ function disable15({device:d},remote=false){
  if(d.cam>=0){
    if(cctv?.seen===d.cam){cctv.glimpse=0;cctv.seen=-1}
    cameras15();
-   if(!remote)notice('Kamera 0'+(d.cam+1)+' · '+d.source.label+' · Bez signálu',2.4)
+   if(!remote)notice('Kamera '+String(d.cam+1).padStart(2,'0')+' · '+d.source.label+' · Bez signálu',2.4)
  }
 }
 function deviceState15(){return Array.from(gone15,id=>id.toString(36)).join('.')}
@@ -11261,7 +11574,7 @@ function broadcast(data){if(party)for(let c of party.links.values())if(!party.ho
 const iceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});
 const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
-const worldProtocol=18101;
+const worldProtocol=22101;
 const roomCodes={
  version:['Každý máte inú verziu hry.','Otvorte obaja najnovšiu pozvánku a obnovte stránku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
@@ -11949,23 +12262,24 @@ function setPose(p,v,immediate=false){
  if(!Array.isArray(v)||v.length!==25||!v.every(Number.isFinite)||abs(v[1])>55||abs(v[2])>40||!Number.isInteger(v[3])||storeys[v[3]]===undefined)return false;
  const [,x,z,f,yaw,s,c,l,h]=v;
  if(!guest()&&(p.tied||v[19]!==p.seatRev||v[21]<=p.lastSeq&&!immediate))return false;
- p.lastSeq=v[21];p.aim15=!!v[22];p.testWeapon=sandbox15?clamp(v[23]|0,-1,2):-1;p.infinite15=sandbox15&&!!v[24];p.pitch=clamp(v[20],-1.5,1.5);p.shelter=clamp(v[18]|0,0,9);
+ p.lastSeq=v[21];p.aim15=!!v[22];p.testWeapon=sandbox15?clamp(v[23]|0,-1,2):-1;p.infinite15=sandbox15&&!!v[24];p.pitch=clamp(v[20],-1.5,1.5);
  p.item=clamp(v[16]|0,0,4);p.robe=clamp(v[17]|0,0,4);
  p.look=cleanLook(v.slice(11,16));p.brace=Number.isInteger(v[9])&&v[9]>=0&&v[9]<passages.length?v[9]:-1;
  p.talk=clamp(v[10]);p.lastPose=time;
  const changed=!!h!==!!p.hidden;
- if(changed)coverTransition(p,!!h);
+ if(changed)coverTransition(p,!!h);p.shelter=clamp(v[18]|0,0,9);
  sampleMotion(p,x,z,yaw,f,immediate||changed);
  p.floor=f;p.speed=clamp(s,0,4.7);p.crouch=!!c;p.lamp=!!l;p.hidden=!!h;return true
 }
 function packGuard(a){
- return [quant(a.x),quant(a.z),a.floor,quant(a.yaw),quant(a.speed),quant(a.alert),a.mode,quant(a.inspection),a.awareness,a.prey?.netId??-1,+!!a.sitting,+!!a.sleeping,quant(a.stunUntil),quant(a.stunYaw),a.exam?.p.netId??-1,a.hitWeapon15??0]
+ return [quant(a.x),quant(a.z),a.floor,quant(a.yaw),quant(a.speed),quant(a.alert),a.mode,quant(a.inspection),a.awareness,a.prey?.netId??-1,+!!a.sitting,+!!a.sleeping,quant(a.stunUntil),quant(a.stunYaw),a.exam?.p.netId??-1,a.hitWeapon15??0,a.stunLength24||15]
 }
 function applyGuard(a,v,snap){
  if(!Array.isArray(v)||!['patrol','chase','search','return'].includes(v[6]))return;
  let [x,z,f,yaw,s,alert,mode,inspection,awareness,id]=v;
  if(![x,z,f,yaw,s,alert,inspection,awareness].every(Number.isFinite)||!Number.isInteger(f)||storeys[f]===undefined)return;
  sampleMotion(a,x,z,yaw,f,snap);a.sitting=!!v[10];a.sleeping=!!v[11];a.stunUntil=v[12];a.stunYaw=v[13];a.checkId=v[14];a.hitWeapon15=clamp(v[15]|0,0,2);
+ a.stunLength24=[3,5,15,20].includes(v[16])?v[16]:15;
  a.floor=f;a.speed=s;a.alert=alert;a.mode=mode;a.inspection=inspection;a.awareness=awareness;a.prey=teamMember(id)
 }
 function makeMember(r,id,x,z,incarnation=0){
@@ -11975,7 +12289,7 @@ function makeMember(r,id,x,z,incarnation=0){
 }
 function roundIntro(r){
  return {t:'start',seed:roundSeed,n:r.round,ids:r.roster.slice(),d:level,
-  k:keys.map(k=>[k.id,k.slot,k.angle]),g:[packGuard(guard),packGuard(priest)]}
+  k:(kitWorld.initialSlots24??=keys.map(k=>[k.id,k.slot,k.angle])),g:[packGuard(guard),packGuard(priest)]}
 }
 function startTeam(packet){
  const r=party;r.last=r.nextLock=0;r.round=r.host?r.round+1:packet.n;
@@ -12009,6 +12323,10 @@ function forgetMember(r,id){
  r.roster=r.roster.filter(i=>i!==id);
  const p=teamMember(id);
  if(!p)return;
+ if(r.host&&kitWorld?.open&&kitWorld.owner24===id){
+   kitWorld.owner24=player.netId;player.rounds=p.rounds;
+   notice('Spoluhráč ti nechal vystreľovač.',2.5)
+ }
  r.team=r.team.filter(q=>q!==p);
  for(const q of r.team)if(q.helping===id)q.helping=null;
  for(const g of [guard,priest]){
@@ -12045,7 +12363,7 @@ function reconcileTeam(r,m){
 }
 function worldFrame(r){
  return {t:'state',n:r.round,s:quant(time),paused:mode==='paused',inc:r.team.map(p=>p.incarnation||0),p:r.team.map(pose),g:[packGuard(guard),packGuard(priest)],
-   extra:worldFlags(),furn:cabinetState(),rummage:encode22(),bash:braceState(),d:passages.map(a=>+a.open).join(''),k:keys.map(k=>k.used?2:k.taken?1:0),b:cctv.book,o:+cctv.on,l:lastPeal,e:escapeStart>=0}
+   extra:worldFlags(),furn:cabinetState(),rummage:encode22(),bash:braceState(),d:passages.map(a=>+a.open).join(''),k:keys.map(k=>k.used?2:k.taken?1:0),loot24:locations24(),music24:kitWorld.track24||0,o:+cctv.on,l:lastPeal,e:escapeStart>=0}
 }
 function sendFrame(force=false){
  if(!party||mode!=='play'&&!(force&&party.host&&mode==='paused'))return;
@@ -12092,12 +12410,12 @@ function hostInput(m,id){
   }else if(a.kind===m.a){
    switch(a.kind){
     case 'cabinet':if(m.i===cabinetIntent(a))useCabinet(a,p);break;
-    case 'key':if(a.k.id===m.i){a.k.taken=true;disturb(p.x,p.z,9.7,p.floor);audio.fx('key');
+    case 'key':if(a.k.id===m.i){carry24(a.k,p);disturb(p.x,p.z,9.7,p.floor);audio.fx('key');
      if(level!==1&&level!==2&&p.keys===3)notice('Posledný kľúč · '+keyHint(keys.find(k=>!k.taken)),4.3);
      else if(p.keys===4)notice('Máte všetky kľúče. Vráťte sa k dverám pod organom.',4.2);
      else notice('Hráč '+(id+1)+' našiel kľúč '+numbers[a.k.id]+'.')}break;
     case 'door':if(passages.indexOf(a.d)===m.i&&a.d.open!==m.open)openPassage(a.d,true);break;
-    case 'record':logBook();break;
+    case 'record':switchReel24();break;
     case 'organ':playOrgan();break;
     case 'peal':if(!bellDown14&&time-lastPeal>4.5){lastPeal=time;audio.fx('bell');if(keeperVisible)guard.noise(p.x,p.z,112,p.floor)}break;
     case 'exit':if(time>=(p.turningUntil||0)&&time>=(party.nextLock||0)){
@@ -12142,7 +12460,7 @@ function receiveWorld(m){
  // Read old events as state, without ringing bells, playing past shots or
  // awarding the ledger bonus a second time on the new client.
  if(initial){
-  lastPeal=m.l;cctv.on=!!m.o;cctv.book=m.b;
+  lastPeal=m.l;cctv.on=!!m.o;
   keys.forEach((k,i)=>{k.taken=!!m.k[i];k.used=m.k[i]===2;if(k.used)k.when=time-1});
   syncKeys()
  }
@@ -12150,7 +12468,7 @@ function receiveWorld(m){
   const p=teamMember(v[0]);
   if(p&&p!==player&&p.lastSeq<v[21]&&(!p.tied||p.seatRev!==v[19]))setPose(p,v,initial||!p.lastSeq)
  }
- readFlags(m.extra);
+ readFlags(m.extra);settleKeys24(m.loot24,initial);if(Number.isFinite(m.music24))kitWorld.track24=m.music24;
  applyGuard(guard,m.g[0],initial);applyGuard(priest,m.g[1],initial);
  for(let i=0;i<passages.length;i++){
   const d=passages[i];d.open=m.d[i]==='1';
@@ -12167,17 +12485,18 @@ function receiveWorld(m){
 
  const beforeKeys=player.keys;
  keys.forEach((k,i)=>{
+  if(!m.k[i]&&!k.used)k.taken=false;
   if(!k.taken&&m.k[i]){k.taken=true;audio.fx('key');notice('Kľúč '+numbers[k.id]+' je váš.',1.8)}
   if(!k.used&&m.k[i]===2){k.used=true;k.when=time;audio.fx('key');notice('Odomknuté   ·   '+locksOpen()+' / 5',1.8)}
  });
  syncKeys();
- if(player.keys!==beforeKeys&&locksOpen()<5){
+ if(player.keys>beforeKeys&&locksOpen()<5){
   if(level!==1&&level!==2&&player.keys===4)notice('Posledný kľúč · '+keyHint(keys.find(k=>!k.taken)),4.3);
   if(player.keys===5)notice('Máte všetky kľúče. Vráťte sa k dverám pod organom.',4.2)
  }
  if(m.l>lastPeal){lastPeal=m.l;audio.fx('bell')}
  if(cctv.on&&!m.o){cctv.on=false;if(feed>=0)changeCam(-1);notice('Kamery sú vypnuté.')}
- if(m.b>cctv.book)logBook();
+ 
  if(m.e&&escapeStart<0){if(mode==='paused')resume(true);beginEscape()}
 }
 function partyPause(y,remote){
@@ -12393,7 +12712,143 @@ const searchFurniture=[],serviceKeys=[
 // The first three pads cover three possible places. Nothing consumes game RNG.
 const glyphs22='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 let scan22=null,backZoom22=null,wire22=null;
+
+function fillDrawers24(){
+ // Run after the initial key locations have been assigned on both clients.
+ const roll=roundRoll14(0x235cf829);
+ const choose=a=>a.splice(Math.floor(roll()*a.length),1)[0];
+ const all=searchFurniture.filter(a=>!a.press);
+ if(!all.length)return;
+ const stock=5+Math.round(30*min(roll(),roll()));
+ const locks=all.slice(),chests=all.filter(a=>!a.tag&&!a.exitKey);
+ const limit=Math.min(locks.length,[3,5,7,3][level]+Math.floor(roll()*2));
+ for(let j=0;j<limit;j++)choose(locks).locked24=true;
+ const bundles=min(chests.length,Math.ceil(stock/7)+(roll()<.30?1:0));
+ let left=stock;
+ for(let j=bundles;j>0;j--){
+   const n=j===1?left:Math.max(1,Math.round(left/j+(roll()-.5)*2));
+   choose(chests).paint24=n;left-=n
+ }
+}
+function stash24(){return searchFurniture.reduce((n,a)=>n+(a.looted24?a.paint24:0),0)}
+function paintReady24(a){return !!(a.paint24&&!a.looted24&&(!a.exitKey||a.exitKey.taken)&&(!a.tag||a.tag.taken))}
+function takePaint24(a,p){
+ if(!a.searched||!paintReady24(a))return false;
+ a.looted24=true;a.contents.revision=null;
+ const holder=party?teamMember(kitWorld.owner24):player;
+ if(kitWorld.open&&holder)holder.rounds+=a.paint24;
+ audio.fx('lamp');disturb(p.x,p.z,3.8,p.floor);
+ notice('Paintballové guľôčky   +'+a.paint24+(kitWorld.open?'':'   ·   V batohu '+stash24()),2.8);
+ return true
+}
+// A fictional clockwork puzzle. The target arc and sequence use a per-drawer seed.
+// The host verifies the submitted dial samples instead of timing a delayed packet.
+function pickCount24(){return [2,3,4,2][level]}
+function goal24(a,i){
+ const n=paperRoll23(472+searchFurniture.indexOf(a)*7+i);
+ return (i%2?1:-1)*((n%64)+16)
+}
+function span24(){return [23,19,17,23][level]}
+function resolvePick24(a,n,p,q){
+ if(!a?.locked24||a.press||a.open||p.tied||p.hidden||cabinetNear(p)?.piece!==a)return false;
+ if(n===11){disturb(p.x,p.z,7.8,p.floor);return true}
+ if(!Array.isArray(q)||q.length!==pickCount24())return false;
+ for(let i=0;i<q.length;i++)if(!Number.isFinite(q[i])||abs(q[i]-goal24(a,i))>span24())return false;
+ a.locked24=false;audio.fx('key');useCabinet({piece:a},p);return true
+}
+function stopPick24(s){
+ s.pin=null;$('pick24').hidden=true;
+ $('lockDial24').onpointerdown=$('hitPick24').onclick=$('cancelPick24').onclick=null
+}
+function startPick24(s){
+ s.pin={angles:[],pointer:-111,again:time+.18,miss:0,due:0,stamp:-1};
+ $('waiting22').hidden=$('leaf22').hidden=$('findUI22').hidden=true;
+ $('inspect22').hidden=$('pick24').hidden=false;
+ $('pickHelp24').textContent=touch?'Ťukni, keď hrot prechádza cez zlatú výseč.':'Keď je hrot v zlatej výseči, stlač E alebo medzerník.';
+ $('lockDial24').onpointerdown=e=>{if(!e.button){e.preventDefault();tapPick24(s)}};
+ $('hitPick24').onclick=()=>tapPick24(s);
+ $('cancelPick24').onclick=()=>leave22();
+ $('hitPick24').focus({preventScroll:true});audio.fx('locked')
+}
+function tapPick24(s){
+ const p=s.pin;
+ if(!p||s!==scan22||!s.a.locked24||time<p.again||p.due)return;
+ p.again=time+.24;
+ const i=p.angles.length;
+ if(abs(p.pointer-goal24(s.a,i))<=span24()){
+   p.angles.push(p.pointer);p.miss=0;
+   if(p.angles.length===pickCount24()){
+     p.due=time+3.4;send22(s.a,10,p.angles.slice())
+   }else audio.fx('lamp')
+ }else{
+   p.miss=time+.72;p.angles.pop();audio.fx('locked');send22(s.a,11)
+ }
+ p.stamp=-1
+}
+function turnPick24(s){
+ if(!s.pin)startPick24(s);
+ const p=s.pin;
+ if(p.due&&time>=p.due){p.due=0;p.angles.length=0}
+ if(p.stamp>=0&&time-p.stamp<.022)return;
+ p.stamp=time;
+ const n=pickCount24(),i=p.angles.length,t=span24(),miss=p.miss>time;
+ const target=goal24(s.a,Math.min(n-1,i));
+ const stage=(time-s.enter)*[.56,.68,.77,.56][level];
+ if(!p.due)p.pointer=Math.round(-110+220*(1-abs(1-stage%2)));
+ doText($('pinState24'),p.due?'Odomykám…':miss?'Hrot skĺzol. Skús to potichu.':'Planžeta   ·   '+i+' / '+n);
+ $('pinState24').classList.toggle('miss24',miss);
+ const c=$('lockDial24').getContext('2d'),d=PI/180,rad=a=>a*d-PI/2;
+ c.setTransform(1,0,0,1,328,328);c.clearRect(-328,-328,656,656);
+ const circle=(r,fill,x=0,y=0)=>{c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,2*PI);c.fill()};
+ const ring=(r,lo,hi,w,col)=>{c.lineWidth=w;c.strokeStyle=col;c.beginPath();c.arc(0,0,r,rad(lo),rad(hi));c.stroke()};
+ const brass=c.createLinearGradient(-230,-195,242,242);
+ for(const [x,b] of [[0,'#805225'],[.19,'#ebc582'],[.235,'#fff2bb'],[.41,'#996132'],[.66,'#6b3f19'],[.88,'#d7a663'],[1,'#482909']])brass.addColorStop(x,b);
+ circle(319,'#261914');circle(314,brass);circle(301,'#39260f');circle(297,brass);circle(291,'#21160f');
+ const patina=c.createRadialGradient(-57,-95,17,0,0,282);
+ patina.addColorStop(0,'#3b4543');patina.addColorStop(.63,'#192824');patina.addColorStop(1,'#0c0e0e');
+ circle(281,patina);
+ for(let a=0;a<360;a+=3){
+  c.save();c.rotate(a*d);c.fillStyle=a%15?'#766341':brass;
+  c.fillRect(-1,-278,a%15?2:4,a%15?8:16);c.restore()
+ }
+ ring(228,-110,110,53,brass);ring(228,-110,110,46,'#100d0b');
+ ring(228,target-t,target+t,42,'#e6a848');ring(228,target-t,target+t,27,'#ffe99a');
+ ring(187,0,360,3,brass);ring(172,0,360,2,'#705a39');
+ for(let i=0;i<12;i++){
+   c.save();c.rotate(i*PI/6);circle(5,brass,0,-179);c.restore()
+ }
+ for(let j=0;j<n;j++){
+   const x=(j-(n-1)*.5)*53;
+   circle(18,brass,x,217);circle(13,j<i?'#ffe89a':'#140f0c',x,217)
+ }
+ c.save();c.rotate(p.pointer*d);
+ c.shadowColor='#080603';c.shadowBlur=6;c.shadowOffsetX=5;c.shadowOffsetY=6;
+ c.fillStyle=miss?'#ff855e':'#f9f2da';c.beginPath();c.moveTo(-8,-240);c.lineTo(0,-260);c.lineTo(8,-240);c.lineTo(6,23);c.lineTo(-6,23);c.fill();
+ c.fillStyle='#774511';c.fillRect(-2,-218,4,170);
+ c.fillStyle=brass;c.fillRect(-13,15,26,113);c.fillStyle='#301b10';c.fillRect(-8,23,16,96);c.restore();
+ circle(66,'#21170d');circle(62,brass);circle(53,'#392517');circle(49,brass);
+ circle(15,'#15100e',0,-11);c.fillStyle='#15100e';c.fillRect(-7,-8,14,34)
+}
+function renderPaint24(c,size,count){
+ // Clamshell carton and translucent, split-shell paintballs.
+ c.save();c.scale(size/145,size/145);
+ const box=c.createLinearGradient(-34,-50,0,53);box.addColorStop(0,'#ac793e');box.addColorStop(.51,'#f3d09a');box.addColorStop(1,'#a16c30');
+ c.fillStyle=box;c.fillRect(-57,-54,114,108);c.shadowColor='transparent';
+ c.fillStyle='#432a1c';c.fillRect(-52,-49,104,75);c.fillRect(-52,29,104,19);
+ for(let j=0;j<count;j++){
+   const x=(((j%3)-1)*31),y=-33+Math.floor(j/3)*22;
+   c.save();c.translate(x,y);c.rotate(j*.91);
+   c.beginPath();c.arc(0,0,14,0,PI*2);c.fillStyle='#d54e33';c.fill();
+   c.beginPath();c.arc(0,0,14,0,PI);c.fillStyle='#33b7cb';c.fill();
+   const g=c.createRadialGradient(-6,-6,0,-3,-5,18);
+   g.addColorStop(0,'#ffffff');g.addColorStop(.17,'#ffffffa0');g.addColorStop(.33,'#ffffff00');g.addColorStop(.7,'#10040423');g.addColorStop(1,'#0d0104cb');
+   c.fillStyle=g;c.beginPath();c.arc(0,0,14,0,PI*2);c.fill();c.restore()
+ }
+ c.font='bold 14px Georgia';c.fillStyle='#f8eaca';c.textAlign='center';c.fillText('PAINT  × '+count,0,44);
+ c.restore()
+}
 function resetSearch22(a){
+ a.locked24=false;a.paint24=0;a.looted24=false;
  a.scene22=null;a.moved22=0;a.spots22=[];a.order22=[];a.clatter22=-1;wire22=null
 }
 function contents22(a){
@@ -12457,6 +12912,7 @@ function setItem22(a,n,q){
  wire22=null
 }
 function act22(a,n,p,q){
+ if(n===10||n===11)return resolvePick24(a,n,p,q);
  if(!a||!Number.isInteger(n)||n<0||n>9||p.tied||p.hidden||!a.open||cabinetNear(p)?.piece!==a)return false;
  if(n===9){
   a.open=false;a.busy=.32;
@@ -12465,9 +12921,10 @@ function act22(a,n,p,q){
  if(a.angle<.975)return false;
  if(n===8){
   if(!a.searched)return false;
+  if(paintReady24(a))return takePaint24(a,p);
   const k=a.exitKey||a.tag;
   if(!k||k.taken)return false;
-  k.taken=true;
+  carry24(k,p);
   if(a.exitKey){
    if(party)syncKeys();else p.keys=keys.filter(t=>t.taken).length;
    disturb(p.x,p.z,9.7,p.floor);
@@ -12557,7 +13014,7 @@ const volumes22=[
  {x:-9.59,y:5.384,z:-18.5,f:1,yaw:PI/2,w:.56,d:.38,seed:4,label:'Prečítať poznámky v misáli',spread:true}
 ];
 function buildVolumes22(){
- const previous=model,foil=0xffce70,leather=0x791d20;
+ const previous=model,foil=0xffce70;
  paint('volumeCover22',288,384,c=>{
   const g=c.createRadialGradient(164,179,13,163,195,241);
   g.addColorStop(0,'#a32a25');g.addColorStop(.83,'#641515');g.addColorStop(1,'#29140f');
@@ -12589,6 +13046,7 @@ function buildVolumes22(){
   }
  },false);
  for(const v of volumes22){
+  const leather=[0x752229,0x18447c,0x795133,0x185442,0x693651][v.seed];
   model=[v.x,v.y,v.z,cos(v.yaw),sin(v.yaw)];
   const W=v.w/2,D=v.d/2,edge=v.spread?.001:.039;
   const gilt=(x,y,z,w,h,d)=>box(x,y,z,w,h,d,'brass',foil,.29);
@@ -12598,7 +13056,7 @@ function buildVolumes22(){
    for(let j=1;j<=4;j++)box(.003,j*.009+.008,0,v.w-.02,.001,v.d-.013,'plain',0xad7e4c,.119);
    box(0,.054,0,v.w,.009,v.d,'plain',leather,.15);
    const p=(s,t)=>[s*W,.064,t*D];
-   quad(p(-1,-1),p(1,-1),p(1,1),p(-1,1),'volumeCover22',white,.223);
+   quad(p(-1,-1),p(1,-1),p(1,1),p(-1,1),'volumeCover22',v.seed===0?white:v.seed===1?0x82c9ff:0x9cffb1,.223);
    rod([.006,.068,-D*.266],[.006,.068,D*.286],.006,.006,'brass',foil,.326,7);
    rod([-.038,.068,-.022],[.05,.068,-.022],.006,.006,'brass',foil,.326,7);
    rod([.019-W,.031,-D],[.019-W,.031,D],.033,.033,'plain',0x5c1913,.158,11);
@@ -12617,7 +13075,7 @@ function buildVolumes22(){
   }
   // An oxblood-and-gold page marker identifies every clue book.
   const x=v.spread?-.012:.044;
-  box(x,edge,D+(v.spread?-.035:.012),.029,.003,v.spread?.168:.097,'plain',0xd62f26,.286);
+  box(x,edge,D+(v.spread?-.035:.012),.029,.003,v.spread?.168:.097,'plain',leather,.4);
   for(let i of [-1,1])gilt(x+i*.011,edge+.003,D+.009,.002,.001,.076);
   gilt(x,edge+.003,D+.043,.029,.001,.006)
  }
@@ -12697,21 +13155,22 @@ function paperRoll23(salt){
  return (n^(n>>>16))>>>0
 }
 function notePlan23(){
- // Fix the actual key id for this round. Taking it never reveals another.
- const main=paperRoll23(11)%5;
- let garden=(main+1+paperRoll23(17)%4)%5;
- if(paperRoll23(13)%3===0){
-   const drawers=[];
-   for(let i=0;i<searchFurniture.length;i++)if(contents22(searchFurniture[i]).some(o=>o.kind==='book'))drawers.push(i+11);
-   if(drawers.length)garden=drawers[paperRoll23(29)%drawers.length]
- }
- return {main,garden,id:paperRoll23(5)%5}
+ const main=paperRoll23(11)%5,garden=(main+1+paperRoll23(17)%4)%5;
+ const drawers=[];
+ for(let i=0;i<searchFurniture.length;i++)if(contents22(searchFurniture[i]).some(o=>o.kind==='book'))drawers.push(i+11);
+ const pocket=drawers.length?drawers[paperRoll23(29)%drawers.length]:-1;
+ const id=paperRoll23(5)%5;
+ return {main,garden,pocket,id,id2:(id+1+paperRoll23(85)%4)%5}
 }
 function notes23(seed,plan){
- if(seed===plan.garden)return typeof gardenClue23==='function'?gardenClue23()||'':'';
- if(seed!==plan.main)return '';
- const k=keys.find(k=>k.id===plan.id);
- if(!k||k.used||k.taken)return '';
+ if(seed===plan.garden){
+  const k=serviceKeys[2+((roundSeed>>>7)&1)];
+  return k?.taken?'✓ '+k.code+' — nájdený':gardenClue23()||''
+ }
+ if(seed!==plan.main&&seed!==plan.pocket)return '';
+ const k=keys.find(k=>k.id===(seed===plan.main?plan.id:plan.id2));
+ if(!k)return '';
+ if(k.used||k.taken)return '✓ Kľúč '+numbers[k.id]+(k.used?' — odomknuté':' — nájdený');
  const a=cabinetForKey(k);
  let name=k.dislodged?'Chór s organom':a?locationOf(a.x,a.z,a.f):locationOf(k.x,k.z,k.floor);
  if(inCrypt(k.x,k.z,k.floor))name='Katakomby';
@@ -12732,6 +13191,7 @@ function bookLeaves22(seed,piece,plan=notePlan23()){
  if(small)leaves.splice(paperRoll23(seed+41)%2?0:6,6);
  const ix=2+paperRoll23(seed+57)%(leaves.length-2);
  leaves[ix].note=notes23(seed,plan);
+ if(small)for(const d of leaves)d.book+=' · '+String(seed-10).padStart(2,'0');
  return leaves
 }
 
@@ -12744,7 +13204,14 @@ function paintBook22(canvas,leaves,seed,single,ratio){
  const scale=1.5;
  canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
  const c=canvas.getContext('2d');c.scale(scale,scale);
- const pen='#472815',oxide='#83301d',gold='#97601d';
+ const theme=seed<11?seed:paperRoll23(seed+31)%5;
+ const [pen,oxide,gold,blue,binding,tint,serif]=[
+  ['#472815','#83301d','#97601d','#28473f','#811f15','#ffeab813','Georgia, "Times New Roman",serif'],
+  ['#1e2b38','#153e66','#805b26','#1f4561','#1d4161','#e6f4f683','Palatino Linotype,Palatino,serif'],
+  ['#35251e','#5b3820','#5b4b36','#5c4436','#65452e','#d1bc8c66','"Courier New",monospace'],
+  ['#2b301f','#24543c','#7a5924','#223a32','#1c543c','#f4f1d392','"Book Antiqua","Times New Roman",serif'],
+  ['#402130','#6a2149','#916107','#5b2149','#722751','#ffe0d77b','Georgia,serif']
+ ][theme];
  const fill=(x,y,b,d,color)=>{c.fillStyle=color;c.fillRect(x,y,b,d)};
  const line=(x,y,u,v,col=gold,size=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=size;c.stroke()};
  const disc=(x,y,a,col)=>{c.beginPath();c.arc(x,y,a,0,Math.PI*2);c.fillStyle=col;c.fill()};
@@ -12754,7 +13221,7 @@ function paintBook22(canvas,leaves,seed,single,ratio){
    return g
  };
  const ribbon=gradient(0,0,W,0,[[0,'#2d120c'],[.01,'#7f3020'],[.06,'#4a1b13'],[.51,'#33110b'],[.96,'#612316'],[.99,'#8a2b17'],[1,'#371512']]);
- fill(2,7,W-4,h+42,ribbon);
+ fill(2,7,W-4,h+42,ribbon);fill(6,10,W-12,h+36,binding);
  for(let i=0;i<4;i++){
    c.strokeStyle=['#a16635','#391507','#cd9754','#572716'][i];
    c.lineWidth=1.38;c.strokeRect(4+i*2,9+i*2,W-8-i*4,h+38-i*4)
@@ -12791,11 +13258,32 @@ function paintBook22(canvas,leaves,seed,single,ratio){
    let x=r()<.5?edge+(side?-1:1)*r()*62:r()*w,y=r()*h;
    disc(x,y,.4+r()*2.2,'#763e1433')
   }
-  for(let i=0;i<2;i++){c.strokeStyle=i?'#9c67247a':'#7b451dcc';c.lineWidth=i?.9:1.55;c.strokeRect(28+i*5,25+i*5,w-56-i*10,h-50-i*10)}
+  fill(0,-5,w,h+12,tint);
+  if(theme===1){
+    for(let i=0;i<24;i++)for(let y of [26,h-31]){
+      let x=43+i*18;c.save();c.translate(x,y);c.rotate(Math.PI/4);fill(-2,-2,4,4,i%3?blue:gold);c.restore()
+    }
+    for(let x of [29,w-29])line(x,40,x,h-45,blue,2.4)
+  }else if(theme===2){
+    for(let y=96;y<h-62;y+=26)line(34,y,w-34,y,'#2c62712d',.87);
+    line(54,36,54,h-34,'#ab50326b',1.22);
+    c.strokeStyle='#53402b92';c.lineWidth=1.3;c.strokeRect(26,22,w-52,h-44)
+  }else if(theme===3){
+    for(let t=0;t<2;t++)for(let k=0;k<15;k++){
+      const x=t?w-34:34,y=49+k*(h-98)/14;
+      c.save();c.translate(x,y);c.rotate(k%2?.54:-.54);c.beginPath();c.ellipse(0,0,3.8,8,0,0,TAU);c.fillStyle=k%2?blue:gold;c.fill();c.restore()
+    }
+    for(const y of [30,h-30])line(54,y,w-54,y,blue,1.2)
+  }else if(theme===4){
+    for(let j=0;j<3;j++){c.strokeStyle=j===1?gold:oxide;c.lineWidth=j===1?2:4.7;c.strokeRect(24+5*j,22+5*j,w-48-10*j,h-44-10*j)}
+    for(let x of [31,w-31])for(let y of [28,h-28]){disc(x,y,17,gold);disc(x,y,14,oxide);line(x,y-9,x,y+9,'#ffecab',2);line(x-6,y-3,x+6,y-3,'#ffecab',2)}
+  }else{
+   for(let i=0;i<2;i++){c.strokeStyle=i?'#9c67247a':'#7b451dcc';c.lineWidth=i?.9:1.55;c.strokeRect(28+i*5,25+i*5,w-56-i*10,h-50-i*10)}
   for(const x of [28,w-28])for(const y of [25,h-25]){
    c.save();c.translate(x,y);c.scale(x===28?1:-1,y===25?1:-1);
    c.beginPath();c.moveTo(2,2);c.bezierCurveTo(10,44,47,19,21,14);c.bezierCurveTo(9,12,10,26,47,4);
    c.strokeStyle=oxide;c.lineWidth=1.5;c.stroke();disc(4,4,3.8,oxide);disc(19,18,2.1,oxide);c.restore()
+  }
   }
   c.restore();
   // Fine foxing, worn fold and the faint impression of the facing page.
@@ -12804,8 +13292,7 @@ function paintBook22(canvas,leaves,seed,single,ratio){
   c.translate(side?w-44:44,h-42);c.rotate(side?-.61:.61);
   line(-7,0,9,-h*.34,'#4e2f1e',1.5);line(-5,0,11,-h*.34,'#ffffdd',1.35);
   c.restore();
-  const d=leaves[side],serif='Georgia, "Times New Roman", "Liberation Serif", serif';
-  const blue='#28473f',mx=w/2;
+  const d=leaves[side],mx=w/2;
   c.textAlign='center';c.textBaseline='middle';
   function write(txt,x,y,size,style,color,limit=383){
     c.fillStyle=color;c.font=style+' '+size+'px '+serif;c.fillText(txt,x,y,limit)
@@ -12858,7 +13345,7 @@ function paintBook22(canvas,leaves,seed,single,ratio){
     for(const rad of [72,76]){c.beginPath();c.arc(0,0,rad,0,Math.PI*2);c.strokeStyle=oxide;c.lineWidth=1.6;c.stroke()}
     write('IHS',0,4,70,'bold',oxide);line(0,-21,0,-59,oxide,5);line(-13,-47,13,-47,oxide,5);c.restore();
     const top=117+(h-498)*.11;
-    write(d.label,mx,top,34,'bold',oxide);
+    write(d.label,mx,top,theme===2?27:34,theme===3?'italic':'bold',oxide);
     const y0=top+39,cap=73,capL=65,capT=y0+10;
     const wrap=size=>{
       const rows=[];c.font=size+'px '+serif;
@@ -12871,8 +13358,8 @@ function paintBook22(canvas,leaves,seed,single,ratio){
       if(s)rows.push(s);
       return rows
     };
-    let size=30,rows=wrap(size);
-    while(rows.length*size*1.14>h-y0-124&&size>19)rows=wrap(--size);
+    let size=theme===2?24:30,rows=wrap(size);
+    while(rows.length*size*1.14>h-y0-(d.note?144:124)&&size>16)rows=wrap(--size);
     // Hand-coloured drop capital and leaf tracery.
     c.save();c.translate(capL,capT);fill(0,0,cap,cap,blue);
     for(let i=0;i<2;i++){c.lineWidth=1.2;c.strokeStyle=i?'#ddac5a':oxide;c.strokeRect(4*i,4*i,cap-8*i,cap-8*i)}
@@ -12889,21 +13376,22 @@ function paintBook22(canvas,leaves,seed,single,ratio){
     });
     c.textAlign='center';
     const end=Math.max(capT+cap,y0+22+(rows.length-1)*size*1.14+size/2);
-    if(end<h-176)flourish((end+h-129)/2)
+    if(!d.note&&end<h-176)flourish((end+h-129)/2)
   }
   write('·   '+d.nr+'   ·',mx,h-49,19,'italic',oxide);
   if(d.note){
     // A real pen hand, tucked outside the type block. No special button,
     // map pin, glow, sound, auto-opening or hint counter marks this page.
-    c.save();c.fillStyle='#273343';c.globalAlpha=.88;
+    c.save();c.fillStyle='#0a3381';c.globalAlpha=.99;
     const right=!!side,angle=right?-.052:-.068;
-    c.translate(right?w-57:51,h-(right?102:81));c.rotate(angle);
-    c.textAlign='left';c.font='29px "Scripta23", "Caveat", "Segoe Print", cursive';
+    c.translate(right?w-61:59,h-87);c.rotate(angle);
+    c.textAlign='left';c.font='37px "Scripta23", "Caveat", "Segoe Print", cursive';
     const tw=Math.min(385,c.measureText(d.note).width);
     c.fillText(d.note,right?-tw:0,0,385);
     const a=right?-tw:0;
     c.beginPath();c.moveTo(a-4,17);c.bezierCurveTo(a+17,10,a+tw*.28,17,a+tw*.54,10);
-    c.strokeStyle='#233756';c.lineWidth=1.34;c.stroke();c.restore()
+    c.bezierCurveTo(a+tw*.59,9,a+tw*.75,15,a+tw+6,10);
+    c.strokeStyle='#183f89';c.lineWidth=1.85;c.stroke();c.restore()
   }
  }
 
@@ -12916,7 +13404,7 @@ function paintBook22(canvas,leaves,seed,single,ratio){
  c.save();c.translate(marker,4);
  c.beginPath();c.moveTo(-12,0);c.lineTo(12,0);c.lineTo(12,83);c.lineTo(0,71);c.lineTo(-12,83);c.closePath();
  c.shadowColor='#4921109e';c.shadowBlur=6;c.shadowOffsetX=2;c.shadowOffsetY=3;
- c.fillStyle=gradient(-12,0,12,0,[[0,'#5e1912'],[.47,'#a12c1a'],[1,'#65160d']]);c.fill();
+ c.fillStyle=gradient(-12,0,12,0,[[0,'#5e1912'],[.47,binding],[1,'#65160d']]);c.fill();
  c.shadowColor='transparent';
  for(const x of [-9,9])line(x,1,x,78,'#cb9645',1.3);
  line(0,42,0,63,'#e7bd72',2);line(-5,49,5,49,'#e7bd72',2);
@@ -13011,7 +13499,7 @@ function readBook22(container,seed,onClose,piece=null){
  cleanup.turn=turn;
  draw(true);
  page.focus?.({preventScroll:true});
- document.fonts?.load?.('29px Scripta23')?.then?.(()=>draw(true),()=>{});
+ document.fonts?.load?.('37px Scripta23')?.then?.(()=>draw(true),()=>{});
  return cleanup
 }
 
@@ -13054,7 +13542,7 @@ function camera22(c){
 function enter22(action){
  if(scan22||kitOpen()||player.hidden||player.tied||mode!=='play')return;
  const a=action.piece;
- if(a&&!a.open&&!requestUse(action))useCabinet(action,player);
+ if(a&&!a.open&&!a.locked24&&!requestUse(action))useCabinet(action,player);
  if(cryptNote)cryptNote.hidden=true;
  const s=scan22={a,volume:action.volume,enter:time,shown:false,ack:false,dirty:true,drag:null,focus:-1,over:-1,live:{},pending:{},message:'',until:0};
  if(a)contents22(a);
@@ -13064,7 +13552,8 @@ function enter22(action){
 }
 function leave22(manual=true){
  const s=scan22;if(!s)return;
- if(manual&&s.a&&mode==='play'&&!player.tied)send22(s.a,9);
+ if(s.pin)stopPick24(s);
+ if(manual&&s.a?.open&&mode==='play'&&!player.tied)send22(s.a,9);
  if(s.cleanup)s.cleanup();
  if(s.resize)window.removeEventListener('resize',s.resize);
  const el=$('surface22');
@@ -13101,9 +13590,10 @@ function send22(a,n,q){
  if(scan22)scan22.dirty=true
 }
 function keyName22(a){
+ if(paintReady24(a))return 'Guľôčky × '+a.paint24;
  return a.exitKey?'Kľúč '+numbers[a.exitKey.id]:a.tag?.code
 }
-function canTake22(a){return a.searched&&!!(a.tag||a.exitKey)&&!(a.tag||a.exitKey).taken}
+function canTake22(a){return a.searched&&(paintReady24(a)||!!(a.tag||a.exitKey)&&!(a.tag||a.exitKey).taken)}
 function useFind22(s){
  const a=s.a;
  if(canTake22(a)&&!(s.awaiting>time)){send22(a,8);return}
@@ -13118,6 +13608,15 @@ function shift22(s,id,q){
 function keys22(e){
  const s=scan22;
  if(e.ctrlKey||e.altKey||e.metaKey||e.code==='Tab')return;
+ if(s.pin){
+   if((e.code==='Space'||e.code==='Enter')&&document.activeElement?.id==='cancelPick24')return;
+   e.preventDefault();
+   if(!e.repeat){
+     if(e.code==='Escape'||e.code==='KeyI')leave22();
+     else if(['Space','Enter','KeyE'].includes(e.code))tapPick24(s)
+   }
+   return
+ }
  if((e.code==='Enter'||e.code==='Space')&&document.activeElement?.tagName==='BUTTON')return;
  e.preventDefault();
  if(e.repeat)return;
@@ -13248,7 +13747,8 @@ function paintTray22(s){
    const px=el.width/W;
    c.shadowBlur=px*(lift?21:hover?14:7);c.shadowOffsetX=px*(lift?14:3);c.shadowOffsetY=px*(lift?24:7);
    if(hover||lift)size*=lift?1.06:1.027;
-   if(art22.find){
+   if(it.id===8&&paintReady24(a))renderPaint24(c,size,a.paint24);
+   else if(art22.find){
      const u=art22.find.width/4;
      c.drawImage(art22.find,m%4*u+1,Math.floor(m/4)*u+1,u-2,u-2,-size*.5,-size*.5,size,size)
    }else{
@@ -13257,7 +13757,7 @@ function paintTray22(s){
      c.strokeStyle='#efd58f';c.lineWidth=2;c.strokeRect(-size*.33,-size*.34,size*.66,size*.68);
      c.fillStyle='#ffedc5';c.textAlign='center';c.font='19px Georgia';c.fillText(names22[m],0,6,size*.66)
    }
-   if(it.id===8){
+   if(it.id===8&&!paintReady24(a)){
      const tag=a.tag;
      c.rotate(-rot);c.translate(49,-27);
      c.shadowBlur=px*4;c.shadowOffsetX=0;c.shadowOffsetY=px*3;
@@ -13300,7 +13800,7 @@ function paintTray22(s){
 function footer22(s){
  const a=s.a,btn=$('use22'),k=canTake22(a);
  const book=contents22(a).some(it=>it.kind==='book');
- const missing=!a.exitKey&&!a.tag;
+ const missing=!a.exitKey&&!a.tag&&!a.paint24;
  const over=s.over===8?null:contents22(a)[s.over];
  const ready=a.searched&&(a.moved22&7)===7;
  let text=touch?'Potiahni veci nabok. Ťuknutím otvor knihu.':'Ťahaj veci nabok. Kliknutím otvor knihu.';
@@ -13308,19 +13808,34 @@ function footer22(s){
  if(ready&&missing)text='Kľúč tu nie je.';
  if(k)text=a.tag?a.tag.name:'Kľúč od hlavného vchodu';
  if((a.exitKey||a.tag)?.taken)text=keyName22(a)+' už máš.';
+ if(k&&paintReady24(a))text='Paintballové guľôčky';
+ if(a.looted24&&!k)text='Guľôčky si už vzal.';
  if(over&&s.focus>=0)text=names22[over.m]+(over.kind==='book'?' · Enter otvorí knihu':' · Medzerníkom odsunieš predmet');
  if(s.drag)text=names22[contents22(a)[s.drag.id].m];
  if(!s.shown)return;
  doText($('keyCount22').querySelector('span'),player.keys+' / 5');
  doText($('hint22'),text);
  btn.hidden=!book&&!k;btn.disabled=!!(k&&s.awaiting>time);
- doText(btn,k?'Vziať '+(a.tag?a.tag.code:'kľúč '+numbers[a.exitKey.id]):'Otvoriť knihu')
+ doText(btn,k?'Vziať '+(paintReady24(a)?'guľôčky × '+a.paint24:a.tag?a.tag.code:'kľúč '+numbers[a.exitKey.id]):'Otvoriť knihu')
 }
 function update22(){
  const s=scan22;if(!s)return;
  const a=s.a,elapsed=time-s.enter;
  if(mode!=='play'||player.tied||player.hidden||escapeStart>=0||feed>=0){leave22(false);return}
  if(a){
+   if(a.locked24){
+     if(a.f!==player.floor||distance(a.x,a.z)>2.6){leave22(false);return}
+     if(elapsed>.16)turnPick24(s);
+     const guardAlert=$('threat');
+     $('alarm22').hidden=!!guardAlert.hidden||!keeperVisible;
+     if(!$('alarm22').hidden)doText($('alarm22'),guardAlert.querySelector('span').textContent);
+     return
+   }
+   if(s.pin){
+     stopPick24(s);s.enter=time;
+     if(!a.open){leave22(false);return}
+     return
+   }
    if(a.open)s.ack=true;
    if(!a.open&&(s.ack||elapsed>5.5)){
      leave22(false);notice(s.ack?'Niekto zatvoril '+(a.press?'skriňu.':'zásuvku.'):'Skús to znova. Spojenie mešká.');return
@@ -13347,8 +13862,8 @@ function update22(){
    const pending=s.pending[i];
    if(a.spots22[i]===pending.dest||time>pending.expires){delete s.pending[i];s.dirty=true}
  }
- if(s.revision!==a.order22||s.take!==canTake22(a)||s.waiting!==!!(s.awaiting>time)){
-   s.revision=a.order22;s.take=canTake22(a);s.waiting=!!(s.awaiting>time);s.dirty=true
+ if(s.revision!==a.order22||s.paint24!==paintReady24(a)||s.take!==canTake22(a)||s.waiting!==!!(s.awaiting>time)){
+   s.paint24=paintReady24(a);s.revision=a.order22;s.take=canTake22(a);s.waiting=!!(s.awaiting>time);s.dirty=true
  }
  if(s.dirty){
    s.dirty=false;paintTray22(s);footer22(s)
@@ -13377,7 +13892,7 @@ function resetCabinets(roundSeed){
  // These service keys are optional. No exit key depends on a random event.
  const spareDoors=searchFurniture.slice();
  for(let i=0;i<serviceKeys.length;i++){
-  const k=serviceKeys[i];k.taken=k.belt=false;k.door.tagLocked=!!k.door.garden23;
+  const k=serviceKeys[i];k.carrier24=null;k.taken=k.belt=false;k.door.tagLocked=!!k.door.garden23;
   if(i===1&&chance()<.27)continue;
   if(!i&&keeperVisible&&chance()<.29){k.belt=true;continue}
   const a=spareDoors.splice(Math.floor(chance()*spareDoors.length),1)[0];
@@ -13419,7 +13934,8 @@ function cabinetNear(p){
  }
  if(!nearest)return null;
  const a=nearest,obj=a.press?'skriňu':'zásuvku';
- const msg=(a.searched&&(!a.exitKey||a.exitKey.taken)&&(!a.tag||a.tag.taken)?'Znovu prezrieť ':'Prehľadať ')+obj;
+ if(a.locked24)return act('Zamknutá zásuvka · použiť planžetu',{piece:a});
+ const msg=(a.searched&&!paintReady24(a)&&(!a.exitKey||a.exitKey.taken)&&(!a.tag||a.tag.taken)?'Znovu prezrieť ':'Prehľadať ')+obj;
  return act(msg,{piece:a})
 }
 // Include the requested action as well as the object so delayed packets
@@ -13434,7 +13950,7 @@ function useCabinet(action,p){
  const {piece:a,lock,belt}=action;
  if(belt){
   if(!p.crouch){notice('Prikrč sa a potichu sa priblíž zozadu.');return}
-  belt.taken=true;audio.fx('key');notice(belt.code+' · '+belt.name+'. Prikrč sa pri zatvorenej mreži.',3.7);return
+  carry24(belt,p);audio.fx('key');notice(belt.code+' · '+belt.name+'. Prikrč sa pri zatvorenej mreži.',3.7);return
  }
  if(lock){
   const d=lock.door;
@@ -13445,7 +13961,7 @@ function useCabinet(action,p){
   audio.fx('locked');notice(lock.code+' · '+(d.tagLocked?'Zamknuté':'Odomknuté'),1.8);
   disturb(d.x,d.z,8,d.f);return
  }
- if(!a||a.open)return;
+ if(!a||a.open||a.locked24)return;
  a.open=true;a.busy=.44;a.evidence++;
  audio.fx('exitHide');disturb(p.x,p.z,p.crouch?2.4:5,p.floor);
  if(a.drop&&!a.fallen){a.fallen=true;a.fallAge=0}
@@ -13455,25 +13971,27 @@ function cabinetState(){
  let bits=0;
  serviceKeys.forEach((k,i)=>bits|=(Number(k.taken)+2*Number(k.door.tagLocked))<<(2*i));
  let s=bits.toString(16).padStart(2,'0');
- for(const a of searchFurniture)s+=String(+a.open+2*(+a.searched)+4*(+a.fallen));
+ for(const a of searchFurniture)s+=(+a.open+2*(+a.searched)+4*(+a.fallen)+8*(+a.locked24)+16*(+a.looted24)).toString(32);
  return s
 }
 function acceptCabinets(s){
- if(typeof s!=='string'||s.length!==searchFurniture.length+2||!/^([0-9a-f]{2})[0-7]+$/.test(s))return;
+ if(typeof s!=='string'||s.length!==searchFurniture.length+2||!/^([0-9a-f]{2})[0-9a-v]+$/.test(s))return;
  const bits=parseInt(s.slice(0,2),16);
  serviceKeys.forEach((k,i)=>{
-  const take=!!(bits&(1<<(2*i))),lock=(!take&&!!k.door.garden23)||take&&!!(bits&(2<<(2*i)));
+  const take=!!(bits&(1<<(2*i))),lock=!!(bits&(2<<(2*i)));
   if(!party?.arriving&&take&&!k.taken){audio.fx('key');notice(k.code+' · '+k.name+(k.door.garden23?' · Vstup do záhrady.':'. Zamykáš v drepe.'),3.6)}
   if(!party?.arriving&&lock!==k.door.tagLocked){audio.fx('locked');notice(k.code+' · '+(lock?'Zamknuté':'Odomknuté'),1.8)}
   k.taken=take;k.door.tagLocked=lock;if(lock){k.door.open=false;k.door.angle=0}
  });
  for(let i=0;i<searchFurniture.length;i++){
-  const a=searchFurniture[i],bits=+s[i+2],open=!!(bits&1),searched=!!(bits&2);
+  const a=searchFurniture[i],bits=parseInt(s[i+2],32),open=!!(bits&1),searched=!!(bits&2);
   if(!party?.arriving&&a.f===player.floor&&distance(a.x,a.z)<8){
    if(a.open!==open)audio.fx(open?'exitHide':'hide');
    if(!a.searched&&searched)audio.fx('lamp')
   }
-  a.open=open;a.searched=searched;
+  if(!party?.arriving&&!a.looted24&&(bits&16)&&scan22?.a===a)audio.fx('lamp');
+   a.locked24=!!(bits&8);a.looted24=!!(bits&16);
+   a.open=open;a.searched=searched;
   if(bits&4&&!a.fallen){a.fallen=true;a.fallAge=0}
   if(party?.arriving){a.angle=+open;a.shift=+searched;a.fallAge=-1}
  }
@@ -14530,7 +15048,7 @@ function fallRoom15(a,dx,dz,maxD,r){
 }
 function fallFrame15(a){
  if(a.rigAt===time&&a.rig15&&a.rig15.until===a.stunUntil)return a.rig15;
- const age=max(0,15+time-a.stunUntil),left=a.stunUntil-time;
+ const age=max(0,(a.stunLength24||15)+time-a.stunUntil),left=a.stunUntil-time;
  const wake=fallEase15(left/1.49);
  const twist=sin(2.98*a.stunYaw+a.stunUntil*.7+(a.isPriest?4.7:0));
  const flight=watchImpactYaw(a)+twist*.115;
@@ -15279,8 +15797,67 @@ function inspectShelters(g,dt,list){
 }
 // Give a player time to move after a real stay in cover on Easy, or
 // after escaping an active inspection. Repeated taps don't extend it.
+function lashTarget24(p){
+ if(!keeperVisible||!p.hidden||p.tied||p.safeUntil>time||escapeStart>=0)return null;
+ const door=coverCode(p)===3;
+ let hit=null,best=door?1.93:1.56;
+ for(const a of [guard,priest]){
+   if(a.floor!==p.floor||a.stunUntil>time||a.caught)continue;
+   const d=a._distance(p.x,p.z);
+   if(d>=best||!a._sight(p.x,p.z,p.floor,1.6))continue;
+   hit=a;best=d
+ }
+ return hit
+}
+function showSwing24(cam){
+ for(const p of teamPlayers()){
+   const q=p.lash24;
+   if(!q||time-q.at<0||time-q.at>.38||p.hidden||p.tied)continue;
+   const u=(time-q.at)/.38,t=sin(PI*u),y=groundAt(q.x,q.z,q.f);
+   if(!visibleSphere(q.x,y+1,q.z,2.1))continue;
+   const a=q.yaw,c=cos(a),s=sin(a),prev=model;
+   if(q.door){
+     // Hinge a carved, brass-trimmed oak leaf out past the player's shoulder.
+     const r=a-1.54*fallEase15(min(1,u*2.3))-.17*t;
+     model=[q.x-.43*c+.29*s,y,q.z-.43*s-.29*c,cos(r),sin(r)];
+     box(.377,.05,0,.756,2.09,.04,'beech',0x94613c,.061);
+     for(const z of [-.025,.025]){
+       for(const k of [.046,.7])box(k,.092,z,.057,1.988,.024,'wood',0x83502e,.066);
+       for(const j of [.09,.96,2.02])box(.375,j,z,.66,.054,.021,'wood',0x83502e,.067);
+       box(.645,1.01,z,.044,.16,.028,'brass',0x9b692b,.105);
+       oval(.645,1.102,z*2.1,.035,.035,.04,'brass',0xd3a65b,.197,7)
+     }
+   }else if(p===player&&!cam.monitor&&!cam.captor){
+     model=[q.x,y,q.z,c,s];
+     for(const j of [-1,1]){
+       const z=-.21-.495*t,h=(p.crouch?.52:1.10)+.286*t;
+       rod([.274*j,h-.25,-.033],[.188*j,h,z],.085,.065,'weave21',0x51483e,.095,9);
+       oval(.188*j,h+.031,z-.039,.062,.088,.052,'plain',0xc98968,.162,8);
+       for(let n=0;n<4;n++)rod([.188*j+(n-1.5)*.025,h+.088,z-.055],[.188*j+(n-1.5)*.032,h+.182-.019*abs(n-1),z-.07],.016,.011,'plain',0xce916e,.162,6);
+       rod([.145*j,h+.025,z-.044],[.109*j,h+.09,z-.066],.021,.014,'plain',0xce916e,.162,6)
+     }
+   }
+   model=prev
+ }
+}
 function coverTransition(p,hidden){
  if(hidden){p.coverSince=time;return}
+ const a=lashTarget24(p);
+ if(a){
+   const door=coverCode(p)===3,duration=door?5:3,dx=a.x-p.x,dz=a.z-p.z,angle=Math.atan2(dx,-dz);
+   p.lash24={at:time,door,x:p.x,z:p.z,f:p.floor,yaw:angle};
+   if(!guest()){
+     rise(a);
+     Object.assign(a,{stunLength24:duration,stunUntil:time+duration,stunYaw:angle,hitWeapon15:1,
+       exam:null,caught:false,caughtPlayer:null,_witness:null,_prev:null,prey:null,_path:[],_target:null,
+       speed:0,mode:'patrol',alert:0,inspection:0,checking:''});
+     for(let other of [guard,priest])if(other!==a)other.noise(p.x,p.z,door?9:5,p.floor)
+   }
+   if(player.floor===p.floor&&distance(p.x,p.z)<11){
+     impactSound('hit',min(1.05,2/max(.1,distance(p.x,p.z)))*(door?.86:.54),door?.95:.76);
+     if(p===player)impactShake=max(impactShake,time+(door?.21:.145))
+   }
+ }
  if(!level&&time-p.coverSince>=.55)p.coverUntil=time+1.05;
  else if(guard?.exam?.p===p||priest?.exam?.p===p)p.coverUntil=time+(level===1?.81:.47)
 }
@@ -15288,12 +15865,12 @@ function coverCode(p){return !p.hidden?0:p.booth?.grave?p.booth.grave.code:p.boo
 function guardStep(g,dt,list){
  if(g.stunUntil>time){
 
-  const age=time-g.stunUntil+15;
+  const age=time-g.stunUntil+(g.stunLength24||15);
   if(age<1.12){
    // Authoritative horizontal impulse, swept in short steps to keep even
    // fast contacts inside the current walkable space. Bounce once per axis.
    if(g.fallStamp15!==g.stunUntil){
-    const kick=[1.57,1.09,1.32][g.hitWeapon15??weapon15()]||1.3;
+    const kick=g.stunLength24===3?.95:g.stunLength24===5?1.26:([1.57,1.09,1.32][g.hitWeapon15??weapon15()]||1.3);
     g.fallStamp15=g.stunUntil;g.fallX15=kick*sin(g.stunYaw);g.fallZ15=-kick*cos(g.stunYaw)
    }
    const drag=Math.exp(-dt*(age<.54?1.95:8.1));
@@ -15326,10 +15903,56 @@ function releaseSeat(p){
  if(p===player)height=1.6;
  notice(p===player?'Si voľný! Máš 6 sekúnd na únik.':'Hráč '+(p.netId+1)+' je voľný.',3)
 }
+// Keys are shared for using locks, but remember who last picked each one up.
+// Keep the original key object alive for the map, the scroll and open books.
+function carry24(k,p){k.taken=true;k.carrier24=p.netId;k.life24=p.incarnation||0}
+function moveKey24(k,a){
+ const tag=serviceKeys.includes(k),field=tag?'tag':'exitKey';
+ const from=searchFurniture.find(c=>c[field]===k);
+ if(from===a)return;
+ if(from){from[field]=null;from.contents.revision=null}
+ if(tag){k.belt=false;a.tag=k}
+ else{Object.assign(k,makeExitKey(k.id,-1-searchFurniture.indexOf(a),0));a.exitKey=k}
+ k.carrier24=null;k.taken=false;
+ a.contents.revision=null;
+ if(scan22&&(scan22.a===a||scan22.a===from))scan22.dirty=true
+}
+function hideLoot24(p){
+ let moved=0;
+ const candidates=searchFurniture.filter(a=>!a.exitKey&&!a.tag&&!a.paint24);
+ const roll=()=>Math.random();
+ for(const k of [...keys,...serviceKeys]){
+  if(k.used||!k.taken||k.carrier24!==p.netId||k.life24!==(p.incarnation||0))continue;
+  const tier=a=>(a.open?16:0)+(a.searched?8:0)+(a.locked24?1:0)+(party.team.some(u=>u.floor===a.f&&hypot(u.x-a.x,u.z-a.z)<2)?4:0);
+  const score=Math.min(...candidates.map(tier)),best=candidates.filter(a=>tier(a)===score);
+  if(!best.length)continue;
+  const a=best[Math.floor(roll()*best.length)];
+  candidates.splice(candidates.indexOf(a),1);
+  moveKey24(k,a);moved++
+ }
+ if(moved){kitWorld.confiscated24=(kitWorld.confiscated24||0)+1;syncKeys();
+  notice('Strážca znovu ukryl nepoužité kľúče hráča '+(p.netId+1)+'.',3.3)}
+}
+// The original round intro can be replayed. Send the actual current slots
+// after a capture, so missed packets and late joins always converge.
+function locations24(){
+ if(!kitWorld.confiscated24)return null;
+ return [kitWorld.confiscated24,...keys.map(k=>k.slot),...serviceKeys.map(k=>searchFurniture.findIndex(a=>a.tag===k))]
+}
+function settleKeys24(v,first){
+ if(!Array.isArray(v)||v.length!==keys.length+serviceKeys.length+1||!v.every(Number.isInteger)||v[0]<=(kitWorld.confiscated24||0))return;
+ const dest=[];
+ keys.forEach((k,i)=>{const slot=v[i+1];if(slot!==k.slot&&slot<0)dest.push([k,searchFurniture[-1-slot]])});
+ serviceKeys.forEach((k,i)=>{const a=searchFurniture[v[1+keys.length+i]];if(a&&a.tag!==k)dest.push([k,a])});
+ if(dest.some(([,a])=>!a))return;
+ for(const [k,a] of dest)moveKey24(k,a);
+ kitWorld.confiscated24=v[0];
+ if(!first)notice('Strážca znovu ukryl kľúče chyteného hráča.',3.1)
+}
 function captureOne(g){
  const p=g.caughtPlayer;
  if(!party||!p||!party.team.some(q=>q!==p&&!q.tied))return false;
- takeSeat(p);p.seatRev=(p.seatRev||0)+1;
+ takeSeat(p);hideLoot24(p);p.seatRev=(p.seatRev||0)+1;
  for(let a of [guard,priest])if(a===g||a.prey===p){
    Object.assign(a,{caught:false,caughtPlayer:null,prey:null,_witness:null,_prev:null,exam:null,alert:0,mode:'patrol',_path:[],_lost:5,_wait:.7,checking:'',inspection:0})
  }
@@ -15400,11 +16023,11 @@ function labMove([label,x,z,floor,yaw,pitch]){
 }
 function labPanel(){
  if(mode!=='play'||feed>=0||escapeStart>=0||player.hidden||player.tied)return;
- sheet('Skúšobňa','Gumové loptičky · '+(player.rounds?label15(player)+(unlimited15(player)?'  ∞':'  × '+player.rounds):'bez loptičiek'));
+ sheet('Skúšobňa','Paintballové guľôčky · '+(player.rounds?label15(player)+(unlimited15(player)?'  ∞':'  × '+player.rounds):'bez guľôčok'));
  const ready=(index,unlimited=unlimited15(player))=>{
   Object.assign(player,{testWeapon:index,rounds:5,infinite15:unlimited,firedAt15:-3});
   watchFired=-5;resetAim15();equip(4);closeKit();updateHUD();if(party)sendFrame(true);
-  notice(label15(player)+(unlimited?' · Gumové loptičky ∞':' · 5 gumových loptičiek'),2.1)
+  notice(label15(player)+(unlimited?' · Paintballové guľôčky ∞':' · 5 paintballových guľôčok'),2.1)
  };
  weaponNames15.forEach((s,i)=>kitBtn(s,()=>ready(i),player.rounds>0&&weapon15(player)===i));
  if(!party){
@@ -15481,7 +16104,7 @@ function useGear(a,p,code){
  const q=supplySites[a.id];if(!q||consumed(q))return;
  if(q.type==='case'){
    if(kitWorld.pieces!==7||String(code)!==kitWorld.code.join(''))return;
-   kitWorld.open|=1<<(a.id-5);p.rounds=5;
+   kitWorld.open|=1<<(a.id-5);kitWorld.owner24=p.netId;p.rounds=5+stash24();
    if(p===player){equip(4);notice(shootCue15(p),4)}
    disturb(q.x,q.z,14,q.f)
  }else if(q.type==='slip'){
@@ -15496,20 +16119,23 @@ function shoot(p){
  if(!fireReady15(p))return;
  if(!unlimited15(p))p.rounds--;
  kitWorld.noise++;
- const hit=fire14(p);
- if(hit){
+ fire14(p);
+ for(const [hit,head] of p.marks24){
   rise(hit);
-  Object.assign(hit,{stunUntil:time+15,stunYaw:p.yaw,hitWeapon15:weapon15(p),exam:null,caught:false,_witness:null,_prev:null,prey:null,_path:[],speed:0,mode:'patrol',alert:0,inspection:0,checking:''});
-  notice((hit.isPriest?'Kňaz':'Kostolník')+' sa o 15 sekúnd vráti k hliadke.',2)
+  const duration=head?20:15;
+  Object.assign(hit,{stunLength24:duration,stunUntil:time+duration,stunYaw:p.yaw,hitWeapon15:weapon15(p),exam:null,caught:false,_witness:null,_prev:null,prey:null,_path:[],speed:0,mode:'patrol',alert:0,inspection:0,checking:''});
+  notice((hit.isPriest?'Kňaz':'Kostolník')+' · '+(head?'zásah hlavy · ':'zásah · ')+duration+' s',2)
  }
- for(const a of [guard,priest])if(a!==hit&&keeperVisible)a.noise(p.x,p.z,24,p.floor)
+ for(const a of [guard,priest])if(!p.marks24.has(a)&&keeperVisible)a.noise(p.x,p.z,kindNoise24(weapon15(p)),p.floor)
+ delete p.marks24;
 }
+function kindNoise24(k){return [34,27,32][k]}
 function useEquipped(){
  if(mode!=='play'||player.tied||player.hidden||feed>=0||escapeStart>=0||kitOpen())return;
  switch(player.item){
  case 0:toggleLight();break;
  case 1:throwStone();break;
- case 4:if(player.rounds)pushKit({kind:'shot'});else notice('Minuli sa ti gumové loptičky.');break;
+ case 4:if(player.rounds)pushKit({kind:'shot'});else notice('Minuli sa ti paintballové guľôčky.');break;
  default:if(helpAction(player))interact();else notice('Pristúp k priviazanému spoluhráčovi.')
  }
 }
@@ -15598,23 +16224,17 @@ function showPack(){
   itemNames.forEach((name,i)=>{
    if(hasItem(p,i))kitBtn((i===4?'Vystreľovač · '+label15(p):name)+(i===1?' × '+p.ammo:i===4?unlimited15(p)?'  ∞':' × '+p.rounds:''),()=>{equip(i);closeKit()},p.item===i)
   });
-  if(inVestry(p)||p.robe){
-   kitNote('Odev · '+robeNames[p.robe]);
-   robeNames.forEach((name,i)=>{
-    if(i===0||inVestry(p)){
-     const b=kitBtn(name,()=>{p.robe=i;closeKit();notice(name)},p.robe===i);
-     if(i)b.style.borderLeft='5px solid #'+robeColors[i].toString(16).padStart(6,'0')
-    }
-   })
-  }else kitNote('Ornát si môžeš obliecť pri skriniach v sakristii.')
+  kitNote('Odev · '+robeNames[p.robe]+'. Obleč alebo vyzleč si ornát priamo pri vešiaku v sakristii.');
  }
  if(p.tied)kitBtn('Uvoľniť uzol',()=>{closeKit();pushKit({kind:'knot'})});
  if(party)kitNote('Spoluhráča rozviažeš rukami za 15 s, zapaľovačom z prednej sakristie za 5 s alebo nožom z kuchyne za 3 s. Vyber nástroj a zostaň pri stoličke.');
  if(cabinetInventory())kitNote(cabinetInventory());
- kitNote('Vystreľovač gumových loptičiek').className='rubberTitle16';
- kitNote('V hre loptička strážcu nezraní. Na 15 sekúnd ho zastaví, potom pokračuje v hliadke.');
+ kitNote('Planžeta · pri zamknutej zásuvke ju použiješ automaticky.');
+ if(!kitWorld.open)kitNote('Guľôčky v zásobe   ·   '+stash24());
+ kitNote('Vystreľovač paintballových guľôčok').className='rubberTitle16';
+ kitNote('Zásah farbou zastaví hliadku na 15 s, zásah hlavy na 20 s. Rozptylový model vyšle sedem menších guľôčok za jeden náboj.');
  kitNote('Kód schránky   ·   '+codeLabel());
- kitNote(kitWorld.open?'Schránka je prázdna. Ďalší vystreľovač v tomto kole nie je.':'Nájdi tri útržky s písmenami A, B a C. Zadaj ich čísla v tomto poradí. Jediná schránka je v jednej z izieb kňazov alebo hostí. Je v nej jeden vystreľovač a päť gumových loptičiek.');
+ kitNote(kitWorld.open?'Schránka je prázdna. Ďalší vystreľovač v tomto kole nie je.':'Nájdi tri útržky s písmenami A, B a C. Zadaj ich čísla v tomto poradí. Jediná schránka je v jednej z izieb kňazov alebo hostí. Je v nej jeden vystreľovač a päť paintballových guľôčok.');
  if(!kitWorld.open&&level===0){kitNote('Schránka · '+supplySites[5].name);for(const q of supplySites.slice(0,3))if(!consumed(q))kitNote(clueHint15(q))}
  if(party)for(let q of party.team)kitNote(playerTag(q)+' · '+(q.tied?'priviazaný v starej sakristii':robeNames[q.robe||0]));
  kitNote('Počas prezerania batoha hra pokračuje.')
@@ -15638,13 +16258,13 @@ function equipmentAction(a){
 function updatePack(){
  const p=player;
  $('useKit').hidden=p.tied||p.hidden||p.item!==4;
- doText($('useKit'),unlimited15(p)?'Loptička ∞':p.rounds?'Loptička  '+p.rounds:'Minuté');
+ doText($('useKit'),unlimited15(p)?'Výstrel ∞':p.rounds?'Výstrel  '+p.rounds:'Minuté');
  $('useKit').disabled=!unlimited15(p)&&!p.rounds;
- $('useKit').setAttribute('aria-label',(p.rounds?'Vystreliť gumovú loptičku. Zostáva '+(unlimited15(p)?'neobmedzený počet':p.rounds):'Gumové loptičky sa minuli.'));
+ $('useKit').setAttribute('aria-label',(p.rounds?'Vystreliť paintballovú guľôčku. Zostáva '+(unlimited15(p)?'neobmedzený počet':p.rounds):'Paintballové guľôčky sa minuli.'));
  doText($('bag13'),(touch?'':'I  ·  ')+(p.tied||p.item===0||touch&&p.item===4?'Batoh':p.item===4?label15(p):itemNames[p.item]||'Batoh')+(p.robe?' · '+robeNames[p.robe].split(' ')[0]:''));
  const timer=[guard,priest].find(g=>g.stunUntil>time);
  const warning=level>0&&p.hidden&&[guard,priest].find(g=>g.exam?.p===p||g.checkId===p.netId);
- let text=labStill?'Hliadky stoja':warning?'Kontroluje úkryt! Von!':p.hidden&&level===0?'V úkryte si v bezpečí.':p.tied?'Stará sakristia · priviazaný':timer?(timer.isPriest?'Kňaz':'Kostolník')+' · späť o '+Math.ceil(timer.stunUntil-time)+' s':inVestry(p)?'Ornáty nájdeš v batohu':party?.team.some(q=>q.tied)?'Zachráň spoluhráča v starej sakristii':'';
+ let text=labStill?'Hliadky stoja':warning?'Kontroluje úkryt! Von!':p.hidden&&level===0?'V úkryte si v bezpečí.':p.tied?'Stará sakristia · priviazaný':timer?(timer.isPriest?'Kňaz':'Kostolník')+' · späť o '+Math.ceil(timer.stunUntil-time)+' s':inVestry(p)?'Pristúp k ornátu · pre skriňu sa prikrč':party?.team.some(q=>q.tied)?'Zachráň spoluhráča v starej sakristii':'';
  doText($('memo13'),text);
  $('gear13').hidden=feed>=0||escapeStart>=0
 }
@@ -15694,11 +16314,12 @@ function blendTeam(dt){
  if(!party.host){moveSmooth(guard,now,smooth);moveSmooth(priest,now,smooth)}
 }
 function worldFlags(){
- return [kitWorld.pieces,kitWorld.open,kitWorld.tools,kitWorld.noise,party.team.map(p=>[p.netId,p.seatRev||0,+!!p.tied,quant(p.rope),+!!p.working,p.helping??-1,p.rounds||0,p.alias||'',p.ammo]),networkFalls(),shots14,bellDown14?quant(bellStart14):-1,deviceState15(),+sealed15]
+ return [kitWorld.pieces,kitWorld.open,kitWorld.tools,kitWorld.noise,party.team.map(p=>[p.netId,p.seatRev||0,+!!p.tied,quant(p.rope),+!!p.working,p.helping??-1,p.rounds||0,p.alias||'',p.ammo]),networkFalls(),shots14.slice(-3),bellDown14?quant(bellStart14):-1,deviceState15(),+sealed15]
 }
 function readFlags(v){
  if(!Array.isArray(v)||!Array.isArray(v[4]))return;
  let [pieces,open,tools,noise,rows,fallen]=v;
+ const hadLauncher24=!!kitWorld.open;
  const foundTool=tools!==kitWorld.tools;const changed=pieces!==kitWorld.pieces;
  if(v[7]>=0&&!bellDown14)dropBell14(v[7]);
  readDevices15(v[8]);if(v[9]&&!sealed15)seal15(party.arriving);
@@ -15712,7 +16333,10 @@ function readFlags(v){
     if(tied)takeSeat(p);else if(p.tied)releaseSeat(p);
     p.seatRev=rev
    }
-   if(shots>(p.rounds||0)&&p===player){p.rounds=shots;equip(4);closeKit();notice(shootCue15(p),4)}
+   if(shots>(p.rounds||0)&&p===player&&!party.arriving){
+     if(!hadLauncher24){p.rounds=shots;equip(4);closeKit();notice(shootCue15(p),4)}
+     else notice('Guľôčky   +'+(shots-p.rounds),1.8)
+   }
    p.rounds=shots;p.working=!!working;p.rope=rope;p.helping=help<0?null:help;
    if(p!==player)p.ammo=ammo
  }
@@ -16192,6 +16816,7 @@ const strikeTimes14=[5.7,23.1,50.6,63.4,86.2,110.5,124.4];
 function stepStorm14(dt){
  let p=player,target=0;
  if(inPark23(p.x,p.z,p.floor))target=.96;
+ if(p.floor===1&&p.z>=14.38&&p.x>1.3)target=max(target,.89*clamp(1-hypot(p.x-7,p.z-16.09)/6.7));
  if(inTower(p.x,p.z,p.floor))target=p.floor===13?.93:p.floor>=11?.53:.15;
  if(!inCrypt(p.x,p.z,p.floor)){
   const ear=groundAt(p.x,p.z,p.floor)+1.55;
@@ -16436,7 +17061,7 @@ function isolateTower15(g){
 'use strict';
 function roll14(n){return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
 function roundRoll14(k){return roll14((roundSeed^k)>>>0)}
-const weaponNames15=['Dvojitý','Vreckový','S optikou'];
+const weaponNames15=['Rozptylový','Vreckový','S optikou'];
 const paperLetter15='ABC';
 const sandbox15=true;
 function weapon15(p=player){return sandbox15&&p?.testWeapon>=0?p.testWeapon:kitWorld?.weapon??0}
@@ -16460,7 +17085,7 @@ function drawLetter15(i){
  const form=forms[i];for(let j=1;j<form.length;j++)stroke(...form[j-1],...form[j])
 }
 function shootCue15(p){
- return (unlimited15(p)?'Neobmedzené gumové loptičky':'5 gumových loptičiek')+' · '+(touch?'Ťukni na „Loptička“.':'Pravým tlačidlom mier, ľavým alebo Q vystreľ.')
+ return (unlimited15(p)?'Neobmedzené paintballové guľôčky':p.rounds+' paintballových guľôčok')+' · '+(touch?'Ťukni na „Výstrel“.':'Pravým tlačidlom mier, ľavým alebo Q vystreľ.')
 }
 function clueHint15(a){return paperLetter15[a.id]+' · '+a.name+(level===0?' · '+a.hint:'')}
 function fireReady15(p){
@@ -16570,7 +17195,7 @@ function castMoving14(rays,p){
  const old=model,oldBatch=batch;
  casting14=rays;batch={};
  try{
-  const q=rays[0],far=min(35,q.r+2);
+  const q=rays[0],far=min(35,Math.max(...rays.map(t=>t.r))+2);
   const close=(x,y,z)=>{let r=hypot(x-q.x,y-q.y,z-q.z);return r<far+1.6&&(x-q.x)*q.i+(y-q.y)*q.j+(z-q.z)*q.k>r*.875-2.1};
   for(let d of passages)if(d.type!=='arch'&&close(d.x,storeys[d.f]+1.2,d.z))doorGeometry(d);
   for(let a of searchFurniture)if(close(a.x,a.y+a.b+a.h*.5,a.z))cabinetFace(a);
@@ -16593,10 +17218,10 @@ function record14(q){
  }
  return [x,y,z,nx,ny,nz,q.mat,q.part?.key||0].map((v,i)=>Math.round(v*(i<3?1000:i<6?100:1)))
 }
-function addWound14(info){
+function addWound14(info,seed){
  if(!Array.isArray(info)||info.length!==8||!info.every(Number.isFinite))return;
  const [x,y,z,nx,ny,nz,m,key]=info;
- wounds14.push([x*.001,y*.001,z*.001,nx*.01,ny*.01,nz*.01,m,key,wounds14.length]);dirty14++;
+ wounds14.push([x*.001,y*.001,z*.001,nx*.01,ny*.01,nz*.01,m,key,seed]);dirty14++;
  const index=(key-1)>>1;
  if(key>=301){const lid=burialPlaces[key-301]?.lid;if(lid)lid.revision=NaN}
  else if(key>=299)towerParts14.planks.revision=NaN;
@@ -16615,13 +17240,14 @@ function acceptShot14(rec){
  const [x,y,z,t,hits,burst,kind,ball]=rec;
  shots14.push(rec);if(shots14.length>5)shots14.shift();
  if(wounds14.length+min(9,hits.length)>63){wounds14.splice(0,wounds14.length+min(9,hits.length)-63);invalidateMarks15();dirty14++}
- for(const h of hits.slice(0,9))addWound14(h);
+ for(const h of hits.slice(0,9))addWound14(h,Math.round(t*1000)+kind);
  kitWorld.thump=time;
  if(!party?.arriving&&time-t<1.6){
   report14(x,y,z,rec[6]??0);
-  if(Array.isArray(ball)&&ball.length===7&&ball.every(Number.isFinite)&&!watchReducedMotion?.matches){
-    if(balls16.length>=8)balls16.shift();
-    balls16.push({x,y,z,stamp:time,kind,ball})
+  if(Array.isArray(ball)&&!watchReducedMotion?.matches)for(const xyz of ball.slice(0,7)){
+    if(!Array.isArray(xyz)||xyz.length!==3||!xyz.every(Number.isFinite))continue;
+    if(balls16.length>=28)balls16.shift();
+    balls16.push({x,y,z,stamp:time,kind,ball:xyz,shade:inks24[(Math.round(t*1000)+kind)%inks24.length]})
   }
  }
 }
@@ -16630,9 +17256,21 @@ function fire14(p){
  const sy=sin(p.yaw),cy=cos(p.yaw),pitch=p.pitch||0,cp=cos(pitch),sp=sin(pitch);
  const rays=[];
  const kind=weapon15(p),aimed=p===player?aiming15():p.aim15,reach=[14,19,32][kind];
- const hits=[];let burst,hit=null,best=reach+1,bell=false,ball=null;
- const ray={x,y,z,i:sy*cp,j:sp,k:-cy*cp,r:46};
- staticTrace14(ray);rays.push(ray);
+ const struck24=new Map(),balls=[];
+ p.marks24=struck24;
+ const hits=[];let hit=null,best=reach+1,bell=false;
+ const aimRay=(yaw,pit)=>{
+   const q={x,y,z,i:sin(yaw)*cos(pit),j:sin(pit),k:-cos(yaw)*cos(pit),r:46};
+   staticTrace14(q);rays.push(q)
+ };
+ aimRay(p.yaw,pitch);
+ if(kind===0){
+   const rot=Math.random()*TAU;
+   for(let n=0;n<6;n++){
+     const a=rot+n*TAU/6,spread=(aimed?.043:.069)*(.76+.33*Math.random());
+     aimRay(p.yaw+cos(a)*spread/max(.41,cp),pitch+sin(a)*spread)
+   }
+ }
  castMoving14(rays,p);
  for(const q of rays){
   let r=bellHit14(x,y,z,q.i,q.j,q.k,q.r),target=null;
@@ -16640,81 +17278,71 @@ function fire14(p){
     if(a.stunUntil>time)continue;
     const dx=a.x-x,dz=a.z-z,h=groundAt(a.x,a.z,a.floor),L=q.i*q.i+q.k*q.k;
     const d=(dx*q.i+dz*q.k)/max(.001,L),side=abs(dx*q.k-dz*q.i)/sqrt(max(.001,L));
-    const width=kind===0?(aimed?.415:.395):.347;
+    const level=y+d*q.j-h;
+    const top=a.sitting?1.48:1.91,head=level>top-.315;
+    const width=head?.17:.347;
     if(side>width||d<0||d>reach)continue;
     const u=max(.04,d-sqrt(width*width-side*side));
-    const level=y+d*q.j-h;
-    if(level<.016||level>(a.sitting?1.48:1.91)||u>=min(q.r,r))continue;
-    target=a;r=u
+    if(level<.016||level>top||u>=min(q.r,r))continue;
+    target=a;q.head24=head;r=u
   }
   const device=deviceHit15(q,min(q.r,r));
   const contact=device?device.r:min(q.r,r);
-  const surface=(!device&&!target&&r===Infinity&&q.n)?q.n:null;
-  if(contact<46)ball=ballPath16(q,contact,surface);
+  if(contact<46)balls.push([x+q.i*contact,y+q.j*contact,z+q.k*contact].map(quant));
   if(device){disable15(device);continue}
-   if(target){if(r<best){best=r;hit=target}continue}
+  if(target){struck24.set(target,q.head24||!!struck24.get(target));if(r<best){best=r;hit=target}continue}
   if(r<Infinity){bell=true;continue}
   if(!q.n)continue;
   const prop=q.part?.prop;
   if(prop){if(prop.fell<0)startFall(prop,time,p.yaw,true);continue}
   if(q.mat===4&&cctv.on){cctv.on=false;cctv.checking=false;cctv.glimpse=0;notice('Monitor sa rozbil. Kamery sú vypnuté.',3)}
   hits.push(record14(q));
-  burst??=[x+q.i*q.r,y+q.j*q.r,z+q.k*q.r,...q.n,q.mat].map(n=>Math.round(n*1000)/1000)
  }
  if(bell)dropBell14();
- acceptShot14([quant(x),quant(y),quant(z),quant(time),hits,burst||null,kind,ball]);
+ acceptShot14([quant(x),quant(y),quant(z),quant(time),hits,null,kind,balls]);
  if(p===player)watchFired=time;
  return hit
 }
 
-// Soft rubber briefly compresses against the surface, then rebounds.
-const balls16=[];
-function ballPath16(q,r,n){
- const nx=n?n[0]:-q.i,ny=n?n[1]:-q.j,nz=n?n[2]:-q.k;
- const x=q.x+q.i*r+nx*.036,y=q.y+q.j*r+ny*.036,z=q.z+q.k*r+nz*.036;
- const dot=q.i*nx+q.j*ny+q.k*nz;
- const vx=2.1*(q.i-1.82*dot*nx)+.39*q.k,vy=clamp(2.2*(q.j-1.85*dot*ny)+.56,-2,2.5),vz=2.1*(q.k-1.82*dot*nz)-.39*q.i;
- const floor={x,y:y+.014,z,i:0,j:-1,k:0,r:4.7};staticTrace14(floor);
- return [x,y,z,vx,vy,vz,min(y,floor.y-floor.r+.03)].map(quant)
-}
+// A paint sphere breaks on contact. Its short spray and painted surface share a palette.
+const balls16=[],inks24=[0x3cdaf3,0xffbb29,0xbc8bff,0x82e065,0xfc6db6];
 function drawBalls16(cam){
  for(let k=balls16.length-1;k>=0;k--){
-  const {x,y,z,stamp,kind,ball}=balls16[k];
-  const [u,v,w,vx,vy,vz,bottom]=ball;
-  const age=time-stamp,dist=hypot(u-x,v-y,w-z),travel=clamp(dist*.013,.065,.185),t=age-travel;
-  if(t>1.16||age<0){balls16.splice(k,1);continue}
-  let a,b,c,squash=1;
+  const {x,y,z,stamp,kind,ball,shade}=balls16[k], [u,v,w]=ball;
+  const age=time-stamp,dist=hypot(u-x,v-y,w-z),travel=clamp(dist*.012,.057,.171),t=age-travel;
+  if(t>.38||age<0){balls16.splice(k,1);continue}
+  const R=kind===0?.018:.032;
   if(t<0){
    const f=.04+.96*age/travel;
-   a=mix(x,u,f);b=mix(y-.14,v,f)+.055*sin(PI*f);c=mix(z,w,f)
-  }else{
-   const first=(vy+sqrt(vy*vy+19.62*max(0,v-bottom)))/9.81;
-   const d=min(t,first)+.63*(1-Math.exp(-max(0,t-first)*1.6));
-   a=u+d*vx;c=w+d*vz;
-   let dt=t,h=v,s=vy;
-   for(let i=0;i<3;i++){
-    const end=(s+sqrt(s*s+19.62*max(0,h-bottom)))/9.81;
-    if(dt<end||end<.002)break;
-    dt-=end;h=bottom;s=(9.81*end-s)*.46
+   oval(mix(x,u,f),mix(y-.14,v,f)+.046*sin(PI*f),mix(z,w,f),R,R,R,'plain',shade,.8,6)
+  }else if(visibleSphere(u,v,w,.85)){
+   const r=R*(1-t/.38);
+   for(let j=0;j<(kind===0?6:14);j++){
+    const a=2.4*j+k,b=sin(j*8.15+k),h=t*(1.14+.7*b);
+    oval(u+h*cos(a),v+t*(1.37+b)-5.9*t*t,w+h*sin(a),r*.48,r,r*.48,'plain',shade,.66,4)
    }
-   b=max(bottom,h+s*dt-4.905*dt*dt);
-   squash=1-.19*max(0,1-dt*18)
   }
-  if(!visibleSphere(a,b,c,.09)||hypot(cam.x-a,cam.y-b,cam.z-c)<.43)continue;
-  const R=(kind===0?.043:.034)*clamp((1.16-t)*6);
-  oval(a,b,c,R,R*squash,R,'plain',0xff8a30,.65,9);
-  oval(a-R*.22,b+R*.45,c,R*.73,R*.16,R*.73,'plain',0xffc15e,.74,8)
  }
 }
-// A rubber transfer mark follows the moving door or drawer it landed on.
 function pit14([x,y,z,nx,ny,nz,mat,part,seed]){
  const v=hypot(nx,nz),a=v<.001?1:nz/v,b=v<.001?0:-nx/v;
  const X=ny*b,Y=nz*a-nx*b,Z=-ny*a;
- const arc=(i,r)=>{
-   const phi=i*.523599+seed*3.1,u=.028*cos(phi)*r,t=.033*sin(phi)*r;
-   return [x+nx*.004+a*u+X*t,y+ny*.004+Y*t,z+nz*.004+b*u+Z*t]
- };
- for(let i=0;i<11;i++)quad(arc(i,.66),arc(i+1,.66),arc(i+1,1),arc(i,1),'plain',0xc88d51,.21)
+ const color=inks24[abs(seed)%inks24.length];seed+=x*12.69+y*36.3+z*28.5; const scale=.071+.024*sin(seed*4);
+ const pos=(u,t,off=.006)=>[x+nx*off+a*u+X*t,y+ny*off+Y*t,z+nz*off+b*u+Z*t];
+ const center=pos(0,0);
+ function petal(i){
+   const phi=i*TAU/24,R=scale*(.95+.19*sin(phi*4+seed)+.16*sin(phi*11+seed)+.66*Math.pow(max(0,cos(phi*5+seed)+.12*sin(phi*7)),7));
+   return pos(cos(phi)*R,sin(phi)*R*.87)
+ }
+ for(let i=0;i<24;i+=2)quad(center,petal(i),petal(i+1),petal(i+2),'plain',color,.45);
+ for(let j=0;j<7;j++){
+   const k=j*2.39+seed,d=scale*(1.44+.46*cos(9*k)),h=scale*(.093+.044*sin(6*k)),u=cos(k)*d,l=sin(k)*d;
+   quad(pos(u-h,l),pos(u,l-h),pos(u+h,l),pos(u,l+h),'plain',color,.44)
+ }
+ if(v>.56){
+    const u=.026*sin(seed),start=.014,end=.071+.069*abs(sin(seed));
+    quad(pos(u-.007,-start,.007),pos(u-.004,-end),pos(u+.003,-end),pos(u+.009,-start,.007),'plain',color,.45)
+ }
 }
 function fixedDamage14(){for(let a of wounds14)if(!a[7])pit14(a)}
 function drawDamage14(cam){
@@ -16746,8 +17374,8 @@ function initRecorded14(){
  const c=audio.c;
  if(!c||!audio.out||rec14.ctx===c||typeof fetch!=='function')return;
  rec14.ctx=c;
- for(let name of ['rain','thunder','bell']){
-  fetch('sfx14/'+name+'.mp3').then(r=>{if(!r.ok)throw Error('Missing '+name);return r.arrayBuffer()})
+ for(let name of ['rain','thunder','bell','organ24']){
+  fetch((name==='organ24'?'art13/':'sfx14/')+name+'.mp3').then(r=>{if(!r.ok)throw Error('Missing '+name);return r.arrayBuffer()})
    .then(b=>c.decodeAudioData(b)).then(buf=>{
     if(c!==rec14.ctx)return;
     rec14[name]=buf;
@@ -16782,7 +17410,14 @@ function crashBell14(){
 }
 function report14(x,y,z,kind=0){
  const d=hypot(x-player.x,y-groundAt(player.x,player.z,player.floor)-1.5,z-player.z);
- impactSound('hit',[.55,.39,.5][kind]/(1+.18*d))
+ const gain=[1.11,.86,1.02][kind]/(1+.095*d);
+ impactSound('hit',gain,.94+Math.random()*.075);
+ if(!audio.c||!audio.room||audio.muted||audio.paused)return;
+ const t=audio.c.currentTime;
+ audio._air(audio.room,t,1650,.118,.24*gain,.75,.002,340);
+ audio._tone(audio.room,t,[165,244,197][kind],.128,.175*gain,.002,74,'triangle');
+ audio._air(audio.room,t+.068,2480,.08,.102*gain,1.3);
+ audio._air(audio.room,t+.117,997,.224,.068*gain,.95,.012,405)
 }
 
 </script>
@@ -16918,8 +17553,8 @@ function show(id='',title=''){
  if(id==='tutorial'){
   let dest=$('tutorial');
   let cmds=touch?[['Ľavý kruh','Pohyb, za okrajom šprint'],['Ťah po obraze','Rozhliadanie'],['Ťukni na výzvu','Použiť, vziať alebo ukryť sa'],['Bežec','Podrž na šprint'],['Drep','Prikrčiť sa alebo vstať'],['Baterka','Zapnúť alebo zhasnúť'],['Mapa','Plán budovy a nápoveda'],['Batoh','Rýchly presun a výbava'],['Oblúk','Hodiť kamienok'],['Pauza','Úlohy a kľúče']]:[['W A S D','Pohyb'],['Myš / šípky','Rozhliadanie'],['E','Vziať, ukryť sa, otvoriť'],['Shift / C','Šprint / prikrčenie'],['Q','Výstrel alebo hod'],['G','Vybrať vystreľovač'],['T / I','Skúšobňa / batoh'],['L (F)','Baterka'],['M','Mapa budovy'],['Esc','Pauza']];
-  cmds.push([touch?'Batoh':'I','Výbava a ornáty'],[touch?'Loptička':'Q / klik','Vystreliť gumovú loptičku'],[touch?'Mieriť':'Pravé tlačidlo','Zamieriť'],[touch?'Podrž dvere':'Podrž R','Držať dvere zavreté'],[touch?'Podrž vysielačku':'Podrž V','Hovoriť v online hre']);
-  cmds.push(['Účinok','Zásah v hre strážcu na 15 sekúnd zastaví. Potom opäť hliadkuje.']);
+  cmds.push([touch?'Batoh':'I','Výbava'],[touch?'Výstrel':'Q / klik','Vystreliť paintballovú guľôčku'],[touch?'Mieriť':'Pravé tlačidlo','Zamieriť'],[touch?'Podrž dvere':'Podrž R','Držať dvere zavreté'],[touch?'Podrž vysielačku':'Podrž V','Hovoriť v online hre']);
+  cmds.push(['Účinok','Farba zastaví hliadku na 15 s. Zásah hlavy na 20 s.']);
   dest.querySelector('.commands').innerHTML=cmds.map(([a,b])=>'<b>'+a+'</b><span>'+b+'</span>').join('')
  }
  $('veil').querySelector('.panel').scrollTop=0;
@@ -16932,14 +17567,14 @@ function capture(){
 function release(){if(document.pointerLockElement)document.exitPointerLock();locked=false;clearInput()}
 function menu(){
  disband();resetEscape();
- mode='menu';closeKit();release();audio.pause(true);show();$('menu').hidden=false;$('hud').hidden=true;$('pauseBtn').hidden=true;
+ mode='menu';stopTrack24();closeKit();release();audio.pause(true);show();$('menu').hidden=false;$('hud').hidden=true;$('pauseBtn').hidden=true;
  $('red').style.opacity=0;$('slits').hidden=true;$('scareView').hidden=true
 }
 function notice(s,d=3){doText($('message'),s);$('message').style.opacity=1;noticeUntil=time+d}
 function start(packet){
  if($('start').disabled||guest()&&packet?.t!=='start')return;
  if(scan22)leave22(false);backZoom22=null;
- resetEscape();canvas.style.filter='';$('scareView').style.opacity='';$('again').hidden=!!guest();$('scareView').hidden=true;
+ stopTrack24();resetEscape();canvas.style.filter='';$('scareView').style.opacity='';$('again').hidden=!!guest();$('scareView').hidden=true;
  resetTiming();
  $('start').blur();clearInput();level=party?party.level:+$('level').value;resetSecurity();keeperVisible=level!==3;
  lastCapture=-2;lastPeal=-30;player={netId:party?.id||0,floor:0,x:plan.start[0],z:plan.start[1],yaw:0,pitch:.115,crouch:false,hidden:false,lamp:true,speed:0,keys:0,stamina:1,ammo:3,spent:false};
@@ -16953,10 +17588,11 @@ function start(packet){
  player.look=outfit.slice();player.brace=-1;player.talk=0;
  resetCrypt(roundSeed);resetCabinets(roundSeed);resetBracing();keys=guest()?[]:freshKeys();
  initKit();if(party){party.won=false;party.winTime=0;party.netAt=-1;party.drift=0;startTeam(packet)}
+ fillDrawers24();
  mode='play';show();$('menu').hidden=true;$('pauseBtn').hidden=false;$('hud').hidden=false;$('slits').hidden=true;$('red').style.opacity=0;
  $('action').classList.remove('leaving');$('action').hidden=true;$('threat').hidden=true;$('hints').style.opacity=1;
  audio.start();audio.pause(false);initRecorded14();warmImpacts();audio.fx('start');if(!guest())capture();
- notice(touch?'Gumové loptičky ∞ · Výbavu zmeníš v batohu.':'Gumové loptičky ∞ · Q výstrel · T výbava a presun',5);
+ notice(touch?'Paintballové guľôčky ∞ · Výbavu zmeníš v batohu.':'Paintballové guľôčky ∞ · Q výstrel · T výbava a presun',5);
  updateHUD();frameView()
 }
 function pause(remote=false){
@@ -16976,7 +17612,7 @@ function resume(remote=false){
 }
 function end(win){
  if(mode!=='play')return;
- mode='end';mixWeather14(true);closeKit();release();$('hud').hidden=true;$('pauseBtn').hidden=true;$('red').style.opacity=0;$('slits').hidden=true;
+ mode='end';stopTrack24();mixWeather14(true);closeKit();release();$('hud').hidden=true;$('pauseBtn').hidden=true;$('red').style.opacity=0;$('slits').hidden=true;
  let scare=!win&&$('scare').checked;
  const captor=priest.caught?priest:guard;
  const loser=captor.caughtPlayer?.netId;
@@ -16987,7 +17623,7 @@ function end(win){
  audio.fx(win?'win':scare&&!captor.isPriest?'caught':'quietEnd');
  let best='';
  best='  ·  Skúšobňa';
- $('stats').textContent=player.keys+' / 5   ·   '+stamp(time)+'   ·   Úlohy '+(Number(!cctv.on)+Number(cctv.book===2)+Number(cryptState.prize))+' / 3'+best;
+ $('stats').textContent=player.keys+' / 5   ·   '+stamp(time)+'   ·   Úlohy '+(Number(!cctv.on)+Number(cryptState.prize))+' / 2'+best;
  $('again').textContent=win?'Hrať znova':'Skúsiť znova';
  $('reason').textContent=win?'Zámky povolili. Za dverami je už len ticho.':player.hidden?'Strážca skontroloval tvoj úkryt. Pri ďalšej kontrole skús včas uniknúť.':captor.isPriest?'„Ani sa nepohni. Počul som ťa už na schodoch.“':player.lamp?'Svetlo baterky ťa prezradí aj z diaľky. Keď sa blíži lampáš, skús ju zhasnúť.':'Skús sa prikrčiť za lavicou a odlákať ho hodeným kamienkom.';
  if(other)$('reason').textContent=(captor.isPriest?'Kňaz našiel':'Kostolník chytil')+' hráča '+(loser+1)+'.';
@@ -16999,19 +17635,21 @@ function end(win){
 function near(){
  const p=player;
  if(p.tied)return helpAction(p);
+ if(p.hidden&&lashTarget24(p))return {label:p.booth.closet?'Vyraziť dverami · 5 s':'Vybehnúť a odstrčiť · 3 s',kind:'out'};
  if(p.hidden)return {label:p.booth.grave?'Vyliezť z hrobu':p.booth.bed?'Vyliezť spod postele':p.booth.pew?'Vyliezť spod lavice':p.booth.closet?'Vyjsť zo skrine':'Vyjsť zo spovednice',kind:'out'};
  if(feed>=0)return null;
  const help=helpAction(p);if(help)return help;
+ const low24=p.crouch&&cabinetNear(p);if(low24?.piece)return low24;
  const available=keyAction(p);if(available)return available;
  const supply=gearNear(p);if(supply)return supply;
- const mission=missionAction(p);if(mission)return mission;
+ const extra24=recorderAction24(p)||robeAction24(p);if(extra24)return extra24;
  const secret=cryptNear(p);
  if(secret){
   // When the journal lands on a pew, crouch to hide or stand to read.
   if(p.crouch&&secret.what==='read'&&cryptNote?.hidden)return pewCover21(p)||secret;
   return secret
  }
- const search=cabinetNear(p);if(search)return search;
+ const search=p.crouch?low24:cabinetNear(p);if(search)return search;
  const grave=besideGrave(p);if(grave)return grave;
  const bed=underBed(p);if(bed)return bed;
  const special=specialAction(p);if(special)return special;
@@ -17046,17 +17684,18 @@ function interact(){
  if(a.kind==='volume'||a.kind==='cabinet'&&a.piece){enter22(a);return}
  if(a.kind==='exit'&&locksOpen()===5&&party?.team.some(q=>q.tied)){notice('Najprv vysloboď spoluhráčov v starej sakristii.');return}if(requestUse(a))return;
  switch(a.kind){
+  case 'robe24': player.robe=player.robe===a.robe24?0:a.robe24;audio.fx('hide');notice(robeNames[player.robe]);break;
   case 'supply':case 'rescue':case 'knot':equipmentAction(a);break;
   case 'crypt':useCrypt(a,player);break;
   case 'cabinet':useCabinet(a,player);break;
   case 'key':
-   a.k.taken=true;player.keys++;audio.fx('key');disturb(player.x,player.z,9.7,player.floor);
+   carry24(a.k,player);player.keys++;audio.fx('key');disturb(player.x,player.z,9.7,player.floor);
    if(player.keys===5){audio.fx('bell');notice('Máš všetky kľúče. Vráť sa k dverám pod organom.',4.2)}
    else if(level!==1&&level!==2&&player.keys===4){let k=keys.find(k=>!k.taken);notice('Posledný kľúč · '+keyHint(k),4.3)}
    else notice('Kľúč '+numbers[a.k.id]+'   ·   '+player.keys+' / 5',1.64);
    break;
   case 'camera': if(cctv.on)changeCam(overview);else notice('Počítač zostane vypnutý až do konca hry.',2);break;
-  case 'record':logBook();break;
+  case 'record':switchReel24();break;
   case 'switch': nextCam();break;
   case 'exit':{
    if(time<(player.turningUntil||0)||time<(party?.nextLock||0))break;
@@ -17097,7 +17736,9 @@ function interact(){
   case 'out':
    if(player.booth.grave){player.yaw=player.booth.before;player.pitch=-.11}
    coverTransition(player,false);player.hidden=false;player.crouch=!!player.booth.pew||!!player.booth.grave;height=player.crouch?.77:1.6;
-   $('slits').hidden=true;$('action').classList.remove('leaving');audio.fx('exitHide');notice('',0);break
+   $('slits').hidden=true;$('action').classList.remove('leaving');audio.fx('exitHide');
+   if(player.lash24?.at===time)notice(player.lash24.door?'Úder dverami · 5 s':'Odstrčenie · 3 s',1.25);
+   else notice('',0);break
  }
  if(party?.host){syncKeys();sendFrame(true)}
  else if(guest()&&(a.kind==='in'||a.kind==='out')){sendFrame(true);party.online?.wake?.()}
@@ -17196,7 +17837,7 @@ function updateHUD(){
 }
 function tick(dt){
  if(guest()&&party.drift){const adjust=clamp(party.drift,-dt*.08,dt*.08);time+=adjust;party.drift-=adjust}
- time+=dt;stepStorm14(dt);mixWeather14();
+ time+=dt;ambient24();stepStorm14(dt);mixWeather14();
  if(escapeStart>=0){if(radioActive)stopTalking();if(advanceEscape(dt)&&(!guest()||party.won))end(true);return}
  if(party){blendTeam(dt);resolveGraveOverlap()}
  updateBrace();animatePassages(dt);animateCabinets(dt);walk(dt);advanceRopes(dt);stepProps(dt);checkVoices(dt);
@@ -17226,6 +17867,10 @@ function frameView(){
  }
  if(p.hidden&&p.booth.grave)burialCamera(p,camera);
  else if(p.hidden&&!p.booth.pew)hideCamera(p,camera);
+ if(p.lash24&&time-p.lash24.at<.38&&!p.hidden&&!watchReducedMotion?.matches){
+   const u=(time-p.lash24.at)/.38;
+   camera.pitch-=.107*sin(u*PI);camera.fov+=.09*sin(u*PI)
+ }
  if(impactShake>time&&!matchMedia('(prefers-reduced-motion: reduce)').matches){camera.pitch+=sin(85*time)*(impactShake-time)*.106;camera.yaw+=cos(53*time)*(impactShake-time)*.046}
  if(!watchReducedMotion?.matches&&time>=watchFired&&time-watchFired<.41&&!p.hidden){const t=time-watchFired;const power=[1,.52,1.14][weapon15()]*(1-.38*a15);camera.pitch+=.17*power*Math.exp(-10*t)*sin(23*t);camera.yaw+=.018*power*Math.exp(-11*t)*sin(30*t)}
  if(scan22||backZoom22)camera22(camera);
@@ -17341,7 +17986,7 @@ async function boot(){
   }));
   // A stale CDN edge must not prevent a game from starting.
   images.devotional17??=images.surfaces;images.material17??=images.details;images.relief17??=images.surfaces;
-  initWall();drawDeskStatus();bookTexture();basilica();friarFinish();preload22();
+  initWall();drawDeskStatus();basilica();friarFinish();preload22();
   for(const name of Object.keys(images))delete images[name];
   setupLobby();$('start').disabled=false;$('start').firstChild.textContent='Spustiť test';
   requestAnimationFrame(frame)
