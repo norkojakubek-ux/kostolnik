@@ -101,7 +101,7 @@ kbd{padding:3px 6px;margin-right:3px;font:14px 'Segoe UI',sans-serif;color:var(-
 @media(prefers-reduced-motion:reduce){.art,#particles i,#scareView img{animation:none}#scareView img{transform:translate(-50%,-44%)}}
 
 #action.leaving{top:auto;bottom:15%;font-size:17px;opacity:.88} @media(orientation:portrait){#action.leaving{bottom:31%}}
-#hud:has(#action.leaving) #message{top:22%;bottom:auto;width:min(51%,510px);font-size:clamp(15px,2.1vh,19px)} @media(max-width:600px) and (orientation:portrait){#hud:has(#action.leaving) #message{top:24%;width:80%}}
+#hud:has(#action.leaving) #message{top:35%;bottom:auto;width:min(51%,510px);font-size:clamp(15px,2.1vh,19px)} @media(max-width:600px) and (orientation:portrait){#hud:has(#action.leaving) #message{top:35%;width:80%}}
 
 #where{position:absolute;top:calc(var(--edge) + 52px);left:var(--pad);font:17px var(--serif);color:#e6d8bc;letter-spacing:.025em}
 #mapBtn svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
@@ -532,7 +532,7 @@ html,body{overscroll-behavior:none}
 @media(max-width:350px){.is-touch #gear13 #useKit:not(:disabled)::before{display:none}}
 </style></head>
 <body>
-<!-- KOSTOLNÍK | Version 0.15.1, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.15.2, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -647,9 +647,10 @@ Character, title artwork and decorative materials created for the game using the
 </div><div id="tutorial" hidden>
  <p>Päť kľúčov sa zakaždým ukrýva inde. Hľadaj na laviciach, na stoloch aj na zemi. Niektoré sa môžu ukrývať v zásuvkách a skriniach. Iba na ľahkej úrovni svietia. Každý kľúč otvorí jeden zámok na hlavných dverách pod organom. Môžeš sa k nim priebežne vracať.</p>
  <div class="commands"></div>
- <p>V kostole hliadkuje kostolník, v kláštore kňaz. V starej sakristii si pri stole otvor kamery a ťuknutím alebo kliknutím zväčši ktorýkoľvek zo šiestich záberov. Kostolník môže na kamerách zbadať aj teba. Keď vypneš počítač, obraz stratíte obaja. Zhasni baterku a odlákaj ich hodeným kamienkom. Keď ťa nevidia, skry sa pod lavicu, do spovednice alebo do skrine.</p>
- <p>Keď strážcovia zbadajú odomknuté zámky, zvýšia ostražitosť. Na normálnej a ťažkej úrovni ťa pri prenasledovaní môžu sledovať aj do druhého krídla.</p>
- <p>V pauze nájdeš voliteľné úlohy a svoje označené kľúče. Vchod do katakomb je pod chórom oproti spovednici. Zostúpiť môžeš kedykoľvek. V hrobkách hľadaj zapečatený zvitok. Pri otvorenom hrobe si môžeš ľahnúť na kosti a pritiahnuť kamennú dosku. Kostolník môže nazrieť dnu.</p>
+ <p>V kostole hliadkuje kostolník, v kláštore kňaz. V starej sakristii si pri stole otvor kamery a ťuknutím alebo kliknutím zväčši ktorýkoľvek zo šiestich záberov. Kostolník môže na kamerách zbadať aj teba. Keď vypneš počítač, obraz stratíte obaja. Zhasni baterku a odlákaj ich hodeným kamienkom. Skry sa pod lavicu či posteľ, do spovednice alebo do skrine.</p>
+ <p>S každým nájdeným kľúčom strážcovia trochu zrýchlia a dlhšie pátrajú. Keď si všimnú odomknuté zámky, ešte viac spozornejú.</p>
+ <p><b>Ľahká</b> · V úkryte si vždy v bezpečí, aj keď ťa videli vojsť.<br><b>Normálna</b> · Najprv sa im strať z dohľadu. Keď po tebe pátrajú, môžu skontrolovať aj úkryt.<br><b>Ťažká</b> · Strážcovia kontrolujú úkryty aj pri bežnej obchôdzke. Na normálnej a ťažkej úrovni ťa môžu prenasledovať aj do druhého krídla.</p>
+ <p>V pauze nájdeš voliteľné úlohy a svoje označené kľúče. Vchod do katakomb je pod chórom oproti spovednici. Zostúpiť môžeš kedykoľvek. V hrobkách hľadaj zapečatený zvitok. Pri otvorenom hrobe si môžeš ľahnúť na kosti a pritiahnuť kamennú dosku. Na normálnej a ťažkej úrovni môže kostolník nazrieť dnu.</p>
  <p>Otvor skriňu alebo zásuvku a vyber možnosť Prehľadať. Ak nájdeš kľúč, vezmi ho. Pozor na padajúce predmety. Niektoré kľúče môže mať pri sebe kostolník. Prikrč sa za ním a vezmi mu kľúč z opaska. Kľúče M-03 a K-08 zamknú mrežu pri schodoch a dvere zo sakristie do kláštora. Použi ich v drepe pri zatvorených dverách.</p>
  <p>Pri zatvorených dverách podrž tlačidlo dverí alebo kláves R. Ak ťa strážca vypátra, dvere dlho nevydržia. V online hre podrž vysielačku alebo kláves V a hovor potichu. Ak sa zobrazí žiadosť o mikrofón, povoľ ho a podrž tlačidlo znova.</p>
  <p> Z podesty pri izbách kňazov vedie cez povalu skratka na schody do zvonice. Pri okne zvonice sa môžeš vykloniť a rozhliadnuť po Vranove.</p>
@@ -657,7 +658,7 @@ Character, title artwork and decorative materials created for the game using the
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · v0.15.1</small>
+  <small class="version">KOSTOLNÍK · v0.15.2</small>
   
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
   <label for="sensitivity">Citlivosť pohľadu</label><input id="sensitivity" type="range" min="25" max="180" value="92">
@@ -4360,6 +4361,20 @@ function inspectionSites(priest){
 }
 // Nav cells are for planning only. Every step in the world follows a continuous
 // segment. The two maps meet only across the physical centre line of a stair.
+// Each pair gives a start and a ceiling. 5 collected exit keys account
+// for 75% of the ramp. The rest requires a guard to notice opened locks.
+// The guards get no information about who found a key or where it was.
+const patrolTuning=[
+ {sight:[5.5,6.35],lamp:4.6,cone:[.60,.55],notice:[.57,.68],hearing:[.78,.90],
+  patrol:[1.28,1.42],search:[1.60,1.84],chase:[2.64,2.88],memory:[1.05,1.44],
+  linger:[1.35,1.88],camera:[1.95,1.62],witness:[0,0],inspect:0},
+ {sight:[8.25,9.65],lamp:6,cone:[.5,.45],notice:[.89,1.1],hearing:[.98,1.12],
+  patrol:[1.61,1.78],search:[2.1,2.37],chase:[3.18,3.49],memory:[2.08,2.77],
+  linger:[2.36,3.13],camera:[1.14,.86],witness:[3.45,4.6],inspect:2.3},
+ {sight:[10.5,12.75],lamp:7,cone:[.41,.32],notice:[1.28,1.59],hearing:[1.14,1.34],
+  patrol:[1.96,2.22],search:[2.66,3.01],chase:[3.77,4.17],memory:[3.05,4.48],
+  linger:[3.35,4.77],camera:[.69,.47],witness:[5.6,7.25],inspect:1.55}
+];
 const patrolMaps=new WeakMap();
 class Pursuit {
   constructor({bounds,blocks,patrol,spawn,level=1,isPriest=false}){
@@ -4368,6 +4383,7 @@ class Pursuit {
     this._evidence=new Map();this._scan=+isPriest*.24;
     this._sweepLeft=0;this._origin=null;
     this.level=Math.max(0,Math.min(2,level|0));
+    this.tuning=patrolTuning[this.level];
     const r=.215, [l,t,b,d]=bounds;
     this._limits=[l+r,t+r,b-r,d-r];
     this._blocks=storeys.map(()=>[]); this._walls=storeys.map(()=>[]);
@@ -4432,6 +4448,17 @@ class Pursuit {
     this.inspection=0;this.checking='';this._path=[];
     this._advance();
     if(this._path.length)this.yaw=this._bearing(...this._path[0]);
+  }
+  get pressure(){
+    // Both solo and network play keep this shared count even after using a key.
+    return clamp((3*(player?.keys||0)+this.awareness)/20);
+  }
+  _tune(stat){
+    const pair=this.tuning[stat];return mix(pair[0],pair[1],this.pressure);
+  }
+  _sweeps(){
+    if(!this.level)return Number(this.pressure>=.6);
+    return this.level+Number(this.pressure>=.45);
   }
   atHome(x,z,f=0){return this.isPriest===isMonastery(x,z,f)}
   owns(x,z,f=0){return this._across||this.atHome(x,z,f)}
@@ -4736,10 +4763,9 @@ class Pursuit {
         if(!this.isPriest&&f===0&&d<17&&((room?.num===11)!==(dest?.num===11)))weight*=.16;
       }else if(!change&&dest?.num===room?.num)weight*=.26;
       if(this.floor>1&&dest?.num===6)weight*=9;
-      // Watch the entrance more often after spotting tampering. The schedule
-      // depends only on what was seen, including when all locks are intact.
+      // Later patrols favour the exit without camping there or tracking key locations.
       if(this._focus[i]?.kind==='locks'&&this.floor===0){
-        weight*=2+this.awareness*2;
+        weight*=[1.25,1.8,2.2][this.level]+[1.4,4.5,8][this.level]*this.pressure;
         if(this._doorDue<=0)weight=1e6;
       }
       // Weighted shuffle without replacement, so a failed path cannot loop.
@@ -4753,7 +4779,7 @@ class Pursuit {
       if(!this._route(...(free?[tx,tz,f]:point))||!this._path.length)continue;
       this._recent.push(i);if(this._recent.length>8)this._recent.shift();
       this._floorChecks++;this._target=this._focus[i];
-      this._walkFactor=.9+.21*Math.random();
+      this._walkFactor=.96+.08*Math.random();
       return;
     }
   }
@@ -4761,19 +4787,19 @@ class Pursuit {
     if(!this._route(x,z,f))return false;
     this.inspection=0;this.checking='';this._target=null;
     this.mode='search';this._wait=0;
-    this._sweepLeft=this.level>=2||this.awareness>=3?2:1;
+    this._sweepLeft=this._sweeps();
     this._origin=[x,z,f];return true;
   }
   _checkDisturbance(dt){
     if((this._scan-=dt)>0)return;
-    this._scan=.46;
+    this._scan=.64-.12*this.level-.1*this.pressure;
     if(this.mode!=='patrol'||this._grace>0||this.alert>.01||this.floor>1)return;
     // An opened cupboard or freshly disturbed drawer has to enter his field
     // of view. Its contents and the players behind walls remain unknown.
     for(const a of searchFurniture){
       if(a.f!==this.floor||!a.open||this._evidence.get(a)===a.evidence||!this.owns(a.x,a.z,a.f))continue;
       const distance=this._distance(a.x,a.z);
-      if(distance>(a.press?8:5)+this.awareness*.5||(this.z-a.z)*a.c-(this.x-a.x)*a.s<.26||
+      if(distance>(a.press?8:5)*this._tune('hearing')||(this.z-a.z)*a.c-(this.x-a.x)*a.s<.26||
         Math.cos(this._bearing(a.x,a.z)-this.yaw)<.57)continue;
       if(!this._sight(a.x-.49*a.s,a.z+.49*a.c,a.f,a.press?1.2:.68))continue;
       this._evidence.set(a,a.evidence);
@@ -4798,7 +4824,7 @@ class Pursuit {
   _hears(x,z,range,f){
     if(bellLanded14&&inTower(this.x,this.z,this.floor)!==inTower(x,z,f))return false;
     if(!range||(!this.atHome(x,z,f)&&!(this.mode==='chase'&&this.level)))return false;
-    range*=1+.065*this.awareness;
+    range*=this._tune('hearing');
     if(this._distance(x,z)>range)return false;
     if(f===this.floor)return true;
     if(Math.abs(f-this.floor)>1)return range>36&&this._distance(x,z)+Math.abs(groundAt(x,z,f)-groundAt(this.x,this.z,this.floor))<range;
@@ -4826,7 +4852,8 @@ class Pursuit {
       if(this.mode==='return'){this._advance();return}
       const searching=this.mode==='search', t=searching?null:this._target;
       if(this._wait<=0){
-        this._duration=t?.kind==='monitors'&&cctv?.on?7+Math.random()*4:searching?2.95+1.68*Math.random()+this.awareness*.38:t?1.9+1.92*Math.random():.52+1.46*Math.random();
+        this._duration=t?.kind==='monitors'&&cctv?.on?7+Math.random()*4:
+          searching?this._tune('linger')*(.9+.3*Math.random()):t?1.9+1.92*Math.random():.52+1.46*Math.random();
         this._base=t?this._bearing(t.x,t.z):this.yaw;
         // Give the actor enough time to turn before leaning forward.
         this._wait=this._duration+(t?Math.acos(Math.cos(this._base-this.yaw))/3.26:0);
@@ -4876,28 +4903,32 @@ class Pursuit {
     const n=locksOpen();
     // Interruptions (including an urgent visit to the monitors) do not count
     // as a door check. Reset the schedule only after a clear view of it.
-    if(this._doorDue<30||n>this.awareness)this._doorDue=76+Math.random()*25-6*n;
+    if(this._doorDue<30||n>this.awareness)this._doorDue=[88,74,63][this.level]+Math.random()*21-[10,18,24][this.level]*this.pressure;
     if(n<=this.awareness)return;
     this.awareness=n;
-    notice((this.isPriest?'Kňaz':'Kostolník')+' si všimol otvorené zámky. Ostražitosť  '+n+' / 5',3);
+    notice((this.isPriest?'Kňaz':'Kostolník')+' si všimol odomknuté zámky ('+n+'/5).',3);
   }
   // Score only evidence available to this actor. A sprint can divert a
   // search, but cannot pull him off someone in plain sight.
   _sense(p){
-    const k=this.level,a=this.awareness,f=p.floor||0,inside=this.atHome(p.x,p.z,f);
+    const k=this.level,f=p.floor||0,inside=this.atHome(p.x,p.z,f);
     const d=this._distance(p.x,p.z),heading=this._bearing(p.x,p.z);
     const look=Math.cos(heading-this.yaw),chasing=this.mode==='chase';
-    const reach=([6.7,8.6,10.5][k]+a*.55+(p.lamp?6.7:0)+(chasing?2.2:0))*
+    const reach=(this._tune('sight')+(p.lamp?this.tuning.lamp:0)+(chasing?1.5+.4*k:0))*
                  (p.crouch?(p.lamp?.72:.52):1);
-    const visible=(inside||k>0)&&this._grace<=0&&!p.hidden&&d<reach&&
-      (look>(chasing?-.11:.48)-.032*a||d<(p.crouch&&!p.lamp?.88:1.28))&&this._sight(p.x,p.z,f,p.crouch?.77:1.60);
     const same=samePrey(this.prey,p);
-    const witnessed=p.hidden&&same&&(inside||k>0)&&(this._witness||
-      (this._prev?.seen&&this._prev.d<[3.7,5.1,6.2][k]+.25*a));
+    const visible=(inside||k>0)&&this._grace<=0&&!p.hidden&&!(p.coverUntil>time)&&d<reach&&
+      (look>this._tune('cone')-(chasing?.52:0)||d<(p.crouch&&!p.lamp?.88:1.28))&&this._sight(p.x,p.z,f,p.crouch?.77:1.60);
+    // Only a recent, close, confirmed sighting counts as seeing someone hide.
+    const prev=this._prev;
+    const witnessed=!!(k&&p.hidden&&same&&f===this.floor&&(
+      this._witness&&time<this._witnessUntil||
+      prev?.seen&&prev.f===f&&time-prev.at<.24&&prev.d<this._tune('witness')&&
+      (chasing||this.alert>=(k===1?.54:.19))&&this._sight(prev.x,prev.z,f,prev.eye)));
     const radius=p.crouch||p.hidden||!(p.speed>=.32)?0:
-      (p.speed>3.1?[7.6,10.4,12.4][k]:[2.4,3.3,4.1][k]);
+      (p.speed>3.1?[7.6,10.2,11.8][k]:[2.4,3.2,3.9][k]);
     const audible=!visible&&this._steps<=0&&this._grace<=0&&this._hears(p.x,p.z,radius,f);
-    const grab=visible&&d<.72&&this._sight(p.x,p.z,f,0);
+    const grab=visible&&(k>0||same&&this.alert>=.72)&&d<[.63,.70,.74][k]&&this._sight(p.x,p.z,f,0);
     const score=grab?200:witnessed?140:visible?100-d+(same?1.4:0):
       audible?45+radius-d:(same?1:0);
     return {p,d,f,heading,reach,visible,audible,witnessed,grab,same,score};
@@ -4907,6 +4938,16 @@ class Pursuit {
     dt=Math.min(.1,dt);
     this._steps-=dt;this._replan-=dt;this._lost+=dt;this._grace-=dt;
     this._inspectLocks(dt);this._checkDisturbance(dt);
+    // On Easy, lose the target immediately on entry. Glance around once,
+    // then move on. Don't wait at the player's feet or transfer the chase.
+    if(!this.level&&this.prey?.hidden){
+      this._witness=this._prev=this.prey=null;
+      this.alert=0;this._lost=1;
+      if(this.mode==='chase'){
+        this.mode='search';this._sweepLeft=0;this._origin=this._target=null;
+        this._wait=this._replan=0;this._path=[];
+      }
+    }
     let best=this._sense(p);
     for(let i=1;i<(roster?.length||0);i++){
       const other=this._sense(roster[i]);
@@ -4914,17 +4955,18 @@ class Pursuit {
     }
     p=best.p;
     const {d,f,heading,reach,visible,audible,witnessed,grab,same}=best;
-    const k=this.level,a=this.awareness,chasing=this.mode==='chase';
+    const k=this.level,chasing=this.mode==='chase';
     const old=same?this._prev:null;
     if(!same)this._replan=0;
     this.prey=visible||audible||witnessed||same&&(chasing||this.alert>0||this.mode==='search')?p:null;
     // Keep the last actually seen position, never a hidden player's current
     // coordinates. With multiple players, each witness belongs to one target.
     if(!witnessed)this._witness=null;
-    else if(old.seen){
+    else if(old?.seen){
+      this._witnessUntil=time+this._tune('memory')+1;
       this._witness=[old.x,old.z,old.f];this._replan=0;
     }
-    this._prev={x:p.x,z:p.z,f,d,seen:visible};
+    this._prev={x:p.x,z:p.z,f,d,seen:visible,at:time,eye:p.crouch?.77:1.6};
     if(grab){
       this.caughtPlayer=p;this.caught=true;this.speed=0;return;
     }
@@ -4933,7 +4975,7 @@ class Pursuit {
       this._lost=0;
       if(this._witness||chasing)this.alert=1;
       else{
-        const rate=[.78,1,1.29][k]*(1+.085*a)*(p.lamp?1.36:1)*(p.crouch?.78:1);
+        const rate=this._tune('notice')*(p.lamp?1.36:1)*(p.crouch?.78:1);
         this.alert=Math.min(1,this.alert+dt*rate*(.58+1.64*(1-d/reach)**1.35+(d<2?.9:0)));
       }
       if(this.alert>=1){
@@ -4951,7 +4993,7 @@ class Pursuit {
       }
     }else{
       if(old?.seen&&!chasing&&this.alert>.078)this._search(old.x,old.z,old.f);
-      this.alert=Math.max(0,this.alert-dt*(chasing?.34:.73)/(1+.095*a));
+      this.alert=Math.max(0,this.alert-dt*(chasing?[.8,.46,.32][k]:[1.2,.81,.65][k])/(1+.2*this.pressure));
       if(audible){
         this._steps=.55;
         if(chasing){
@@ -4959,20 +5001,16 @@ class Pursuit {
           this._route(p.x,p.z,f);
         }else this._search(p.x,p.z,f);
       }
-      if(chasing&&(this._lost>[1.7,2.4,3.1][k]+.32*a||(!this._path.length&&this._lost>.58+.1*a))){
+      if(chasing&&(this._lost>this._tune('memory')||(!this._path.length&&this._lost>.37+.17*k+.16*this.pressure))){
         this.mode='search';this._wait=0;
-        this._sweepLeft=1+Number(k>=1);
+        this._sweepLeft=this._sweeps();
         this._origin=this._path.at(-1)||[this.x,this.z,this.floor];
       }
     }
-    const pace=this.mode==='chase'?[2.88,3.33,3.77][k]+a*.089:
-      this.mode==='search'?[1.86,2.24,2.67][k]+a*.088:([1.49,1.70,1.94][k]+a*.065)*(this._walkFactor||1);
-    if(freeze||(this._grace>0&&d<4.2&&f===this.floor))this.speed=0;
+    const pace=this.mode==='chase'?this._tune('chase'):
+      this.mode==='search'?this._tune('search'):this._tune('patrol')*(this._walkFactor||1);
+    if(freeze||(!p.hidden&&this._grace>0&&d<4.2&&f===this.floor))this.speed=0;
     else this._move(dt,pace);
-    if(!p.hidden&&this._witness&&this._distance(...this._witness)<.77&&
-       this._sight(...this._witness,0)&&this._sight(...this._witness,1.6)){
-      this.caughtPlayer=p;this.caught=true;this.speed=0;
-    }
   }
 }
 
@@ -8305,7 +8343,7 @@ function drawDeskStatus(){
 // The keeper can only inspect a feed while physically at the old sacristy desk.
 // He must finish walking there and turn towards the screens.
 function visibleOnCamera(v,p){
- if(v.broken15||p.tied||p.safeUntil>time||p.hidden||p.floor!==Number(v.y>6))return false;
+ if(v.broken15||p.tied||p.safeUntil>time||p.coverUntil>time||p.hidden||p.floor!==Number(v.y>6))return false;
  const dx=p.x-v.x,dz=p.z-v.z,dh=groundAt(p.x,p.z,p.floor)+(p.crouch?.65:1.35)-v.y;
  const side=dx*cos(v.yaw)+dz*sin(v.yaw),along=dx*sin(v.yaw)-dz*cos(v.yaw);
  const depth=along*cos(v.pitch)+dh*sin(v.pitch),y=dh*cos(v.pitch)-along*sin(v.pitch);
@@ -8333,7 +8371,7 @@ function supervise(dt){
  if(i<0){o.glimpse=0;o.seen=-1;return}
  if(i!==o.seen||o.who!==p.netId){o.who=p.netId;o.seen=i;o.glimpse=0}
  o.glimpse+=dt*(p.lamp?1.32:p.crouch?.56:.91);
- if(o.glimpse<[1.42,.9,.57][level])return;
+ if(o.glimpse<g._tune('camera'))return;
  const watcher=localGuard(p.x,p.z,p.floor);
  if(!(watcher.stunUntil>time)&&watcher.mode!=='chase'&&watcher._search(p.x,p.z,p.floor)){
    notice('Kamera 0'+(i+1)+' · '+(watcher===priest?'Kostolník upozornil kňaza.':'Kostolník ťa zbadal na kamere.'),3.7);
@@ -9266,7 +9304,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab3#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab4#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -9305,7 +9343,7 @@ async function connectRoom(host){
  const raw=$('joinId').value.trim().toUpperCase();
  const code=host?codeFor(11):raw.split('#JOIN=').pop().replace(/[\s-]/g,'');
  if(!host&&/^[A-HJ-NP-Z2-9]{9}$/.test(code))return connectDirect(false);
- if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.15.1 a vytvorte novú hru.');return}
+ if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.15.2 a vytvorte novú hru.');return}
  if(location.protocol==='file:'){
   lobbyUI('Na hru cez server otvor zverejnenú verziu. Zo súboru môžeš použiť priame spojenie cez WebRTC.');return
  }
@@ -9462,7 +9500,9 @@ function setPose(p,v,immediate=false){
  p.item=clamp(v[16]|0,0,4);p.robe=clamp(v[17]|0,0,4);
  p.look=cleanLook(v.slice(11,16));p.brace=Number.isInteger(v[9])&&v[9]>=0&&v[9]<passages.length?v[9]:-1;
  p.talk=clamp(v[10]);p.lastPose=time;
- sampleMotion(p,x,z,yaw,f,immediate);
+ const changed=!!h!==!!p.hidden;
+ if(changed)coverTransition(p,!!h);
+ sampleMotion(p,x,z,yaw,f,immediate||changed);
  p.floor=f;p.speed=clamp(s,0,4.7);p.crouch=!!c;p.lamp=!!l;p.hidden=!!h;return true
 }
 function packGuard(a){
@@ -9786,7 +9826,7 @@ function checkVoices(){
  if(!party||guest()||!keeperVisible)return;
  for(const p of teamPlayers()){
   if(p!==player&&time-p.lastPose>.65)p.talk=0;
-  if(p.talk>.46&&time>=(p.voiceDue||0)){
+  if(p.talk>.46&&(!p.hidden||level>0)&&time>=(p.voiceDue||0)){
    p.voiceDue=time+.8;
    if(disturb(p.x,p.z,7+14*p.talk,p.floor)&&p===player)notice('Začul tvoju vysielačku.',1.4)
   }
@@ -11578,7 +11618,7 @@ function underBed(p){
 }
 
 function startWatch14(){
- Object.assign(guard,{sitting:false,sleeping:false,_grace:0,nextRest:76+Math.random()*54,restEnd:0});
+ Object.assign(guard,{sitting:false,sleeping:false,nextRest:76+Math.random()*54,restEnd:0});
  // Start on a side aisle. Choose the first leg away from the entrance.
  guard._target=null;guard._wait=0;guard.checking='';guard._route(0,-5.22-Math.random()*5.13,0);
  if(guard._path.length)guard.yaw=guard._bearing(...guard._path[0]);
@@ -11619,31 +11659,55 @@ function keepWatch(g,dt,list){
 // An unseen player never supplies a route. A guard checks within reach
 // or follows a witness to the last position where the player was visible.
 function inspectShelters(g,dt,list){
+ // On Easy all cover is safe, regardless of time, keys or opened locks.
+ if(!g.level){
+  if(g.exam){g.exam=null;g.inspection=0}
+  g._witness=null;return false
+ }
  const active=g.exam;
  if(active){
   const p=active.p;
-  if(!p.hidden||!list.includes(p)||g._distance(p.x,p.z)>2.25){g.exam=null;g.inspection=0;return false}
+  if(!p.hidden||!list.includes(p)||p.floor!==g.floor||g._distance(p.x,p.z)>2.1||
+     !g._sight(p.x,p.z,p.floor,1.6)){
+   g.exam=null;g.inspection=0;g._witness=null;g.nextPeek=time+3;
+   return false
+  }
   g._turn(g._bearing(p.x,p.z),dt,5);g.speed=0;
-  g.inspection=sin(PI*clamp((time-active.at)/1.8));
-  if(time-active.at>=1.8){g.caught=true;g.caughtPlayer=p;g.exam=null;g.inspection=0}
+  const amount=clamp((time-active.at)/g.tuning.inspect);
+  g.inspection=sin(PI*amount);
+  if(amount>=1){g.caught=true;g.caughtPlayer=p;g.exam=null;g.inspection=0}
   return true
  }
- if(!g._witness&&(time<(g.nextPeek||0)||g.mode==='chase'))return false;
+ const witness=g._witness&&time<g._witnessUntil;
+ const searching=g.mode==='search';
+ if(!witness&&(time<(g.nextPeek||0)||g.mode==='chase'||g._grace>0||g.level===1&&!searching))return false;
  g.nextPeek=time+.45;
  for(let p of list){
   if(!p.hidden||p.floor!==g.floor||!g.owns(p.x,p.z,p.floor))continue;
-  const seen=g._witness&&samePrey(p,g.prey),range=g._distance(p.x,p.z);
-  if(range>(seen?.92:1.88)||!g._sight(p.x,p.z,p.floor,1.6))continue;
-  const chance=.06+g.level*.08+g.awareness*.09+min(.21,time/1800)+(g.mode==='search'?.23:0);
+  const seen=witness&&samePrey(p,g.prey),range=g._distance(p.x,p.z);
+  if(witness&&!seen)continue;
+  if(range>(seen?.97:g.level===1?1.32:1.75)||!g._sight(p.x,p.z,p.floor,1.6))continue;
   if(!seen){
-   g.nextPeek=time+5;
-   if(Math.random()>chance)continue
+   // Normal requires evidence nearby. On Hard, patrols can also check
+   // nearby cover in front of them. A missed roll has a real cooldown.
+   if(cos(g._bearing(p.x,p.z)-g.yaw)<.18)continue;
+   const chance=g.level===1?.06+.14*g.pressure:
+     searching?.25+.28*g.pressure:.07+.14*g.pressure;
+   g.nextPeek=time+(g.level===1?10:6)-1.4*g.pressure;
+   if(Math.random()>=chance)return false
   }
   g.exam={p,at:time};g.speed=0;
-  if(p===player)notice((g.isPriest?'Kňaz':'Kostolník')+(coverCode(p)>=4?' odkrýva hrob!':[' kontroluje úkryt!',' pozerá pod lavicu!',' pozerá pod posteľ!',' otvára skriňu!'][coverCode(p)])+' Rýchlo von!',1.8);
+  if(p===player)notice((g.isPriest?'Kňaz':'Kostolník')+(coverCode(p)>=4?' odkrýva hrob!':[' kontroluje úkryt!',' pozerá pod lavicu!',' pozerá pod posteľ!',' otvára skriňu!'][coverCode(p)])+' Rýchlo von!',g.tuning.inspect);
   return true
  }
  return false
+}
+// Give a player time to move after a real stay in cover on Easy, or
+// after escaping an active inspection. Repeated taps don't extend it.
+function coverTransition(p,hidden){
+ if(hidden){p.coverSince=time;return}
+ if(!level&&time-p.coverSince>=.55)p.coverUntil=time+1.05;
+ else if(guard?.exam?.p===p||priest?.exam?.p===p)p.coverUntil=time+(level===1?.81:.47)
 }
 function coverCode(p){return !p.hidden?0:p.booth?.grave?p.booth.grave.code:p.booth?.bed?2:p.booth?.pew?1:p.booth?.closet?3:p.shelter||0}
 function guardStep(g,dt,list){
@@ -11780,6 +11844,15 @@ function labPanel(){
  for(const stop of labStops)list.appendChild(kitBtn(stop[0],()=>labMove(stop)));
  if(!party){
   kitNote('Skúšky v hre pre jedného');
+  if(player.keys<5){
+   const addKey=kitBtn('Pridať kľúč · '+player.keys+'/5',()=>{
+    const k=keys.find(k=>!k.taken);
+    if(!k||party||mode!=='play')return;
+    k.taken=true;player.keys++;
+    addKey.textContent=(player.keys===5?'Všetky kľúče':'Pridať kľúč')+' · '+player.keys+'/5';
+    addKey.disabled=player.keys===5;audio.fx('key');updateHUD()
+   })
+  }else kitNote('Všetky kľúče · 5/5');
   kitBtn(labStill?'Spustiť hliadky':'Zastaviť hliadky',()=>{
    labStill=!labStill;closeKit();notice(labStill?'Hliadky stoja.':'Hliadky pokračujú.',2)
   },labStill);
@@ -11994,8 +12067,8 @@ function updatePack(){
  $('useKit').setAttribute('aria-label',(p.rounds?'Vystreliť gumovú loptičku. Zostáva '+(unlimited15(p)?'neobmedzený počet':p.rounds):'Gumové loptičky sa minuli.'));
  doText($('bag13'),(touch?'':'I  ·  ')+(p.tied||p.item===0||touch&&p.item===4?'Batoh':p.item===4?label15(p):itemNames[p.item]||'Batoh')+(p.robe?' · '+robeNames[p.robe].split(' ')[0]:''));
  const timer=[guard,priest].find(g=>g.stunUntil>time);
- const warning=[guard,priest].find(g=>g.exam?.p===p||g.checkId===p.netId);
- let text=labStill?'Hliadky stoja':warning?'Kontroluje úkryt! Von!':p.tied?'Stará sakristia · priviazaný':timer?(timer.isPriest?'Kňaz':'Kostolník')+' · späť o '+Math.ceil(timer.stunUntil-time)+' s':inVestry(p)?'Ornáty nájdeš v batohu':party?.team.some(q=>q.tied)?'Zachráň spoluhráča v starej sakristii':'';
+ const warning=level>0&&p.hidden&&[guard,priest].find(g=>g.exam?.p===p||g.checkId===p.netId);
+ let text=labStill?'Hliadky stoja':warning?'Kontroluje úkryt! Von!':p.hidden&&level===0?'V úkryte si v bezpečí.':p.tied?'Stará sakristia · priviazaný':timer?(timer.isPriest?'Kňaz':'Kostolník')+' · späť o '+Math.ceil(timer.stunUntil-time)+' s':inVestry(p)?'Ornáty nájdeš v batohu':party?.team.some(q=>q.tied)?'Zachráň spoluhráča v starej sakristii':'';
  doText($('memo13'),text);
  $('gear13').hidden=feed>=0||escapeStart>=0
 }
@@ -13336,7 +13409,7 @@ function end(win){
  best='  ·  Skúšobňa';
  $('stats').textContent=player.keys+' / 5   ·   '+stamp(time)+'   ·   Úlohy '+(Number(!cctv.on)+Number(cctv.book===2)+Number(cryptState.prize))+' / 3'+best;
  $('again').textContent=win?'Hrať znova':'Skúsiť znova';
- $('reason').textContent=win?'Zámky povolili. Za dverami je už len ticho.':player.hidden?'Videl, kde si sa skryl. Nabudúce sa mu najprv strať z dohľadu.':captor.isPriest?'„Ani sa nepohni. Počul som ťa už na schodoch.“':player.lamp?'Svetlo baterky ťa prezradí aj z diaľky. Keď sa blíži lampáš, skús ju zhasnúť.':'Skús sa prikrčiť za lavicou a odlákať ho hodeným kamienkom.';
+ $('reason').textContent=win?'Zámky povolili. Za dverami je už len ticho.':player.hidden?'Strážca skontroloval tvoj úkryt. Pri ďalšej kontrole skús včas uniknúť.':captor.isPriest?'„Ani sa nepohni. Počul som ťa už na schodoch.“':player.lamp?'Svetlo baterky ťa prezradí aj z diaľky. Keď sa blíži lampáš, skús ju zhasnúť.':'Skús sa prikrčiť za lavicou a odlákať ho hodeným kamienkom.';
  if(other)$('reason').textContent=(captor.isPriest?'Kňaz našiel':'Kostolník chytil')+' hráča '+(loser+1)+'.';
  if(!win&&party&&party.team.length>1)$('reason').textContent='Všetci ste chytení. Nabudúce vysloboďte spoluhráčov zo starej sakristie.';
  if(guest())$('reason').textContent+=' Ďalšie kolo spúšťa hostiteľ.';
@@ -13427,15 +13500,16 @@ function interact(){
   case 'door':
    openPassage(a.d,true);break;
   case 'in':
-   player.hidden=true;player.lamp=false;flash=0;player.crouch=false;player.speed=0;
+   coverTransition(player,true);player.hidden=true;player.lamp=false;flash=0;player.crouch=false;player.speed=0;
    hideYaw=a.yaw;player.yaw=hideYaw;player.pitch=a.grave?-.351:a.pew?.027:.018;player.booth=a;
    $('slits').hidden=!!a.pew||!!a.grave;$('action').classList.add('leaving');audio.fx('hide');notice(a.grave?'Cez štrbinu vidíš do chodby.':'V úkryte. Počúvaj jeho kroky.',2.35);break;
   case 'out':
    if(player.booth.grave){player.yaw=player.booth.before;player.pitch=-.11}
-   player.hidden=false;player.crouch=!!player.booth.pew||!!player.booth.grave;height=player.crouch?.77:1.6;
+   coverTransition(player,false);player.hidden=false;player.crouch=!!player.booth.pew||!!player.booth.grave;height=player.crouch?.77:1.6;
    $('slits').hidden=true;$('action').classList.remove('leaving');audio.fx('exitHide');notice('',0);break
  }
  if(party?.host){syncKeys();sendFrame(true)}
+ else if(guest()&&(a.kind==='in'||a.kind==='out')){sendFrame(true);party.online?.wake?.()}
  updateHUD()
 }
 function toggleLight(){if(player?.tied||kitOpen())return;if(mode==='play'&&escapeStart<0&&!player.hidden){if(player.item!==4)player.item=0;player.lamp=!player.lamp;audio.fx('lamp');updateHUD()}}
@@ -13517,15 +13591,17 @@ function updateHUD(){
  doText($('where'),(inCrypt(p.x,p.z,p.floor)?'−I':inAttic(p.x,p.z,p.floor)?'III':inTower(p.x,p.z,p.floor)?'Veža':p.floor?'II':'I')+'  ·  '+locationOf(p.x,p.z,p.floor));
  let watcher=threatGuard();
  const vigilance=keeperVisible?max(guard.awareness,priest.awareness):0;
- doText($('squad'),[(party?'Hráč '+(p.netId+1)+' · '+party.team.length+' v hre':''),vigilance?'Ostražitosť '+vigilance+'/5':''].filter(Boolean).join('   ·   '));
- let chasing=watcher.mode==='chase',watch=keeperVisible&&(chasing||watcher.alert>.01||watcher.mode==='search'&&distance(watcher.x,watcher.z)<11);
+ doText($('squad'),[(party?'Hráč '+(p.netId+1)+' · '+party.team.length+' v hre':''),vigilance?'Odhalené zámky '+vigilance+'/5':''].filter(Boolean).join('   ·   '));
+ const teammate=party&&watcher.prey&&watcher.prey!==p;
+ const covered=p.hidden||p.coverUntil>time;
+ let chasing=watcher.mode==='chase',watch=keeperVisible&&(!covered||level>0||teammate)&&(chasing||watcher.alert>.01||watcher.mode==='search'&&distance(watcher.x,watcher.z)<11);
  let threat=$('threat');threat.hidden=!watch;
  if(watch){
-  let txt=party&&watcher.prey&&watcher.prey!==p?'Hráč '+(watcher.prey.netId+1)+(chasing?' uteká':' je v ohrození'):chasing?'Utekaj!':watcher.alert>.06?'Vidí ťa':'Hľadá ťa';
+  let txt=teammate?'Hráč '+(watcher.prey.netId+1)+(chasing?' uteká':' je v ohrození'):covered?'Prehľadáva okolie':chasing?'Utekaj!':watcher.alert>.06?'Vidí ťa':'Hľadá ťa';
   doText(threat.querySelector('span'),txt);threat.style.color=chasing?'#ff8b79':'#ffce87';
   threat.style.setProperty('--pct',(chasing?100:watcher.alert*100)+'%')
  }
- $('red').style.opacity=chasing?.61+.21*sin(time*8):watcher.alert*.41
+ $('red').style.opacity=covered||teammate?0:chasing?.61+.21*sin(time*8):watcher.alert*.41
 }
 function tick(dt){
  if(guest()&&party.drift){const adjust=clamp(party.drift,-dt*.08,dt*.08);time+=adjust;party.drift-=adjust}
