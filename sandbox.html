@@ -536,9 +536,73 @@ html,body{overscroll-behavior:none}
 #gear13 #useKit[hidden]{display:none}
 @media(max-width:500px){.is-touch #gear13 #useKit{font-size:13px;gap:4px;padding-inline:5px;max-width:31vw}.is-touch #gear13 #useKit:not(:disabled)::before{width:9px;height:9px}}
 @media(max-width:350px){.is-touch #gear13 #useKit:not(:disabled)::before{display:none}}
-</style></head>
+</style><style>
+body.inspecting22 #hud,body.inspecting22 #pauseBtn{visibility:hidden!important;pointer-events:none!important}
+#inspect22{position:fixed;inset:0;isolation:isolate;z-index:102;pointer-events:auto;background:radial-gradient(ellipse at 50% 50%,#150c0245,#0b0607ae 69%,#040304f7);color:#f6e8cd;
+ padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;grid-template:100% / 100%;place-items:center;touch-action:none}
+#inspect22:focus{outline:none}
+#findUI22{width:min(97%,1140px,151vh);height:min(95%,820px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(5px,1.3vh,17px);user-select:none;touch-action:none}
+#findUI22>header,#findUI22>footer{display:flex;align-items:center;gap:clamp(10px,2.1vw,30px);justify-content:space-between;text-shadow:0 2px 6px #000;align-self:end}
+#findUI22>header{border-bottom:1px solid #e8c99470;padding:0 0 clamp(4px,1.1vh,13px)}
+#findUI22 h2{color:#fff3dd;font:normal clamp(25px,4.7vh,46px)/1.07 var(--serif);margin:2px 0 0;letter-spacing:.01em}
+#area22{color:#efd19b;letter-spacing:.19em;text-transform:uppercase;font:600 clamp(10px,1.4vh,14px)/1.3 'Segoe UI',sans-serif}
+#keyCount22{margin-left:auto;display:flex;align-items:center;gap:8px;color:#ebcc96;font:20px var(--serif);white-space:nowrap}
+#keyCount22 svg{height:21px;width:21px}
+#leave22{height:44px;width:44px;flex-shrink:0;border-radius:50%;border:1px solid #fff0bc7a;background:#20150e85}
+#work22{display:grid;place-items:center;position:relative;min-width:0;min-height:0}
+#surface22{display:block;position:absolute;inset:auto;cursor:grab;outline-offset:3px;box-shadow:0 12px 35px #0f050799;border-radius:5px;max-width:100%;max-height:100%;touch-action:none}
+#surface22:focus{outline:none}
+#surface22:focus-visible{outline:1px solid #e3c99188}
+#findUI22>footer{border-top:1px solid #e8c99470;padding:clamp(4px,1.2vh,14px) 0 0;min-height:56px;align-self:start}
+#hint22{color:#f8e9d8;line-height:1.35;font-size:clamp(14px,1.9vh,18px);text-wrap:pretty}
+#use22{min-height:44px;letter-spacing:.02em;line-height:1.16;font:clamp(17px,2.6vh,21px) var(--serif);padding:7px clamp(10px,2vw,24px);color:#ffdfaa;border:1px solid #bd9968;background:linear-gradient(180deg,#382716,#180f0a);border-radius:3px;flex:0 0 auto}
+#leaf22{position:absolute;inset:0;z-index:3;touch-action:none}
+#alarm22{position:absolute;z-index:5;pointer-events:none;top:max(env(safe-area-inset-top),6px);left:50%;transform:translateX(-50%);font:600 14px/1.1 sans-serif;letter-spacing:.075em;color:#ffdcc4;padding:8px 18px;border:1px solid #b66f4c;background:#3d120ef0;white-space:nowrap}
+@media (max-height:540px) and (orientation:landscape){
+ #findUI22{height:100%;width:min(96%,166vh);gap:3px}
+ #findUI22>header{padding-bottom:2px;border:none;gap:12px}
+ #findUI22>header>div:first-child{display:flex;align-items:center;gap:10px;flex-direction:row-reverse}
+ #findUI22 h2{font-size:23px}
+ #findUI22>footer{min-height:43px;padding:1px 0 0;border:none}
+ #use22{min-height:40px;font-size:16px}
+ #hint22{font-size:13px}
+}
+@media (max-width:600px) and (orientation:portrait){
+ #findUI22{height:94%;width:100%;gap:8px}
+ #area22{font-size:10px}
+ #findUI22>footer{flex-direction:column;justify-content:center;text-align:center;min-height:100px;gap:7px}
+ #use22{min-width:170px}
+ #keyCount22{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #findUI22,#leaf22{animation:lean22 .275s cubic-bezier(.15,.72,.26,1) both}
+ @keyframes lean22{from{transform:perspective(900px) translateY(3%) rotateX(7deg) scale(.74);opacity:0}to{transform:none;opacity:1}}
+}
+#waiting22{padding:14px 20px;background:#231915;border:1px solid #aa8558;color:#f8dfaf}
+
+.ledger22{
+ position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) max-content;gap:clamp(4px,1.3vh,14px);
+ padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+ background:radial-gradient(ellipse at center,#170e08a8,#09080aeb);isolation:isolate;touch-action:none;pointer-events:auto;
+}
+.ledgerStage22{display:grid;place-items:center;min-height:0;min-width:0;width:100%;height:100%;max-width:1120px;justify-self:center}
+.ledgerStage22 canvas{display:block;position:static;inset:auto;max-width:100%;height:auto;max-height:100%;margin:0;filter:drop-shadow(0 11px 15px #000b);touch-action:none}
+.ledgerNav22{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:nowrap}
+.ledger22 .ledgerNav22 button{
+ display:inline-flex;min-height:44px;width:auto;background:linear-gradient(180deg,#2c2118,#150f0b);border:1px solid #b19164;
+ border-radius:3px;color:#ffdfaa;padding:5px clamp(10px,2.1vw,26px);font:500 clamp(15px,2.6vh,21px)/1.1 var(--serif,serif);white-space:nowrap;touch-action:manipulation
+}
+.ledger22 .ledgerNav22 button:focus-visible{outline-offset:2px}
+@media (max-height:340px) and (orientation:landscape){
+ .ledger22{grid-template-rows:1fr;grid-template-columns:minmax(0,1fr) max-content}
+ .ledgerNav22{flex-direction:column;gap:8px}
+ .ledger22 .ledgerNav22 button{white-space:normal;width:73px;padding:5px}
+}
+
+</style>
+</head>
 <body>
-<!-- KOSTOLNÍK | Version 0.19.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.20.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -619,6 +683,23 @@ Character, title artwork and decorative materials created for the game using the
   <button id="dash" aria-label="Šprint"><svg><use href="#run"/></svg></button>
  </div>
 </div>
+<section id="inspect22" hidden role="dialog" aria-modal="true" aria-label="Prehľadávanie">
+ <button id="waiting22" hidden>Čakám na hostiteľa… &nbsp; Zrušiť ×</button>
+ <div id="findUI22">
+  <header><div><span id="area22"></span><h2 id="title22"></h2></div>
+    <div id="keyCount22"><svg><use href="#key"/></svg><span></span></div>
+    <button id="leave22" aria-label="Zavrieť" title="Zavrieť (Esc)"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+  </header>
+  <div id="work22"><canvas id="surface22" role="group" aria-label="Predmety. Presuň ich ťahom alebo vyber šípkami a potvrď medzerníkom." tabindex="0"></canvas></div>
+  <footer>
+    <div id="hint22" aria-live="polite"></div>
+    <button id="use22" hidden></button>
+  </footer>
+ </div>
+ <div id="leaf22" hidden></div>
+ <div id="alarm22" hidden role="status"></div>
+</section>
+
 <section hidden id="kitLayer" role="dialog" aria-modal="true" aria-labelledby="kitTitle"><div id="kitCard"><header><h2 id="kitTitle"></h2><button id="closeKit" aria-label="Zavrieť">×</button></header><div id="kitBody"></div></div></section><div class="tools"><button id="audio" aria-label="Zvuk" title="Zvuk"><svg><use href="#speaker"/></svg></button><button id="screen" aria-label="Celá obrazovka" title="Celá obrazovka"><svg><use href="#full"/></svg></button><button id="mapBtn" aria-label="Mapa" title="Mapa (M)" hidden><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></svg></button><button id="pauseBtn" aria-label="Pauza" title="Pauza" hidden><svg><use href="#pause"/></svg></button></div>
 <div id="veil" hidden>
  <section class="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
@@ -657,14 +738,14 @@ Character, title artwork and decorative materials created for the game using the
  <p>S každým nájdeným kľúčom strážcovia trochu zrýchlia a dlhšie pátrajú. Keď si všimnú odomknuté zámky, ešte viac spozornejú.</p>
  <p><b>Ľahká</b> · V úkryte si vždy v bezpečí, aj keď ťa videli vojsť.<br><b>Normálna</b> · Najprv sa im strať z dohľadu. Keď po tebe pátrajú, môžu skontrolovať aj úkryt.<br><b>Ťažká</b> · Strážcovia kontrolujú úkryty aj pri bežnej obchôdzke. Na normálnej a ťažkej úrovni ťa môžu prenasledovať aj do druhého krídla.</p>
  <p>V pauze nájdeš voliteľné úlohy a svoje označené kľúče. Vchod do katakomb je pod chórom oproti spovednici. Zostúpiť môžeš kedykoľvek. V hrobkách hľadaj zapečatený zvitok. Pri otvorenom hrobe si môžeš ľahnúť na kosti a pritiahnuť kamennú dosku. Na normálnej a ťažkej úrovni môže kostolník nazrieť dnu.</p>
- <p>Otvor skriňu alebo zásuvku a vyber možnosť Prehľadať. Ak nájdeš kľúč, vezmi ho. Pozor na padajúce predmety. Niektoré kľúče môže mať pri sebe kostolník. Prikrč sa za ním a vezmi mu kľúč z opaska. Kľúče M-03 a K-08 zamknú mrežu pri schodoch a dvere zo sakristie do kláštora. Použi ich v drepe pri zatvorených dverách.</p>
+ <p>Skriňu alebo zásuvku otvor klávesom E alebo ťuknutím na výzvu. Ťahaj predmety nabok a kliknutím alebo ťuknutím vezmi odhalený kľúč. V knihách so zlatým krížom a v zápisníkoch sú stopy ku kľúčom. Kým hľadáš alebo čítaš, hliadky pokračujú. Pozor na padajúce predmety. Niektoré kľúče môže mať pri sebe kostolník. Prikrč sa za ním a vezmi mu kľúč z opaska. Kľúče M-03 a K-08 zamknú mrežu pri schodoch a dvere zo sakristie do kláštora. Použi ich v drepe pri zatvorených dverách.</p>
  <p>Pri zatvorených dverách podrž tlačidlo dverí alebo kláves R. Ak ťa strážca vypátra, dvere dlho nevydržia. V online hre podrž vysielačku alebo kláves V a hovor potichu. Ak sa zobrazí žiadosť o mikrofón, povoľ ho a podrž tlačidlo znova.</p>
  <p> Z podesty pri izbách kňazov vedie cez povalu skratka na schody do zvonice. Pri okne zvonice sa môžeš vykloniť a rozhliadnuť po Vranove.</p>
  <p class="credit">Ulice a pôdorysy budov © OpenStreetMap contributors · ODbL 1.0<br>www.openstreetmap.org/copyright · Všetky herné postavy a udalosti sú fiktívne.</p>
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · v0.19.0</small>
+  <small class="version">KOSTOLNÍK · v0.20.0</small>
   
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
   <label for="sensitivity">Citlivosť pohľadu</label><input id="sensitivity" type="range" min="25" max="180" value="92">
@@ -4795,7 +4876,7 @@ function extension(){
  for(let s of sections){makeSection(s);roomSurface21(s)}
  for(let d of passages)makeFrame(d);
  for(let s of stairs)staircase(s);
- decorate();detailsIV();ceiling21();passageDetails21();
+ decorate();detailsIV();ceiling21();passageDetails21();buildVolumes22();
  sharedBuilding=flush({},false);
  activeFloor=0;grille();sacristies();furnishMonastery();model=null;furnishCapture();
  domestic21(0);
@@ -10587,7 +10668,7 @@ function broadcast(data){if(party)for(let c of party.links.values())if(!party.ho
 const iceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});
 const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
-const worldProtocol=16101;
+const worldProtocol=17101;
 const roomCodes={
  version:['Každý máte inú verziu hry.','Otvorte obaja najnovšiu pozvánku a obnovte stránku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
@@ -11070,7 +11151,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab8#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab9#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -11115,7 +11196,7 @@ async function connectRoom(host){
  const raw=$('joinId').value.trim().toUpperCase();
  const code=host?codeFor(11):raw.split('#JOIN=').pop().replace(/[\s-]/g,'');
  if(!host&&/^[A-HJ-NP-Z2-9]{9}$/.test(code))return connectDirect(false);
- if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.19.0 a vytvorte novú hru.');return}
+ if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.20.0 a vytvorte novú hru.');return}
  if(location.protocol==='file:'){
   lobbyUI('Na hru cez server otvor zverejnenú verziu. Zo súboru môžeš použiť priame spojenie cez WebRTC.');return
  }
@@ -11371,7 +11452,7 @@ function reconcileTeam(r,m){
 }
 function worldFrame(r){
  return {t:'state',n:r.round,s:quant(time),paused:mode==='paused',inc:r.team.map(p=>p.incarnation||0),p:r.team.map(pose),g:[packGuard(guard),packGuard(priest)],
-   extra:worldFlags(),furn:cabinetState(),bash:braceState(),d:passages.map(a=>+a.open).join(''),k:keys.map(k=>k.used?2:k.taken?1:0),b:cctv.book,o:+cctv.on,l:lastPeal,e:escapeStart>=0}
+   extra:worldFlags(),furn:cabinetState(),rummage:encode22(),bash:braceState(),d:passages.map(a=>+a.open).join(''),k:keys.map(k=>k.used?2:k.taken?1:0),b:cctv.book,o:+cctv.on,l:lastPeal,e:escapeStart>=0}
 }
 function sendFrame(force=false){
  if(!party||mode!=='play'&&!(force&&party.host&&mode==='paused'))return;
@@ -11404,6 +11485,10 @@ function hostInput(m,id){
   return
  }
  if(m.t!=='use')return;
+ if(m.a==='search22'){
+  if(Number.isInteger(m.i)&&m.i>=0&&m.i<searchFurniture.length&&act22(searchFurniture[m.i],m.b,p,m.pos))sendFrame(true);
+  return
+ }
  // Check the same proximity, heading and visibility rules used by the local E key.
  const local=player,monitor=feed;player=p;feed=-1;
  try{
@@ -11478,7 +11563,7 @@ function receiveWorld(m){
   const d=passages[i];d.open=m.d[i]==='1';
   if(initial)d.angle=+d.open
  }
- acceptCabinets(m.furn);acceptBracing(m.bash);
+ acceptCabinets(m.furn);accept22(m.rummage);acceptBracing(m.bash);
  if(initial){
   r.arriving=false;
   notice('Pripojenie do hry · Kľúče '+player.keys+'/5 · Zámky '+locksOpen()+'/5',4);
@@ -11710,6 +11795,861 @@ const searchFurniture=[],serviceKeys=[
  {code:'M-03',name:'Mreža schodiska',door:passages.find(d=>d.type==='grille')},
  {code:'K-08',name:'Dvere zo sakristie',door:passages.find(d=>d.f===0&&d.type==='quiet'&&d.z===20)}
 ];
+// The generated contents are stable for all visitors, including late arrivals.
+// The first three pads cover three possible places. Nothing consumes game RNG.
+const glyphs22='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+let scan22=null,backZoom22=null,wire22=null;
+function resetSearch22(a){
+ a.scene22=null;a.moved22=0;a.spots22=[];a.order22=[];a.clatter22=-1;wire22=null
+}
+function contents22(a){
+ if(a.scene22)return a.scene22;
+ let seed=(roundSeed^Math.imul(0xabbc7413,searchFurniture.indexOf(a)+1))>>>0;
+ const r=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ for(let i=0;i<5;i++)r();
+ const take=t=>t.splice(Math.floor(r()*t.length),1)[0],cache=[],pocket=Math.floor(3*r());
+ const kind=['book','letters','linen','tapers','brocade','rosary','card','key','book','case','notes','velvet'];
+ function add(m,x,y,size,cover=false,slant=.36){
+  cache.push({id:cache.length,m,kind:kind[m],x:Math.round(x),y:Math.round(y),size:Math.round(size),angle:(r()-.5)*slant,cover})
+ }
+ const xs=[241,500,759],ys=xs.map(()=>223+(a.press?37:0)+(r()-.5)*63);
+ const bases=a.press?[2,4,11,1]:[2,1,10,r()<.5?11:4];
+ for(let i=0;i<3;i++){
+   const m=take(bases);
+   add(m,xs[i],ys[i],m===2?260:259+r()*29,pocket===i,.31)
+ }
+ const accents=[3,5,6,9,...bases];
+ const places=[0,1,2],book=(a.item===2||r()<.53);
+ for(let j=0;j<3;j++){
+  const i=take(places),m=j===0&&book?(a.item===2||r()<.52?0:8):take(accents);
+  const x=xs[i]+(i===0?1:i===2?-1:(r()<.5?1:-1))*(30+r()*45);
+  add(m,x,ys[i]+(r()<.5?-1:1)*(28+r()*37),m===0||m===8?207:m===5?171:148+r()*51,pocket===i,.78)
+ }
+ if(r()<.6){
+   const i=r()<.5?0:1;
+   add(take(accents),371+255*i,ys[i]+(r()<.5?-1:1)*86,143+r()*30,false,.67)
+ }
+ a.spot22={x:xs[pocket],y:Math.round(ys[pocket]),angle:(r()-.5)*.57};
+ a.scene22=cache;return cache
+}
+function packed22(x,y){
+ return Math.round(clamp(x,108,892)/16)+64*Math.round(clamp(y,96,400)/8)
+}
+const x22=q=>(q&63)*16,y22=q=>(q>>6)*8;
+function moveTarget22(a,it,q){
+ const spot=a.spot22,press=a.press;
+ const minY=press?165:127,maxY=press?377:327;
+ // A short drag is a nudge. A full slide rests clear of the find.
+ let x=x22(q),y=y22(q);
+ const last=a.spots22[it.id],left=last!=null?x22(last)>500:it.x>520||(it.x>390&&it.id%2===1);
+ const auto=!Number.isInteger(q)||q<0||q>4095;
+ const radius=it.size*.42;
+ const edge=Math.max(radius+57,160);
+ if(auto){
+  x=left?edge+it.id*18:1000-edge-it.id*18;
+  y=last!=null?(y22(last)>(maxY+minY)/2?minY:maxY):it.id%2?maxY:minY
+ }
+ x=clamp(x,edge,1000-edge);y=clamp(y,minY,maxY);
+ if(hypot(x-spot.x,y-spot.y)<radius+82){
+  let sign=x<spot.x?-1:1;
+  if(spot.x<350)sign=1;if(spot.x>650)sign=-1;
+  x=spot.x+sign*(radius+95);
+ }
+ return packed22(x,y)
+}
+function setItem22(a,n,q){
+ a.contents.revision=null;a.moved22|=1<<n;
+ a.order22=a.order22.filter(i=>i!==n);a.order22.push(n);a.spots22[n]=q;
+ wire22=null
+}
+function act22(a,n,p,q){
+ if(!a||!Number.isInteger(n)||n<0||n>9||p.tied||p.hidden||!a.open||cabinetNear(p)?.piece!==a)return false;
+ if(n===9){
+  a.open=false;a.busy=.32;
+  audio.fx('hide');disturb(p.x,p.z,2.7,p.floor);return true
+ }
+ if(a.angle<.975)return false;
+ if(n===8){
+  if(!a.searched)return false;
+  const k=a.exitKey||a.tag;
+  if(!k||k.taken)return false;
+  k.taken=true;
+  if(a.exitKey){
+   if(party)syncKeys();else p.keys=keys.filter(t=>t.taken).length;
+   disturb(p.x,p.z,9.7,p.floor);
+   notice(p.keys===5?'Máte všetky kľúče. Vráťte sa k dverám pod organom.':'Kľúč '+numbers[k.id]+' · '+p.keys+' / 5',3);
+  }else notice(k.code+' · '+k.name+'. Pri zatvorených dverách sa prikrč.',4);
+  audio.fx('key');return true
+ }
+ const list=contents22(a),it=list[n];
+ if(!it)return false;
+ const dest=moveTarget22(a,it,q);
+ if(a.spots22[n]===dest)return true;
+ setItem22(a,n,dest);
+ const newly=!a.searched&&list.every(o=>!o.cover||(a.moved22&(1<<o.id)));
+ if(newly)a.searched=true;
+ if(time>a.clatter22+.42||newly){
+  a.clatter22=time;
+  const weight=it.m===9?1.27:it.kind==='book'?.94:.67;
+  disturb(p.x,p.z,(p.crouch?3.5:7)*weight,p.floor);
+  if(p===player)rustle22(it)
+ }
+ return true
+}
+// Each moved piece uses an id and two base64 digits. Changes are sent on
+// release, never at the pointer frame rate. Keep a sorted stacking order.
+function encode22(){
+ if(wire22!==null)return wire22;
+ let s='';
+ for(let i=0;i<searchFurniture.length;i++){
+  const a=searchFurniture[i];
+  if(!a.moved22)continue;
+  s+=glyphs22[i]+glyphs22[a.order22.length];
+  for(const n of a.order22){
+    const q=a.spots22[n];s+=glyphs22[n]+glyphs22[q&63]+glyphs22[q>>6]
+  }
+ }
+ return wire22=s
+}
+function accept22(s){
+ if(typeof s!=='string'||s===wire22||s.length>searchFurniture.length*26)return;
+ let index=0,prior=-1;
+ const states=[];
+ const get=()=>glyphs22.indexOf(s[index++]);
+ while(index<s.length){
+   const i=get(),a=searchFurniture[i],count=get();
+   if(i<=prior||!a||count<1||count>8||index+count*3>s.length)return;
+   prior=i;
+   const tmp={moved22:0,order22:[],spots22:[]};
+   for(let j=0;j<count;j++){
+    const n=get(),x=get(),y=get();
+    if(n<0||n>=contents22(a).length||x<5||x>58||y<8||y>56||tmp.moved22&(1<<n))return;
+    tmp.moved22|=1<<n;tmp.spots22[n]=x+y*64;tmp.order22.push(n)
+   }
+   states[i]=tmp
+ }
+ for(let i=0;i<searchFurniture.length;i++){
+   const a=searchFurniture[i];
+   if(states[i]){a.contents.revision=null;Object.assign(a,states[i])}
+   else if(a.moved22){a.order22=[];a.spots22=[];a.moved22=0}
+ }
+ wire22=s
+}
+function rustle22(it){
+ const c=audio.c;
+ if(!c||!c.createBuffer||c.state!=='running')return;
+ const cloth=[2,4,11].includes(it.m),length=cloth?.24:.138;
+ const b=c.createBuffer(1,Math.floor(c.sampleRate*length),c.sampleRate),d=b.getChannelData(0);
+ let g=0,seed=15461+it.id;
+ for(let j=0;j<d.length;j++){
+  const t=j/d.length;
+  seed=Math.imul(seed,1664525)+1013904223|0;
+  g=g*.73+seed/2147483648*.27;
+  d[j]=g*(.45+.55*sin(22*t*t)**2)*sin(PI*t)*.22
+ }
+ const source=c.createBufferSource(),filter=c.createBiquadFilter();source.buffer=b;
+ filter.type='bandpass';filter.frequency.value=cloth?690:2100;
+ source.connect(filter);filter.connect(audio.master||c.destination);source.start()
+}
+
+// Five reading points. The existing study ledger and chapel missal already have
+// printed pages on the desk and altar. Bind those in place, keeping the spectacles
+// on the ledger. The other three volumes are separate, closed leather journals.
+const volumes22=[
+ {x:-2.006,y:.599,z:11.82,f:0,yaw:-1.524,w:.234,d:.318,seed:0,label:'Otvoriť modlitebnú knižku'},
+ {x:-44.102,y:1.075,z:11.395,f:0,yaw:-.125,w:.31,d:.413,seed:1,label:'Otvoriť knihu hostí'},
+ {x:-39.716,y:.889,z:-5.283,f:0,yaw:0,w:.596,d:.399,seed:2,label:'Čítať zápisky správcu',spread:true},
+ {x:-27.726,y:5.131,z:25.604,f:1,yaw:PI+.096,w:.254,d:.342,seed:3,label:'Otvoriť kňazov denník'},
+ {x:-9.59,y:5.384,z:-18.5,f:1,yaw:PI/2,w:.56,d:.38,seed:4,label:'Prečítať poznámky v misáli',spread:true}
+];
+function buildVolumes22(){
+ const previous=model,foil=0xffce70,leather=0x791d20;
+ paint('volumeCover22',288,384,c=>{
+  const g=c.createRadialGradient(164,179,13,163,195,241);
+  g.addColorStop(0,'#a32a25');g.addColorStop(.83,'#641515');g.addColorStop(1,'#29140f');
+  c.fillStyle=g;c.fillRect(0,0,288,384);
+  for(let i=1;i<=5600;i++){
+   c.fillStyle=i&1?'#e684572b':'#260d1255';c.fillRect((i*71)%289,(i*151)%383,2,i%5+1)
+  }
+  c.fillStyle='#280c11a8';c.fillRect(12,0,6,384);
+  c.fillStyle='#eba87493';c.fillRect(10,0,2,384);
+  c.strokeStyle='#ffce6b';
+  for(let t of [9,20,24,32]){
+   c.lineWidth=t===20?4:1.7;c.strokeRect(7+t,t,276-2*t,384-2*t)
+  }
+  c.translate(149,192);
+  for(let i of [-1,1])for(let j of [-1,1]){
+    c.save();c.scale(i,j);c.translate(92,147);
+    c.lineWidth=2.3;
+    for(let k=0;k<6;k++){
+      c.rotate(PI/3);c.beginPath();c.ellipse(0,-11,5,12,0,0,TAU);c.stroke()
+    }
+    c.restore()
+  }
+  for(let i=0;i<48;i++){
+    c.rotate(TAU/48);c.fillStyle=i%2?'#e19d38':'#ffdf84';c.fillRect(-1,46,2,i%3?16:31)
+  }
+  c.lineWidth=3.3;
+  for(let r of [43,67,81]){
+   c.beginPath();c.arc(0,0,r,0,TAU);c.stroke()
+  }
+ },false);
+ for(const v of volumes22){
+  model=[v.x,v.y,v.z,cos(v.yaw),sin(v.yaw)];
+  const W=v.w/2,D=v.d/2,edge=v.spread?.001:.039;
+  const gilt=(x,y,z,w,h,d)=>box(x,y,z,w,h,d,'brass',foil,.29);
+  if(!v.spread){
+   box(0,0,0,v.w,.008,v.d,'plain',leather,.128);
+   box(.003,.008,0,v.w-.021,.046,v.d-.014,'plain',0xffda97,.152);
+   for(let j=1;j<=4;j++)box(.003,j*.009+.008,0,v.w-.02,.001,v.d-.013,'plain',0xad7e4c,.119);
+   box(0,.054,0,v.w,.009,v.d,'plain',leather,.15);
+   const p=(s,t)=>[s*W,.064,t*D];
+   quad(p(-1,-1),p(1,-1),p(1,1),p(-1,1),'volumeCover22',white,.223);
+   rod([.006,.068,-D*.266],[.006,.068,D*.286],.006,.006,'brass',foil,.326,7);
+   rod([-.038,.068,-.022],[.05,.068,-.022],.006,.006,'brass',foil,.326,7);
+   rod([.019-W,.031,-D],[.019-W,.031,D],.033,.033,'plain',0x5c1913,.158,11);
+   for(const j of [-.79,-.56,.56,.79])rod([.019-W,.031,j*D],[.019-W,.031,j*D+.005],.034,.034,'brass',foil,.263,11)
+  }else{
+   // Gilt edge guards and a dark leather border around the page block.
+   for(const i of [-1,1]){
+    box(i*(W+.005),-.003,0,.012,.004,v.d+.02,'plain',leather,.187);
+    box(0,-.003,i*(D+.005),v.w,.004,.012,'plain',leather,.187)
+   }
+  }
+  const cap=v.spread?.002:.065;
+  for(const i of [-1,1])for(const j of [-1,1]){
+   gilt(i*(W-.018),cap,j*(D-.005),.041,.003,.012);
+   gilt(i*(W-.004),cap,j*(D-.026),.009,.003,.031)
+  }
+  // An oxblood-and-gold page marker identifies every clue book.
+  const x=v.spread?-.012:.044;
+  box(x,edge,D+(v.spread?-.035:.012),.029,.003,v.spread?.168:.097,'plain',0xd62f26,.286);
+  for(let i of [-1,1])gilt(x+i*.011,edge+.003,D+.009,.002,.001,.076);
+  gilt(x,edge+.003,D+.043,.029,.001,.006)
+ }
+ model=previous
+}
+function nearVolume22(p){
+ if(p.hidden||p.tied||p.floor>1||p.peeking)return null;
+ for(const v of volumes22){
+  if(v.f!==p.floor||abs(p.x-v.x)>1.65||abs(p.z-v.z)>1.65)continue;
+  // Crouching by the pew always preserves the instant hide interaction.
+  if(!v.seed&&(p.crouch||p.z>v.z+.34))continue;
+  const u=v.x-p.x,w=v.z-p.z,r=hypot(u,w);
+  if(r>1.65||u*sin(p.yaw)-w*cos(p.yaw)<r*.735||!guard._clear(p.x,p.z,v.x,v.z,1.8,p.floor))continue;
+  return {kind:'volume',label:v.label,volume:v}
+ }
+ return null
+}
+
+// A note describes a real object. The selector never consumes gameplay RNG.
+// Rebuild the spread if another player collects a key or the bell moves one.
+function bookLeaves22(seed,piece){
+ const roll=((Number(seed)>>>0)^(roundSeed>>>0))>>>0;
+ const choose=(list,offset=0)=>list.length?list[((Math.imul((roll+offset)^(roll>>>13),0x9e3779b1)>>>0)>>>9)%list.length]:null;
+ const place=(x,z,f)=>({where:locationOf(x,z,f),zone:inCrypt(x,z,f)?'Podzemie':inAttic(x,z,f)?'Pod strechou':inTower(x,z,f)?'Veža':f?'Poschodie':'Prízemie'});
+ function cabinet(a){
+  const spot=place(a.x,a.z,a.f);
+  // Landmarks beside each real front, not the hide-only wardrobe next to it.
+  const x=a.x,z=a.z;
+  let text=a.press?'V skrini, za vecami na polici.':'V hornej zásuvke.';
+  switch(spot.where){
+   case 'Stará sakristia':text=z> -14?'V skrini na konci radu bližšie k chodbe.':z< -19?'V skrini pri konci radu bližšie k oknám.':'V skrini medzi zeleným ornátom a policami s kalichmi.';break;
+   case 'Predná sakristia':text=x> -16?'V skrini vedľa políc s kalichmi.':'V skrini najbližšie k oknu, na strane oproti policiam.';break;
+   case 'Sakristia':text='V skrini pri okne. Pozri sa na stranu bližšiu k pultu.';break;
+   case 'Jedáleň':text='V hornej zásuvke príborníka.';break;
+   case 'Kuchyňa':text=z< -8?'V zásuvke pod drezom.':x< -49?'V zásuvke medzi sporákom a chladničkou.':'V zásuvke kuchynského ostrovčeka.';break;
+   case 'Pracovňa':text=z< -8?'V zásuvke dlhej komody pod oknom.':z>6?'V zásuvke komody s lampou pri dverách.':x< -40?'V zásuvke písacieho stola na strane s knihami.':'V zásuvke písacieho stola pod zelenou lampou.';break;
+   case 'Hlavná hala':text='V zásuvke komody pri okne.';break;
+   case 'Podesta':text='V zásuvke komody pod obrazom.';break;
+   case 'Predsieň':text='V zásuvke komody s kvetmi.';break;
+   case 'Kaplnka':case 'Horná chodba':text='V hornej zásuvke komody s knihami.';break;
+   default:
+    if(spot.where.startsWith('Hosťovská'))text=z<25?'V zásuvke stolíka pri posteli.':'V zásuvke komody s kvetináčom.';
+    if(spot.where.startsWith('Izba kňaza'))text='V hornej zásuvke nočného stolíka pri posteli.'
+  }
+  return {...spot,text:a===piece?'Tu vnútri. Odsuň veci, ktoré ho zakrývajú.':text}
+ }
+ function exit(k){
+  const label='Kľúč '+numbers[k.id],a=cabinetForKey(k);
+  if(k.dislodged)return {label,where:'Chór s organom',zone:'Poschodie',text:'Na zemi pri zavalenom vstupe do zvonice.'};
+  if(a)return {label,...cabinet(a)};
+  const spot=place(k.x,k.z,k.floor);
+  const surface=keySites[k.slot]?.[5]||'v tejto miestnosti';
+  let text=surface[0].toUpperCase()+surface.slice(1)+'.';
+  if(surface==='na lavici'&&spot.where==='Bazilika'){
+    const row=plan.pews.findIndex(z=>Math.abs(k.z-z)<.15)+1;
+    if(row)text='Na '+row+'. lavici od oltára. Pri pohľade na oltár hľadaj '+(k.x<0?'vľavo.':'vpravo.')
+  }else if(surface==='na archívnej škatuli'){
+    text='Na škatuli '+(k.x< -16?'bližšie ku kláštoru.':k.x> -10?'pri priechode do veže.':'v strednej časti povaly.')
+  }else if(surface==='na stolíku za oltárom')text='Na stolíku za oltárom. Z lode kostola je to '+(k.x<0?'vľavo.':'vpravo.');
+  else if(surface==='na lavici'&&spot.where==='Kaplnka')text='Na lavici '+(k.z< -18?'pri oknách.':'bližšie k dverám.');
+  else if(surface==='na chodbe')text='Na podlahe pri izbách, približne v polovici chodby.';
+  return {label,...spot,text}
+ }
+ const pending=keys.filter(k=>!k.taken&&!k.used);
+ const away=pending.filter(k=>!piece||cabinetForKey(k)!==piece);
+ const hidden=away.filter(k=>cabinetForKey(k));
+ // Different resting places for the five marked books. Assign one rotating
+ // clue per book, with clues inside furniture biased toward other cabinets.
+ const list=away.length?away:pending;
+ const start=(((roundSeed>>>0)>>>5)+(Number(seed)>>>0))>>>0;
+ const first=piece&&hidden.length&&roll%3?choose(hidden):list.length?list[start%list.length]:null;
+ let page=first?exit(first):{label:'Hlavný vchod',where:'Pod chórom',zone:'Bazilika',text:locksOpen()<5?'Máš všetky kľúče. Pri hlavných dverách otvor zvyšné zámky po jednom.':'Všetky zámky sú otvorené. K východu vedie hlavná loď.'};
+ const optional=serviceKeys.filter(k=>!k.taken&&(k.belt||searchFurniture.some(a=>a.tag===k)));
+ const service=optional.length?optional[start%optional.length]:null;
+ const other=choose(pending.filter(k=>k!==first),5);
+ let second;
+ if(!first&&party?.team?.some(p=>p.tied))second={label:'Naspäť',where:'Stará sakristia',zone:'Prízemie',text:'Niekto zo skupiny je ešte priviazaný. Najprv mu pomôž dostať sa na slobodu.'};
+ else if(service){
+  const label=service.name+' · '+service.code;
+  second=service.belt?{label,where:'Kostolník',zone:'Poznámka',text:'Kľúč nosí na opasku. Prikrč sa a priblíž sa k nemu odzadu.'}:{label,...cabinet(searchFurniture.find(a=>a.tag===service))}
+ }else if(other)second=exit(other);
+ else if(cctv?.on)second={label:'Zápis na okraji',where:'Stará sakristia',zone:'Prízemie',text:'Pri monitoroch môžeš vypnúť počítač. Kostolník cez kamery nič neuvidí.'};
+ else second={label:'Zápis na okraji',where:'Katakomby',zone:'Podzemie',text:'Pod chórom, oproti spovednici, vedú schody dolu. V hrobkách je ukrytý zvitok.'};
+ return [page,second]
+}
+// A spread is painted once per clue change or resize, outside the WebGL loop.
+function paintBook22(canvas,leaves,seed,single,ratio){
+ const w=502,h=Math.round(Math.max(429,Math.min(650,(single<0?1040:538)/ratio-56)));
+ const W=36+w*(single<0?2:1),H=h+56;
+ let n=(seed^0xcf114a9)>>>0;
+ const r=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);
+ const scale=1.5;
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+ const c=canvas.getContext('2d');c.scale(scale,scale);
+ const pen='#472815',oxide='#83301d',gold='#97601d';
+ const fill=(x,y,b,d,color)=>{c.fillStyle=color;c.fillRect(x,y,b,d)};
+ const line=(x,y,u,v,col=gold,size=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=size;c.stroke()};
+ const disc=(x,y,a,col)=>{c.beginPath();c.arc(x,y,a,0,Math.PI*2);c.fillStyle=col;c.fill()};
+ const gradient=(x,y,u,v,palette)=>{
+   const g=c.createLinearGradient(x,y,u,v);
+   for(const [a,b] of palette)g.addColorStop(a,b);
+   return g
+ };
+ const ribbon=gradient(0,0,W,0,[[0,'#2d120c'],[.01,'#7f3020'],[.06,'#4a1b13'],[.51,'#33110b'],[.96,'#612316'],[.99,'#8a2b17'],[1,'#371512']]);
+ fill(2,7,W-4,h+42,ribbon);
+ for(let i=0;i<4;i++){
+   c.strokeStyle=['#a16635','#391507','#cd9754','#572716'][i];
+   c.lineWidth=1.38;c.strokeRect(4+i*2,9+i*2,W-8-i*4,h+38-i*4)
+ }
+ for(let j=0;j<4;j++)for(let i=0;i<79;i++){
+   const x=r()*W,y=r()*(h+42);
+   disc(x,y+7,1+r()*3,'#ecb7670e')
+ }
+ // Layered edges, two thin lines of gold tooling and a dark gutter.
+ function page(side){
+  const fold=side?0:w,edge=side?w:0;
+  function sheet(y,b){
+   const a=side?0:w,v=side?w:0;
+   c.beginPath();c.moveTo(a,y+8);c.quadraticCurveTo(a*.57+v*.43,y-7,v,y+2);
+   c.lineTo(v,b+2);c.quadraticCurveTo(a*.57+v*.43,b-7,a,b+8);c.closePath()
+  }
+  for(let i=7;i>0;i--){
+   c.save();c.translate(i*(side?.8:-.8),i*.8);sheet(0,h);c.fillStyle=['#915c31','#daae69','#ecc488'][i%3];c.fill();
+   c.strokeStyle='#7c522b';c.lineWidth=.85;c.stroke();c.restore()
+  }
+  c.save();sheet(0,h);c.clip();
+  fill(0,-8,w,h+25,gradient(edge,0,fold,0,[[0,'#ab7544'],[.007,'#d7ad6d'],[.046,'#e7c68c'],[.19,'#ebd29c'],[.71,'#f3d9a1'],[.88,'#e7c898'],[.946,'#d2ad74'],[.987,'#986035'],[1,'#5e371f']]));
+  fill(0,-8,w,h+25,gradient(0,0,0,h,[[0,'#7e412545'],[.12,'#fcf5c807'],[.65,'#64512503'],[.91,'#b2762011'],[1,'#87512b47']]));
+  for(let i=0;i<57;i++){
+   let x=r()*w,y=r()*h,d=6+r()*66;
+   let g=c.createRadialGradient(x,y,0,x,y,d);g.addColorStop(0,i%5?'#98370e0a':'#fffad633');g.addColorStop(1,'#98634100');
+   fill(x-d,y-d,d*2,d*2,g)
+  }
+  for(const col of ['#451e1012','#fffee43f']){
+   c.fillStyle=col;
+   for(let i=0;i<2650;i++)c.fillRect(r()*w,r()*h,1.9*r()+.43,r()*1.8+.32)
+  }
+  for(let j=0;j<93;j++){
+   let x=r()<.5?edge+(side?-1:1)*r()*62:r()*w,y=r()*h;
+   disc(x,y,.4+r()*2.2,'#763e1433')
+  }
+  for(let i=0;i<2;i++){c.strokeStyle=i?'#9c67247a':'#7b451dcc';c.lineWidth=i?.9:1.55;c.strokeRect(28+i*5,25+i*5,w-56-i*10,h-50-i*10)}
+  for(const x of [28,w-28])for(const y of [25,h-25]){
+   c.save();c.translate(x,y);c.scale(x===28?1:-1,y===25?1:-1);
+   c.beginPath();c.moveTo(2,2);c.bezierCurveTo(10,44,47,19,21,14);c.bezierCurveTo(9,12,10,26,47,4);
+   c.strokeStyle=oxide;c.lineWidth=1.5;c.stroke();disc(4,4,3.8,oxide);disc(19,18,2.1,oxide);c.restore()
+  }
+  c.restore();
+  // Small pen and ink devices balancing the two leaves.
+  c.save();c.translate(w/2,70);
+  for(let k of [-1,1]){
+   line(60*k,0,129*k,0);line(78*k,-4,126*k,-4);disc(134*k,0,2.1,oxide);
+   c.save();c.scale(k,1);
+   for(let i=0;i<3;i++){
+    c.beginPath();c.moveTo(56+8*i,1);c.quadraticCurveTo(66+9*i,-14,73+9*i,-8);c.quadraticCurveTo(68+9*i,-5,56+8*i,1);
+    c.fillStyle=gold;c.fill()
+   }
+   c.restore()
+  }
+  if(!side){
+   c.rotate(-.27);
+   for(const x of [-31,-18]){
+    c.beginPath();c.arc(x,-1,10.5,0,Math.PI*2);c.strokeStyle=pen;c.lineWidth=3.1;c.stroke()
+   }
+   for(let y of [-3,2])line(-10,y,37,y,pen,2.2);
+   for(let x of [-6,-2,18,37])line(x,-5,x,5,pen,2.5);
+   for(let x of [23,27,32])line(x,4,x,x===27?9:14,pen,3.2)
+  }else{
+   c.rotate(.05);for(let i=0;i<16;i++){line(0,-12,0,i%2?-17:-22,gold,1.4);c.rotate(Math.PI/8)}
+   line(0,-14,0,13,oxide,4);line(-8,-5,8,-5,oxide,4);
+   for(let i of [-1,1]){disc(29*i,0,2.7,oxide);disc(40*i,0,1.6,oxide)}
+  }
+  c.restore();
+  const d=leaves[side],serif='Georgia, "Times New Roman", "Liberation Serif", serif';
+  c.textAlign='center';c.textBaseline='middle';
+  const write=(text,y,size,style,color,limit=395)=>{
+   c.font=style+' '+size+'px '+serif;c.fillStyle=color;
+   let measured=c.measureText(text).width;
+   if(measured>limit)c.font=style+' '+Math.max(size*.8,size*limit/measured)+'px '+serif;
+   c.fillText(text,w/2,y,limit)
+  };
+  const bend=h<502,delta=(h-429)/221;
+  write(d.label,119+19*delta,39+delta*5,'bold',oxide);
+  write(d.zone.toUpperCase(),164+28*delta,24+delta*2,'bold',gold);
+  write(d.where,201+35*delta,34+delta*4,'bold',pen,407);
+  const split=(font)=>{
+   c.font='italic '+font+'px '+serif;
+   const rows=[];
+   let row='';
+   for(const word of d.text.split(' ')){
+    let trial=row?row+' '+word:word;
+    if(row&&c.measureText(trial).width>393){rows.push(row);row=word}else row=trial;
+   }
+   rows.push(row);return rows
+  };
+  let size=35+3*delta,rows=split(size);
+  const y0=235+delta*53,y1=h-69-62*delta;
+  while(rows.length*size*1.14>y1-y0&&size>24)rows=split(--size);
+  rows.forEach((s,i)=>{
+   const y=(y0+y1)/2+(i-(rows.length-1)/2)*size*1.14;
+   line(60,y+.54*size,w-60,y+.54*size,'#a665272e',.9);
+   write(s,y,size,'italic',pen,397)
+  });
+  if(delta>.51){
+   c.save();c.translate(w/2,h-107);
+   for(const sign of [-1,1]){
+    c.save();c.scale(sign,1);
+    c.beginPath();c.moveTo(0,0);c.bezierCurveTo(29,-21,48,20,69,-4);c.bezierCurveTo(87,-22,91,9,74,6);
+    c.strokeStyle=gold;c.lineWidth=1.6;c.stroke();
+    for(let i=0;i<4;i++){const x=17+i*11;c.beginPath();c.moveTo(x,1);c.quadraticCurveTo(x+2,9,x+9,13);c.quadraticCurveTo(x+9,6,x,1);c.fillStyle=gold;c.fill()}
+    c.restore()
+   }
+   disc(0,0,6,oxide);disc(0,0,2,'#f3d9a1');c.restore()
+  }
+  const pageNumber=2*((seed>>>0)%78+8)+side;
+  write('·   '+pageNumber+'   ·',h-50,22+3*delta,'italic',oxide);
+  if(!bend){
+   const y=246+delta*23;
+   line(w/2-13,y,w/2-59,y,oxide,.9);line(w/2+13,y,w/2+59,y,oxide,.9);
+   c.save();c.translate(w/2,y);c.rotate(Math.PI/4);fill(-4,-4,8,8,oxide);c.restore()
+  }
+ }
+ for(const i of [0,1]){
+  if(single>=0&&i!==single)continue;
+  c.save();c.translate(18+((single<0)?w*i:0),24);page(i);c.restore()
+ }
+ // Red satin bookmark matching the tagged books seen in the rooms.
+ const marker=W-76;
+ c.save();c.translate(marker,4);
+ c.beginPath();c.moveTo(-12,0);c.lineTo(12,0);c.lineTo(12,83);c.lineTo(0,71);c.lineTo(-12,83);c.closePath();
+ c.shadowColor='#4921109e';c.shadowBlur=6;c.shadowOffsetX=2;c.shadowOffsetY=3;
+ c.fillStyle=gradient(-12,0,12,0,[[0,'#5e1912'],[.47,'#a12c1a'],[1,'#65160d']]);c.fill();
+ c.shadowColor='transparent';
+ for(const x of [-9,9])line(x,1,x,78,'#cb9645',1.3);
+ line(0,42,0,63,'#e7bd72',2);line(-5,49,5,49,'#e7bd72',2);
+ c.restore();
+ if(single<0){
+  line(W/2,33,W/2,H-26,'#482312',2);
+  for(let i=0;i<5;i++){
+   const y=61+i*(h-68)/4;
+   line(W/2-4,y,W/2+4,y+1,'#bd9566',1.8)
+  }
+ }
+}
+function readBook22(container,seedNumber,onClose,piece=null){
+ const root=document.createElement('div'),page=document.createElement('canvas'),bar=document.createElement('div');
+ root.className='ledger22';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
+ root.setAttribute('aria-label','Zápisky o kľúčoch');page.setAttribute('role','img');page.setAttribute('aria-live','polite');
+ bar.className='ledgerNav22';
+ const stage=document.createElement('div');
+ stage.className='ledgerStage22';stage.appendChild(page);
+ root.appendChild(stage);root.appendChild(bar);
+ container.appendChild(root);
+ let current=0,single=-1,closed=false,signature=null;
+ const button=(name,action)=>{
+   const el=document.createElement('button');el.type='button';el.textContent=name;
+   el.onclick=e=>{e.preventDefault();e.stopPropagation();action()};bar.appendChild(el);return el
+ };
+ const turn=()=>{current=1-current;draw(true)};
+ const close=()=>{if(!closed){cleanup();onClose()}};
+ const next=button('Ďalší list ›',turn),back=button('Zavrieť knihu',close);
+ function draw(repaint=false){
+  if(closed)return;
+  const leaves=bookLeaves22(seedNumber,piece);
+  const revision=JSON.stringify(leaves);
+  if(!repaint&&revision===signature)return;
+  signature=revision;
+  const size=stage.getBoundingClientRect(),width=+stage.clientWidth>1?stage.clientWidth:Math.max(1,size.width),height=+stage.clientHeight>1?stage.clientHeight:Math.max(1,size.height);
+  const aspect=width/height;
+  single=aspect<1.17||width<515?current:-1;
+  paintBook22(page,leaves,seedNumber,single,aspect);
+  page.style.width=Math.floor(Math.min(width,height*page.width/page.height))+'px';
+  page.setAttribute('aria-label',leaves.filter((d,i)=>single<0||i===single).map(d=>[d.label,d.zone,d.where,d.text].join('. ')).join(' '));
+  next.hidden=single<0;next.textContent=current?'‹ Prvý list':'Ďalší list ›';
+  if(page.animate&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+   page.animate([{transform:'perspective(1100px) rotateY('+(current?-12:12)+'deg) scale(.97)'},{transform:'none'}],{duration:210,easing:'ease-out'})
+ }
+ const resize=()=>draw(true);
+ const stop=e=>e.stopPropagation();
+ root.addEventListener('pointerdown',stop);
+ root.addEventListener('click',e=>{stop(e);if(e.target===root||e.target===stage)close();else if(e.target===page&&single!==-1)turn()});
+ window.addEventListener('resize',resize);
+ const timer=setInterval(()=>draw(),350);
+ function cleanup(){
+   if(closed)return;
+   closed=true;clearInterval(timer);window.removeEventListener('resize',resize);root.remove()
+ }
+ draw(true);
+ back.focus?.({preventScroll:true});
+ return cleanup
+}
+
+const art22={},names22=['Modlitebná knižka','Listy s pečaťou','Ľanový obrúsok','Sviečky','Zelený ornát','Drevený ruženec','Svätý obrázok','Kľúč','Zápisník','Mosadzná dóza','Poznámky','Zamatová štóla'];
+function preload22(){
+ for(const n of ['find','wood']){
+  const img=new Image();
+  img.onload=()=>{
+   art22[n]=img;
+   if(n==='find'){
+    // A small alpha map lets a finger reach through gaps in a rosary loop.
+    try{
+     const mask=document.createElement('canvas');mask.width=320;mask.height=240;
+     const c=mask.getContext('2d');c.drawImage(img,0,0,320,240);
+     art22.mask=c.getImageData(0,0,320,240).data;
+     mask.width=720;mask.height=540;c.drawImage(img,0,0,720,540);
+     texture('tray22',mask,false);mask.width=mask.height=1;
+     for(const a of searchFurniture)a.contents.revision=null
+    }catch{}
+   }
+   if(scan22)scan22.dirty=true
+  };
+  img.src='art13/'+n+'22.webp'
+ }
+}
+function camera22(c){
+ const v=scan22||backZoom22,t=time-v.enter;
+ let k=clamp(t/.39);
+ if(!scan22){if(k>=1){backZoom22=null;return}k=1-k}
+ if(watchReducedMotion?.matches)return;
+ k=k*k*(3-2*k);
+ const a=v.a||v.volume,ux=a.x-(v.a?a.s*.135:0)-c.x,uz=a.z+(v.a?a.c*.135:0)-c.z;
+ const distance=hypot(ux,uz),y=a.y+(v.a?(a.press?1.132:a.b+.096):.044);
+ c.fov=mix(c.fov,.711,k);
+ c.yaw+=rad(atan2(ux,-uz)-c.yaw)*k;
+ c.pitch=mix(c.pitch,atan2(y-c.y,max(.19,distance)),k);
+ c.x+=ux*.115*k;c.z+=uz*.115*k
+}
+function enter22(action){
+ if(scan22||kitOpen()||player.hidden||player.tied||mode!=='play')return;
+ const a=action.piece;
+ if(a&&!a.open&&!requestUse(action))useCabinet(action,player);
+ if(cryptNote)cryptNote.hidden=true;
+ const s=scan22={a,volume:action.volume,enter:time,shown:false,ack:false,dirty:true,drag:null,focus:-1,over:-1,live:{},pending:{},message:'',until:0};
+ if(a)contents22(a);
+ backZoom22=null;
+ release();document.body.classList.add('inspecting22');
+ update22()
+}
+function leave22(manual=true){
+ const s=scan22;if(!s)return;
+ if(manual&&s.a&&mode==='play'&&!player.tied)send22(s.a,9);
+ if(s.cleanup)s.cleanup();
+ if(s.resize)window.removeEventListener('resize',s.resize);
+ const el=$('surface22');
+ el.onpointerdown=el.onpointermove=el.onpointerup=el.onpointerleave=el.onlostpointercapture=el.onpointercancel=null;
+ $('waiting22').hidden=$('inspect22').hidden=$('leaf22').hidden=$('findUI22').hidden=$('alarm22').hidden=true;
+ document.body.classList.remove('inspecting22');
+ backZoom22=manual&&s.shown?{enter:time,a:s.a,volume:s.volume}:null;
+ scan22=null;clearInput();
+ if(mode==='play'&&feed<0&&escapeStart<0){if(manual)capture();updateHUD()}
+}
+function read22(s){
+ if(s.cleanup||!s.shown)return;
+ s.drag=null; s.over=-1;s.focus=-1;
+ $('leaf22').hidden=false;
+ const close=()=>{
+   if(scan22!==s)return;
+   s.cleanup=null;$('leaf22').hidden=true;
+   if(!s.a)leave22();else{
+    s.dirty=true;$('findUI22').removeAttribute('inert');$('surface22').focus({preventScroll:true})
+   }
+ };
+ $('findUI22').setAttribute('inert','');
+ s.cleanup=readBook22($('leaf22'),s.volume?s.volume.seed:searchFurniture.indexOf(s.a)+11,close,s.a||null);
+ s.back=()=>{s.cleanup();close()}
+}
+function send22(a,n,q){
+ if(guest()){
+   broadcast({t:'use',a:'search22',i:searchFurniture.indexOf(a),b:n,pos:q,n:party.round,p:pose(player)});
+   if(n<8){
+    scan22.pending[n]={dest:q,expires:time+2.5};rustle22(contents22(a)[n])
+   }
+   if(n===8)scan22.awaiting=time+1.6;
+ }else if(act22(a,n,player,q))sendFrame(true);
+ if(scan22)scan22.dirty=true
+}
+function keyName22(a){
+ return a.exitKey?'Kľúč '+numbers[a.exitKey.id]:a.tag?.code
+}
+function canTake22(a){return a.searched&&!!(a.tag||a.exitKey)&&!(a.tag||a.exitKey).taken}
+function useFind22(s){
+ const a=s.a;
+ if(canTake22(a)&&!(s.awaiting>time)){send22(a,8);return}
+ if(contents22(a).some(it=>it.kind==='book'))read22(s)
+}
+function shift22(s,id,q){
+ const a=s.a,it=contents22(a)[id];
+ if(!it)return;
+ s.over=-1;s.dirty=true;
+ send22(a,id,moveTarget22(a,it,q))
+}
+function keys22(e){
+ const s=scan22;
+ if(e.ctrlKey||e.altKey||e.metaKey||e.code==='Tab')return;
+ if((e.code==='Enter'||e.code==='Space')&&document.activeElement?.tagName==='BUTTON')return;
+ e.preventDefault();
+ if(e.repeat)return;
+ if(e.code==='Escape'||e.code==='KeyI'){if(s.cleanup)s.back();else leave22();return}
+ if(s.cleanup||!s.shown||!s.a)return;
+ if(e.code==='KeyE'){if(canTake22(s.a))useFind22(s);else leave22();return}
+ const list=contents22(s.a);
+ if(e.code.startsWith('Arrow')){
+   const dir=['ArrowLeft','ArrowUp'].includes(e.code)?-1:1;
+   s.focus=s.focus<0?list.length-1:(s.focus+list.length+dir)%list.length;
+   s.over=s.focus;s.dirty=true
+ }else if(e.code==='Space'||e.code==='Enter'){
+   if(s.focus<0){if(canTake22(s.a))useFind22(s);return}
+   if(e.code==='Enter'&&list[s.focus].kind==='book')read22(s);
+   else shift22(s,s.focus)
+ }
+}
+function sceneSize22(s){
+ const pane=$('work22'),c=$('surface22');
+ const size=+pane.clientWidth>1?{width:pane.clientWidth,height:pane.clientHeight}:pane.getBoundingClientRect();
+ s.vertical=size.width<size.height*.92;
+ const ratio=s.vertical?clamp(size.width/size.height,.55,.91):clamp(size.width/size.height,1.48,2.1);
+ const w=Math.min(size.width,size.height*ratio),h=w/ratio;
+ c.style.width=w+'px';c.style.height=h+'px';
+ const dpr=min(window.devicePixelRatio||1,touch?2.3:2,1640/max(w,h));
+ c.width=Math.max(1,Math.round(w*dpr));c.height=Math.max(1,Math.round(h*dpr));
+ s.dirty=true;s.drag=null
+}
+function setUp22(s){
+ const area=$('surface22'),a=s.a;
+ $('findUI22').removeAttribute('inert');
+ $('title22').textContent=a.press?'Skriňa':'Zásuvka';
+ $('area22').textContent=locationOf(a.x,a.z,a.f);
+ $('leave22').onclick=()=>leave22();
+ $('use22').onclick=()=>{if(s===scan22)useFind22(s)};
+ s.resize=()=>sceneSize22(s);window.addEventListener('resize',s.resize);
+ s.resize();area.focus({preventScroll:true});
+ const pt=e=>{
+   const b=area.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+   return s.vertical?[y*1000,x*500]:[x*1000,y*500]
+ };
+ const pick=e=>{
+  const [x,y]=pt(e),minGap=touch?16:4;
+  for(let it of s.hits||[]){
+    const u=s.vertical?y-it.y:x-it.x,v=s.vertical?x-it.x:y-it.y;
+    const c=cos(it.angle),t=sin(it.angle);
+    const sx=(u*c+v*t)/it.size+.5,sy=(v*c-u*t)/it.size+.5;
+    if(abs(sx-.5)>.5||abs(sy-.5)>.5)continue;
+    if(it.id===8||!art22.mask)return it;
+    const mx=it.m%4*80+Math.floor(sx*79),my=Math.floor(it.m/4)*80+Math.floor(sy*79);
+    const k=(my*320+mx)*4+3;
+    if(art22.mask[k]>38)return it;
+    const n=Math.round(minGap/it.size*80);
+    if([n,-n,n*320,-n*320].some(v=>art22.mask[k+v*4]>80))return it
+  }
+  return null
+ };
+ area.onpointerdown=e=>{
+  if(e.button!==0||s.drag||s.cleanup)return;
+  e.preventDefault();s.focus=-1;
+  const it=pick(e);if(!it)return;
+  if(it.id===8){useFind22(s);return}
+  const [x,y]=pt(e);
+  s.drag={id:it.id,startX:x,startY:y,x:it.x,y:it.y,ox:it.x-x,oy:it.y-y,p:e.pointerId};
+  area.setPointerCapture?.(e.pointerId);area.style.cursor='grabbing';s.over=it.id;s.dirty=true
+ };
+ area.onpointermove=e=>{
+   const d=s.drag;
+   if(d){
+    if(d.p!==e.pointerId)return;
+    const [x,y]=pt(e);
+    d.x=clamp(x+d.ox,105,895);d.y=clamp(y+d.oy,79,416);
+    d.moved=d.moved||hypot(d.startX-x,d.startY-y)>(touch?18:8);
+    s.dirty=true
+   }else if(e.pointerType!=='touch'){
+     const item=pick(e);
+     area.style.cursor=!item?'default':item.id===8||item.kind==='book'?'pointer':'grab';
+     const now=item?.id??-1;
+     if(s.over!==now){s.focus=-1;s.over=now;s.dirty=true}
+   }
+ };
+ area.onpointerup=e=>{
+   const d=s.drag;if(!d||d.p!==e.pointerId)return;
+   s.drag=null;s.dirty=true;area.style.cursor='grab';
+   const o=contents22(a)[d.id];
+   if(!d.moved&&o.kind==='book'){read22(s);return}
+   if(d.moved){
+    const src=s.live[d.id];
+    if(hypot(src.x-d.x,src.y-d.y)<40)return;
+    shift22(s,d.id,packed22(d.x,d.y))
+   }else shift22(s,d.id)
+ };
+ area.onlostpointercapture=area.onpointercancel=e=>{if(s.drag?.p===e.pointerId){s.drag=null;s.dirty=true}};
+ area.onpointerleave=()=>{if(!s.drag&&s.focus<0){s.over=-1;s.dirty=true}}
+}
+
+function paintTray22(s){
+ const el=$('surface22'),c=el.getContext('2d'),a=s.a,list=contents22(a);
+ const V=s.vertical,W=V?500:1000,H=V?1000:500;
+ c.setTransform(el.width/W,0,0,el.height/H,0,0);
+ c.fillStyle=a.press?'#37341a':'#673418';c.fillRect(0,0,W,H);
+ if(art22.wood){
+  const img=art22.wood,h=img.height/2,base=a.press?h:0;
+  if(!V)c.drawImage(img,0,base,img.width,h,0,0,W,H);
+  else{
+   // Keep the square joints and brasswork undistorted at either end.
+   const corner=.14,rim=img.width*corner;
+   for(let j=0;j<3;j++)for(let i=0;i<3;i++){
+    const sx=[0,rim,img.width-rim,img.width],sy=[0,rim,h-rim,h],dx=[0,48,W-48,W],dy=[0,105,H-105,H];
+    c.drawImage(img,sx[i],base+sy[j],sx[i+1]-sx[i],sy[j+1]-sy[j],dx[i],dy[j],dx[i+1]-dx[i]+.5,dy[j+1]-dy[j]+.5)
+   }
+  }
+ }else{
+   c.strokeStyle='#351d11';c.lineWidth=28;c.strokeRect(12,12,W-24,H-24)
+ }
+ const shade=c.createRadialGradient(W*.42,H*.46,66,W*.47,H*.43,574);
+ shade.addColorStop(0,'#2e150605');shade.addColorStop(1,'#08050794');
+ c.fillStyle=shade;c.fillRect(0,0,W,H);s.hits=[];
+ const draw=(it,x,y,size,rot,lift)=>{
+   const m=it.m,hover=it.id===s.over;
+   c.save();c.translate(V?y:x,V?x:y);c.rotate(rot);
+   c.shadowColor=hover&&s.focus>=0?'#ffe094':'rgba(13,5,0,.93)';
+   const px=el.width/W;
+   c.shadowBlur=px*(lift?21:hover?14:7);c.shadowOffsetX=px*(lift?14:3);c.shadowOffsetY=px*(lift?24:7);
+   if(hover||lift)size*=lift?1.06:1.027;
+   if(art22.find){
+     const u=art22.find.width/4;
+     c.drawImage(art22.find,m%4*u+1,Math.floor(m/4)*u+1,u-2,u-2,-size*.5,-size*.5,size,size)
+   }else{
+     c.fillStyle=['#701e1b','#a88c63','#dbd0b1','#c29843','#36513a','#552010','#beae76','#98602d','#224260','#8a6030','#c5b495','#821a35'][m];
+     c.fillRect(-size*.37,-size*.38,size*.74,size*.76);
+     c.strokeStyle='#efd58f';c.lineWidth=2;c.strokeRect(-size*.33,-size*.34,size*.66,size*.68);
+     c.fillStyle='#ffedc5';c.textAlign='center';c.font='19px Georgia';c.fillText(names22[m],0,6,size*.66)
+   }
+   if(it.id===8){
+     const tag=a.tag;
+     c.rotate(-rot);c.translate(49,-27);
+     c.shadowBlur=px*4;c.shadowOffsetX=0;c.shadowOffsetY=px*3;
+     c.fillStyle=tag?(tag.code==='M-03'?'#751c17':'#1c4132'):'#403124';
+     const width=tag?89:57;
+     c.fillRect(-width*.5,-20,width,40);
+     c.shadowColor='transparent';c.strokeStyle='#e6bb75';c.lineWidth=2;c.strokeRect(3-width*.5,-17,width-6,34);
+     c.fillStyle='#ffe1a3';c.font='bold 23px Georgia';c.textAlign='center';
+     c.fillText(tag?tag.code:numbers[a.exitKey.id],0,8)
+   }
+   c.restore();s.hits.unshift({...it,x,y,size,angle:rot})
+ };
+ const moving=s.drag?.id;
+ let order=list.map(i=>i.id).filter(k=>!(a.moved22&(1<<k))).concat(a.order22);
+ for(const ix of Object.keys(s.pending)){
+  order=order.filter(k=>k!==+ix);order.push(+ix)
+ }
+ for(const i of order){
+  const it=list[i],q=s.pending[i]?.dest??a.spots22[i],moved=q!==undefined;
+  const x=moved?x22(q):it.x,y=moved?y22(q):it.y;
+  const live=s.live[i]??={x,y};
+  const u=watchReducedMotion?.matches?1:.42;
+  if(moving===i){live.px=s.drag.x;live.py=s.drag.y;continue}
+  if(live.px!=null){live.x=live.px;live.y=live.py;live.px=live.py=null}
+  if(hypot(x-live.x,y-live.y)>1.3){live.x=mix(live.x,x,u);live.y=mix(live.y,y,u);s.dirty=true}
+  else {live.x=x;live.y=y}
+  const angle=it.angle*(moved?.52:1)+(moved?.03*i:0);
+  draw(it,live.x,live.y,it.size,angle,false)
+ }
+ if(canTake22(a)){
+  draw({id:8,m:7},a.spot22.x,a.spot22.y,153,a.spot22.angle,false)
+ }
+ if(s.drag){
+   const it=list[moving];draw(it,s.drag.x,s.drag.y,it.size,it.angle*.85,true)
+ }
+ const veil=c.createLinearGradient(0,0,W,H);
+ veil.addColorStop(0,'#fee9b117');veil.addColorStop(.31,'#37190009');veil.addColorStop(1,'#0c05082b');
+ c.fillStyle=veil;c.fillRect(0,0,W,H)
+}
+function footer22(s){
+ const a=s.a,btn=$('use22'),k=canTake22(a);
+ const book=contents22(a).some(it=>it.kind==='book');
+ const missing=!a.exitKey&&!a.tag;
+ const over=s.over===8?null:contents22(a)[s.over];
+ const ready=a.searched&&(a.moved22&7)===7;
+ let text=touch?'Potiahni veci nabok. Ťuknutím otvor knihu.':'Ťahaj veci nabok. Kliknutím otvor knihu.';
+ if(!book)text=touch?'Potiahni predmety nabok alebo na ne ťukni.':'Ťahaj predmety nabok alebo ich kliknutím odsuň.';
+ if(ready&&missing)text=book?'Kľúč tu nie je. Skús otvoriť knihu.':'Kľúč tu nie je.';
+ if(k)text=a.tag?a.tag.name:'Kľúč od hlavného vchodu';
+ if((a.exitKey||a.tag)?.taken)text=keyName22(a)+' už máš.';
+ if(over&&s.focus>=0)text=names22[over.m]+(over.kind==='book'?' · Enter otvorí knihu':' · Medzerníkom odsunieš predmet');
+ if(s.drag)text=names22[contents22(a)[s.drag.id].m];
+ if(!s.shown)return;
+ doText($('keyCount22').querySelector('span'),player.keys+' / 5');
+ doText($('hint22'),text);
+ btn.hidden=!book&&!k;btn.disabled=!!(k&&s.awaiting>time);
+ doText(btn,k?'Vziať '+(a.tag?a.tag.code:'kľúč '+numbers[a.exitKey.id]):'Otvoriť knihu')
+}
+function update22(){
+ const s=scan22;if(!s)return;
+ const a=s.a,elapsed=time-s.enter;
+ if(mode!=='play'||player.tied||player.hidden||escapeStart>=0||feed>=0){leave22(false);return}
+ if(a){
+   if(a.open)s.ack=true;
+   if(!a.open&&(s.ack||elapsed>5.5)){
+     leave22(false);notice(s.ack?'Niekto zatvoril '+(a.press?'skriňu.':'zásuvku.'):'Skús to znova. Spojenie mešká.');return
+   }
+   if(a.f!==player.floor||distance(a.x,a.z)>2.6){leave22(false);return}
+   if(!s.shown&&(a.angle<.985||!a.open)){
+      if(elapsed>1&&!s.waitText){
+        $('findUI22').hidden=true;$('waiting22').hidden=$('inspect22').hidden=false;
+        $('waiting22').onclick=()=>leave22();s.waitText=true
+      }
+      return
+   }
+ }
+ if(!s.shown){
+   if(!watchReducedMotion?.matches&&elapsed<(a?.28:.23))return;
+   s.shown=true;$('waiting22').hidden=true;$('inspect22').hidden=false;$('findUI22').hidden=!a;
+   if(!a)read22(s);else setUp22(s)
+ }
+ const alarm=$('alarm22'),threat=$('threat');
+ alarm.hidden=!!threat.hidden||!keeperVisible;
+ if(!alarm.hidden)doText(alarm,threat.querySelector('span').textContent);
+ if(s.cleanup||!a)return;
+ for(const i of Object.keys(s.pending)){
+   const pending=s.pending[i];
+   if(a.spots22[i]===pending.dest||time>pending.expires){delete s.pending[i];s.dirty=true}
+ }
+ if(s.revision!==a.order22||s.take!==canTake22(a)||s.waiting!==!!(s.awaiting>time)){
+   s.revision=a.order22;s.take=canTake22(a);s.waiting=!!(s.awaiting>time);s.dirty=true
+ }
+ if(s.dirty){
+   s.dirty=false;paintTray22(s);footer22(s)
+ }
+}
+
 function registerCabinet(x,b,z,w,h,col,press){
  if(!searchFurniture.length){
   for(const key of serviceKeys)paint(key.code,256,96,(ctx,W,H)=>{
@@ -11727,7 +12667,7 @@ function resetCabinets(roundSeed){
  for(const a of searchFurniture){
   Object.assign(a,{open:false,angle:0,shift:0,searched:false,drop:a.press&&chance()<.36,fallen:false,fallAge:-1,
     item:Math.floor(chance()*5),exitKey:null,tag:null,busy:0,evidence:0});
-  a.slot.revision=a.contents.revision=a.fallMesh.revision=null
+  resetSearch22(a);a.slot.revision=a.contents.revision=a.fallMesh.revision=null
  }
  // These service keys are optional. No exit key depends on a random event.
  const spareDoors=searchFurniture.slice();
@@ -11773,12 +12713,7 @@ function cabinetNear(p){
  }
  if(!nearest)return null;
  const a=nearest,obj=a.press?'skriňu':'zásuvku';
- const k=a.exitKey;
- if(k&&!k.taken&&a.open&&a.searched&&a.angle===1&&a.shift===1&&!a.busy)
-  return {kind:'key',k,label:'Vziať kľúč '+numbers[k.id]};
- let msg=!a.open?'Otvoriť '+obj:!a.searched?'Prehľadať '+obj:a.tag&&!a.tag.taken?'Vziať '+a.tag.code+' · '+a.tag.name:'Zavrieť '+obj;
- if(a.open&&a.angle<1)msg='Otváraš…';
- else if(a.open&&a.searched&&(a.shift<1||a.busy))msg='Prehľadávaš…';
+ const msg=(a.searched&&(!a.exitKey||a.exitKey.taken)&&(!a.tag||a.tag.taken)?'Znovu prezrieť ':'Prehľadať ')+obj;
  return act(msg,{piece:a})
 }
 // Include the requested action as well as the object so delayed packets
@@ -11787,7 +12722,7 @@ function cabinetIntent(action){
  const {piece:a,lock,belt}=action;
  if(belt)return 'b'+belt.code;
  if(lock)return 'l'+lock.code+Number(lock.door.tagLocked);
- return 'c'+searchFurniture.indexOf(a)+'-'+(!a.open?0:!a.searched?1:a.tag&&!a.tag.taken?2:3)
+ return 'c'+searchFurniture.indexOf(a)+'-'+Number(a.open)
 }
 function useCabinet(action,p){
  const {piece:a,lock,belt}=action;
@@ -11802,20 +12737,10 @@ function useCabinet(action,p){
   audio.fx('locked');notice(lock.code+' · '+(d.tagLocked?'Zamknuté':'Odomknuté'),1.8);
   disturb(d.x,d.z,8,d.f);return
  }
- if(!a||a.busy>0||a.open&&(a.angle<1||a.searched&&(a.shift<1||a.exitKey&&!a.exitKey.taken)))return;
- if(!a.open){
-  a.open=true;a.busy=.44;a.evidence++;
-  audio.fx('exitHide');disturb(p.x,p.z,p.crouch?2.4:5,p.floor);
-  if(a.drop&&!a.fallen){a.fallen=true;a.fallAge=0}
- }else if(!a.searched){
-  a.searched=true;a.busy=.63;
-  audio.fx('lamp');disturb(p.x,p.z,p.crouch?3.5:7,p.floor)
- }else if(a.tag&&!a.tag.taken){
-  a.tag.taken=true;audio.fx('key');
-  notice(a.tag.code+' · '+a.tag.name+'. Zamykáš v drepe pri zatvorených dverách.',4)
- }else{
-  a.open=false;a.busy=.41;audio.fx('hide');disturb(p.x,p.z,3,p.floor)
- }
+ if(!a||a.open)return;
+ a.open=true;a.busy=.44;a.evidence++;
+ audio.fx('exitHide');disturb(p.x,p.z,p.crouch?2.4:5,p.floor);
+ if(a.drop&&!a.fallen){a.fallen=true;a.fallAge=0}
 }
 // Compact snapshots can be applied repeatedly without replaying impacts.
 function cabinetState(){
@@ -11845,7 +12770,6 @@ function acceptCabinets(s){
   if(party?.arriving){a.angle=+open;a.shift=+searched;a.fallAge=-1}
  }
 }
-const cabinetFinds=['Zložená korešpondencia','Malý ruženec z dreva','Stará modlitebná knižka','Zväzok sviec','Nič pod obrúskom'];
 function animateCabinets(dt){
  for(const a of searchFurniture){
   if(!a.angle&&!a.open&&!a.busy&&a.fallAge<0||a.angle===1&&a.open&&!a.busy&&a.fallAge<0&&(!a.searched||a.shift===1))continue;
@@ -11853,7 +12777,6 @@ function animateCabinets(dt){
   a.angle=clamp(a.angle+dt*(a.open?2.45:-2.75));
   if(a.searched&&a.shift<1){
    a.shift=min(1,a.shift+dt*1.65);
-   if(a.shift===1&&player.floor===a.f&&distance(a.x,a.z)<2.05)notice(a.exitKey&&!a.exitKey.taken?'Pod látkou je kľúč '+numbers[a.exitKey.id]+' od hlavného vchodu.':a.tag&&!a.tag.taken?'Pod látkou je kľúč so štítkom '+a.tag.code+'.':cabinetFinds[a.item]+'.',2.2)
   }
   if(a.fallAge<0)continue;
   const before=a.fallAge;a.fallAge+=dt;
@@ -11921,60 +12844,47 @@ function cabinetFace(a){
  }
  model=null
 }
+// Give the opening drawer the same contents in the world and on CCTV.
 function cabinetItems(a){
- const {x,y,z,c,s,w,b,item,shift}=a;
- const u=a.press?1.024:b+.031,v=a.press?-.185:.428*cabinetSlide(a)-.201;
- model=[x-v*s,y+u,z+v*c,c,s];
- const paper=0xe6d7b4,cover=a.press?.36:.243;
- switch(item){
-  case 0:
-   for(let j=0;j<4;j++)box(.072+j*.007,.013*j,-.05,.188,.012,.124,'plain',paper,.105);
-   box(.115,.05,-.05,.013,.004,.128,'plain',0x8c4640,.11);
-   oval(.115,.057,-.054,.021,.005,.021,'plain',0x80362c,.153,6);
-   break;
-  case 1:
-   for(let j=0;j<21;j++)oval(.105+.061*cos(j*.299),.016,-.05+.079*sin(j*.299),.009,.012,.009,'plain',j%5?0x754027:gold,.17,5);
-   box(.103,.016,.069,.011,.01,.082,'plain',gold,.167);
-   box(.103,.017,.056,.049,.01,.01,'plain',gold,.17);break;
-  case 2:
-   box(.086,0,-.061,.144,.041,.163,'plain',0x8a3525,.121);
-   box(.086,.042,-.061,.009,.006,.105,'plain',gold,.158);
-   box(.086,.042,-.079,.062,.007,.01,'plain',gold,.158);break;
-  case 3:
-   for(let i=0;i<4;i++){
-    const X=.037+i*.031;
-    rod([X,.016,-.137],[X,.016,.055],.015,.015,'plain',0xf3d9a1,.129,7);
-    rod([X,.016,.055],[X,.016,.068],.003,.003,'plain',0x412c24,.098,4)
+ const list=contents22(a),c=a.c,s=a.s,w=min(a.w-.089,a.press?.82:.722);
+ const D=a.press?.526:.368,z=a.press?-.303:.428*cabinetSlide(a)-.218;
+ const base=[a.x-s*z,a.y+(a.press?1.024:a.b+.031),a.z+c*z,c,s];model=base;
+ const heights=[];
+ if(a.press)box(0,0,0,w,.004,D,'velvet',0x594e25,.104);
+ for(const n of list.map(t=>t.id).filter(k=>!(a.moved22&(1<<k))).concat(a.order22)){
+   const it=list[n],m=it.m,spot=a.spots22[n],moved=spot!==undefined;
+   const x=((moved?x22(spot):it.x)/1000-.5)*w;
+   const y=((moved?y22(spot):it.y)/500-.5)*D;
+   const u=it.size*.001*w,h=it.kind==='book'||m===9?.026:m===4||m===2||m===11?.019:.008;
+   const ang=moved?it.angle*.52+.03*n:it.angle;
+   let high=.005;
+   for(const p of heights)if(hypot(p.x-x,p.y-y)<(p.u+u)*.31)high=max(high,p.h);
+   heights.push({x,y,u,h:high+h});
+   const t=cos(ang),r=sin(ang);
+   model=[base[0]+c*x-s*y,base[1]+high,base[2]+s*x+c*y,c*t-s*r,s*t+c*r];
+   const edge=[0x702c21,0xc0ad86,0xe4dec7,0xdeaa5f,0x29684b,0x604129,0xe9c999,0xc18a4d,0x313b52,0xa7834e,0xd8c6a9,0x732440][m];
+   const bw=u*(it.kind==='book'||m===6?.63:m===3?.34:.78);
+   if(it.kind==='book'){
+     box(0,.001,0,bw,h*.93,u*.87,'plain',edge,.126);
+     box(u*.019,.004,0,bw-.003,h*.62,u*.884,'plain',0xc2a575,.133)
+   }else if(m!==5||!tex.tray22)box(0,0,0,bw,h-.0005,u*.751,'plain',edge,.104);
+   if(tex.tray22){
+     const x0=(m%4)*.25,y0=(m>>2)/3,p=u*.5;
+     quad([-p,h,-p],[p,h,-p],[p,h,p],[-p,h,p],'tray22',white,.142,x0+.249,y0+.332,x0+.001,y0+.001)
    }
  }
- // Slide folded linen aside before the tag and iron key are revealed.
- const fold=.5-.5*cos(shift*PI),M=model;
- // A linen pad at the back keeps the find above the front lip after rummaging.
- const pad=a.press?0:.078;
- if(!a.press){
-  for(let j=0;j<3;j++){
-   box(-.093+.004*j,.026*j,-.05,.246-.007*j,.026,.148,'friarLinen',0xc2b59b,.097);
-   box(-.185+.004*j,.026*j+.001,-.05,.006,.0264,.149,'plain',0x773f3b,.086)
-  }
- }
- for(let j=0;j<3;j++){
-  const xx=-.066+fold*.179+.009*j,yy=.017*j+.016+fold*.046+pad*(1-fold);
-  box(xx,yy,.031,cover*(1-.32*fold),.016,.193,'friarLinen',0xe8e5de,.126);
-  box(xx,yy+.017,.111,cover*(1-.32*fold),.002,.007,'plain',0x934740,.145)
- }
- if(a.exitKey&&!a.exitKey.taken&&shift>.51){
-  const [X,Y,Z]=xf([-.099,.014+pad,a.press?.028:-.053]);
-  keyGeometry({x:X,y:Y,z:Z,id:a.exitKey.id,angle:a.exitKey.angle,slot:a.exitKey.slot})
- }else if(a.tag&&!a.tag.taken&&shift>.51){
-  const [X,Y,Z]=xf([-.099,.014+pad,a.press?.028:-.053]);
-  keyGeometry({x:X,y:Y,z:Z,id:a.press?2:1,angle:atan2(s,c)});
-  model=M;
-  if(!a.press){const [tx,ty,tz]=xf([0,pad,-.112]);model=[tx,ty,tz,c,s]}
-  box(-.1,.005,.103,.162,.005,.063,'plain',gold,.157);
-  quad([-.18,.011,.073],[-.02,.011,.073],[-.02,.011,.134],[-.18,.011,.134],a.tag.code,white,.248)
+ if(!canTake22(a)||a.shift<.51)return;
+ model=base;
+ const x=(a.spot22.x/1000-.5)*w,y=(a.spot22.y/500-.5)*D;
+ const pos=xf([x,.018,y]);
+ keyGeometry({x:pos[0],y:pos[1],z:pos[2],id:a.exitKey?.id??1,angle:atan2(s,c)+a.spot22.angle});
+ if(a.tag){
+   model=base;
+   quad([x-.056,.025,y+.024],[x+.056,.025,y+.024],[x+.056,.025,y+.066],[x-.056,.025,y+.066],a.tag.code,white,.24)
  }
  model=null
 }
+
 function cabinetCup(a){
  // Gravity and two decreasing bounces. The stem rotates from upright
  // to horizontal around the centre of mass, so the rim ends on the floor.
@@ -13946,11 +14856,12 @@ function drawKit(cam){
 </script>
 <script>
 'use strict';
-const kitOpen=()=>!$('kitLayer').hidden;
+const kitOpen=()=>!!scan22||!$('kitLayer').hidden;
 const shortName=s=>String(s||'').replace(/[^a-zA-Z0-9 À-ž_.-]/g,'').trim().slice(0,14);
 function myAlias(){return shortName($('alias13').value)}
 function playerTag(p){return p.alias||'Hráč '+(p.netId+1)}
 function closeKit(){
+ if(scan22){leave22(false);return}
  if(!kitOpen())return;
  $('kitLayer').hidden=true;$('kitBody').replaceChildren();clearInput();
  if(mode==='play'&&feed<0)capture()
@@ -15318,6 +16229,7 @@ function menu(){
 function notice(s,d=3){doText($('message'),s);$('message').style.opacity=1;noticeUntil=time+d}
 function start(packet){
  if($('start').disabled||guest()&&packet?.t!=='start')return;
+ if(scan22)leave22(false);backZoom22=null;
  resetEscape();canvas.style.filter='';$('scareView').style.opacity='';$('again').hidden=!!guest();$('scareView').hidden=true;
  resetTiming();
  $('start').blur();clearInput();level=party?party.level:+$('level').value;resetSecurity();keeperVisible=level!==3;
@@ -15394,6 +16306,7 @@ function near(){
  const grave=besideGrave(p);if(grave)return grave;
  const bed=underBed(p);if(bed)return bed;
  const special=specialAction(p);if(special)return special;
+ const vol22=nearVolume22(p);if(vol22)return vol22;
  if(p.floor||p.x< -6.99)return null;
  if(distance(...plan.entrance)<1.9){
   let k=spare(),n=locksOpen();
@@ -15420,7 +16333,9 @@ function pewCover21(p){
 }
 function interact(){
  if(mode!=='play'||escapeStart>=0||kitOpen())return;
- const a=near();if(!a)return;if(a.kind==='exit'&&locksOpen()===5&&party?.team.some(q=>q.tied)){notice('Najprv vysloboď spoluhráčov v starej sakristii.');return}if(requestUse(a))return;
+ const a=near();if(!a)return;
+ if(a.kind==='volume'||a.kind==='cabinet'&&a.piece){enter22(a);return}
+ if(a.kind==='exit'&&locksOpen()===5&&party?.team.some(q=>q.tied)){notice('Najprv vysloboď spoluhráčov v starej sakristii.');return}if(requestUse(a))return;
  switch(a.kind){
   case 'supply':case 'rescue':case 'knot':equipmentAction(a);break;
   case 'crypt':useCrypt(a,player);break;
@@ -15552,7 +16467,7 @@ function updateHUD(){
  $('action').classList.toggle('viewing',!!p.peeking||action?.kind==='key'||action?.kind==='lookout'||p.hidden);
  if(action){
   doText($('action').querySelector('span'),action.label);
-  const icon=({key:'key',camera:'tvIcon',in:'hideIcon',out:'exitIcon',exit:'key',door:'exitIcon',record:'help',peek:'eye',lookout:'eye',cabinet:action.lock||action.belt?'key':'drawerIcon',crypt:action.what==='read'?'help':'exitIcon'})[action.kind]||'handIcon';
+  const icon=({key:'key',camera:'tvIcon',in:'hideIcon',out:'exitIcon',exit:'key',door:'exitIcon',record:'help',peek:'eye',lookout:'eye',volume:'help',cabinet:action.lock||action.belt?'key':'drawerIcon',crypt:action.what==='read'?'help':'exitIcon'})[action.kind]||'handIcon';
   if($('action').dataset.icon!==icon){$('action').dataset.icon=icon;$('actionSign').setAttribute('href','#'+icon)}
  }
  doText($('where'),(inCrypt(p.x,p.z,p.floor)?'−I':inAttic(p.x,p.z,p.floor)?'III':inTower(p.x,p.z,p.floor)?'Veža':p.floor?'II':'I')+'  ·  '+locationOf(p.x,p.z,p.floor));
@@ -15604,6 +16519,7 @@ function frameView(){
  else if(p.hidden&&!p.booth.pew)hideCamera(p,camera);
  if(impactShake>time&&!matchMedia('(prefers-reduced-motion: reduce)').matches){camera.pitch+=sin(85*time)*(impactShake-time)*.106;camera.yaw+=cos(53*time)*(impactShake-time)*.046}
  if(!watchReducedMotion?.matches&&time>=watchFired&&time-watchFired<.41&&!p.hidden){const t=time-watchFired;const power=[1,.52,1.14][weapon15()]*(1-.38*a15);camera.pitch+=.17*power*Math.exp(-10*t)*sin(23*t);camera.yaw+=.018*power*Math.exp(-11*t)*sin(30*t)}
+ if(scan22||backZoom22)camera22(camera);
  render(camera,threatGuard())
 }
 function frame(now){
@@ -15614,10 +16530,11 @@ function frame(now){
  for(let j=0;j<n&&mode==='play';j++)tick(dt/n);
  if(mode!=='play')return;
  if(party)sendFrame();
- if(escapeStart<0)updateHUD();frameView();
+ if(escapeStart<0)updateHUD();if(scan22)update22();frameView();
  measureFrame(gap);
 }
 function turn(dx,dy){
+ if(kitOpen())return;
  if(mode!=='play'||feed>=0||escapeStart>=0)return;
  const zoomTurn=1-aimBlend15*(weapon15()===2?.62:.315);dx*=zoomTurn;dy*=zoomTurn;
  let p=player;p.yaw+=dx;p.pitch=clamp(p.pitch+dy,-1.34,1.44);
@@ -15626,6 +16543,7 @@ function turn(dx,dy){
 }
 document.addEventListener('keydown',e=>{
  if(escapeStart>=0&&mode==='play')return;
+ if(scan22){keys22(e);return}
  if(kitOpen()){if(e.code==='Escape'||e.code==='KeyI'||(e.code==='KeyT'&&e.target?.tagName!=='INPUT')){e.preventDefault();closeKit()}return}
  if(mode==='play'&&feed<0&&e.code==='KeyI'&&!e.repeat){e.preventDefault();showPack();return}
  if(e.code==='KeyM'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&(mode==='play'||mode==='paused')){if(dialog==='atlas')back();else openMap();return}
@@ -15646,9 +16564,10 @@ document.addEventListener('keydown',e=>{
  if(e.code.startsWith('Shift'))player.crouch=false
 });
 document.addEventListener('keyup',e=>{held[e.code]=false});
-document.addEventListener('pointerlockchange',()=>{const had=locked;locked=document.pointerLockElement===canvas;if(had&&!locked&&mode==='play'&&feed<0)pause();if(locked&&(mode!=='play'||feed>=0))release()});
+document.addEventListener('pointerlockchange',()=>{const had=locked;locked=document.pointerLockElement===canvas;if(had&&!locked&&mode==='play'&&feed<0&&!kitOpen())pause();if(locked&&(mode!=='play'||feed>=0||kitOpen()))release()});
 document.addEventListener('mousemove',e=>{if(locked){let f=+$('sensitivity').value*.000025;turn(e.movementX*f,-e.movementY*f)}});
 canvas.onpointerdown=e=>{
+ if(kitOpen())return;
  if(mode!=='play'||feed>=0||escapeStart>=0)return;
  if(locked){if(e.button===0){if(player.item===4&&player.rounds)useEquipped();else interact()}return}
  if(lookId!==null||e.button!==0)return;
@@ -15713,7 +16632,7 @@ async function boot(){
   }));
   // A stale CDN edge must not prevent a game from starting.
   images.devotional17??=images.surfaces;images.material17??=images.details;images.relief17??=images.surfaces;
-  initWall();drawDeskStatus();bookTexture();basilica();friarFinish();
+  initWall();drawDeskStatus();bookTexture();basilica();friarFinish();preload22();
   for(const name of Object.keys(images))delete images[name];
   setupLobby();$('start').disabled=false;$('start').firstChild.textContent='Spustiť test';
   requestAnimationFrame(frame)
