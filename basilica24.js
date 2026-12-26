@@ -33,7 +33,9 @@ function animatePassages(dt){
   if(!guest())doorPressure(d,dt);
   d.judder=max(0,(d.judder||0)-dt);
   if((d.open&&d.angle===0||!d.open&&d.angle===1)&&!d.busted)hingeCue26(d,false);
-  d.angle=clamp(d.angle+(d.open?1:-1)*dt*(d.busted?5.8:2.15))
+  const before28=d.angle;
+  d.angle=clamp(d.angle+(d.open?1:-1)*dt*(d.busted?5.8:2.15));
+  if(before28!==d.angle&&!d.busted&&d.angle===+d.open&&typeof settle28==='function')settle28(d,false)
  }
 }
 function drawPassages(cam=player){
