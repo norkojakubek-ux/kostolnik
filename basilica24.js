@@ -1,6 +1,7 @@
 
 'use strict';
 function shutBetween(x,z,u,v,f=0){
+ if(!f&&!cryptState?.open30&&(z-18.68)*(v-18.68)<=0&&abs(v-z)>.00001&&abs(mix(x,u,(18.68-z)/(v-z))+4.62)<.83)return true;
  for(let d of passages){
   if(d.f!==f||d.angle>.64)continue;
   const side=d.axis==='z',a=side?x-d.x:z-d.z,b=side?u-d.x:v-d.z;
@@ -11,6 +12,7 @@ function shutBetween(x,z,u,v,f=0){
  return false
 }
 function doorInWay(x,z,f,r){
+ if(!f&&!cryptState?.open30&&abs(x+4.62)<.82+r&&abs(z-18.76)<.12+r)return true;
  for(let d of passages)if(f===d.f&&d.angle<.64){
   let a=abs(x-d.x),b=abs(z-d.z);
   if(d.axis==='z'?(a<r+.084&&b<r+d.w*.5):(b<r+.084&&a<r+d.w*.5))return true
@@ -1144,7 +1146,9 @@ function roomSurface21({f,axis,at,a,b,style,lintel=0}){
    }
    continue
   }
-  if(vestry||gate){
+  if(old){
+   sacristyWall30(w,d);
+  }else if(vestry||gate){
    flat(0,.1,w,1.08,'plaster',gate?0xd39b57:0xd9be92,.055,.011,w*.55,.6);
    lip(1.151,.075,gate?0xe6b973:0xd5b98c,.025);
    lip(1.221,.023,0xffe6bc,.036);
@@ -1452,6 +1456,21 @@ function lightField29(){
  paint('field',960,1728,(c,w,h)=>{
   c.drawImage(images.ground,0,0,w,h);
   const a=c.getImageData(0,0,w,h),p=a.data,N=w*h,work=new Uint8Array(N);
+  // The baked light map still has a black patch from the old threshold.
+  // Blend across it from two intact samples on the same axis.
+  for(let i=0;i<w;i++){
+    const dx=abs((i+.5)/16-52+4.62);
+    if(dx>=1.38)continue;
+    for(let j=688;j<706;j++){
+      const z=(j+.5)/16-25,t=(j-687)/19;
+      const weight=clamp((1.38-dx)*2.65)*min(1,(z-17.97)*6,(19.15-z)*6);
+      for(let k=0;k<3;k++){
+        const n=(j*w+i)*4+k;
+        const light=mix(p[(687*w+i)*4+k],p[(706*w+i)*4+k],t);
+        p[n]=max(p[n],mix(p[n],light*.91,weight))
+      }
+    }
+  }
   function blur(s,r){
    const area=2*r+1;
    for(let i=0;i<N;i+=w){
@@ -1543,11 +1562,13 @@ function drawBuildings(cam,monitor){
    [xmin,xmax,ymin,ymax,zmin,zmax]=clip;return
  }
  if(cryptView(cam)){
-  if(z>19.39&&x<22)draw(cryptStairsMesh);
-  if(x> -3.46||z>23.6)draw(cryptPassagesMesh);
-  if(x>26.2)draw(cryptMesh);
+  // Don't clip the adjacent rooms from oblique views of a junction.
+  draw(cryptStairsMesh);draw(cryptPassagesMesh);draw(cryptMesh);
   if(x> -2.54||z<19.39)return;
- }else if(y<4.2&&x> -7.5&&visibleSphere(-4.62,1.22,18.64,1.61))draw(cryptStairsMesh);
+ }else if(y<4.2&&x> -7.5&&visibleSphere(-4.62,1.22,18.64,2.1)){
+   if(cryptState?.open30)draw(cryptStairsMesh);
+   else draw(cryptPortal.mesh)
+ }
  const loft=!monitor&&inAttic(x,z,player.floor);
  if(loft||y>4.27&&(x< -35&&z>7.5||x>-8&&z>12&&y<18.7))drawAttic();
  if(loft&&z>16.9){draw(towerMesh);return}
@@ -2764,5 +2785,415 @@ function furnishUpper(){
  glints.push([-.537,F+1.547,15.383,.549,0xffdc99,.23]);
  pools.push([0,15.385,1,2.316,133,0]);
  model=saved
+}
+
+
+
+// A permission sheet steals focus on several mobile browsers. Its result belongs
+// to the room, not to the V-down event that requested it. Retain only muted input
+// between presses. No stream is connected to the radio until an active press.
+let input30=null;
+function dropInput30(){
+ const slot=input30;input30=null;stopTalking();
+ if(slot?.stream)for(const tr of slot.stream.getTracks()){tr.onended=null;tr.stop()}
+}
+function radioInput30(r){
+ if(input30?.r===r){
+  if(!input30.stream||input30.stream.getAudioTracks()[0]?.readyState==='live')return input30.request;
+ }
+ const previous=input30;
+ if(previous?.stream)for(const t of previous.stream.getTracks()){t.onended=null;t.stop()}
+ const slot=input30={r};
+ slot.request=(async()=>{
+  const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false,channelCount:1}});
+  for(const t of stream.getAudioTracks())t.enabled=false;
+  const track=stream.getAudioTracks()[0];
+  if(input30!==slot||party?.radio!==r||!track||track.readyState==='ended'){
+   for(const t of stream.getTracks())t.stop();
+   throw Error('Radio closed')
+  }
+  slot.stream=stream;
+  track.onended=()=>{if(input30===slot)dropInput30()};
+  if(!micSession&&mode==='play'&&!document.hidden)notice(touch?'Mikrofón je pripravený. Podrž vysielačku.':'Mikrofón je pripravený. Podrž V.',3);
+  return stream
+ })().catch(err=>{if(input30===slot)input30=null;throw err});
+ return slot.request
+}
+let vigil30={volume:.55};
+function scoreControl30(){
+ const el=$('music30');if(!el)return;
+ try{const raw=localStorage.getItem('kostolnik.music30');if(raw!==null&&isFinite(+raw))vigil30.volume=clamp(+raw/100)}catch{}
+ el.value=Math.round(100*vigil30.volume);
+ el.oninput=()=>{vigil30.volume=clamp(+el.value/100);try{localStorage.setItem('kostolnik.music30',String(el.value))}catch{}}
+}
+function beginScore30(){
+ const c=audio.c;
+ if(!c||!audio.out||typeof fetch!=='function')return;
+ if(vigil30.c!==c)vigil30={c,volume:vigil30.volume};
+ const mix=vigil30;mix.at=-1;mix.lastChase=-80;
+ for(const id of ['vigil','gale']){
+  if(mix[id]||id==='gale'&&!winter26)continue;
+  const bus=mix[id]={};
+  fetch('sfx14/'+id+'30.mp3').then(r=>{if(!r.ok)throw Error(id);return r.arrayBuffer()})
+  .then(buffer=>c.decodeAudioData(buffer)).then(buf=>{
+   if(vigil30!==mix)return;
+   const n=Math.floor(buf.sampleRate*(id==='gale'?2.1:.43)),end=buf.length-n;
+   for(let j=0;j<buf.numberOfChannels;j++){
+    const a=buf.getChannelData(j);
+    for(let i=0;i<n;i++){const u=i*PI/(2*n);a[i]=a[i]*sin(u)+a[end+i]*cos(u)}
+   }
+   const src=c.createBufferSource(),gain=c.createGain(),low=c.createBiquadFilter();
+   low.type='lowpass';low.frequency.value=id==='gale'?500:17500;low.Q.value=-3;
+   src.buffer=buf;src.loop=true;src.loopEnd=end/buf.sampleRate;gain.gain.value=0;
+   src.connect(low);low.connect(gain);gain.connect(audio.out);
+   Object.assign(bus,{level:gain.gain,cut:low.frequency,src});src.start(0,n/buf.sampleRate)
+  }).catch(()=>{delete mix[id]})
+ }
+}
+function soundscape30(silent){
+ const m=vigil30;if(!m.c)return;
+ const t=m.c.currentTime;
+ if(!silent&&t-m.at<.092)return;
+ m.at=t;
+ const quiet=silent||mode!=='play'||!player,voice=radioActive||radioUntil>performance.now();
+ const outside=!quiet&&winter26&&!inCrypt(player.x,player.z,player.floor);
+ if(m.gale?.level){
+  const wet=outside?rainLevel14:0,gust=.86+.19*sin(time*.8)+.09*sin(time*1.63);
+  m.gale.level.setTargetAtTime((wet>0?.037+wet*.84:0)*gust*(voice?.49:1),t,quiet?.06:.32);
+  m.gale.cut.setTargetAtTime(460+12300*wet*wet,t,.33)
+ }
+ if(m.vigil?.level){
+  const chased=!quiet&&(guard?.mode==='chase'||priest?.mode==='chase');
+  if(chased)m.lastChase=time;
+  const tension=clamp(1-(time-m.lastChase)/6),intro=clamp((21-time)/10);
+  const target=quiet||trackOn24()?0:m.volume*(voice?.22:1)*(player.hidden?.09:.204+.418*intro+.56*tension);
+  m.vigil.level.setTargetAtTime(target,t,!target?.062:voice?.13:chased?.48:1.04);
+  m.vigil.cut.setTargetAtTime(quiet?900:player.hidden?1470:4800+11900*max(intro,tension),t,.65)
+ }
+}
+
+
+// Snow lying on stone is a low mesh with a feathered, scalloped edge.
+// Keep it separate from floor collision and the old park atlas.
+let drifts30,casements30={};
+function snowOutside30(){
+ if(!drifts30){
+  const before=batch,transform=model;batch={};model=null;
+  function bank(x,z,dx,dz,width,y,phase){
+   const length=hypot(dx,dz),steps=Math.ceil(length/.42);
+   let last;
+   for(let i=0;i<=steps;i++){
+    const u=i/steps,t=u*length,edge=sin(PI*u)**.39;
+    const spread=width*(.85+.16*sin(.77*t+phase)+.087*cos(3.1*t))*edge;
+    const height=y*edge*(.86+.13*sin(1.46*t+phase)+.116*cos(.52*t+2)+.052*sin(5*t));
+    const row=[];
+    for(let j=0;j<=7;j++){
+     const v=j/7,a=(v-.5)*spread;
+     const h=height*(sin(PI*v)**1.39)*(.87+.16*v+.104*cos(5.3*v+t*1.1));
+     row.push([x+u*dx-a*dz/length,h-.009,z+u*dz+a*dx/length]);
+     if(i&&j)quad(last[j-1],last[j],row[j],row[j-1],'plain',0xc2d0da,.029)
+    }
+    last=row
+   }
+  }
+  for(const [i,args] of [
+   [7.28,-10,0,18,1.58,.39],[5.3,-23.9,0,13.7,1.68,.51],[24.35,-31,0,39.8,2.1,.69],
+   [-16.95,-30.97,41,0,2.4,.74],[-10,-24.23,15.2,0,1.82,.47],[-16.9,-24.27,4.27,0,1.44,.38],
+   [9.25,8.01,15.5,0,1.7,.45],[8.93,8,0,10.7,.72,.26],[9.46,-5.7,3.8,2.1,2.74,.3],
+   [10.33,4.47,5.22,.5,2.45,.29],[15.51,-16.46,7.54,.15,2.06,.36],
+   [9.48,-20.3,1.58,2.4,1.56,.18],[11.3,-12.94,7.05,-.2,1.67,.37],
+   [11.69,-1.09,7.41,.2,2.14,.28],[18.78,-23.44,2.3,-.17,1.3,.21],
+   [-7.16,-29.65,7.7,.11,1.82,.32],[20.33,3.13,3.26,.24,2.46,.38]
+  ].entries())bank(...args,i*.81);
+  drifts30=flush({},false);model=transform;batch=before
+ }
+ draw(drifts30)
+}
+function snowSills30(){
+ for(const {x,y,z,c,s,w,h,sill} of nightWindows){
+  model=[x,y+sill,z,c,s];
+  for(let b of [0,.621]){
+   let last;
+   for(let i=0;i<=24;i++){
+    const u=i/24,p=.5-u,q=x+z*.76+u*4.85;
+    const deep=.71+.196*sin(2*q)+.103*cos(q*5.79)+.053*sin(q*9.5)+p*p*1.89;
+    const a=deep*h*(b?.054:.123);
+    const row=[[p*(w-.094),h*b+.034+a,.162],[p*(w-.094),h*b+.043+a*.82,.186],[p*(w-.094),h*b+.043+a*.27,.204],[p*(w-.094),h*b+.036,.212]];
+    if(last)for(let j=0;j<3;j++)quad(row[j],last[j],last[j+1],row[j+1],'plain',[0xe2edff,0xa7bdd9,0x8292ae][j],.16-j*.038);
+    last=row
+   }
+  }
+ }
+ model=null
+}
+
+
+// Local elevations are shared by player, co-op models and guards. Both
+// the sloping route and the level landing belong to the ground storey.
+function pulpitHeight30(x,z){
+ if(z>=-6.64||z< -11.08||x< -5.34||x> -3.08)return 0;
+ if(z> -9.1)return x< -4.5?2*clamp((-z-6.64)/2.46):0;
+ return z> -9.79&&x< -3.3||hypot(x+3.843,z+10.24)<.85?2:0
+}
+
+function buildPulpit30(){
+ // Close the eastern return of the sanctuary with real masonry. The
+ // outdoor cornice alone disappears when the garden mesh is culled.
+ box(6.059,-.012,-10.045,2.184,9.24,.284,'plaster',0xd7b99f,.044);
+ for(const side of [-1,1]){
+  model=[side*5.746,0,-9.873,1,0];
+  const base=0xd4b89d;
+  for(const [y,h,d,c] of [[0,.375,.223,0xb29679],[.37,.034,.185,0x765540],[.404,.06,.231,base],[.464,.038,.16,0xe8c5a1],[7.95,.104,.21,base],[8.045,.243,.253,0xe3c7b1]])
+   box(0,y,-.04,1.215,h,d,'stone',c,.048);
+  for(const i of [-1,1]){
+   box(i*.458,.496,-.024,.071,7.46,.146,'plaster',base,.06);
+   box(i*.422,.498,.024,.021,7.45,.063,'plaster',0xffe6be,.069)
+  }
+  for(const y of [.687,5.193]){
+   const h=y>2?2.54:4.21;
+   mitre19(0,y,.001,.773,h,1,[[0,0],[.018,.034,0xe6c79c],[.037,.021,0xb37752],[.046,.028,0xffe0b0],[.073,0,base]],'plaster',.049);
+   wall(0,y+.045,.003,.661,h-.092,'plaster',0xffebcb,.047);
+  }
+  model=null
+ }
+
+ // A fitted marble basket with a timber floor, cut open onto an oak
+ // landing. The scallops, ribs and turned candle-like posts have depth
+ // on both faces, including when viewed from inside the pulpit.
+ const X=-3.843,Z=-10.24,oak=0x9a663f,ebony=0x583622,br=0xf9cd82,old=0xbc864c,
+      stone=0x57716b,deep=0x344340,p=(i,r,y)=>[X+r*cos(i*PI/10),y,Z+r*sin(i*PI/10)];
+ const metal=(a,b,r,s=r,c=br)=>rod(a,b,r,s,'brass',c,.105,7);
+ const turned=(x,y,z,profile,m='brass',c=br,n=12)=>lathe29(x,y,z,profile,m,c,.083,n);
+ const rim=(a,b,profile,m,col)=>{
+  for(let k=a;k<b;k++){
+   let [r,y]=profile[0];
+   for(let j=1;j<profile.length;j++){
+    const [R,Y,C]=profile[j];
+    quad(p(k,r,y),p(k+1,r,y),p(k+1,R,Y),p(k,R,Y),m,C||col,.074,(k+1)/6,Y,k/6,y+.003*(y===Y));
+    y=Y;r=R;
+   }
+  }
+ };
+ const P=[
+  [.32,.005],[.327,.105],[.227,.146],[.24,.22],[.17,.339],[.152,.85],
+  [.19,1.05],[.286,1.141],[.325,1.27],[.416,1.47],[.581,1.667],[.757,1.762],[.861,1.799],[.87,1.881],[.831,1.941],[0,1.941]
+ ];
+ rim(0,20,P,'stone',stone);
+ for(let [r,y,h] of [[.23,.207,.029],[.167,.835,.058],[.31,1.13,.061],[.855,1.783,.044],[.857,1.914,.033]])
+  rim(0,20,[[r-.061,y],[r,y],[r+.015,y+h*.63,old],[r,y+h],[r-.06,y+h]],'brass',br);
+ for(let i=0;i<20;i++){
+  const face=[X,2,Z];
+  quad(p(i,.841,2),p(i+1,.841,2),face,face,'wood',oak,.044,.27,1.3,0,.2);
+  if(i%2===0){
+   let last=p(i,.197,1.052);
+   for(const [r,y] of P.slice(7,12)){const next=p(i,r+.026,y);metal(last,next,.024,.035);last=next}
+  }
+ }
+ rim(0,20,[[.837,1.927],[.844,2]],'wood',ebony);
+ rim(8,23,[[.676,2],[.774,1.982],[.778,2.78],[.679,2.794],[.676,2]],'stone',stone);
+ rim(8,23,[[.664,2.724],[.824,2.724],[.866,2.773],[.828,2.814],[.651,2.816],[.664,2.724]],'stone',deep);
+ rim(8,23,[[.651,2.806],[.829,2.806],[.848,2.85],[.824,2.878],[.652,2.878],[.631,2.85],[.651,2.806]],'wood',oak);
+ for(let [r,y,h] of [[.806,1.987,.061],[.799,2.084,.025],[.8,2.664,.021],[.84,2.712,.035],[.854,2.805,.026]])
+  rim(8,23,[[r-.055,y],[r,y],[r+.013,y+h*.47,old],[r-.004,y+h],[r-.07,y+h]],'brass',br);
+ for(let i=9;i<=23;i+=2){
+  const [a,y,b]=p(i,.778,2);
+  turned(a,y,b,[[.012,.07],[.108,.073],[.161,.046],[.594,.041],[.627,.053],[.66,.08],[.709,.081]]);
+  if(i===23){
+   quad(p(i,.675,2),p(i,.825,2),p(i,.825,2.879),p(i,.675,2.879),'brass',old,.085);
+   continue
+  }
+  const theta=(i+1)*PI/10;
+  model=[X+.774*cos(theta),2.365,Z+.774*sin(theta),sin(theta),-cos(theta)];
+  // Carved cartouches with a convex oval, a foil cross and paired leaves.
+  const gem=(t,r,d)=>[.133*r*cos(t),.203*r*sin(t),d];
+  for(let j=0;j<20;j++){
+   const t=j*PI/10,T=t+PI/10;
+   quad(gem(t,1.08,.005),gem(T,1.08,.005),gem(T,.916,.038),gem(t,.916,.038),'brass',j%3?br:old,.096);
+   quad(gem(t,.917,.036),gem(T,.917,.036),gem(T,0,.054),gem(t,0,.054),'velvet',0x943031,.033)
+  }
+  metal([0,-.116,.061],[0,.124,.061],.013);
+  metal([-.068,.036,.061],[.068,.036,.061],.013);
+  for(const j of [-1,1]){
+   const a=[j*.071,-.175,.028],b=[j*.176,-.116,.059],c=[j*.158,.014,.042];
+   metal(a,b,.011,.029);metal(b,c,.03,.004);
+   metal([j*.115,.105,.041],[j*.172,.208,.035],.034,.006)
+  }
+  model=null
+ }
+ // Canopy and its carved back stanchions, open to the nave.
+ for(let i of [9,13]){
+  const [a,y,b]=p(i,.71,2.85);
+  turned(a,y,b,[[0,.087],[.185,.074],[.24,.048],[2.219,.044],[2.308,.094],[2.427,.105]],'stone',deep);
+  for(const h of [2.91,5.08])cyl(a,h,b,.081,.107,'brass',br,.105,10,.075)
+ }
+ rim(0,20,[[0,5.128],[.96,5.128],[.987,5.205],[.894,5.28],[.952,5.423],[1,5.467],[.96,5.527],[.82,5.539],[.64,5.616],[.29,5.892],[.078,6.12],[0,6.13]],'stone',deep);
+ for(let i=0;i<20;i++){
+  metal(p(i,.066,5.11),p(i,.863,5.11),.014,.009);
+  for(const [r,y] of [[.966,5.13],[.912,5.277],[1,5.485]])metal(p(i,r,y),p(i+1,r,y),.033,.033);
+  if(!(i%2)){
+   metal(p(i,.94,5.548),p(i,.295,5.923),.059,.024);
+   oval(...p(i,.95,5.062),.041,.079,.041,'brass',br,.101,8)
+  }
+ }
+ oval(X,5.116,Z,.151,.093,.151,'brass',br,.117,12);
+ metal([X,6,Z],[X,6.628,Z],.034);
+ metal([X-.178,6.456,Z],[X+.178,6.456,Z],.032);
+
+ // Stock, handrail and tread nosings along the return stair.
+ const cx=-4.921,H=2/12,D=2.46/12,
+ step=(x,i,h=0)=>[x,H*i+h,-6.64-D*i];
+ for(let i=0;i<12;i++){
+  const z=-6.64-D*(i+.5),y=H*(i+1);
+  box(cx,0,z,.81,y-.049,D+.004,'carvedOak',ebony,.047);
+  eased29(cx,y-.053,z+.009,.858,.053,D+.023,'wood',oak,.052,.009);
+  box(cx,y-.043,z+D*.5+.021,.716,.012,.007,'brass',br,.06)
+ }
+ box(-4.313,0,-9.448,2.013,1.89,.696,'wood',ebony,.039);
+ eased29(-4.314,1.883,-9.444,2.047,.113,.72,'wood',oak,.061,.018);
+ // Inset panels, a stringshelf and a scrolled end below the landing.
+ for(const [x,z,c,t,w] of [[-3.307,-9.45,0,-1,.661],[-3.889,-9.098,1,0,1.142]]){
+  model=[x,0,z,c,t];
+  for(let y of [.185,.965]){
+   const h=y>.25?.749:.661;
+   mitre19(0,y,.003,w-.091,h,1,[[0,0],[.025,.028,0xcd9369],[.051,.011,0x563925],[.083,.014,0xc17a43]],'wood',.056);
+   wall(0,y+.082,.013,w-.248,h-.164,'carvedOak',0x94613c,.043)
+  }
+  for(const [y,m] of [[.056,'wood'],[1.764,'wood'],[1.809,'brass']])box(0,y,.012,w,m==='wood'?.046:.014,.049,m,m==='wood'?oak:old,.045);
+  model=null
+ }
+ function spindle(a,b,main){
+  let [x,y,z]=a;
+  const r=main?.055:.031;
+  cyl(x,y,z,r,b-y,'wood',main?ebony:oak,.051,9,r*.89);
+  for(let v of [y+.125,b-.134])cyl(x,v,z,r*1.21,.066,'brass',old,.083,8,r);
+  if(main)oval(x,b+.043,z,.071,.088,.071,'brass',br,.11,9)
+ }
+ const A=-5.321,B=-4.522;
+ for(let x of [A,B]){
+  for(let i=0;i<=12;i++)spindle(step(x,i),H*i+.848,i%6===0);
+  rod(step(x,0,.856),step(x,12,.856),.051,.051,'wood',oak,.068,10);
+  metal(step(x,0,.814),step(x,12,.814),.019);
+  solid(x,-7.87,.084,2.46,3.02)
+ }
+ rod([A,2.856,-9.1],[A,2.856,-9.779],.049,.049,'wood',oak,.066,10);
+ rod([B,2.856,-9.1],[-3.315,2.856,-9.1],.049,.049,'wood',oak,.066,10);
+ rod([-3.315,2.856,-9.1],p(23,.76,2.856),.049,.049,'wood',oak,.066,10);
+ for(let i=1;i<=6;i++)spindle([B+i*(1.205/6),2,-9.1],2.855,i===6);
+ for(let i=1;i<=3;i++)spindle([A,2,-9.1-i*.227],2.855,i===3);
+ solid(A,-9.447,.08,.725,3.02);
+ solid(-3.921,-9.1,1.257,.08,3.02);
+ solid(-3.315,-9.407,.09,.665,3.02);
+ // Short runs approximate the curved rail for the 2D collision grid.
+ for(let i=8;i<23;i++){
+  const [x,,z]=p(i,.705,2),[u,,v]=p(i+1,.705,2);
+  solid((x+u)*.5,(z+v)*.5,abs(x-u)+.038,abs(z-v)+.038,3.02)
+ }
+}
+
+// Continuous limewashed fields with a stone kick, a rounded fillet and
+// an aged wash near the tiled floor. No interrupted horizontal trim.
+function sacristyWall30(w,d){
+ const t=d+.01,L=-w*.5,R=-L;
+ const bands=[[.062,.61],[.195,.89],[.28,.94],[.54,.994],[1.9,1],[2.67,.961],[3.32,.93],[3.809,.765]];
+ for(let j=1;j<bands.length;j++){
+  const [a,c]=bands[j-1],[b,v]=bands[j];
+  const pt=(x,y,n)=>normal21([x,y,t],0,0,1,n);
+  const A=pt(L,b,v),B=pt(R,b,v),C=pt(R,a,c),D=pt(L,a,c);
+  quad(A,B,C,D,'plaster',0xfff4dd,.06,w*.323,b*.297,0,a*.297);
+  contour21('plaster',A,B,C,D)
+ }
+ for(let [y,h,q,c] of [[.001,.13,.06,0xb7af9f],[.13,.027,.049,0xebd2b7],[.157,.01,.031,0x927c61]])
+  box(0,y,d+q/2,w,h,q,'stone',c,.048)
+}
+function sacristyRoof30(){
+ model=null;
+ // The apse cuts a corner out of the L-shaped room. Build both bays
+ // to the inside of the actual walls, including their plaster thickness.
+ const X=-11.2,W=5.781,Z=-15.427,Y=2.978,R=1.124;
+ for(let back of [false,true]){
+  const n=32,z=back?(Z-7.041)*.5:(Z-23.784)*.5,D=abs(Z-z);
+  // Cosine spacing puts the finer subdivisions at the springing.
+  function sample(u,v){
+   const a=u*u,b=v*v;
+   return sqrt(max(0,1-max(0,.5*(a+b-sqrt((a-b)*(a-b)+.004)))))
+  }
+  let prev;
+  for(let j=0;j<=n;j++){
+   const v=back&&j===19?(-10.035-z)/D:-cos(j*PI/n),row=[];
+   const V=back&&j>19?max(v,(-10.035-z)/D+.006):v;
+   for(let i=0;i<=n;i++){
+    const u=back&&i===24?(-7.031-X)/W:-cos(i*PI/n);
+    const C=sample(u,V);
+    const slopeX=R*(sample(u+.001,V)-sample(u-.001,V))/(.002*W);
+    const slopeZ=R*(sample(u,V+.001)-sample(u,V-.001))/(.002*D);
+    const inv=1/hypot(1,slopeX,slopeZ),shade=1-.23*(1-C)-.024*(1-C)*max(0,1-abs(u*u-V*V)*5);
+    row.push([X+W*u,Y+R*C,z+D*V,slopeX*inv,-inv,slopeZ*inv,shade]);
+    if(i&&j&&!(back&&i>24&&j>19)){
+     const A=prev[i-1],B=prev[i],C=row[i],D=row[i-1];
+     quad(A,B,C,D,'plaster',0xfff7e9,.037,B[0]*.234,D[2]*.234,A[0]*.234,A[2]*.234);
+     contour21('plaster',A,B,C,D)
+    }
+   }
+   prev=row
+  }
+ }
+ // The central arch has a broad soffit, with two narrow rounded arrises
+ // where it springs from the walls. Carry both ends behind the door trim.
+ const band=[[-.235,.242],[-.235,-.072],[-.216,-.099],[-.184,-.117],[-.13,-.119],[-.084,-.139],[.084,-.139],[.13,-.119],[.184,-.117],[.216,-.099],[.235,-.072],[.235,.242]];
+ for(let i=0;i<48;i++){
+  const at=(i,j)=>{
+   const a=i/48*PI,[d,y]=band[j],r=R+y;
+   return [X-(W+y*.46)*cos(a),Y+r*sin(a),Z+d]
+  };
+  for(let j=1;j<band.length;j++){
+   quad(at(i,j-1),at(i+1,j-1),at(i+1,j),at(i,j),'plaster',j===3||j===9?0xf9eedd:0xe9dcc9,.055,(i+1)*.172,.125,i*.172,0)
+  }
+ }
+ // Rounded springing pads and the low relief around the lamp anchors.
+ for(let x of [-16.813,-5.57]){
+  for(let [y,h,w,c] of [[2.924,.119,.45,0xcebba8],[3.041,.044,.51,0xffecd4],[3.085,.102,.573,0xe9ddcc]])
+   eased29(x,y,Z,.299,h,w,'plaster',c,.056,.024)
+ }
+ for(const [x,z] of [[-11.26,-10.65],[-11.23,-19.68]]){
+  lathe29(x,4.104,z,[[-.079,.004],[-.069,.152],[-.051,.193],[-.029,.207],[-.017,.257],[-.019,.31],[-.027,.325],[-.023,.351],[.019,.373]],'plaster',0xfff8ea,.046,24);
+  lathe29(x,4.033,z,[[-.074,.015],[-.065,.047],[-.034,.06],[-.007,.119],[.019,.129]],'brass',0x94643d,.074,12)
+ }
+ // Match plaster and base at the west-facing sanctuary return.
+ for(const [a,b] of [[-23.78,-15.796],[-14.043,-10.001]]){
+  model=[-5.478,.333,(a+b)*.5,0,1];
+  sacristyWall30(b-a,0)
+ }
+ model=null;
+}
+
+// Profiled gilding follows the retable's own mapping, so the four
+// stone shafts and central icon retain the original proportions.
+function altarGold30(at,relief){
+ const light=0xf6d796,patina=0x9a673d;
+ for(const i of [-1,1])for(const inner of [false,true]){
+  const u=inner?.303:.114,top=inner?.357:.298,mid=inner?.563:.543;
+  for(const [v,s] of [[top,.033],[mid-.022,.022],[mid+.022,.025],[.681,.04]]){
+   const profile=[[-1,-1],[-.65,.46],[-.22,1],[.6,.89],[1,-.66]];
+   let prev;
+   for(let j=0;j<=12;j++){
+    const a=PI*(j/12-.5),t=u+sin(a)*(inner?.028:.03);
+    const x=i*(.5-t)*9.9,Y=at(v),z=relief(t,v);
+    const cur=profile.map(([h,d])=>[x,Y+h*s,z+d*s]);
+    if(j)for(let k=1;k<profile.length;k++)
+     quad(prev[k-1],cur[k-1],cur[k],prev[k],'brass',k===1?patina:light,.091,j/12,k*.04,(j-1)/12,(k-1)*.04);
+    prev=cur
+   }
+  }
+ }
+ mitre19(0,at(.473)-.371,-19.703,.568,.725,1,[[0,0],[.016,.091,patina],[.032,.094,light],[.044,.063,0xd3984b],[.059,.078,light],[.069,.055,0xb8895b]],'brass',.099);
+ const ry=at(.213);
+ // Cast petal moulding, raised clear of the glass.
+ for(let j=0;j<20;j++){
+  const t=TAU*j/20;
+  const A=(r,v,h)=>[r*cos(t+v),ry+r*sin(t+v),relief(.5,.213)+h];
+  const a=A(.436,-.131,0),b=A(.464,0,.052),c=A(.436,.131,0),d=A(.526,0,-.013);
+  quad(a,b,c,d,'brass',light,.125,.11,.13);
+  quad(a,b,c,A(.417,0,-.018),'brass',0xd6ac6a,.117,.11,.13)
+ }
 }
 

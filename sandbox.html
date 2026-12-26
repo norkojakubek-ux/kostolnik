@@ -433,7 +433,7 @@ html,body{overscroll-behavior:none}
  .is-touch #hud #cryptNote{top:calc(var(--edge) + 108px);max-height:calc(100dvh - var(--edge) - var(--prompt) - 176px)}
  .is-touch #veil.atlas .floors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 36px}
  .is-touch #veil.atlas .floors button{padding-inline:3px;font-size:15px}
- .is-touch #veil.atlas .floors:has(#cryptMap[hidden]) button#rooftop{grid-column:1/3}
+ .is-touch #veil.atlas .floors button#rooftop{grid-column:1/3}
  .is-touch #veil.atlas #chart svg{max-height:41dvh}
  .is-touch #fitting{grid-template-columns:minmax(80px,32%) minmax(0,1fr);gap:9px}
  .is-touch #lookOptions{gap:9px}
@@ -819,7 +819,116 @@ body:has(#kitLayer:not([hidden])) #hud :is(#prompts27,#mobile,#dot,#cryptNote,#r
  .is-touch #hud #prompts27 #gear13 button{min-height:40px;font-size:13px;padding:4px 7px}
 }
 </style><style>#renderer28{display:block;color:#c5baa4;font:12px/1.36 system-ui;margin-top:5px;grid-column:1/-1;overflow-wrap:anywhere}
- #prefs #cinema28{max-width:100%;min-width:0}#prefs label[for="cinema28"]{white-space:nowrap}#prefs:not([hidden]){min-width:0}</style></head>
+ #prefs #cinema28{max-width:100%;min-width:0}#prefs label[for="cinema28"]{white-space:nowrap}#prefs:not([hidden]){min-width:0}</style><style>
+/* Tabernacle bronze, ink and warm-cut edges shared by the pause and kit menus. */
+#veil .panel:has(#pauseView:not([hidden])),#kitCard:has(#pack30,#pin30){
+ --hair30:#dcb9763d;--type30:14px/1.5 'Segoe UI',sans-serif;
+ width:min(744px,100%);padding:clamp(16px,3vw,34px);text-align:left;
+ border:1px solid #bf9c65a6;border-radius:6px;box-shadow:0 22px 86px #000b,inset 0 0 0 4px #0e1012,inset 0 0 0 5px #efce8c19;
+ background:radial-gradient(ellipse at 2% 0%,#ab7e4320,transparent 58%),linear-gradient(115deg,#181d20,#0a0e12);scrollbar-color:#826944 #101416
+}
+#veil .panel:has(#pauseView:not([hidden])) .location{display:none}
+#veil .panel:has(#pauseView:not([hidden])) #heading,#kitCard:has(#pack30,#pin30) h2{
+ font:clamp(22px,3vw,30px)/1.15 var(--serif);letter-spacing:.1em;color:var(--ink);margin:0
+}
+#veil .panel:has(#pauseView:not([hidden])) #heading{padding:0 40px 18px 0;margin-bottom:22px;border-bottom:1px solid var(--hair30)}
+#pauseView{display:grid;grid-template-columns:40% minmax(0,1fr);gap:clamp(18px,3vw,32px)}
+#pauseView nav{display:grid;align-content:start;gap:4px}
+#pauseView nav button{
+ display:flex;justify-content:start;padding:9px 14px;min-height:47px;width:100%;margin:0;gap:13px;
+ border-radius:3px;font:18px var(--serif);letter-spacing:.02em;text-transform:none
+}
+#pauseView nav button.secondary{color:#eee3cf;border:1px solid transparent}
+#pauseView nav button.secondary:hover,#pauseView nav button.secondary:focus-visible{background:#e8c1840b;border-color:var(--hair30)}
+#pauseView nav button.secondary svg{color:#d6b786}
+#pauseView nav button.leave{border-top:1px solid var(--hair30);border-radius:0;color:#d4bea8;margin-top:3px}
+#pauseView nav kbd{font:12px monospace;margin:0 0 0 auto;color:inherit;background:none;border-color:currentColor;opacity:.72}
+.is-touch #pauseView kbd{display:none}
+#pauseStatus{justify-content:start}
+#pauseFace{height:61px;width:43px;overflow:hidden;border:1px solid #9a7f53;border-radius:24px 24px 3px 3px;background:#0b0f13}
+#state30,.slots30 small,#sideGoals h4{font:600 10px/1.5 'Segoe UI',sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#d5b17c}
+#pauseStatus #task{margin-top:3px;color:#fff4db}
+#sideGoals{margin:14px 0 0;padding-top:12px;border-color:var(--hair30)}
+#sideGoals h4{margin:0 0 6px}
+#sideGoals h4:not(:first-child){margin-top:14px}
+#sideGoals p{margin:7px 0;color:#cec7bc}
+#sideGoals p:last-child{margin-bottom:0}
+#sideGoals p:empty{display:none}
+#sideGoals p.done b{color:inherit}
+#midInvite #midCode{flex-basis:80px}
+#midInvite #midCopy{flex-basis:142px}
+@media(max-width:600px){
+ #pauseView{grid-template-columns:100%;gap:16px}
+ #pauseView nav{grid-template-columns:1fr 1fr}
+ #pauseView nav button{gap:7px;font-size:16px;padding:8px;justify-content:center}
+ #pauseView nav kbd{display:none}
+ #pauseView nav button.secondary{background:#ffffff05;border:1px solid var(--hair30);margin:0}
+ #pauseView nav #resume{grid-column:1/-1}
+ #pauseView nav svg{width:17px}
+}
+@media(max-width:366px){#pauseView nav .secondary svg{display:none}}
+@media(max-height:460px),(max-width:600px){
+ #veil .panel:has(#pauseView:not([hidden])){padding:15px}
+ #veil .panel:has(#pauseView:not([hidden])) #heading{padding-bottom:10px;margin-bottom:12px}
+ #pauseView nav button{min-height:44px}
+}
+#kitLayer:has(#pack30,#pin30){
+ grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))
+}
+#kitLayer #kitCard:has(#pack30,#pin30){width:min(630px,100%);max-height:100%;min-height:0;padding:clamp(12px,3vw,23px)}
+#kitCard:has(#pack30,#pin30) #closeKit{border-radius:50%;border:0;background:#ffffff06;min-height:44px;flex-shrink:0}
+#kitBody:has(#pack30,#pin30){font:var(--type30);overflow-x:hidden}
+#kitBody:has(#pack30,#pin30) :focus-visible{outline-offset:1px}
+.brief30{display:flex;align-items:center;justify-content:space-between;font:18px var(--serif);margin:14px 0;gap:8px}
+.brief30 time{font:14px monospace;color:#e3c88e}
+.slots30{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:7px}
+#pack30 .slots30 button{
+ display:flex;gap:5px;flex-direction:column;position:relative;min-width:0;margin:0;
+ background:linear-gradient(155deg,#ffffff06,#090e12);color:#ede2cb;
+ border:1px solid var(--hair30);padding:18px 0 11px;overflow-wrap:anywhere
+}
+#pack30 .slots30 button:hover{border-color:var(--gold)}
+#pack30 .slots30 button[aria-pressed=true]{border-color:#e4bf80;background:radial-gradient(ellipse at 50% 20%,#ffc56825,#ffc5680a);box-shadow:inset 0 -2px #ecbf72}
+.slots30 svg{width:31px;height:31px;stroke-width:1.35;color:#e5c494;margin-bottom:4px}
+.slots30 b{position:absolute;top:5px;right:7px;font:13px monospace;color:#f5dbb1}
+.slots30 small{font-weight:500;letter-spacing:.1em}
+.slots30 [aria-pressed=false] small{color:#b6b8b9}
+.items30{display:grid;grid-template-columns:minmax(82px,26%) 1fr;gap:6px 12px;border-block:1px solid var(--hair30);padding:12px 0;margin:16px 0 0;overflow-wrap:anywhere}
+.items30 dd{margin:0;white-space:pre-wrap}
+.items30 dt{color:#c7ae83}
+#kitBody:has(#pack30) summary{cursor:pointer;padding:12px 0;color:var(--gold)}
+.live30{display:block;color:#b9b6ad;font-size:12px}
+@media(max-width:410px){.slots30{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#kitLayer #kitCard:has(#pin30){width:min(372px,100%);background:linear-gradient(110deg,#303339,#15191d 38%,#232528)}
+#kitCard:has(#pin30) #kitTitle{font-size:clamp(17px,5vw,21px);letter-spacing:.045em}
+#pin30{display:grid;gap:12px;padding:10px 0 4px}
+.lcd30{
+ text-align:center;background:repeating-linear-gradient(#ffffff04 0 1px,transparent 1px 3px),#13130b;color:#ffc471;box-shadow:inset 0 4px 14px #000b,0 1px #ffffff18;
+ border:2px solid #0b0c0d;border-radius:4px;outline:none;padding:9px 0;text-shadow:0 0 14px #f4a43d73
+}
+.lcd30 small{display:block;letter-spacing:.16em;font:11px/1.6 monospace;text-transform:uppercase}
+.lcd30 output{display:block;font:32px/1.25 monospace;letter-spacing:.25em;text-indent:.25em}
+.lcd30.denied30{color:#ff8267}
+.digits30{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#pin30 button{
+ margin:0;padding:6px 0;min-height:clamp(46px,8vh,58px);color:#fff3dd;font:22px monospace;letter-spacing:.04em;
+ background:linear-gradient(#46494e,#2a2c31);box-shadow:0 3px 0 #090b0d,inset 0 1px #ffffff26;border:1px solid #111418;touch-action:manipulation
+}
+#pin30 button:active{transform:translateY(2px);box-shadow:0 1px #020303}
+#pin30 button[aria-label]{color:#eabd81}
+#pin30 .open30{font:600 14px 'Segoe UI',sans-serif;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(#edce97,#bf985b);color:#1b1710}
+#pin30 .open30:disabled{opacity:.52;cursor:default}
+@media(max-height:520px) and (min-width:490px){
+ #kitLayer #kitCard:has(#pin30){width:min(545px,100%);padding:9px 14px}
+ #kitCard:has(#pin30) header{padding-bottom:3px}
+ #pin30{grid-template-columns:1fr 1fr;align-content:center;gap:8px 14px;padding-top:5px}
+ .digits30{grid-column:2;grid-row:1/3;gap:6px}
+ .lcd30{align-self:end}
+ #pin30 .open30{align-self:start}
+ #pin30 button{min-height:44px}
+}
+</style></head>
 <body>
 <!-- KOSTOLNÍK | Version 0.21.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
@@ -970,7 +1079,7 @@ Character, title artwork and decorative materials created for the game using the
  <p>Na chóre vedľa organu je nástenný prehrávač. Nahrávka na 40 sekúnd prehluší chôdzu pred kostolníkom v bazilike. Beh a výstrely počuje aj cez hudbu. V sakristii sa postav pred ornát a stlač E alebo ťukni na výzvu. Ak chceš prehľadať skriňu za ním, prikrč sa.</p>
  <p>Keď ťa v spoločnej hre chytia, strážca opäť schová kľúče, ktoré si niesol. Odomknuté zámky ostanú otvorené. Každý uzol uvoľňuj zvlášť klávesom E alebo ťuknutím. Jeden trvá 18 sekúnd. Spoluhráč ťa môže vyslobodiť rýchlejšie, najmä nožom alebo zapaľovačom.</p>
  <p>Pri otvorení mapy počas hry sa čas nezastaví. Hru pozastavíš klávesom K alebo tlačidlom pauzy.</p>
- <p>V pauze nájdeš voliteľné úlohy a svoje označené kľúče. Vchod do katakomb je pod chórom oproti spovednici. Zostúpiť môžeš kedykoľvek. V hrobkách hľadaj zapečatený zvitok. Pri otvorenom hrobe si môžeš ľahnúť na kosti a pritiahnuť kamennú dosku. Na normálnej a ťažkej úrovni môže kostolník nazrieť dnu.</p>
+ <p>V pauze nájdeš voliteľné úlohy a svoje označené kľúče. Tajomstvo podzemia si zvonár zapísal do vínovočerveného zápisníka. V hrobkách hľadaj zapečatený zvitok. Pri otvorenom hrobe si môžeš ľahnúť na kosti a pritiahnuť kamennú dosku. Na normálnej a ťažkej úrovni môže kostolník nazrieť dnu.</p>
  <p>Skriňu alebo zásuvku otvor klávesom E alebo ťuknutím na výzvu. Pri zamknutej zásuvke sa objaví planžeta. Keď hrot prechádza cez zlatú výseč, stlač E alebo ťukni na ciferník. Chybný pokus počuť. V niektorých zásuvkách sú aj farebné guľôčky. Zbierať ich môžeš už pred otvorením schránky. Ťahaj predmety nabok a kliknutím alebo ťuknutím vezmi odhalený kľúč. Knihy listuj šípkami, ťuknutím na okraj alebo potiahnutím prsta. V dvoch knihách na lavici alebo na stole a v jednej knižke medzi odloženými vecami hľadaj modrý rukopis pri dolnom okraji. Fajka označuje nájdený kľúč. Kým hľadáš alebo čítaš, hliadky pokračujú. Pozor na padajúce predmety. Niektoré kľúče môže mať pri sebe kostolník. Prikrč sa za ním a vezmi mu kľúč z opaska. Kľúče M-03 a K-08 zamknú mrežu pri schodoch a dvere zo sakristie do kláštora. Použi ich v drepe pri zatvorených dverách.</p>
  <p>Pri zatvorených dverách podrž tlačidlo dverí alebo kláves R. Každý úder má inú silu. Lišta ukazuje, koľko ešte dvere vydržia. Poškodenie zostane aj po ich otvorení. V online hre podrž vysielačku alebo kláves V a hovor potichu. Ak sa zobrazí žiadosť o mikrofón, povoľ ho a podrž tlačidlo znova.</p>
  <p>Do farskej záhrady vedú dvere vedľa spovednice (Z-01) a dvere v starej sakristii (Z-02). Každé majú vlastný kľúč. Hľadaj ich v zásuvkách a skriniach. Cez záhradu môžeš obísť loď kostola. Uniknúť sa dá iba cez hlavný vchod.</p>
@@ -979,8 +1088,9 @@ Character, title artwork and decorative materials created for the game using the
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · v0.26.0</small>
+  <small class="version">KOSTOLNÍK · v0.27.0</small>
   
+  <label for="music30">Hlasitosť hudby</label><input id="music30" type="range" min="0" max="100" value="55">
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
   <label for="sensitivity">Citlivosť pohľadu</label><input id="sensitivity" type="range" min="25" max="180" value="92">
   <label for="quality">Rozlíšenie</label><select id="quality"><option value="auto" selected>Automatické</option><option value="native">Natívne · až 4K a viac</option><option value="1">Vysoké</option><option value=".78">Stredné</option><option value=".56">Nízke · vyšší výkon</option></select>
@@ -992,14 +1102,20 @@ Character, title artwork and decorative materials created for the game using the
   <button class="primary back">Hotovo</button>
  </div>
  <div id="pauseView" hidden>
-  <div id="pauseStatus"><div id="pauseFace"></div><p id="task"></p></div><div id="sideGoals"></div>
-  <div id="midInvite" hidden><label id="midLabel" for="midCode">Kód hry</label>
+  <nav aria-label="Ponuka hry">
+   <button id="resume" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>Pokračovať<kbd>K</kbd></button>
+   <button class="secondary" id="pauseMap"><svg aria-hidden="true"><use href="#planIcon"/></svg>Mapa<kbd>M</kbd></button>
+   <button class="secondary" id="pauseHelp"><svg aria-hidden="true"><use href="#help"/></svg>Ako hrať</button>
+   <button class="secondary" id="pausePrefs"><svg aria-hidden="true"><use href="#sliders"/></svg>Nastavenia</button>
+   <button class="secondary leave"><svg aria-hidden="true"><use href="#exitIcon"/></svg>Hlavné menu</button>
+  </nav>
+  <div>
+   <div id="pauseStatus"><div id="pauseFace"></div><div><small id="state30"></small><p id="task"></p></div></div>
+   <div id="midInvite" hidden><label id="midLabel" for="midCode">Kód hry</label>
    <div><input id="midCode" readonly><button id="midCopy" class="secondary">Kopírovať pozvánku</button></div>
   </div>
-  <button id="resume" class="primary">Pokračovať</button>
-  <button class="secondary" id="pauseMap">Mapa</button><button class="secondary" id="pauseHelp">Ako hrať</button>
-  <button class="secondary" id="pausePrefs">Nastavenia</button>
-  <button class="secondary leave">Hlavné menu</button>
+   <div id="sideGoals"></div>
+  </div>
  </div>
  <div id="result" hidden><p id="reason"></p><div id="stats"></div><button id="again" class="primary">Skúsiť znova</button><button class="secondary leave">Hlavné menu</button></div>
  </section>
@@ -1038,7 +1154,7 @@ uniform highp sampler3D outageField;
 uniform bool outageActive;
 uniform int surface;
 uniform vec3 eye,front,light;
-uniform vec4 rimDepth26[12];
+uniform vec4 rimDepth26[32];
 uniform vec4 guard,prior,shadeAxis;
 uniform vec3 visitor[3];
 uniform int visitors;
@@ -1142,7 +1258,7 @@ if(flash>.13&&d>835.&&D.y>.024){
     float glow26=smoothstep(.28,.92,town.r)*smoothstep(.04,.31,town.r-town.b);
     float diffuse=clamp(.065+.48*night.g+.18*texel.b,.06,.36);
     night+=vec3(.79,.92,1.04)*diffuse*slope*layer*(1.-.86*glow26);
-    night=mix(night,vec3(.153,.216,.302),(.62-.42*glow26)*(1.-exp(-.009*d)));
+    night=mix(night,vec3(.153,.216,.302),(.904-.24*glow26)*(1.-exp(-(.019+.005*cos(time*.77))*d)));
   }
   color=vec4((night+.006*(noise(gl_FragCoord.xy)-.5))*vign*exposure,1.);return;
  }
@@ -1174,7 +1290,9 @@ if(flash>.13&&d>835.&&D.y>.024){
  float wing=(P.x < -7.0 || (P.x< -5.02 && P.z < -10.)) ? 1.:0.;
  float floor2=P.y>=4.295 && (wing>.5 || P.z>=14.36)?1.:0.;
  float levelY=P.y-floor2*4.3;
- bool groundTile=(abs(norm.y)>.96 && levelY>=-.015 && levelY<.39 && (tile||timber||metal||surface==1||surface==-2));
+ bool bench30=timber && ((abs(P.x)<6.96&&P.z> -13.1&&P.z<18.9&&P.y>.058&&P.y<1.38)
+     || (P.x< -12.2&&P.x> -20.&&P.z< -15.&&P.z> -23.&&levelY>.049&&levelY<1.39));
+ bool groundTile=(!bench30 && (!timber||levelY<.071) && abs(norm.y)>.96 && levelY>=-.015 && levelY<.39 && (tile||timber||metal||surface==1||surface==-2));
  float flick=economy?.984:.986+.018*sin(7.84*time+P.z)+.016*sin(time*13.47+P.x);
  vec3 L;
  float ao=1.,window=0.,contact29=1.;
@@ -1372,13 +1490,13 @@ if(flash>.13&&d>835.&&D.y>.024){
      deposit=smoothstep(.22,.74,.46*(1.-T.y)+.11*abs(norm.y)+drift*.48+.48*texel.g);
      base*=vec3(.59,.68,.77);
     }
-    float shade=clamp(.29+dot(texel.rgb,vec3(.54,.65,.26)),.25,1.);
-    float frost=.58+.55*drift+.095*(noise(pos*621.)-.5);
+    float shade=clamp(.39+dot(texel.rgb,vec3(.48,.58,.21)),.29,1.);
+    float frost=.66+.498*drift+.074*(noise(pos*621.)-.5);
     vec3 crust=vec3(.74,.831,.90)*frost*shade;
     if(P.y<.012&&height>.94){
       float path=smoothstep(.15,.55,texel.r);
-      deposit=.89+.09*drift-.37*path;
-      crust*=1.-.35*path;
+      deposit=.966+.03*drift-.115*path;
+      crust*=1.42-.149*path;
     }
     base=mix(base,crust,deposit);
    }
@@ -1401,12 +1519,14 @@ if(flash>.13&&d>835.&&D.y>.024){
  if(lit26>.001){
    vec2 l=abs(g.xz);
    float h=l.y/max(l.x+l.y,.00001);
-   float index26=12.*(g.z<=0.?(g.x<=0.?h:2.-h):(g.x>0.?2.+h:4.-h));
-   int a26=int(index26)%48,b26=(a26+1)%48;
+   float index26=32.*(g.z<=0.?(g.x<=0.?h:2.-h):(g.x>0.?2.+h:4.-h));
+   int a26=int(index26)%128,b26=(a26+1)%128;
    vec2 wall=vec2(rimDepth26[a26/4][a26%4],rimDepth26[b26/4][b26%4]);
    float run=length(l);
-   vec2 cd=smoothstep(wall+vec2(.045),wall+vec2(.25+.061*run),vec2(run));
-   lit26*=1.-.91*mix(cd.x,cd.y,fract(index26));
+   float near30=min(wall.x,wall.y);
+   float edge30=mix(wall.x,wall.y,fract(index26));
+   float shadow30=min(near30+.039,edge30);
+   lit26*=1.-smoothstep(shadow30+.004,shadow30+.046,run);
    lit26*=1.33+.046*sin(time*10.4)+.036*sin(time*16.76);
  }
  glow*=lit26;
@@ -1487,6 +1607,20 @@ if(surface==-1){
   }
   albedo+=vec3(.55,.74,1.)*panes*(.43*skyFlash+streak*(.111+.34*skyFlash));
 }
+// Wind-driven rime and the uneven top of the packed snow behind glass.
+ if(midwinter26&&(surface==-1||glazed)){
+   vec2 win30=vec2(P.x+P.z,P.y);
+   float rim30=max(abs(T.x-.5),abs(T.y-.5))*2.;
+   float grit30=pack26(win30*43.);
+   float shape30=.54*pack26(win30*3.1)+.32*pack26(win30*11.4)+.14*grit30;
+   float reach30=glazed?.081:.203;
+   float bank30=reach30*(.23+1.23*shape30+.34*rim30*rim30)-(1.-T.y);
+   float powder30=smoothstep(-.021,.003,bank30);
+   float ice30=smoothstep(.57,1.035,rim30)*smoothstep(.21,.76,shape30)*.66;
+   vec3 tint30=vec3(.44,.55,.69)*(.75+.23*grit30+.44*beam+.15*shape30);
+   tint30+=vec3(.15,.16,.17)*(1.-smoothstep(.003,.051,abs(bank30)));
+   albedo=mix(albedo,tint30,max(ice30,powder30)*.94);
+ }
 if(skyFlash>.001){
   float spill=.052+min(1.2,reflected*1.92);
   if(glazed)spill+=.64*smoothstep(.065,.55,base.b);
@@ -1503,7 +1637,7 @@ if(skyFlash>.001){
    albedo+=leaf*(vec3(.93,.86,.61)*glint*(.17+.65*window)+vec3(.19,.109,.041)*pow(max(0.,refl.y),38.)*warm)*ao;
    albedo+=leaf*(lobe*(.069+.288*band+.27*hot+.23*fres+flash*.23)+vec3(.18,.23,.269)*max(refl.x,0.))*ao;
  }
- if(timber&&!economy){
+ if(timber&&!economy&&!bench30){
   float polish=.41+.68*lum;
   float rail=max(0.,1.-abs(abs(refl.y)-.45)*3.2);
   float cold=(.17+window+shaft*.41)*max(0.,refl.x);
@@ -1591,13 +1725,13 @@ if(skyFlash>.001){
     albedo*=footShade(vec4(visitor[n],1.),vec2(-.37,.19));
   }
  }
- if(film28&&!garden&&!figure){
+ if(film28&&!garden&&!figure&&!bench30){
    // A narrow sheen on the varnish faces the same bays as the window light.
    // Rougher plaster retains a much broader diffuse highlight.
    float graze=pow(1.-incidence,2.);
    if(timber||leaf>.02||tile){
      vec3 env=vec3(.25,.36,.57)*(.045+.34*reflected)*max(0.,refl.y);
-     if(abs(P.x)<6.99&&P.z> -13.1&&P.z<18.9&&P.y>=-.01&&P.y<8.1&&refl.x>.065){
+     if(!timber&&abs(P.x)<6.99&&P.z> -13.1&&P.z<18.9&&P.y>=-.01&&P.y<8.1&&refl.x>.065){
        float run=(6.92-P.x)/refl.x;
        float w=abs(mod(P.z+run*refl.z+10.,6.)-3.);
        float h=P.y+run*refl.y;
@@ -1627,7 +1761,7 @@ if(skyFlash>.001){
    float wet=max(0.,norm.y)*smoothstep(.16,.42,lum);
    float graze=pow(1.-incidence,3.);
    float sheen=.67+.33*sin(dot(P.xz,vec2(2.17,.77))+3.9*lum);
-   if(midwinter26)result=mix(result,vec3(.16,.233,.332),1.-exp(-.016*d));
+   if(midwinter26)result=mix(result,vec3(.253,.326,.398),1.-exp(-(.058+.024*sin(time*.89)+.013*pack26(P.xz*.19-vec2(time*.67,time*-.18)))*d));
    else result+=wet*vec3(.052,.098,.153)*graze*sheen;
  }
  result+=vec3(.03,.034,.037)*beam*fog;
@@ -1828,7 +1962,7 @@ function yuletide26(cam){
 }
 function prepareRain25(){
  shower25=gl.createProgram();
- for(const [type,src] of [[gl.VERTEX_SHADER,"#version 300 es\nprecision highp float;\nuniform vec4 climate26;\nuniform vec3 origin,forward25,side25,up25;\nuniform vec4 view25,clock25;\nout vec2 st;\nflat out vec2 data25;\nconst vec2 corners[6]=vec2[](vec2(0,0),vec2(1,0),vec2(1,1),vec2(0,0),vec2(1,1),vec2(0,1));\nvec3 hash25(float n){\n vec3 v=fract(vec3(n)*vec3(.1031,.1030,.0973));\n v+=dot(v,v.yzx+33.33);\n return fract((v.xxy+v.yxx)*v.zyx);\n}\nvoid main(){\n int id=gl_VertexID/6;\n st=corners[gl_VertexID%6];\n vec3 p;\n if(id<3){\n  float t=st.x*1.1;\n  vec3 local=id==2?vec3(6.971,7.044+.576*st.y,14.99+t*2.)\n   :id==1?vec3(6.971,5.08+1.964*st.y,16.09+t)\n   :vec3(6.971-climate26.x*t,5.08+1.964*st.y,14.99+climate26.y*t);\n  p=local-origin;data25=vec2(-1.,abs(p.x));\n }else{\n  vec3 r=hash25(float(id)),h=hash25(float(id)+2368.7);\n  float radius=id%3==0?6.6:16.5;\n  float t=clock25.x;\n  bool snow=climate26.z>.5;\n  float swirl=t*(.56+.83*r.z)+h.x*39.;\n  vec3 wind=vec3(1.02+.42*h.x,-6.8-3.85*h.z,-.47-.43*h.y);\n  // Wrap a fixed field around the eye. Rotation never moves a drop. The\n  // movement and the blur use the same world direction, including gusts.\n  vec3 drift=wind*t+vec3(clock25.y,0.,clock25.y*.28);\n  wind.xz+=clock25.zz*vec2(1.,.28);\n  if(snow){\n    wind=vec3(1.38+1.27*h.z,-1.05-1.6*r.y,-.35-h.y*.77);\n    drift=wind*t+vec3(1.45*clock25.y+.31*sin(swirl),.16*sin(swirl*1.19),.29*cos(swirl)+.36*clock25.y);\n    wind+=vec3(1.45*clock25.z+.31*cos(swirl),.14*cos(1.19*swirl),-.29*sin(swirl)+.36*clock25.z);\n  }\n  p=mod((2.*r-1.)*radius+drift-origin+radius,2.*radius)-radius;\n  vec3 cell=origin+p;\n  float z=dot(p,forward25);\n  bool outside=origin.y>18.6\n    ? abs(cell.x)>3.14 || abs(cell.z-23.08)>3.74\n    : (climate26.w>.0 && cell.z>26.4) || cell.x>7.44 || (cell.x>5.47&&cell.z< -10.36) || (cell.z< -24.59&&cell.x> -17.25);\n  float dist=length(p);\n  if(!outside||cell.y<.032||z<.48||dist>=radius||abs(dot(p,side25))*view25.x>z+.43||abs(dot(p,up25))*view25.y>z+.43){\n   gl_Position=vec4(0.,0.,2.,1.);data25=vec2(0.);return;\n  }\n  float fade=(1.-smoothstep(.76*radius,radius,dist))*smoothstep(.52,1.84,dist);\n  vec3 perp=cross(wind,p);\n  float perplen=length(perp);\n  float pixel=z*view25.z;\n  float a=clamp(.0043/pixel,.35,1.)*min(1.,perplen/(dist*3.2));\n  float bright=(.153+.31*h.y)*(.74+clock25.w*.95+.38*view25.w);\n  data25=vec2(fade*a*bright,h.z);\n  if(snow){\n    float sz=.006+.015*h.x*h.x;\n    float luma=(.32+.58*h.y+.29*view25.w)*(1.-.39*dist/radius);\n    data25=vec2(fade*luma*clamp(sz/pixel,.36,1.),h.z);\n    vec3 across=perp/max(perplen,.001);\n    vec3 along=cross(p,across)/dist;\n    p+=along*((st.y-.5)*(max(2.*sz,2.4*pixel)+length(wind)*.011));\n    p+=across*((2.*st.x-1.)*max(sz,1.18*pixel));\n  }else{\n  p+=wind*((st.y-.5)*(.012+.013*h.x));\n  p+=perp*((2.*st.x-1.)*max(.0047,1.18*pixel)/max(.0001,perplen));\n }\n }\n float depth=dot(p,forward25);\n gl_Position=vec4(vec2(dot(p,side25),dot(p,up25))*view25.xy,1.000061*depth-.065,depth);\n}"],[gl.FRAGMENT_SHADER,"#version 300 es\nprecision highp float;\nuniform vec4 climate26;\nuniform vec4 view25,clock25;\nin vec2 st;\nflat in vec2 data25;\nout vec4 color;\nfloat hash2(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))));}\nvoid main(){\n if(data25.x>=0.){\n  if(climate26.z>.5){\n    vec2 q=2.*st-1.;q.x+=q.y*(data25.y-.5)*.24;\n    float alpha=1.-smoothstep(.025,.96,dot(q,q));\n    color=vec4(vec3(.81,.914,1.)*data25.x*alpha,0.);return;\n  }\n  float u=2.*st.x-1.;\n  float cut=1.-u*u;\n  float head=st.y*(1.-smoothstep(.82,1.,st.y));\n  color=vec4(vec3(.58,.78,1.)*data25.x*cut*cut*head,0.);\n }else{\n  vec2 uv=st*vec2(39.,7.);\n  float lane=hash2(vec2(floor(uv.x),5.));\n  uv.y+=clock25.x*(.52+.75*lane)+lane*57.;\n  vec2 r=fract(uv);\n  float j=hash2(floor(uv)+103.);\n  float dx=abs(r.x-.15-.68*fract(j*27.3));\n  float water=max(0.,1.-dx*27.)*max(0.,1.-abs(r.y-.15)*2.);\n  water*=smoothstep(.56,.93,j)*smoothstep(.04,.16,r.y);\n  vec2 f=abs(st-.5);\n  float edge=smoothstep(.417,.495,max(f.x,f.y));\n  float gleam=max(0.,1.-abs(st.x-.73*st.y-.122)*2.65);\n  float a=.099+.068*gleam*gleam+.134*edge;\n  float reflection=.017+.022*gleam*gleam+.025*edge+water*.17+.095*clock25.w;\n  if(climate26.z>.5){\n   vec2 c=st*vec2(47.,85.);\n   float hoar=.29*hash2(floor(c*.3))+.26*hash2(floor(c))+.45*hash2(floor(c*.11));\n   float rime=smoothstep(.39,.92,hoar)*smoothstep(.21,.5,max(f.x,f.y));\n   a+=rime*.47;reflection=.022+.026*gleam*gleam+.017*edge+.336*rime;\n  }\n  color=vec4(vec3(.62,.79,1.)*reflection,a);\n }\n}"]]){
+ for(const [type,src] of [[gl.VERTEX_SHADER,"#version 300 es\nprecision highp float;\nuniform vec4 climate26;\nuniform vec3 origin,forward25,side25,up25;\nuniform vec4 view25,clock25;\nout vec2 st;\nflat out vec2 data25;\nconst vec2 corners[6]=vec2[](vec2(0,0),vec2(1,0),vec2(1,1),vec2(0,0),vec2(1,1),vec2(0,1));\nvec3 hash25(float n){\n vec3 v=fract(vec3(n)*vec3(.1031,.1030,.0973));\n v+=dot(v,v.yzx+33.33);\n return fract((v.xxy+v.yxx)*v.zyx);\n}\nvoid main(){\n int id=gl_VertexID/6;\n st=corners[gl_VertexID%6];\n vec3 p;\n if(id<3){\n  float t=st.x*1.1;\n  vec3 local=id==2?vec3(6.971,7.044+.576*st.y,14.99+t*2.)\n   :id==1?vec3(6.971,5.08+1.964*st.y,16.09+t)\n   :vec3(6.971-climate26.x*t,5.08+1.964*st.y,14.99+climate26.y*t);\n  p=local-origin;data25=vec2(-1.,abs(p.x));\n }else{\n  vec3 r=hash25(float(id)),h=hash25(float(id)+2368.7);\n  float radius=climate26.z>.5?(id%4==0?4.6:id%4==1?9.8:17.5):(id%3==0?6.6:16.5);\n  float t=clock25.x;\n  bool snow=climate26.z>.5;\n  float swirl=t*(.56+.83*r.z)+h.x*39.;\n  vec3 wind=vec3(1.02+.42*h.x,-6.8-3.85*h.z,-.47-.43*h.y);\n  // Wrap a fixed field around the eye. Rotation never moves a drop. The\n  // movement and the blur use the same world direction, including gusts.\n  vec3 drift=wind*t+vec3(clock25.y,0.,clock25.y*.28);\n  wind.xz+=clock25.zz*vec2(1.,.28);\n  if(snow){\n    wind=vec3(5.5+2.55*h.z,-1.22-2.55*r.y,-1.6-h.y*1.65);\n    drift=wind*t+vec3(1.45*clock25.y+.31*sin(swirl),.16*sin(swirl*1.19),.29*cos(swirl)+.36*clock25.y);\n    wind+=vec3(1.45*clock25.z+.31*cos(swirl),.14*cos(1.19*swirl),-.29*sin(swirl)+.36*clock25.z);\n  }\n  p=mod((2.*r-1.)*radius+drift-origin+radius,2.*radius)-radius;\n  vec3 cell=origin+p;\n  float z=dot(p,forward25);\n  bool outside=origin.y>18.6\n    ? abs(cell.x)>3.14 || abs(cell.z-23.08)>3.74\n    : (climate26.w>.0 && cell.z>26.4) || cell.x>7.44 || (cell.x>5.47&&cell.z< -10.36) || (cell.z< -24.59&&cell.x> -17.25);\n  float dist=length(p);\n  if(!outside||cell.y<.032||z<.48||dist>=radius||abs(dot(p,side25))*view25.x>z+.43||abs(dot(p,up25))*view25.y>z+.43){\n   gl_Position=vec4(0.,0.,2.,1.);data25=vec2(0.);return;\n  }\n  float fade=(1.-smoothstep(.76*radius,radius,dist))*smoothstep(.52,1.84,dist);\n  vec3 perp=cross(wind,p);\n  float perplen=length(perp);\n  float pixel=z*view25.z;\n  float a=clamp(.0043/pixel,.35,1.)*min(1.,perplen/(dist*3.2));\n  float bright=(.153+.31*h.y)*(.74+clock25.w*.95+.38*view25.w);\n  data25=vec2(fade*a*bright,h.z);\n  if(snow){\n    float sz=.0042+.013*h.x*h.x;\n    float luma=(.42+.48*h.y+.27*view25.w)*(1.-.51*dist/radius)*(.82+.21*sin(swirl));\n    data25=vec2(fade*luma*clamp(sz/pixel,.36,1.),h.z);\n    vec3 across=perp/max(perplen,.001);\n    vec3 along=cross(p,across)/dist;\n    p+=along*((st.y-.5)*(max(2.*sz,2.4*pixel)+length(wind)*(.003+.007*r.x)));\n    p+=across*((2.*st.x-1.)*max(sz,1.18*pixel));\n  }else{\n  p+=wind*((st.y-.5)*(.012+.013*h.x));\n  p+=perp*((2.*st.x-1.)*max(.0047,1.18*pixel)/max(.0001,perplen));\n }\n }\n float depth=dot(p,forward25);\n gl_Position=vec4(vec2(dot(p,side25),dot(p,up25))*view25.xy,1.000061*depth-.065,depth);\n}"],[gl.FRAGMENT_SHADER,"#version 300 es\nprecision highp float;\nuniform vec4 climate26;\nuniform vec4 view25,clock25;\nin vec2 st;\nflat in vec2 data25;\nout vec4 color;\nfloat hash2(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711056,.00583715))));}float frost30(vec2 p){vec2 cell=floor(p),a=fract(p);a*=a*(3.-2.*a);return mix(mix(hash2(cell),hash2(cell+vec2(1.,0.)),a.x),mix(hash2(cell+vec2(0.,1.)),hash2(cell+1.),a.x),a.y);}\nvoid main(){\n if(data25.x>=0.){\n  if(climate26.z>.5){\n    vec2 q=2.*st-1.;q.x+=q.y*(data25.y-.5)*.52+.049*sin(q.y*8.+data25.y*93.);q.x*=1.08;\n    float alpha=(1.-smoothstep(.045,.97,dot(q,q)))*(.58+.33*hash2(floor(st*7.)));\n    color=vec4(vec3(.81,.914,1.)*data25.x*alpha,0.);return;\n  }\n  float u=2.*st.x-1.;\n  float cut=1.-u*u;\n  float head=st.y*(1.-smoothstep(.82,1.,st.y));\n  color=vec4(vec3(.58,.78,1.)*data25.x*cut*cut*head,0.);\n }else{\n  vec2 uv=st*vec2(39.,7.);\n  float lane=hash2(vec2(floor(uv.x),5.));\n  uv.y+=clock25.x*(.52+.75*lane)+lane*57.;\n  vec2 r=fract(uv);\n  float j=hash2(floor(uv)+103.);\n  float dx=abs(r.x-.15-.68*fract(j*27.3));\n  float water=max(0.,1.-dx*27.)*max(0.,1.-abs(r.y-.15)*2.);\n  water*=smoothstep(.56,.93,j)*smoothstep(.04,.16,r.y);\n  vec2 f=abs(st-.5);\n  float edge=smoothstep(.417,.495,max(f.x,f.y));\n  float gleam=max(0.,1.-abs(st.x-.73*st.y-.122)*2.65);\n  float a=.099+.068*gleam*gleam+.134*edge;\n  float reflection=.017+.022*gleam*gleam+.025*edge+water*.17+.095*clock25.w;\n  if(climate26.z>.5){\n   vec2 c=st*vec2(47.,85.);\n   float hoar=.30*frost30(c*.46)+.21*frost30(c*2.35)+.44*frost30(c*.15)+.05*hash2(gl_FragCoord.xy);\n   float rime=smoothstep(.39,.92,hoar)*smoothstep(.21,.5,max(f.x,f.y));\n   float shelf=1.-smoothstep(.019,.083,st.y+sin(st.x*14.+6.)*.012-hoar*.049);float drift=max(shelf,1.-smoothstep(.08,.14,st.y+.024*sin(st.x*11.)-.068*hoar));float ice=max(rime*.58,drift*.93);a=mix(a,.985,ice);reflection=mix(.022+.026*gleam*gleam+.017*edge,.263+.253*hoar+.144*smoothstep(.04,.177,st.y),ice);\n  }\n  color=vec4(vec3(.62,.79,1.)*reflection,a);\n }\n}"]]){
   const sh=gl.createShader(type);
   gl.shaderSource(sh,src);gl.compileShader(sh);
   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
@@ -1845,9 +1979,9 @@ function weatherPass25(cam,zoom,aspect,sy,cy,sp,cp,monitor){
  gl.uniform3f(u.origin,cam.x,cam.y,cam.z);
  gl.uniform3f(u.forward25,sy*cp,sp,-cy*cp);gl.uniform3f(u.side25,cy,0,sy);gl.uniform3f(u.up25,-sy*sp,cp,cy*sp);
  gl.uniform4f(u.view25,zoom/aspect,zoom,2/(zoom*(monitor?288:canvas.height)),cam.lamp||0);
- gl.uniform4f(u.clock25,time,.435*sin(time*.89),.38715*cos(time*.89),stormFlash14);
+ gl.uniform4f(u.clock25,time,winter26?2.45*sin(time*.89)+.58*sin(time*1.83):.435*sin(time*.89),winter26?2.18*cos(time*.89)+1.061*cos(time*1.83):.38715*cos(time*.89),stormFlash14);
  gl.uniform4f(u.climate26,sin(sashAngle26),cos(sashAngle26),+winter26,exitAngle);
- gl.drawArrays(gl.TRIANGLES,18,(winter26?(small?2690:5480):(small?1260:2520))*6);
+ gl.drawArrays(gl.TRIANGLES,18,(winter26?(small?8100:23700):(small?1260:2520))*6);
  if(cam.y<9.5&&visibleSphere(6.971,6.35,16.09,1.75)){
   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   gl.drawArrays(gl.TRIANGLES,0,18);
@@ -2726,7 +2860,7 @@ function render(cam,g,monitor=false,tile=null){
  gl.uniform1f(loc.lamp,cam.lamp+1.39*burst);gl.uniform1f(loc.exposure,exposure*(cam.monitor?1.52:1));
  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tex.highAltar);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tex.volume);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.field);gl.activeTexture(gl.TEXTURE0);
  streaming=true;batch={};animatedScene(g,cam);dynamicMesh=flush(dynamicMesh);streaming=false;
- castFeet(cam);gl.uniform3fv(loc.light,lantern);lampShadow26();gl.uniform1i(loc.add,0);
+ trimLamp30(cam);castFeet(cam);gl.uniform3fv(loc.light,lantern);lampShadow26();gl.uniform1i(loc.add,0);
  const real=tex[monitor];
  if(monitor)tex[monitor]=tex.plain;
  const o=cam.cover;
@@ -3521,41 +3655,7 @@ function sanctuary(){
  cyl(lampX,2.65,lampZ,.127,.144,'plain',0xb90713,.791,15,.102);
  oval(lampX,2.811,lampZ,.083,.012,.083,'plain',0xff9f58,.81,12);
  glints.push([lampX,2.741,lampZ,1.026,0xff270d,.57]);
- // Gilded pulpit jutting from the left pier.
- const pulpitBack=backingPlane(0,-5.279);
- let x=-4.72,z=-10.454;
- solid(x,z,1.574,1.586,3.33);
- cyl(x,.01,z,.185,1.43,'stone',0x434942);
- for(let [y,h,r,s,col] of [[1.14,.32,.13,.52,gold],[1.46,.375,.52,.79,bronze],[1.835,.18,.84,.859,gold],[2.015,.82,.747,.736,0x725335],[2.835,.15,.813,.83,gold],[2.985,.087,.86,.88,0x4d4838],[5.41,.343,1.11,1.029,0x3f4540],[5.753,.086,1.079,1.086,gold],[5.84,.61,.914,.21,0x564835]])cyl(x,y,z,r,h,'plain',col,.086,12,s);
- // A paneled sounding board closes the pulpit canopy. Both upper and
- // lower faces are visible from the choir and from directly underneath.
- for(let [y,r,m,col] of [[3.074,.878,'wood',0x88523d],[5.41,1.112,'carvedOak',0xb79263],[6.45,.21,'brass',0xb29268]]){
-  for(let n=0;n<12;n++){
-   const pt=i=>[x+r*cos(PI*i/6),y,z+r*sin(PI*i/6)];
-   quad(pt(n),pt(n+1),[x,y,z],[x,y,z],m,col,.071);
-   rod(pt(n),pt(n+1),.024,.024,'brass',0xd1a162,.13,7);
-   if(y===5.41){
-    const spoke=(s,dy)=>[x+s*cos(PI*n/6),y+dy,z+s*sin(PI*n/6)];
-    rod(spoke(.08,-.021),spoke(.93,-.021),.021,.009,'brass',0xffe6be,.099,6);
-    oval(...spoke(1.02,-.058),.047,.083,.047,'brass',0xc39963,.117,7)
-   }
-  }
- }
- oval(x,5.406,z,.229,.093,.229,'brass',0xe8c294,.114,12);
- for(let a=0;a<10;a++){cyl(x+.764*cos(a*PI/5),2.014,z+.764*sin(a*PI/5),.059,.82,'plain',gold,.084,8)}
- for(let j=0;j<12;j++){
-  const gp=(y,a,r)=>[x+r*sin(a*PI/6),y,z+r*cos(a*PI/6)];
-  for(let [b,t,r] of [[2.011,2.868,.757],[5.415,5.753,1.11]]){
-   quad(gp(t,j,r),gp(t,j+1,r),gp(b,j+1,r),gp(b,j,r),'highAltar',white,.104,.34,.872,.26,.731)
-  }
-  oval(...gp(2.943,j,.807),.044,.062,.047,'plain',gold,.114,7)
- }
- for(let u of [-.395,.395]){
-  cyl(x+u,3,z-.675,.061,2.501,'stone',0x65443e,.053,10);
-  for(let h of [3.063,5.187])cyl(x+u,h,z-.675,.085,.134,'brass',0xe0c091,.11,10)
- }
- rod([x,3,z-.71],[x,5.75,z-.71],.068,.068,'plain',gold,.125);oval(x,6.51,z,.144,.22,.144,'plain',gold,.22);
- pulpitBack();
+ buildPulpit30();
  // Narrow central pipe organ gallery at the entrance.
 }
 
@@ -3673,15 +3773,29 @@ function reredos(){
  function relief(u,v){
   let a=min(u,1-u),t=a-.5,dx=(a-.114),du=(a-.303),side=smooth((.783-v)*13),centre=smooth((a-.34)*18);
   let columns=max(curve(dx,.031),curve(du,.029));
-  let statue=max(curve(a-.199,.051),curve(a-.368,.041))*smooth((v-.411)*22)*smooth((.717-v)*42);
+  // Match each head, folded arm and shoulder to the contours of the
+  // gilded figures. Slim the necks and roll the hem over its pedestal.
+  const inner=a>.274,dx30=a-(inner?.368:.199),k=inner?.451:.431;
+  const head30=Math.exp(-((hypot((dx30-(inner?.001:.008))/.02,(v-k-.02)/.036))**2));
+  const shoulder=smooth((v-k-.006)*19);
+  const robe30=curve(dx30-(inner?0:.006)*(1-shoulder),(inner?.039:.046)*(.65+.35*shoulder));
+  const arm30=curve(hypot((dx30-.004)/(inner?.034:.041),(v-k-.087)/.029),1);
+  const statue=(.18*head30+robe30*(.692+.316*shoulder+.044*cos(335*dx30+7*v))+.171*arm30)*smooth((v-k+.049)*19)*smooth((.711-v)*29);
   let cornice=.117*Math.exp(-((v-.72)**2)*4400)+.072*Math.exp(-((v-.892)**2)*8000);
   let rose=curve(hypot(t,v-.213),.162);
   let corn=curve(dx,.089)*smooth((v-.058)*10)*smooth((.33-v)*17)+curve(du,.078)*smooth((v-.174)*20)*smooth((.34-v)*10);
-  let base=(.29*columns*smooth((v-.271)*28)+.296*statue+.183*rose+.32*corn)*side;
+  let base=(.29*columns*smooth((v-.271)*28)+.324*statue+.183*rose+.32*corn)*side;
+  const ring30=(val,span)=>smooth((span-abs(val))/.009);
+  if(a<.347){
+   const f=inner?.303:.114,r=inner?.029:.033;
+   const capital=inner?.327:.269,band=inner?.563:.543;
+   base+=curve(a-f,r+.006)*(.072*ring30(v-capital,.035)+.046*ring30(v-band,.023)+.06*ring30(v-.696,.018))
+  }
   return z0+.033+.139*centre+.095*curve(dx,.075)+.084*curve(du,.048)+base+cornice
  }
  // Perspective depth and occlusion. Keep the two lower openings clear at head height.
- const us=[...edge,0,1],vs=[0,.213,.473,.705,.755,1];
+ const us=[...edge,0,1],vs=[0,.213,.473,.705,.755,1,.427,.448,.467,.484,.544,.565,.682,.699];
+ for(let a of [.114,.199,.21,.219,.303,.356,.369,.382])us.push(a,1-a);
  for(let i=1;i<110;i++)us.push(i/110);
  for(let i=1;i<72;i++)vs.push(i/72);
  us.sort((a,b)=>a-b);vs.sort((a,b)=>a-b);
@@ -3761,6 +3875,7 @@ function reredos(){
  quad([-1.48,shelf,-18.767],[1.48,shelf,-18.767],[1.48,.346,-18.767],[-1.48,.346,-18.767],'highAltar',white,.119,.649,1,.351,.875);
  trim(0,shelf-.116,-19.196,3.114,.134,1.032,'stone',0xd6c6ab);
  wall(0,at(.473)-.301,-19.637,.427,.584,'icon',0xffdea6,.191);
+ altarGold30(at,relief);
  // Linen and green frontal of the high altar.
  box(0,shelf-.056,-19.152,3.213,.093,1.053,'stone',0xe1d1b3,.093);
  box(0,shelf+.036,-19.152,3.314,.01,1.118,'plain',0xfffbee,.108);
@@ -4264,25 +4379,49 @@ function decoyDark26(g){
  if(!g||g.isPriest||g.stunUntil>time||g.mode!=='search'||g.exam||g.caught)return false;
  return guest()?!!g.dim26:!!(g.trick26?.stop&&!g.trick26.ambush)
 }
-// A short radial shadow map for the hand-held lantern. Reuse 48 spokes,
+// A short radial shadow map for the hand-held lantern. Reuse 128 spokes,
 // clip against nearby wall/furniture footprints and the current doors.
 // Fractional angular samples soften edges between slats without a second
 // scene render. This belongs to the light and is shared by every feed.
 let nextShadow26=-1;
-const depths26=new Float32Array(48),spokes26=Array.from({length:48},(_,i)=>{
- const k=i%12/12,h=1-k;
- let x=[h,-k,-h,k][i/12|0],z=[k,h,-k,-h][i/12|0],r=hypot(x,z);
+const depths26=new Float32Array(128),spokes26=Array.from({length:128},(_,i)=>{
+ const k=i%32/32,h=1-k;
+ let x=[h,-k,-h,k][i/32|0],z=[k,h,-k,-h][i/32|0],r=hypot(x,z);
  return [r/(x||.00001),r/(z||.00001)]
 });
+// Test the line from each camera to the lamp itself, including the choir
+// deck, solid walls and the blind face of the crypt. Avoid halo bleed even
+// at glancing angles and when the hand clips through a door during a turn.
+const dark30=[-80,-80,-80];
+function lampPath30(x,z,u,v,f){
+ if(shutBetween(x,z,u,v,f))return false;
+ const dx=u-x,dz=v-z;
+ for(const w of guard?._blocks?.[f]||[]){
+  if(w[4]<1.09||max(x,u)<w[0]||min(x,u)>w[2]||max(z,v)<w[1]||min(z,v)>w[3])continue;
+  const a=dx?(w[0]-x)/dx:0,b=dx?(w[2]-x)/dx:1,c=dz?(w[1]-z)/dz:0,d=dz?(w[3]-z)/dz:1;
+  if(max(.001,min(a,b),min(c,d))<=min(.999,max(a,b),max(c,d)))return false
+ }
+ return true
+}
+function trimLamp30(cam){
+ if(lantern[1]<-30||!keeperVisible)return;
+ const [x,y,z]=lantern,f=guard.floor;
+ if(!guard.sitting&&!guard.sleeping&&guard.stunUntil<=time&&!lampPath30(guard.x,guard.z,x,z,f)){lantern=dark30;return}
+ if((cam.y-4.3)*(y-4.3)<0){
+  const k=(4.3-y)/(cam.y-y),a=x+(cam.x-x)*k,b=z+(cam.z-z)*k;
+  if((abs(a)>6.94||b>14.35||b< -19)&&!onFlight(a,b,f)){lantern=dark30;return}
+ }
+ if(!lampPath30(x,z,cam.x,cam.z,f))lantern=dark30
+}
 function lampShadow26(){
  const [x,y,z]=lantern;
- if(y< -30||!keeperVisible||time>=nextShadow26-.039&&time<nextShadow26)return;
- nextShadow26=time+.038;
+ if(y< -30||!keeperVisible||time===nextShadow26)return;
+ nextShadow26=time;
  depths26.fill(6.6);
  const shadow=(x0,z0,x1,z1)=>{
    x0-=x;x1-=x;z0-=z;z1-=z;
    if(x0>6.5||x1< -6.5||z0>6.5||z1< -6.5||x0<0&&x1>0&&z0<0&&z1>0)return;
-   for(let i=0;i<48;i++){
+   for(let i=0;i<128;i++){
       const u=spokes26[i][0],v=spokes26[i][1],a=x0*u,b=x1*u,c=z0*v,d=z1*v;
       const t=max(min(a,b),min(c,d));
       if(t>.02&&t<depths26[i]&&t<=min(max(a,b),max(c,d)))depths26[i]=t
@@ -4635,6 +4774,7 @@ function whiteHabit(g,cam){
 function animatedScene(g,cam){
  queuedModels.length=0;
  yuletide26(cam);
+ if(winter26&&!cryptView(cam)&&cam.y<9.5)cacheScenePart(casements30,nightWindows.length,snowSills30);
  drawCrypt(cam);
 
  drawKit(cam);drawCabinets(cam);
@@ -4727,7 +4867,7 @@ function effects(cam,g){
    sparkle(x,y,z,.021+.028*(n%7)/6,0xc0e2ff,glow)
   }
  }
- if(keeperVisible&&!decoyDark26(guard)){sparkle(...lantern,2.77,0xff7c1d,.49);sparkle(...lantern,.52,0xffd472,.995)}
+ if(keeperVisible&&lantern[1]>-30&&!decoyDark26(guard)){sparkle(...lantern,2.77,0xff7c1d,.49);sparkle(...lantern,.52,0xffd472,.995)}
  for(let [x,y,z,r] of dust)if(abs(cam.z-z)<9&&abs(cam.x-x)<9&&abs(cam.y-y)<4.5)sparkle(x+.19*sin(time*.45+r),y+.23*sin(time*.733+r),z+.23*cos(time*.532+r),.013+.029*(1+sin(r)),0xffebce,.14+.095*sin(time+r));
 }
 
@@ -4766,6 +4906,7 @@ function floorFor(x,z,f){
  const s=onFlight(x,z,f);return s?s.f+Number(along(s,x,z)>=s.len*.5):f
 }
 function groundAt(x,z,f=0){
+ if(!f&&x< -3&&x> -5.42&&z< -6.64&&z> -11.12){const y=pulpitHeight30(x,z);if(y)return y}
  if(inCrypt(x,z,f))return cryptSurface(x,z);
  if(inPark23(x,z,f))return abs(x+11.26)<1.02&&z< -23.8?.333*clamp((z+24.767)/.96):0;
  const s=onFlight(x,z,f);
@@ -5121,7 +5262,7 @@ function gardenDraw23(cam,monitor){
  if(!inYard&&(!portal||escapeStart>=0)||cryptView(cam)||!parkMesh23)return;
  const clip=[xmin,xmax,ymin,ymax,zmin,zmax];
  xmin=ymin=zmin=-2000;xmax=ymax=zmax=2000;
- gl.uniform1i(loc.yard23,1);draw(parkMesh23);if(inYard)draw(exteriorTower24);
+ gl.uniform1i(loc.yard23,1);draw(parkMesh23);if(winter26)snowOutside30();if(inYard)draw(exteriorTower24);
  // The belfry and ground view share one distant city. Cut out the old city
  // shell around the playable footprint so neither door opens onto a fake wall.
  gl.uniform1i(loc.yard23,2);gl.uniform1i(loc.city,1);
@@ -5769,7 +5910,7 @@ function staircase(s){
 }
 
 </script>
-<script src="basilica24.js?v=0.26.0"></script>
+<script src="basilica24.js?v=0.27.0"></script>
 <script>
 'use strict';
 // Parish and monastery meet at the two inconspicuous doors. The vestibule
@@ -6417,6 +6558,7 @@ class Pursuit {
     }
   }
   _route(tx,tz,floor=this.floor){
+    if(!cryptState?.open30&&inCrypt(tx,tz,floor))return false;
     if(bellLanded14&&(inTower(this.x,this.z,this.floor)!==inTower(tx,tz,floor)||gateBounds15(tx,tz,floor)))return false;
     this._refreshDoors();
     if(!this.owns(tx,tz,floor))return false;
@@ -6848,9 +6990,6 @@ function setupMap(){
  const status=document.createElement('div');status.id='live25';const tasks=document.createElement('div');tasks.id='dutyList26';tasks.hidden=true;$('you').before(status,tasks);
  $('atlas').append(pauseMap25);
  const tab=document.createElement('button');tab.id='rooftop';tab.textContent='III · Povala';$('higher').after(tab);
- const cat=document.createElement('button');cat.id='cryptMap';cat.textContent='Krypta';tab.after(cat);
- cat.onclick=()=>paintMap(3);
- const layout=document.createElement('style');layout.textContent='.floors:has(#cryptMap:not([hidden])){flex-wrap:wrap;row-gap:4px}.floors:has(#cryptMap:not([hidden])) button{padding-inline:clamp(5px,1vw,12px)}';document.head.append(layout);
  function fitTabs(){
    const compact=innerWidth<510;
    $('lower').textContent=compact?'Prízemie':'I · Prízemie';$('higher').textContent=compact?'Poschodie':'II · Poschodie';
@@ -6874,7 +7013,7 @@ function liveMap25(){
 function openMap(){
  if(mode!=='play'&&mode!=='paused'||escapeStart>=0||kitOpen()||dialog==='atlas')return;
  if(mode==='play'){release();$('hud').hidden=true}
- clues=false;atlasStamp25='';show('atlas','Mapa');paintMap(inCrypt(player.x,player.z,player.floor)?3:inAttic(player.x,player.z,player.floor)?2:Math.min(1,player.floor));
+ clues=false;atlasStamp25='';show('atlas','Mapa');paintMap(inAttic(player.x,player.z,player.floor)?2:Math.min(1,player.floor));
  liveMap25();$('fold').blur()
 }
 function closeAtlas25(recapture=true){
@@ -6884,7 +7023,7 @@ function closeAtlas25(recapture=true){
 // Give the underground route its own scale. Never project it onto the nave,
 // or a key in the attic onto an upstairs bedroom directly below it.
 function keyMapFloor(k){
- return inCrypt(k.x,k.z,k.floor)?3:inAttic(k.x,k.z,k.floor)?2:Math.min(1,k.floor)
+ return inCrypt(k.x,k.z,k.floor)?-1:inAttic(k.x,k.z,k.floor)?2:Math.min(1,k.floor)
 }
 function mapClueButton(){
  if(night26){$('clueBtn').hidden=true;$('dutyList26').innerHTML=list26();return}
@@ -6904,9 +7043,7 @@ function pin26(k,f){
 function mapHasClue(f){return clues&&keys.some(k=>!k.taken&&keyMapFloor(k)===f)}
 function paintMap(f){
  mapFloor=f;
- $('cryptMap').classList.toggle('chosen',f===3);
  $('rooftop').classList.toggle('chosen',f===2);
- if(f===3)return paintCryptMap();
  if(f===2)return paintAtticMap();
  const p=player,X=z=>28-z,Y=x=>51+x;
  const here=roomAt(p.x,p.z,p.floor);
@@ -6964,22 +7101,18 @@ function paintMap(f){
  }
  if(!inCrypt(p.x,p.z,p.floor)&&(p.floor===f||f===1&&inAttic(p.x,p.z,p.floor))&&!(f&&inTower(p.x,p.z,p.floor)))s+='<g transform="translate('+X(p.z)+' '+Y(p.x)+') rotate('+(p.yaw*180/PI)+')"><circle r="1.46" fill="#60ece6" opacity=".21"/><path d="M1.72 0L-.91 -1L-.49 0L-.91 1Z" stroke="#071d25" fill="#84fff0" stroke-width=".17"/></g>';
  s+=mapKeyMarker(f);
- if(!f){
-  const door=cryptEntrance;
-  s+='<g transform="translate('+X(door.z)+' '+Y(door.x)+')"><path d="M0 -1.32L1.09 0 0 1.32 -1.09 0Z" fill="#ffce78" stroke="#2b170a" stroke-width=".13"/><circle r=".34" fill="#572e12"/></g>'
- }
  if(f&&inTower(p.x,p.z,p.floor))s+='<path d="M2.3 51l.8 -.8 .8 .8 -.8 .8Z" fill="#94f4ec"/>';
  $('chart').innerHTML=s+'</svg>';
  $('lower').classList.toggle('chosen',f===0);$('higher').classList.toggle('chosen',f===1);
  $('legend').innerHTML=mapMarkers[f].map(([n,name])=>'<li class="'+(here?.num===n&&p.floor===f?'current ':'')+(Array.from(keyRooms).some(r=>r?.num===n)?'keyRoom':'')+'"><b>'+n+'</b>'+name+'</li>').join('');
  if(f)$('legend').innerHTML+='<li class="'+(Array.from(keyRooms).some(r=>r?.num===7)?'keyRoom':inTower(p.x,p.z,p.floor)?'current':'')+'"><b>7</b>Zvonica</li>';
  if(f)$('legend').innerHTML+='<li class="'+(mapHasClue(2)?'keyRoom':'')+'"><b>8</b>Schody na povalu</li>';
- else $('legend').innerHTML+='<li class="'+(mapHasClue(3)?'keyRoom':'')+'"><b>◇</b>Vchod do katakomb</li>';
  $('you').textContent=mapPosition();
  mapClueButton()
 }
 function mapPosition(){
  const p=player;
+ if(inCrypt(p.x,p.z,p.floor))return 'Mimo mapy';
  return (inCrypt(p.x,p.z,p.floor)?'−I':inAttic(p.x,p.z,p.floor)?'III':inTower(p.x,p.z,p.floor)?Math.round(groundAt(p.x,p.z,p.floor))+' m':p.floor?'II':'I')+' · '+locationOf(p.x,p.z,p.floor)
 }
 function paintAtticMap(){
@@ -7000,22 +7133,6 @@ function paintAtticMap(){
  $('you').textContent=mapPosition();
  $('legend').innerHTML='<li><b>II</b>Podesta pri izbách</li><li class="'+((attic?'current ':'')+(clue?'keyRoom':''))+'"><b>8</b>Povala kláštora</li><li class="'+(tower?'current':'')+'"><b>7</b>Schody do zvonice</li>'
 }
-function paintCryptMap(){
- const p=player,c=cryptState,here=inCrypt(p.x,p.z,p.floor),clue=mapHasClue(3);
- let s=cryptAtlas(here,clue);
- for(let x of [31.5,36.5])for(let z of [-10,-5,0,5])s+='<rect x="'+(x-.46)+'" y="'+(z-.46)+'" width=".92" height=".92" fill="#b9ac8b"/>';
- for(let x of [29,39])for(let z of [-6.6,-1.6,3])s+='<rect x="'+(x-.65)+'" y="'+(z-1.27)+'" width="1.3" height="2.54" fill="#958672" stroke="#b9ac8b" stroke-width=".09"/>';
- for(let x of [29,39])s+='<rect x="'+(x-.63)+'" y="4.65" width="1.26" height=".7" fill="#958672" stroke="#b9ac8b" stroke-width=".09"/>';
- for(let x of [29,34,39])s+='<circle cx="'+x+'" cy="-9.6" r=".56" fill="'+((c.prize||c.read)&&x===29+c.slot*5?'#ffcd70':'#b8a37d')+'"/>';
- s+=mapKeyMarker(3);
- if(here)s+='<g transform="translate('+p.x+' '+p.z+') rotate('+(p.yaw*180/PI)+')"><circle r="1.31" fill="#60ece6" opacity=".23"/><path d="M0 -1.04L.58 .58 0 .31 -.58 .58Z" stroke="#071d25" fill="#84fff0" stroke-width=".12"/></g>';
- $('chart').innerHTML=s+'</svg>';
- $('lower').classList.remove('chosen');$('higher').classList.remove('chosen');mapClueButton();
- $('you').textContent=mapPosition();
- $('legend').innerHTML='<li class="'+(clue?'keyRoom':'')+'"><b>−I</b>Katakomby</li><li class="current"><b>◇</b>'+(c.prize?'Zvitok prečítaný':'Nájdi zapečatený zvitok.')+'</li>';
- if(c.mark&&!c.mark.taken)$('legend').innerHTML+='<li class="keyRoom"><b>'+numbers[c.mark.id]+'</b>'+keyHint(c.mark)+' · '+['prízemie','poschodie','povala','katakomby'][keyMapFloor(c.mark)]+'</li>'
-}
-
 </script>
 <script>
 
@@ -7037,7 +7154,7 @@ function storeWave26(k,pcm){
 // A blocked worker or a very early sound falls back to one lazy sample.
 function primeAudio26(bank){
  if(typeof Worker==='undefined'||typeof Blob==='undefined')return;
- const names=['tile','ring','wood','creak','wick','hinge','slide','handle','sleeve','rug','gate','gravel','snow','mud','stone','latch','stop','press'];
+ const names=['tile','ring','wood','creak','wick','hinge','slide','handle','sleeve','rug','gate','vault30','gravel','snow','mud','stone','latch','stop','press'];
  let url,worker;
  const tidy=()=>{worker?.terminate();if(url)URL.revokeObjectURL(url);url=null};
  try{
@@ -7053,7 +7170,7 @@ function primeAudio26(bank){
  }catch{tidy()}
 }
 function variants28(name){
- return /^(wood|creak|hinge|gate|handle|slide|press|latch|stop)$/.test(name)?4:2
+ return /^(vault30|wood|creak|hinge|gate|handle|slide|press|latch|stop)$/.test(name)?4:2
 }
 function renderWave26(name,index){
  const rate=24000,dur=name==='creak'||name==='hinge'||name==='slide'||name==='gate'?.58:.39;
@@ -7190,7 +7307,14 @@ function renderWave26(name,index){
   hit(toe,102*j,.153,.224,.71);
   scrape(.001,.131,161,soft?610:1470,.66);
   scrape(toe,.117,445,soft?977:2205,.45,.048);
-  if(soft){scrape(.061,.208,275,1210,.81,.18)}
+  if(name==='vault30'){
+   // Leather briefly drags on cold, worn flagstones. The room bus supplies the tail.
+   scrape(.002,.047,421,3630,.51,.008);
+   scrape(toe,.113,367,2180,.37,.075);
+   scrape(.111,.139,501,2670,.14,.12);
+   hit(.004,341*(.91+.06*index),.062,.137,.49);
+   hit(.021,127*j,.201,.18,.36)
+  }else if(soft){scrape(.061,.208,275,1210,.81,.18)}
   else if(snow||grit||wet){
    scrape(.013,.291,341,snow?4190:wet?2670:6460,.68,.143,.003);
    scrape(.113,.241,734,snow?3772:2661,.64,.19,.018);
@@ -7273,8 +7397,8 @@ function roomWet26(x,z,f){
 function material26(p){
  const {x,z,floor:f}=p;
  if(inPark23(x,z,f))return winter26?'snow':'gravel';
- if(inCrypt(x,z,f))return 'gravel';
- if(inTower(x,z,f)||inAttic(x,z,f))return 'wood';
+ if(inCrypt(x,z,f))return 'vault30';
+ if(inTower(x,z,f)||inAttic(x,z,f)||!f&&pulpitHeight30(x,z)>0)return 'wood';
  const stair=onFlight(x,z,f);
  if(stair)return Math.abs(across(stair,x,z))<stair.w*.29?'rug':'wood';
  const r=roomAt(x,z,f);
@@ -7287,12 +7411,16 @@ function walls26(x,z,f){
  const u=player.x,v=player.z,pf=player.floor;
  if(f!==pf){
   if(abs(pf-f)===1&&(onFlight(u,v,pf)||onFlight(x,z,f)))return .47;
-  if((f===0&&pf===1||f===1&&pf===0)&&abs(x)<6.98&&abs(u)<6.98&&z> -10&&v> -10&&z<19.39&&v<19.39)return .16;
+  if((f===0&&pf===1||f===1&&pf===0)&&abs(x)<6.98&&abs(u)<6.98&&z> -10&&v> -10&&z<19.39&&v<19.39){
+   // Test the sightline at the choir slab, keeping the open gallery live.
+   const a=f===1?z:v,b=f===1?v:z;
+   if(a+(b-a)*.30<14.35)return .18
+  }
   return 1.65+.37*abs(f-pf)
  }
  const dx=u-x,dz=v-z,len=hypot(dx,dz);
- if(len<.38)return 0;
- const t0=Math.min(.38,.46/len),t1=1-.12/len;
+ if(len<.076)return 0;
+ const t0=Math.min(.16,.075/len),t1=1-t0;
  let hit=shutBetween(x+dx*t0,z+dz*t0,u,v,f)?.79:0;
  const list=guard?._blocks?.[f]||[];
  for(let i=0;i<list.length;i++){
@@ -7311,10 +7439,11 @@ function route26(b,x,z,f,now=false){
  const occlusion=walls26(x,z,f)+(player.hidden?.33:0);
  const behind=clamp((c*dz-s*dx)/max(.4,d));
  const a=(1-clamp((d-17)/10))/(1+.13*d+.009*d*d)*(.92**behind)*(.48**occlusion);
- const hz=max(440,14800/(1+.092*d+.7*behind+7.5*occlusion));
+ const slab30=occlusion>1.3&&f!==player.floor,above30=f>player.floor;
+ const hz=slab30?(above30?495:328):max(420,15100/(1+.09*d+.94*behind+10.3*occlusion));
  const set=(p,v)=>{if(!p)return;if(now){p.cancelScheduledValues(audio.c.currentTime);p.value=v}else audio._ease(p,v,.029)};
- set(b.pan,.93*clamp((dx*c+dz*s)/max(.81,d),-1,1));
- set(b.level,a);set(b.cutoff,hz);
+ set(b.pan,(slab30?.49:.93)*clamp((dx*c+dz*s)/max(.81,d),-1,1));
+ set(b.level,a*(slab30?(above30?1.27:.74):1));set(b.cutoff,hz);
  set(b.wet,stage26.wet*(.46+.76*clamp(d/10)+.14*occlusion));
  return d
 }
@@ -7406,7 +7535,8 @@ function moveSound26(p,dt,refresh){
  const vel=(.77+speed*.134)*(p.crouch?.35:1)*(m==='rug'?.55:1);
  const vol=vel*(keeper?.426:cleric?.244:self?.173:.232)*(self&&trackOn24()&&speed<=3.1?.23:1);
  const at=d/343;
- cue26(b,m,vol,keeper?.78:cleric?1.12:1,at);
+ cue26(b,m,vol,keeper?.84:cleric?1.09:1,at);
+ if(!self&&p.floor>player.floor&&d<13&&walls26(p.x,p.z,p.floor)>1.3)cue26(b,'vault30',vol*.76,.535,at+.021);
  if(wet&&m!=='snow'&&m!=='gravel')cue26(b,'mud',vol*.58,.93,at+.054);
  // Preserve a quiet interval even when several people run upstairs.
  if(m==='wood'&&d<14&&time>=e.nextJoint&&time>=(a.nextFlex||0)&&Math.random()<(p.crouch?.045:.168)){
@@ -7429,7 +7559,7 @@ function tickAudio26(dt){
   audio._ease(audio.room.wet,a.wet,.18);
   audio._ease(audio.hallGain26.gain,.23+.91*a.wet,.21);
   const g=a.gust;
-  let wind=(.76+.16*sin(time*.89)+.14*sin(time*1.77))*(winter26?.16:.022)*rainLevel14;
+  let wind=(.76+.16*sin(time*.89)+.14*sin(time*1.77))*(winter26?.055:.022)*rainLevel14;
   if(g){
    const r=g.until-time;
    if(r<.21){settle28({...g,open:false},true);a.gust=null}
@@ -8260,8 +8390,7 @@ function detailsIV(){
  }
  vestryVault29(-16.25,24,4.37,7.88);
  vestryVault29(-21.75,24,6.37,7.88);
- vestryVault29(-11.1,-19.6075,11.44,8.315);
- vestryVault29(-11.1,-11.3125,11.44,8.275,true);
+ sacristyRoof30();
  for(let i of [-1,1]){
   for(let f of [0,1]){
    let z=f?6.2:-5.3;
@@ -11175,7 +11304,7 @@ function dutyRoute26(){
 function taskName26(k){return tasks28[duties28[k.id]][0]}
 function postLabel26(k){return locationOf(k.x,k.z,k.floor)+' · '+keySites[k.slot][5]}
 function list26(){
- return keys.map(k=>'<div class="'+(k.taken?'done26':'')+'">'+(k.taken?'✓':numbers[k.id])+'  '+taskName26(k)+'<small>'+['I','II','III','−I'][keyMapFloor(k)]+' · '+postLabel26(k)+(k.taken?'':tasks28[duties28[k.id]][2]>1?' · hlučné':'')+'</small></div>').join('')
+ return keys.map(k=>'<div class="'+(k.taken?'done26':'')+'">'+(k.taken?'✓':numbers[k.id])+'  '+taskName26(k)+'<small>'+(keyMapFloor(k)<0?'Mimo mapy':['I','II','III'][keyMapFloor(k)]+' · '+postLabel26(k))+(k.taken?'':tasks28[duties28[k.id]][2]>1?' · hlučné':'')+'</small></div>').join('')
 }
 function taskSound28(k){
  if(!readyAudio26()||distance(k.x,k.z)>23||party?.arriving)return;
@@ -11549,7 +11678,7 @@ function broadcast(data){if(party)for(let c of party.links.values())if(!party.ho
 const iceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});
 const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
-const worldProtocol=24101;
+const worldProtocol=25101;
 const roomCodes={
  version:['Každý máte inú verziu hry.','Otvorte obaja najnovšiu pozvánku a obnovte stránku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
@@ -11595,7 +11724,7 @@ function stopJoin(r){
  $('joinProgress').hidden=true
 }
 function disband(){
- stopTalking();let old=party;party=null;
+ dropInput30();let old=party;party=null;
  if(!old)return;
  old.online?.stop();old.seq++;clearInterval(old.clock);clearTimeout(old.retry);clearTimeout(old.reconnect);
  old.peer?.destroy();for(let c of [...old.links.values(),...old.pending])c.close();
@@ -12032,7 +12161,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;doText($('room26'),modeName26(pref26));show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab260#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab270#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -12344,7 +12473,7 @@ function reconcileTeam(r,m){
  return true
 }
 function worldFrame(r){
- return {t:'state',n:r.round,duty26:shared26(r),s:quant(time),paused:mode==='paused',inc:r.team.map(p=>p.incarnation||0),p:r.team.map(pose),g:[packGuard(guard),packGuard(priest)],
+ return {t:'state',n:r.round,seal30:+!!cryptState?.open30,duty26:shared26(r),s:quant(time),paused:mode==='paused',inc:r.team.map(p=>p.incarnation||0),p:r.team.map(pose),g:[packGuard(guard),packGuard(priest)],
    extra:worldFlags(),furn:cabinetState(),rummage:encode22(),bash:braceState(),d:passages.map(a=>+a.open).join(''),k:keys.map(k=>k.used?2:k.taken?1:0),loot24:locations24(),music24:kitWorld.track24||0,o:+cctv.on,l:lastPeal,e:escapeStart>=0}
 }
 function sendFrame(force=false){
@@ -12379,6 +12508,12 @@ function hostInput(m,id){
   return
  }
  if(m.t!=='use')return;
+ if(m.a==='seal30'){
+  if(!p.tied&&!p.out26&&nearSeal30(p)&&m.i===cryptState.order.join('')){
+   breakSeal30();sendFrame(true)
+  }
+  return
+ }
  if(m.a==='search22'){
   if(Number.isInteger(m.i)&&m.i>=0&&m.i<searchFurniture.length&&act22(searchFurniture[m.i],m.b,p,m.pos))sendFrame(true);
   return
@@ -12458,6 +12593,7 @@ function receiveWorld(m){
   const d=passages[i];d.open=m.d[i]==='1';
   if(initial)d.angle=+d.open
  }
+ if(m.seal30===1)breakSeal30(initial);
  acceptCabinets(m.furn);accept22(m.rummage);acceptBracing(m.bash);
  if(initial){
   r.arriving=false;
@@ -12648,9 +12784,9 @@ function playSpeech25(ph,pcm){
 function radioSupported(){return mode==='play'&&party?.online&&party.radio&&feed<0&&escapeStart<0}
 function setupRadio(){
  holdButton('radio',talk,stopTalking);
- window.addEventListener('keydown',e=>{if(!kitOpen()&&e.code==='KeyV'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&radioSupported())talk()});
+ window.addEventListener('keydown',e=>{if(!dialog&&!document.hidden&&!kitOpen()&&e.code==='KeyV'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&radioSupported())talk()});
  window.addEventListener('keyup',e=>{if(e.code==='KeyV')stopTalking()});
- window.addEventListener('pagehide',stopTalking);
+ window.addEventListener('pagehide',dropInput30);
  window.addEventListener('blur',stopTalking);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTalking()})
 }
@@ -12666,9 +12802,9 @@ function stopTalking(){
  const m=micSession;micSession=null;radioActive=false;
  if(player)player.talk=0;
  if(!m)return;
- m.stream?.getTracks().forEach(t=>t.stop());
+ m.stream?.getAudioTracks().forEach(t=>t.enabled=false);
  m.src?.disconnect();m.node?.disconnect();m.silence?.disconnect();
- if(m.node?.port){m.node.port.onmessage=null;m.node.port.close()}
+ if(m.node?.port){m.node.port.postMessage(0);m.node.port.onmessage=null;m.node.port.close()}
  if(m.node&&'onaudioprocess' in m.node)m.node.onaudioprocess=null;
  if(m.at>32&&party?.radio===m.r&&mode==='play'&&!document.hidden)sealSpeech(m,packVoice25(m,m.buf.subarray(0,m.at)))
 }
@@ -12679,14 +12815,15 @@ async function talk(){
  const m=micSession={r:party.radio,at:0,buf:new Float32Array(speechBlock25),sum:0,phase:0,energy:0};
  try{
   const c=audio.c;c.resume().catch(()=>{});
-  const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false,channelCount:1}});
-  if(micSession!==m||!radioSupported()){stream.getTracks().forEach(t=>t.stop());if(m===micSession)stopTalking();return}
+  const stream=await radioInput30(m.r);
+  if(micSession!==m||party?.radio!==m.r||document.hidden||!radioSupported()){if(m===micSession)stopTalking();return}
   m.stream=stream;m.src=c.createMediaStreamSource(stream);
-  stream.getAudioTracks()[0].onended=()=>{if(micSession===m)stopTalking()};
+  stream.getAudioTracks()[0].enabled=true;
   const write=samples=>{if(micSession===m)capture25(m,samples,c.sampleRate)};
-  if(c.audioWorklet){
+  if(c.audioWorklet&&typeof AudioWorkletNode!=="undefined")try{
+   if(talk.owner!==c){talk.owner=c;talk.ready=null}
    if(!talk.ready){
-    const src="class Tap extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1024);this.i=0}process(ins){const a=ins[0]?.[0];if(a)for(const x of a){this.b[this.i++]=x;if(this.i===1024){this.port.postMessage(this.b);this.i=0}}return true}}registerProcessor('radio-tap',Tap)";
+    const src="class Tap extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1024);this.i=0;this.port.onmessage=()=>this.done=true}process(ins){if(this.done)return false;const a=ins[0]?.[0];if(a)for(const x of a){this.b[this.i++]=x;if(this.i===1024){this.port.postMessage(this.b);this.i=0}}return true}}registerProcessor('radio-tap',Tap)";
     const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
     talk.ready=c.audioWorklet.addModule(url).then(()=>true,()=>false).finally(()=>URL.revokeObjectURL(url))
    }
@@ -12694,7 +12831,7 @@ async function talk(){
     if(m!==micSession)return;
     m.node=new AudioWorkletNode(c,'radio-tap');m.node.port.onmessage=e=>write(e.data)
    }
-  }
+  }catch{talk.ready=Promise.resolve(false)}
   if(m!==micSession)return;
   if(!m.node){m.node=c.createScriptProcessor(1024,1,1);m.node.onaudioprocess=e=>write(e.inputBuffer.getChannelData(0))}
   m.silence=c.createGain();m.silence.gain.value=0;
@@ -14198,13 +14335,15 @@ function cryptChoice(seed){
  let x=(seed^0xeb053c21)>>>0;
  const choose=n=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return Math.floor(x/4294967296*n)};
  const [bx,bz]=cryptSites[choose(cryptSites.length)];
- return {book:{x:bx,y:.602,z:bz-.07},slot:choose(3),read:false,visited:false,prize:false}
+ const slot=choose(3),order=[0,1,2,choose(3),choose(3)];
+ for(let i=order.length-1;i>0;i--){const j=choose(i+1);[order[i],order[j]]=[order[j],order[i]]}
+ return {book:{x:bx,y:.602,z:bz-.07},slot,read:false,visited:false,prize:false,open30:false,order,knocks:0}
 }
 function freshCryptSeed(){
  let seed=Math.floor(Math.random()*4294967296);
  for(let i=0;i<32&&cryptState;i++){
   const c=cryptChoice(seed);
-  if(c.book.x!==cryptState.book.x||c.book.z!==cryptState.book.z)break;
+  if((c.book.x!==cryptState.book.x||c.book.z!==cryptState.book.z)&&c.order.join('')!==cryptState.order.join(''))break;
   seed=(seed+112993)>>>0
  }
  return seed
@@ -14216,8 +14355,7 @@ function resetCrypt(seed){
 }
 function cryptGoal(){
  const c=cryptState;
- let hint='Pod chórom oproti spovednici vedú do podzemia schody s nápisom KATAKOMBY.';
- if(c.read||c.visited)hint='Pod chórom oproti spovednici zostúp do katakomb a nájdi zvitok s červenou pečaťou.';
+ let hint=c.open30?'Nájdi zvitok s červenou pečaťou.':c.read?'Spomeň si na poradie roziet v zápisníku.':'V laviciach zostal zápisník zvonára.';
  if(c.prize)hint=c.mark&&!c.mark.taken?'Cieľ na mape · '+keyHint(c.mark):'Tajomstvo zvonára je odhalené.';
  return '<p class="'+(c.prize?'done':'')+'">'+(c.prize?'✓':'◇')+'  <b>Katakomby</b> · '+hint+'</p>'
 }
@@ -14234,16 +14372,51 @@ function cryptNear(p){
   return null
  }
  if(abs(p.x)>7.1)return null;
+ if(!c.open30&&c.read&&nearSeal30(p)){
+   // Interact with the rosette under the reticle. The full height of its
+   // panel accepts touches so short players and crouched players can reach.
+   const offset=4.62+p.x+sin(p.yaw)*(18.635-p.z)/(-cos(p.yaw));
+   if(abs(offset)<.73){
+     const n=offset<-.215?2:offset>.215?0:1;
+     return {...action('tap','Poklepať · '+['ľavá','stredná','pravá'][n]+' rozeta'),n}
+   }
+ }
  if(close(c.book.x,c.book.z,1.5))return action('read',!cryptNote?.hidden?'Zavrieť zápisník':'Čítať zápisník zvonára');
  return null
+}
+function nearSeal30(p){
+ return !p.floor&&!p.hidden&&abs(p.x+4.62)<1.5&&p.z>=16.62&&p.z<18.7&&-cos(p.yaw)>.25
+}
+function breakSeal30(silent=false){
+ const c=cryptState;
+ if(!c||c.open30)return;
+ c.open30=true;c.knocks=0;cryptNote.hidden=true;
+ if(!silent){
+  if(nearSeal30(player)){audio.fx('key');notice('Kameň povolil.',2.5)}
+  if(!guest())disturb(-4.62,18.45,7,0)
+ }
 }
 function useCrypt(a,p){
  const c=cryptState;
  if(!c||cryptNear(p)?.what!==a.what)return;
+ if(a.what==='tap'){
+  const picked=cryptNear(p).n;
+  if(picked!==a.n)return;
+  if(picked!==c.order[c.knocks]){
+   c.knocks=0;audio.fx('locked');notice('Tupý úder. Západka sa vrátila.',1.4);return
+  }
+  c.knocks++;audio.fx('hide');
+  if(c.knocks===c.order.length){
+   c.knocks=0;
+   if(guest())broadcast({t:'use',a:'seal30',n:party.round,p:pose(p),i:c.order.join('')});
+   else{breakSeal30();sendFrame(true)}
+  }else notice('Cvaknutie  ·  '+c.knocks+' / '+c.order.length,.8);
+  return
+ }
  if(a.what==='read'){
   if(!cryptNote.hidden){cryptNote.hidden=true;return}
   c.read=true;
-  cryptNote.innerHTML='<small>ZÁPISNÍK ZVONÁRA</small><strong>Keď dozneli zvony</strong>Prešiel som popod chór až ku schodom <b>oproti spovednici</b>. Dolu som odbočil doľava. Za bludiskom chodieb som nechal správu o kľúči. Spoznáš ju podľa červenej pečate.<em>Hľadaj na '+['ľavom','prostrednom','pravom'][c.slot]+' kamennom pulte na konci hrobiek.</em>';
+  cryptNote.innerHTML='<small>ZÁPISNÍK ZVONÁRA</small><strong>Keď dozneli zvony</strong>Pod chórom, oproti spovednici, sú v omietke tri rozety. Postav sa čelom k stene a poklep na ne v tomto poradí.<br><b>'+c.order.map(n=>['ľavá','stredná','pravá'][n]).join(' · ')+'</b><em>Zvitok s červenou pečaťou som nechal na '+['ľavom','prostrednom','pravom'][c.slot]+' kamennom pulte na konci hrobiek.</em>';
   cryptNote.hidden=false;
   audio.fx('hide');return
  }
@@ -14270,7 +14443,6 @@ function drawCrypt(cam){
   return
  }
  if(abs(cam.x)>9||cam.y>6)return;
- if(visibleSphere(cryptEntrance.x,1.44,cryptEntrance.z,2.25))queuedModels.push(cryptPortal.mesh);
  if(visibleSphere(c.book.x,.7,c.book.z,.43))cacheScenePart(cryptJournal,c.book,cryptCover,c.book);
 }
 function cryptCover(b){
@@ -14300,6 +14472,28 @@ function cryptScroll(x){
 function cryptMaterials(){
  // Bake contact shadows, hairline cracks and worn edges into the floor once.
  // This uses the same measured marble swatch as the nave, cut into flags.
+ paint('flags30',1024,1024,(c,w,h)=>{
+  let state=44581;
+  const pick=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+  c.fillStyle='#504136';c.fillRect(0,0,w,h);
+  for(let j=0;j<8;j++){
+   let x=j%2?-72:0;
+   const y=j*128;
+   for(let i=0;i<6;i++){
+    const len=i===5?w-x-(j%2?72:0):Math.floor(153+pick()*32);
+    const u=640+pick()*352,v=635+pick()*386,d=.06+.24*pick(),r=1+4*pick();
+    for(let o of x<0?[0,w]:[0]){
+     c.save();c.beginPath();c.roundRect(x+o+1,y+1,len-2,126,r);c.clip();
+     c.drawImage(images.surfaces,u,v,209,148,x+o,y,len,128);
+     c.fillStyle='rgba(40,31,24,'+d+')';c.fillRect(x+o,y,len,128);
+     c.strokeStyle='#21150ea1';c.strokeRect(x+o+1,y+1,len-2,126);
+     c.strokeStyle='#efdebd50';c.strokeRect(x+o+3,y+3,len-6,122);
+     c.restore()
+    }
+    x+=len
+   }
+  }
+ },true);
  paint('cryptPaving',1024,1024,(ctx,w,h)=>{
   let state=328927;
   const rand=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
@@ -14359,40 +14553,24 @@ function cryptMaterials(){
  }
 }
 // Open stone entrance opposite the confessional.
+function panelPiece30(a,b,y,h){
+ const z=18.67;
+ quad([b,y+h,z],[a,y+h,z],[a,y,z],[b,y,z],'panel',white,.069,(-2.55-a)/4.18,(3.542-y)/3.46,(-2.55-b)/4.18,(3.542-y-h)/3.46)
+}
 function stairDoor(){
- const iron=0x574c43,stone=0xc4ad8c;
- model=[cryptEntrance.x,0,18.693,-1,0];
- const cast=(x,y,z,w,h,d)=>box(x,y,z,w,h,d,'plain',iron,.115);
- box(0,2.657,.081,1.58,.307,.146,'brass',gold,.24);
- wall(0,2.68,.161,1.512,.264,'cryptHall',white,.77);
- for(let i of [-1,1]){
-  cast(i*.788,.04,.063,.029,1.71,.031);
-  for(let j=0;j<6;j++)box(i*.922,.134+.259*j,.105,.238,.253,.25,'stone',j%3===0?0xb5a290:stone,.139);
-  for(let y of [0,1.573]){
-   box(i*.929,y,.126,.335,.164,.332,'stone',0xd8c9b9,.123);
-   box(i*.929,y+.138,.144,.358,.031,.339,'stone',0x9c8b7c,.099)
+ box(-4.62,0,18.803,1.626,2.344,.238,'plaster',white,.065);
+ panelPiece30(-5.43,-3.81,.082,2.258);
+ box(-4.62,.001,18.643,1.624,.082,.148,'stone',0x998474,.091);
+ for(let x of [-5.05,-4.62,-4.19]){
+  const y=1.38;
+  rod([x,y,18.675],[x,y,18.651],.102,.088,'stone',0xb69970,.127,24);
+  rod([x,y,18.654],[x,y,18.648],.081,.079,'brass',0x765435,.15,24);
+  for(let k=0;k<8;k++){
+   const a=k*PI/4;
+   rod([x+.029*cos(a),y+.029*sin(a),18.638],[x+.071*cos(a),y+.071*sin(a),18.644],.018,.006,'brass',0xc9a574,.165,7)
   }
+  rod([x,y,18.651],[x,y,18.621],.026,.018,'brass',0xd0af75,.17,12)
  }
- const pt=(j,t,z)=>[(.797+t)*cos(PI*j/17),1.702+(.551+t)*sin(PI*j/17),z];
- for(let i=0;i<17;i++){
-  const col=i%3?stone:0xab9989,r=i===8?.334:.262,z=i===8?.327:.26;
-  const a=i+.007,b=i+.993;
-  const face=(u,v,x,y)=>quad(pt(a,u,x),pt(b,u,x),pt(b,v,y),pt(a,v,y),'stone',col,.145,.228,.201,.017*i,0);
-  face(0,0,0,z-.043);face(0,.026,z-.043,z);face(.026,r,z,z);
-  face(r,r,z,0);
-  if(i===8)for(let k of [a,b])quad(pt(k,0,z),pt(k,r,z),pt(k,r,0),pt(k,0,0),'stone',col,.125);
- }
- // Bronze keystone.
- box(0,2.289,.333,.028,.235,.018,'plain',bronze,.179);
- box(0,2.429,.334,.124,.03,.021,'plain',bronze,.174);
- for(let i of [-1,1]){
-  const x=i*.932;
-  rod([x,.92,.19],[x,1.157,.421],.048,.032,'plain',iron,.159,7);
-  cyl(x,1.145,.429,.113,.042,'brass',gold,.172,9,.145);
-  candle(x,1.18,.429,.28)
- }
- box(0,0,.227,1.722,.068,.554,'stone',0xdac6a6,.105);
- model=null
 }
 // Only the underground camera needs these warm halos. Keep all other
 // votives in the nave's effects pass, sharing its additive glow texture.
@@ -14412,15 +14590,17 @@ function cryptEffects(cam){
 function buildCrypt(){
  cryptMaterials();
  const css=document.createElement('style');css.textContent=`
- #cryptNote{position:absolute;top:15%;left:50%;transform:translateX(-50%) rotate(-1deg);width:min(87vw,405px);max-height:44dvh;overflow:auto;background:radial-gradient(ellipse at 60% 48%,#eedcb1,#c8aa77 90%);box-shadow:0 6px 40px #000b;padding:clamp(12px,3.8vh,29px);outline:1px solid #6f431a99;outline-offset:-6px;color:#392418;text-align:center;text-shadow:none;font:clamp(15px,2.55vh,20px)/1.35 Georgia,serif}
+ #cryptNote{position:absolute;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain;top:15%;left:50%;transform:translateX(-50%) rotate(-1deg);width:min(87vw,405px);max-height:44dvh;overflow:auto;background:radial-gradient(ellipse at 60% 48%,#eedcb1,#c8aa77 90%);box-shadow:0 6px 40px #000b;padding:clamp(12px,3.8vh,29px);outline:1px solid #6f431a99;outline-offset:-6px;color:#392418;text-align:center;text-shadow:none;font:clamp(15px,2.55vh,20px)/1.35 Georgia,serif}
  #cryptNote :is(small,strong,em){display:block}#cryptNote small{font:600 .61em system-ui,sans-serif;letter-spacing:.23em;color:#713128}
  #cryptNote strong{font:italic 1.55em Georgia,serif;margin:.24em 0 .4em}#cryptNote em{font-size:.77em;margin-top:.7em}
  @media(max-height:500px){#cryptNote{top:8%;width:65vw;font-size:14px;max-height:51dvh}#cryptNote strong{display:none}#cryptNote small{margin-bottom:5px}}
  `;document.head.append(css);
- cryptNote=document.createElement('aside');cryptNote.id='cryptNote';cryptNote.hidden=true;cryptNote.setAttribute('aria-live','polite');$('hud').append(cryptNote);
+ cryptNote=document.createElement('aside');cryptNote.id='cryptNote';cryptNote.hidden=true;cryptNote.setAttribute('aria-live','polite');cryptNote.onclick=()=>cryptNote.hidden=true;$('hud').append(cryptNote);
  const oldFloor=activeFloor;activeFloor=0;model=null;
+ const doorBase30=surfaces14.length;
  stairDoor();
  cryptPortal.mesh=flush({},false);
+ for(let i=doorBase30;i<surfaces14.length;i++)surfaces14[i].seal30=true;
  const firstCryptLight=candles.length;
  const lime=0xbeb5a6,ash=0x9b9797,grey=0x626066;
  function stone(x,y,z,w,h,d,tint=lime,e=.06){box(x,y,z,w,h,d,'stone',tint,e)}
@@ -14441,7 +14621,6 @@ function buildCrypt(){
  }
  buildCryptDescent(stone,arch,iron);
  buildCryptPassages();
- cryptPassagesMesh=flush({},false);
  // Three rows of burial vaults.
  quad([26.4,-3,-11],[41.6,-3,-11],[41.6,-3,5.5],[26.4,-3,5.5],'cryptPaving',0xc6bab0,.039);
  for(let x of [29,34,39]){
@@ -14585,39 +14764,83 @@ function cryptRoute(x,z,...turns){
   while(x!==u||z!==v){x+=2*Math.sign(u-x);z+=2*Math.sign(v-z);visit()}
  }
 }
-cryptRoute(10,26,10,18,14,18,14,14,22,14,22,10,30,10,30,14,34,14,34,10);
-cryptRoute(10,26,18,26,18,18,22,18,22,22,26,22,26,14,30,14);
-cryptRoute(10,22,14,22,14,18);
-cryptRoute(14,14,10,14,10,10,18,10);
-cryptRoute(18,14,18,18);
-cryptRoute(26,10,26,14);
-cryptRoute(22,22,22,26,30,26,30,18,34,18,34,26);
-cryptRoute(34,18,34,14);
-cryptRoute(26,18,30,18);
-for(let {x,z} of cryptCells.values())cryptSpan(x-1,z-1,x+1,z+1);
+function passagePlan30(round){
+ cryptRooms.length=4;cryptCells.clear();
+ let state=(round^0x79f53b0d)>>>0;
+ const choose=n=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return Math.floor(state*n/4294967296)};
+ const stack=[[10,26]];
+ cryptRoute(10,26);
+ while(stack.length){
+  const [x,z]=stack[stack.length-1];
+  const options=[[x+4,z],[x-4,z],[x,z+4],[x,z-4]].filter(([u,v])=>u>=10&&u<=34&&v>=10&&v<=26&&!cryptCells.has(u*100+v));
+  if(!options.length){stack.pop();continue}
+  const dest=options[choose(options.length)];
+  cryptRoute(x,z,...dest);stack.push(dest)
+ }
+ const links=[];
+ for(let x=10;x<=34;x+=4)for(let z=10;z<=26;z+=4){
+  if(x<34&&!cryptCells.has((x+2)*100+z))links.push([x+2,z]);
+  if(z<26&&!cryptCells.has(x*100+z+2))links.push([x,z+2])
+ }
+ for(let i=0;i<4;i++)cryptRoute(...links.splice(choose(links.length),1)[0]);
+ for(const {x,z} of cryptCells.values())cryptSpan(x-1,z-1,x+1,z+1)
+}
+let mazeData30=null,buildingMaze30=false;
+function refreshCrypt30(round){
+ passagePlan30(round);
+ // Preserve unrelated props and decals, and reuse the GPU buffers. No
+ // per-round object indices are inserted into the replicated loosables.
+ const old=[batch,model,activeFloor,streaming];
+ if(mazeData30){
+  const m=mazeData30;
+  blocks.splice(m.b,m.nb);surfaces14.splice(m.s,m.ns);cryptLights.splice(m.l,m.nl)
+ }
+ const b=blocks.length,s=surfaces14.length,l=cryptLights.length,v=candles.length;
+ batch={};model=null;activeFloor=0;streaming=false;buildingMaze30=true;
+ try{
+  buildPassageCells30();
+  cryptPassagesMesh=flush(cryptPassagesMesh||{},false);
+  cryptLights.push(...candles.splice(v));
+  mazeData30={b,s,l,nb:blocks.length-b,ns:surfaces14.length-s,nl:cryptLights.length-l};
+  patrolMaps.delete(blocks)
+ }finally{
+  buildingMaze30=false;[batch,model,activeFloor,streaming]=old
+ }
+}
 function choirOpening(x0,x1,z,h,d,collision=false){
  const core=cryptEntrance.x;
- for(let [a,b] of [[x0,core-.81],[core+.81,x1]]){
+ for(let [a,b] of [[x0,core-.827],[core+.827,x1]]){
   box((a+b)/2,0,z,b-a,h,d,'plaster');
   if(collision)solid((a+b)/2,z,b-a,d)
  }
- box(core,2.25,z,1.62,h-2.25,d,'plaster')
+ box(core,2.25,z,1.654,h-2.25,d,'plaster')
 }
 function choirPanels(){
- for(const [a,b] of [[-6.73,-5.43],[-3.81,-2.55]])wall((a+b)/2,.082,18.705,a-b,3.46,'panel',white,.069);
- wall(-4.62,2.25,18.705,-1.62,1.292,'panel',white,.069)
+ for(const [a,b] of [[-6.73,-5.43],[-3.81,-2.55]]){
+  panelPiece30(a,b,.082,3.46);
+  box((a+b)/2,.001,18.643,b-a,.082,.148,'stone',0x998474,.091)
+ }
+ panelPiece30(-5.43,-3.81,2.34,1.202)
 }
 function buildCryptDescent(stone,arch,iron){
  const x=cryptEntrance.x;
+ stone(x,-.29,19.956,2.035,.291,.109,0xb7ae9c,.085);
+ stone(x,-.043,20.01,2.03,.049,.043,0xe3d3b6,.126);
+ for(let side of [-1,1])stone(x+side*.923,-.146,20.006,.237,2.57,.108,0xbeb5a6,.082);
+ for(let j=0;j<16;j++){
+  const arc=i=>[x-1.004*cos(i*PI/16),-1+.532*sin(i*PI/16),25];
+  const a=arc(j),b=arc(j+1);
+  quad(a,b,[b[0],-.38,25],[a[0],-.38,25],'stone',0xc8bcac,.073)
+ }
  // Cut the springers to the arch on both sides of the actual opening.
  for(let j=0;j<18;j++){
   const edge=(i,z)=>[x-.81*cos(PI*i/18),1.70+.55*sin(PI*i/18),z];
   const a=edge(j,18.692),b=edge(j+1,18.692),c=edge(j+1,20.04),d=edge(j,20.04);
   quad(a,b,c,d,'stone',0xbead97,.086);
-  for(let [u,v] of [[a,b],[d,c]])quad(u,v,[v[0],2.326,v[2]],[u[0],2.326,u[2]],'stone',0xb7a087,.083)
+  for(let [u,v] of [[a,b],[d,c]])quad(u,v,[v[0],2.355,v[2]],[u[0],2.355,u[2]],'stone',0xb7a087,.083)
  }
  for(let i of [-1,1]){
-  stone(x+i*.922,0,19.379,.224,2.317,1.364);
+  stone(x+i*.922,0,19.379,.224,2.347,1.364);
   solid(x+i*.923,19.26,.226,1.66);
   stone(x+i*1.133,-3.08,22.51,.27,5.97,5.04,0xa7998c);
   solid(x+i*1.133,22.52,.27,5.07);
@@ -14641,8 +14864,10 @@ function buildCryptDescent(stone,arch,iron){
 function passageWall(x,z,dx,dz,w,detail=0){
  model=[x,-3,z,-dz,dx];
  solid(x+.074*dx,z+.074*dz,dx?.15:w,dz?.15:w);
- const a=-w/2-.003,b=-a;
- quad([a,2.78,0],[b,2.78,0],[b,0,0],[a,0,0],'masonry',0xb7b6b4,.053,w*.78,2.77);
+ // Thick returns join behind every corner. The face is exactly on the
+ // footprint boundary and the wall extends out of the walkable passage.
+ box(0,-.045,-.104,w,2.815,.208,'masonry',0xb7b6b4,.059);
+ for(let k of [-1,1])box(k*(w/2+.088),-.045,-.115,.177,2.815,.187,'masonry',0xaba8a4,.055);
  box(0,.01,0,w,.179,.137,'stone',0x796c63,.05);
  box(0,1.977,0,w,.122,.133,'stone',0xc1b499,.093);
  if(detail){
@@ -14661,7 +14886,7 @@ function passageWall(x,z,dx,dz,w,detail=0){
  model=null
 }
 function passageSlab(a,b,c,d){
- quad([a,-3,b],[c,-3,b],[c,-3,d],[a,-3,d],'stone',0x938a7f,.047,(c-a)*.49,(d-b)*.49);
+ quad([a,-3,b],[c,-3,b],[c,-3,d],[a,-3,d],'flags30',0xb6aea7,.074,c*.205,d*.205,a*.205,b*.205);
  quad([a,-.405,b],[c,-.405,b],[c,-.405,d],[a,-.405,d],'masonry',0x817873,.037,(c-a)*.4,(d-b)*.4)
 }
 function passageRib(x,z,alongX){
@@ -14691,6 +14916,8 @@ function buildCryptPassages(){
  wall(-.97,-1.24,25.016,1.451,.293,'cryptHall',white,.43);
  passageRib(-4.62,25.11,false);
  cryptStairsMesh=flush({},false);
+}
+function buildPassageCells30(){
  const exits=(x,z)=>cryptCells.has(x*100+z)||x===8&&z===26||x===34&&z===8;
  for(let {x,z} of cryptCells.values()){
   passageSlab(x-1,z-1,x+1,z+1);
@@ -14715,16 +14942,6 @@ function buildCryptPassages(){
   solid(34+s*1.24,5.29,.21,.526)
  }
 }
-function cryptAtlas(here,clue){
- const fill=clue?'#62421f':here?'#23444b':'#242d32';
- let svg='<svg viewBox="-8 -13 52 42" role="img" aria-label="Katakomby a schody do baziliky">';
- const shape=cryptRooms.map(r=>'<rect x="'+r.x0+'" y="'+r.z0+'" width="'+(r.x1-r.x0)+'" height="'+(r.z1-r.z0)+'"/>').join('');
- svg+='<g stroke="#b8a37d" stroke-width=".34">'+shape+'</g><g stroke="'+fill+'" stroke-width=".045" fill="'+fill+'">'+shape+'</g>';
- for(let i=0;i<18;i++)svg+='<path d="M-5.62 '+(20+i*5/18)+'h2" stroke="#baa683" stroke-width=".11"/>';
- return svg+'<text x="-5.7" y="18.35" fill="#ffdd99" font-size="1.64" font-family="Georgia">Bazilika</text>'
-}
-
-
 </script>
 <script>
 'use strict';
@@ -15577,6 +15794,7 @@ function readProps(events){
 
 const propCells15=new Map();
 function captureProp15(x,y,z,k,build){
+ if(buildingMaze30)return build();
  const [X,Y,Z]=xf([x,y,z]),f=+(Y>=4.29),i=looseObjects.length;
  const lines=[],src=quad;
  let height=0,width=0,depth=0;
@@ -16265,7 +16483,18 @@ function drawSupply(a){
    block(i*.332,.213,.217,.062,.124,.036,0xb2a883)
   }
   block(0,.106,.217,.217,.186,.033,0x13181c);
-  for(let i=-1;i<=1;i++)for(let j=0;j<3;j++)block(i*.05,.144+.044*j,.236,.034,.027,.014,j===0?0xc1ac74:0x9ca6a2,.32);
+  
+  const marks30=[6,91,79,102,109,125,7,127,111,57,63,64];
+  for(let n=0;n<12;n++){
+   const x=(n%3-1)*.056,y=.219-.034*Math.floor(n/3),aux=n===9||n===11;
+   block(x,y,.236,.044,.026,.014,aux?0xc1ac74:0xaab4af,.25);
+   const ink=(u,v,w,h)=>quad([u,v+h,.2436],[u+w,v+h,.2436],[u+w,v,.2436],[u,v,.2436],'plain',0x12161a,.04);
+   for(let j=0;j<7;j++)if(marks30[n]&(1<<j)){
+    if(j%3===0)ink(x-.005,y+(j===0?.020:j===3?.003:.0115),.01,.0025);
+    else ink(x+(j<=2?.004:-.0065),y+(j===1||j===5?.013:.005),.0025,.008)
+   }
+   if(n===11)for(const d of [-1,1])ink(x-.003,y+.0115+d*.003,.003,.003)
+  }
   block(0,.252,.237,.151,.02,.01,open?0x55ad77:0xdf5b3e,.66)
  }
  model=null
@@ -16288,6 +16517,7 @@ const shortName=s=>String(s||'').replace(/[^a-zA-Z0-9 À-ž_.-]/g,'').trim().sli
 function myAlias(){return shortName($('alias13').value)}
 function playerTag(p){return p.alias||'Hráč '+(p.netId+1)}
 function closeKit(){
+ pinKey30=null;
  showingPass25=null;
  if(scan22){leave22(false);return}
  if(!kitOpen())return;
@@ -16295,6 +16525,7 @@ function closeKit(){
  if(mode==='play'&&feed<0)capture()
 }
 function sheet(title,text){
+ pinKey30=null;
  showingPass25=null;
  release();$('kitLayer').hidden=false;doText($('kitTitle'),title);
  const body=$('kitBody');body.replaceChildren();body.scrollTop=0;kitNote(text);
@@ -16373,43 +16604,89 @@ function refreshPass25(){
   }
  }
 }
+let pinKey30=null;
 function showPack(){
  if(mode!=='play'||feed>=0||escapeStart>=0)return;
  if(kitOpen()){closeKit();return}
- const p=player;
- sheet('Skúšobňa · Batoh',report26()+'   ·   '+stamp(time));
- if(!p.tied&&!p.hidden){
-  labButton();
-  itemNames.forEach((name,i)=>{
-   if(hasItem(p,i))kitBtn((i===4?'Vystreľovač · '+label15(p):name)+(i===1?' × '+p.ammo:i===4?unlimited15(p)?'  ∞':' × '+p.rounds:''),()=>{equip(i);closeKit()},p.item===i)
-  });
-  panelPass25();
-  kitNote('Odev · '+robeNames[p.robe]+'. Obleč alebo vyzleč si ornát priamo pri vešiaku v sakristii.');
+ const p=player,body=sheet('Batoh','');
+ body.replaceChildren();
+ function el(tag,parent,text){
+   const e=document.createElement(tag);parent.appendChild(e);if(text!=null)e.textContent=text;return e
  }
- if(p.tied)kitBtn('Uvoľniť uzol',()=>{closeKit();pushKit({kind:'knot'})});
- if(party)kitNote('Spoluhráča rozviažeš rukami za 15 s, zapaľovačom z prednej sakristie za 5 s alebo nožom z kuchyne za 3 s. Vyber nástroj a zostaň pri stoličke.');
- if(cabinetInventory())kitNote(cabinetInventory());
- kitNote('Planžeta · pri zamknutej zásuvke ju použiješ automaticky.');
- if(!kitWorld.open)kitNote('Guľôčky v zásobe   ·   '+stash24());
- kitNote('Vystreľovač paintballových guľôčok').className='rubberTitle16';
- kitNote('Zásah farbou zastaví hliadku na 15 s, zásah hlavy na 20 s. Rozptylový model vyšle sedem menších guľôčok za jeden náboj.');
- kitNote('Kód schránky   ·   '+codeLabel());
- kitNote(kitWorld.open?'Schránka je prázdna. Ďalší vystreľovač v tomto kole nie je.':'Nájdi tri útržky s písmenami A, B a C. Zadaj ich čísla v tomto poradí. Jediná schránka je v jednej z izieb kňazov alebo hostí. Je v nej jeden vystreľovač a päť paintballových guľôčok.');
- if(!kitWorld.open&&level===0){kitNote('Schránka · '+supplySites[5].name);for(const q of supplySites.slice(0,3))if(!consumed(q))kitNote(clueHint15(q))}
- if(party)for(let q of party.team)kitNote(playerTag(q)+' · '+(q.tied?'priviazaný v starej sakristii':robeNames[q.robe||0]));
- kitNote('Počas prezerania batoha hra pokračuje.')
+ const pack=el('div',body);pack.id='pack30';
+ const head=el('div',pack);head.className='brief30';el('span',head,report26());el('time',head,stamp(time));
+ if(!p.tied&&!p.hidden){
+   const slots=el('div',pack);slots.className='slots30';
+   const glyphs=['<use href="#lamp"/>','<path d="M2 14l5-8 9-2 6 7-5 8-11 1Zm5-8 3 6 12-1m-12 1-4 8"/>',
+     '<path d="m3 19 6-6 2 2-6 6Z M7 11l6 6M9 13 20 2q2 8-9 13"/>',
+     '<path d="M5 11h12v10H5zM7 11V8h4v3M15 8c-3-1-2-4 0-7 0 2 5 5 0 7ZM5 15h12"/>',
+     '<circle cx="12" cy="12" r="8"/><path d="M1 12h6m10 0h6M12 1v6m0 10v6m0-11h.1"/>'];
+   itemNames.forEach((name,i)=>{
+     if(!hasItem(p,i))return;
+     const b=el('button',slots);b.type='button';b.setAttribute('aria-pressed',String(i===p.item));
+     b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24">'+glyphs[i]+'</svg>';
+     el('span',b,i===4?label15(p):name);
+     if(i===4)b.setAttribute('aria-label','Vystreľovač · '+label15(p)+' · '+(unlimited15(p)?'∞':p.rounds));
+     el('small',b,i===p.item?'V ruke':'Vziať');
+     if(i===1||i===4)el('b',b,i===1?p.ammo:unlimited15(p)?'∞':p.rounds);
+     b.onclick=()=>{equip(i);closeKit()}
+   });
+   labButton();
+   panelPass25()
+ }else if(p.tied)kitBtn('Uvoľniť uzol',()=>{closeKit();pushKit({kind:'knot'})});
+ else kitNote('V úkryte sa výbava nedá meniť.');
+ const rows=el('dl',body);rows.className='items30';
+ function row(key,value){if(value!==''&&value!=null){el('dt',rows,key);el('dd',rows,value)}}
+ row('Odev',robeNames[p.robe]);row('Výbava','Planžeta');
+ if(!kitWorld.open&&stash24())row('Guľôčky',stash24());
+ row('Kľúče',cabinetInventory());
+ if(kitWorld.pieces&&!kitWorld.open)row('Útržky',codeLabel());
+ if(party)for(const q of party.team)if(q!==p)row(playerTag(q),q.tied?'Priviazaný v starej sakristii':robeNames[q.robe||0]);
+ const notes=el('details',body);el('summary',notes,'Použitie výbavy');
+ el('p',notes,'Ornát si vymeníš pri vešiaku v sakristii. Pri zamknutej zásuvke použiješ planžetu automaticky.');
+ if(kitWorld.open)el('p',notes,'Zásah farbou zastaví hliadku na 15 s, zásah hlavy na 20 s. Rozptylový model vyšle sedem guľôčok naraz.');
+ if(party)el('p',notes,'Pri stoličke rozviažeš spoluhráča rukami za 15 s, zapaľovačom za 5 s alebo nožom za 3 s.');
+ el('small',body,'Hra pokračuje aj pri otvorenom batohu.').className='live30'
 }
 function enterCombo(a){
- sheet('Oceľová schránka','Nájdené číslice   ·   '+codeLabel());
- if(kitWorld.pieces!==7){kitNote('Chýbajúce útržky · '+supplySites.slice(0,3).filter(q=>!consumed(q)).map(clueHint15).join(' / '));return}
- const field=document.createElement('input');field.type='text';field.inputMode='numeric';field.maxLength=6;field.autocomplete='off';field.placeholder='••••••';field.setAttribute('aria-label','Šesťmiestny kód');
- $('kitBody').appendChild(field);
- function test(){
-   if(field.value!==kitWorld.code.join('')){audio.fx('locked');field.value='';field.placeholder='Skús znova';return}
-   if(gearNear(player)?.id===a.id)pushKit(a,field.value);
-   closeKit()
+ const body=sheet('Oceľová schránka','');
+ body.innerHTML='<div id="pin30"><div class="lcd30" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><small></small><output></output></div><div class="digits30"></div><button class="open30" type="button">Odomknúť</button></div>';
+ const [lcd,grid,open]=body.firstElementChild.children;
+ let digits='';
+ function showPin(error=false){
+   lcd.firstElementChild.textContent=error?'Prístup zamietnutý':'Zadaj kód';
+   lcd.lastElementChild.textContent=digits.padEnd(6,'–');
+   lcd.classList.toggle('denied30',error);open.disabled=digits.length!==6
  }
- kitBtn('Odomknúť',test);field.onkeydown=e=>{if(e.key==='Enter')test()};field.focus()
+ function press(k){
+   if(!pinKey30||!kitOpen()||mode!=='play')return;
+   if(k==='Enter'){
+     if(digits.length!==6)return;
+     if(kitWorld.open||gearNear(player)?.id!==a.id){closeKit();return}
+     if(kitWorld.pieces!==7||digits!==kitWorld.code.join('')){audio.fx('locked');digits='';showPin(true);return}
+     pushKit(a,digits);closeKit();return
+   }
+   if(k==='C')digits='';
+   else if(k==='⌫')digits=digits.slice(0,-1);
+   else if(digits.length<6)digits+=k;
+   else return;
+   audio.fx('lamp');
+   showPin()
+ }
+ for(const k of '123456789C0⌫'){
+   const b=document.createElement('button');b.type='button';b.textContent=k;
+   if(k==='C'||k==='⌫')b.setAttribute('aria-label',k==='C'?'Vymazať všetko':'Vymazať číslicu');
+   b.onclick=()=>press(k);grid.appendChild(b)
+ }
+ open.onclick=()=>press('Enter');
+ pinKey30=e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey)return false;
+   const k=e.key==='Delete'?'C':e.key==='Backspace'?'⌫':e.key;
+   if(!/^[0-9C⌫]$/.test(k)&&k!=='Enter')return false;
+   if(k==='Enter'&&(e.target?.id==='closeKit'||e.target?.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&digits.length<6))return false;
+   e.preventDefault();if(!e.repeat)press(k);return true
+ };
+ showPin();lcd.focus({preventScroll:true})
 }
 function equipmentAction(a){
  if(a.kind==='supply'&&supplySites[a.id].type==='case')enterCombo(a);
@@ -17274,7 +17551,7 @@ function nextRound14(){
  let s=freshCryptSeed(),last=supplySites[5];
  for(let i=0;i<96;i++){
   const [x,z]=moveCase15(s);
-  if((!night26||taskSet28(s)!==lastTasks28)&&(x!==last.x||z!==last.z)&&positionNotes15(s).every((n,j)=>n!==supplySites[j].index))break;
+  if((!cryptState||cryptChoice(s).order.join('')!==cryptState.order.join(''))&&(!night26||taskSet28(s)!==lastTasks28)&&(x!==last.x||z!==last.z)&&positionNotes15(s).every((n,j)=>n!==supplySites[j].index))break;
   s=(Math.imul(1664525,s)+1013904223)>>>0
  }
  return s
@@ -17355,6 +17632,7 @@ function clearDamage14(){
 function staticTrace14(q){
  const X=1/(q.i||1e-12),Y=1/(q.j||1e-12),Z=1/(q.k||1e-12);
  for(const c of surfaces14){
+  if(c.seal30&&cryptState?.open30)continue;
   let x=(c.ax-.003-q.x)*X,u=(c.bx+.003-q.x)*X,y=(c.ay-.003-q.y)*Y,v=(c.by+.003-q.y)*Y,z=(c.az-.003-q.z)*Z,w=(c.bz+.003-q.z)*Z;
   if(max(0,min(x,u),min(y,v),min(z,w))>min(q.r,max(x,u),max(y,v),max(z,w)))continue;
   const a=c.d14;
@@ -17561,6 +17839,7 @@ function initRecorded14(){
  }
 }
 function mixWeather14(silent=false){
+ soundscape30(silent);
  if(!rec14.gain)return;
  const t=rec14.ctx.currentTime;
  if(!silent&&t-rec14.at<.055)return;
@@ -17735,7 +18014,7 @@ function setup(){
  on('how',()=>show('tutorial'));on('settings',()=>show('prefs'));on('pauseHelp',()=>show('tutorial'));on('pausePrefs',()=>show('prefs'));on('close',back);
  document.querySelectorAll('.back').forEach(el=>el.onclick=back);
  document.querySelectorAll('.leave').forEach(el=>el.onclick=menu);
- on('audio',()=>{stopTalking();audio.mute(!audio.muted);$('audio').querySelector('use').setAttribute('href',audio.muted?'#mute':'#speaker');$('audio').setAttribute('aria-pressed',String(!audio.muted))});
+ on('audio',()=>{dropInput30();audio.mute(!audio.muted);$('audio').querySelector('use').setAttribute('href',audio.muted?'#mute':'#speaker');$('audio').setAttribute('aria-pressed',String(!audio.muted))});
  if(!document.fullscreenEnabled)$('screen').hidden=true;
  on('screen',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}});
  on('leaveCamera',()=>{if(mode==='play')changeCam(-1)});on('action',interact);on('flash',toggleLight);on('duck',crouch);on('toss',throwStone);
@@ -17782,6 +18061,7 @@ function start(packet){
  $('start').blur();clearInput();level=party?party.level:+$('level').value;resetRules26(packet);resetSecurity();keeperVisible=level!==3;
  lastCapture=-2;lastPeal=-30;player={netId:party?.id||0,floor:0,x:plan.start[0],z:plan.start[1],yaw:0,pitch:.115,crouch:false,hidden:false,lamp:true,speed:0,keys:0,stamina:1,ammo:3,spent:false};
  roundSeed=guest()?packet.seed>>>0:nextRound14();
+ resetCrypt(roundSeed);refreshCrypt30(roundSeed);
  duties28=night26?assignment28(roundSeed):[];
  if(night26)lastTasks28=taskSet28(roundSeed);
  arrangeCases14();
@@ -17791,13 +18071,13 @@ function start(packet){
  passages.forEach(d=>{d.open=d.type==='arch';d.angle=d.open?1:0});time=step=stride=sprint=fpsTime=frames=0;flash=1;height=1.6;stones=[];last=performance.now();action=null;
  
  player.look=outfit.slice();player.brace=-1;player.talk=0;
- resetCrypt(roundSeed);resetCabinets(roundSeed);resetBracing();keys=guest()?[]:(night26?dutyRoute26():freshKeys());
+ resetCabinets(roundSeed);resetBracing();keys=guest()?[]:(night26?dutyRoute26():freshKeys());
  slots28=night26?(guest()?packet.k.map(v=>keySites[v[1]]):keys.map(k=>keySites[k.slot])).filter(Boolean):[];
  initKit();if(party){party.won=false;party.winTime=0;party.netAt=-1;party.drift=0;startTeam(packet)}
  fillDrawers24();
  mode='play';show();$('menu').hidden=true;$('pauseBtn').hidden=false;$('hud').hidden=false;$('slits').hidden=true;$('red').style.opacity=0;
  $('action').classList.remove('leaving');$('action').hidden=true;$('threat').hidden=true;$('hints').style.opacity=1;
- audio.start();audio.pause(false);initRecorded14();warmImpacts();resetEvidence26();resetSnow26();resetAudio26();audio.fx('start');if(!guest())capture();
+ audio.start();audio.pause(false);initRecorded14();beginScore30();warmImpacts();resetEvidence26();resetSnow26();resetAudio26();audio.fx('start');if(!guest())capture();
  notice(touch?'Paintballové guľôčky ∞ · Výbavu zmeníš v batohu.':'Paintballové guľôčky ∞ · Q výstrel · T výbava a presun',5);
  if(night26)notice('Na mape je päť úloh. Vydrž do 06:00 a vyjdi hlavnou bránou.',6);
  updateHUD();frameView()
@@ -17807,6 +18087,7 @@ function pause(remote=false){
  partyPause(true,remote===true);
  mode='paused';closeKit();release();audio.pause(true);$('hud').hidden=true;
  $('pauseFace').innerHTML=portrait(player.look,true,player.robe);$('task').textContent=report26();
+ $('state30').textContent=difficulty13[level]+' · '+(winter26?'Snehová búrka':'Dážď')+' · '+stamp(time);
  updateInvite(party);goalLog();$('sideGoals').innerHTML+=cryptGoal()+gardenGoal23();if(night26)$('sideGoals').innerHTML='<h4>NOČNÁ OBCHÔDZKA</h4>'+list26()+$('sideGoals').innerHTML;const inventory=document.createElement('p');inventory.textContent=cabinetInventory();$('sideGoals').appendChild(inventory);show('pauseView');
  if(party?.host)sendFrame(true)
 }
@@ -17819,7 +18100,7 @@ function resume(remote=false){
 }
 function end(win){
  if(mode!=='play')return;
- mode='end';if(dialog)show();if(feed>=0)changeCam(-1);stopTrack24();mixWeather14(true);closeKit();release();$('hud').hidden=true;$('pauseBtn').hidden=true;$('red').style.opacity=0;$('slits').hidden=true;
+ dropInput30();mode='end';if(dialog)show();if(feed>=0)changeCam(-1);stopTrack24();mixWeather14(true);closeKit();release();$('hud').hidden=true;$('pauseBtn').hidden=true;$('red').style.opacity=0;$('slits').hidden=true;
  let scare=!win&&$('scare').checked;
  const captor=priest.caught?priest:guard;
  const loser=captor.caughtPlayer?.netId;
@@ -17847,6 +18128,7 @@ function near(){
  if(p.hidden)return {label:p.booth.grave?'Vyliezť z hrobu':p.booth.bed?'Vyliezť spod postele':p.booth.pew?'Vyliezť spod lavice':p.booth.closet?'Vyjsť zo skrine':'Vyjsť zo spovednice',kind:'out'};
  if(feed>=0)return null;
  const help=helpAction(p);if(help)return help;
+ if(!p.floor&&pulpitHeight30(p.x,p.z)>.42)return null;
  const low24=p.crouch&&cabinetNear(p);if(low24?.piece)return low24;
  const available=keyAction(p);if(available)return available;
  const supply=gearNear(p);if(supply)return supply;
@@ -18112,7 +18394,7 @@ function frame(now){
  measureFrame(gap);
 }
 function turn(dx,dy){
- if(kitOpen())return;
+ if(kitOpen()||!Number.isFinite(dx)||!Number.isFinite(dy))return;
  if(mode!=='play'||feed>=0||escapeStart>=0)return;
  const zoomTurn=1-aimBlend15*(weapon15()===2?.62:.315);dx*=zoomTurn;dy*=zoomTurn;
  let p=player;p.yaw+=dx;p.pitch=clamp(p.pitch+dy,-1.34,1.44);
@@ -18129,7 +18411,7 @@ document.addEventListener('keydown',e=>{
    return
  }
  if(scan22){keys22(e);return}
- if(kitOpen()){if(e.code==='Escape'||e.code==='KeyI'||(e.code==='KeyT'&&e.target?.tagName!=='INPUT')){e.preventDefault();closeKit()}return}
+ if(kitOpen()){if(pinKey30&&pinKey30(e))return;if(e.code==='Escape'||e.code==='KeyI'||(e.code==='KeyT'&&e.target?.tagName!=='INPUT')){e.preventDefault();closeKit()}return}
  if(mode==='play'&&feed<0&&e.code==='KeyI'&&!e.repeat){e.preventDefault();showPack();return}
  if(e.code==='KeyM'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&(mode==='play'||mode==='paused')){if(dialog==='atlas')back();else openMap();return}
  if(mode==='play'&&feed>=0){
@@ -18149,8 +18431,24 @@ document.addEventListener('keydown',e=>{
  if(e.code.startsWith('Shift'))player.crouch=false
 });
 document.addEventListener('keyup',e=>{held[e.code]=false});
-document.addEventListener('pointerlockchange',()=>{const had=locked;locked=document.pointerLockElement===canvas;if(had&&!locked&&mode==='play'&&feed<0&&!kitOpen()&&!dialog){clearInput();notice('Klikni do hry pre ovládanie myšou. Pauza · K',2.4)}if(locked&&(mode!=='play'||feed>=0||kitOpen()||dialog==='atlas'))release()});
-document.addEventListener('mousemove',e=>{if(locked){let f=+$('sensitivity').value*.000025;turn(e.movementX*f,-e.movementY*f)}});
+// Ignore synthetic re-centering on pointer capture and reject isolated
+// device-coordinate jumps without smoothing ordinary mouse movement.
+let lookTick30=-1,accept30=0;
+function resetLook30(){lookId=null;dragging=false;lookTick30=-1;accept30=performance.now()+44}
+function motion30(x,y,f,drag=false){
+ if(!isFinite(x)||!isFinite(y)||!isFinite(f)||dialog||document.hidden)return;
+ const t=performance.now(),dt=lookTick30<0?16:clamp(t-lookTick30,1,38);
+ lookTick30=t;
+ const pixels=hypot(x,y);
+ if(!pixels||pixels>(drag?max(125,min(innerWidth,innerHeight)*.43):min(430,169+dt*10))||(!drag&&t<accept30&&pixels>26))return;
+ const speed=min(f,(drag?.60:.20+.012*dt)/pixels);
+ turn(x*speed,-y*speed)
+}
+window.addEventListener('blur',resetLook30);
+window.addEventListener('resize',resetLook30);
+document.addEventListener('visibilitychange',resetLook30);
+document.addEventListener('pointerlockchange',()=>{resetLook30();const had=locked;locked=document.pointerLockElement===canvas;if(had&&!locked&&mode==='play'&&feed<0&&!kitOpen()&&!dialog){clearInput();notice('Klikni do hry pre ovládanie myšou. Pauza · K',2.4)}if(locked&&(mode!=='play'||feed>=0||kitOpen()||dialog==='atlas'))release()});
+document.addEventListener('mousemove',e=>{if(locked){let f=+$('sensitivity').value*.000025;motion30(e.movementX,e.movementY,f)}});
 canvas.onpointerdown=e=>{
  if(kitOpen())return;
  if(mode!=='play'||feed>=0||escapeStart>=0)return;
@@ -18166,7 +18464,7 @@ canvas.onpointermove=e=>{
  let dx=e.clientX-lookX,dy=e.clientY-lookY;
  if(!dragging&&hypot(e.clientX-lookOriginX,e.clientY-lookOriginY)<(mouse?1:5))return;
  dragging=true;
- turn(dx*f,-dy*f);lookX=e.clientX;lookY=e.clientY
+ motion30(dx,dy,f,true);lookX=e.clientX;lookY=e.clientY
 };
 canvas.onpointerup=e=>{
  if(lookId!==e.pointerId)return;
@@ -18197,13 +18495,13 @@ function stick(e){
 }
 $('stick').onpointermove=stick;
 $('stick').onlostpointercapture=$('stick').onpointerup=$('stick').onpointercancel=endStick;
-window.addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+window.addEventListener('blur',()=>{if(!input30||input30.stream||document.hidden)pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('resize',()=>{if(stickId!==null)endStick();if(mode==='paused'&&feed<0)frameView()});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause()});
 canvas.addEventListener('webglcontextrestored',()=>location.reload());
 const assets={"grove23.webp":"art13/grove23.webp","saints23.webp":"art13/saints23.webp","cloister18.webp":"art13/cloister18.webp","devotional17.webp":"art13/devotional17.webp","material17.webp":"art13/material17.webp","relief17.webp":"art13/relief17.webp","ground.webp":"art13/ground18.webp","volume.webp":"art13/volume18.webp","priest.webp":"art13/priest.webp","okna.webp":"art13/okna.webp","loft.jpg":"art13/loft.jpg","church.jpg":"art13/church.jpg","altar.jpg":"art13/altar.jpg","surfaces.webp":"art13/surfaces.webp","wall.webp":"art13/wall.webp","vault.webp":"art13/vault.webp","reredos.webp":"art13/reredos.webp","fresco42.jpg":"art13/fresco42.jpg","parish35.jpg":"art13/parish35.jpg","altarArt.webp":"art13/altarArt.webp","details.webp":"art13/details.webp"};
 async function boot(){
- setup();setupLooks();setupRadio();setupBracing();setupMap();cameraSetup();
+ setup();setupLooks();setupRadio();scoreControl30();setupBracing();setupMap();cameraSetup();
  try{
   initGL();loadPartyFaces();
   await Promise.all(['grove23.webp','saints23.webp','cloister18.webp','devotional17.webp','material17.webp','relief17.webp','ground.webp','volume.webp','loft.jpg','church.jpg','altar.jpg','keeper.webp','priest.webp','okna.webp','surfaces.webp','wall.webp','vault.webp','reredos.webp','fresco42.jpg','parish35.jpg','altarArt.webp','details.webp'].map(async name=>{
