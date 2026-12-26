@@ -113,6 +113,7 @@ function doorGeometry(d){
    const off=i*(w+.014-w*.5*k),s=w*.5*l,ang=B-i*a;
    model=[d.x+off*cos(B)-s*sin(B),base,d.z+off*sin(B)+s*cos(B),cos(ang),sin(ang)];
    scarPanel14(d,i);box(0,.026,0,w,h,.078,'wood',0x88624c);
+   if(i===1)box(-w*.5-.011,.027,0,.048,h-.002,.041,'wood',0x614131);
    for(let j of [-1,1]){
     let t=j*.044,u=i<0?.001:.5;
     quad([-w*.5,h+.024,t],[w*.5,h+.024,t],[w*.5,.027,t],[-w*.5,.027,t],'leaf',white,.095,u+.498,1,u,0);
@@ -129,7 +130,7 @@ function doorGeometry(d){
 }
 function specialAction(p){
  if(bellLanded14&&((p.floor===1&&abs(p.x)<1.07&&p.z>=18.06&&p.z<19.45&&cos(p.yaw)<-.4)||(sealed15&&p.floor===5&&abs(p.z-20.54)<.58&&p.x< -3.08&&p.x> -4.25&&sin(p.yaw)>.4)))return {kind:'rubble',label:'Zavalený vstup do veže'};
- if(p.floor===1&&p.z>=-17.96&&p.z<=-14.78&&p.x>-7.65&&p.x<-5.1)return {kind:'peek',label:p.peeking?'Odstúpiť od okna':'Pozrieť sa do kostola'};
+ if(p.floor===1&&abs(p.z+16.37)<.989&&p.x>-7.54&&p.x<-5.1)return {kind:'peek',label:p.peeking?'Odstúpiť od okna':'Pozrieť sa do kostola'};
  let choice=null,nearest=2;
  if(!p.floor&&p.x< -6.68&&p.x>-8.65&&abs(p.z+20.42)<1.76&&sin(p.yaw)>.2)return {kind:'camera',label:cctv.on?'Sledovať kamery':'Počítač je vypnutý'};
  if(!p.floor&&distance(gate.x,gate.z)<2.36)return {kind:'gate',label:'Skontrolovať mrežu'};
@@ -1280,11 +1281,11 @@ function drawBuildings(cam,monitor){
        if(x<6.97||z< -8)continue;
      }else if(z> -23.73||x>4.8)continue;
      const ajar=d.angle>.002||d.open;
-     ymin=-.15;ymax=ajar?4.7:3.34;
+     ymin=-.15;ymax=ajar?(nave?16:4.7):3.34;
      xmin=nave?(ajar?-7.63:6.62):-17.36;xmax=nave?7.46:-5.17;
-     zmin=nave?(ajar?5.7:15.15):-24.72;zmax=nave?19.9:(ajar?-7.15:-23.16);
+     zmin=nave?(ajar?-24.5:15.15):-24.72;zmax=nave?19.9:(ajar?-6.65:-23.16);
      if(ajar){
-       if(nave)draw(staticMesh);
+       if(nave){draw(staticMesh);draw(choirMesh);draw(organMesh)}
        else draw(groundMesh)
      }
      draw(sharedBuilding);

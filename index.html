@@ -766,6 +766,58 @@ body.inspecting22 #hud,body.inspecting22 #pauseBtn{visibility:hidden!important;p
 }
 @media(prefers-reduced-motion:reduce){#menu *{animation:none!important}}
 
+</style><style>
+/* The use / exit prompt stays above the bag even when text wraps or
+   the player is offered a door brace. No empty rectangle eats taps. */
+#prompts27{position:absolute;bottom:calc(var(--pad) + 35px);left:50%;transform:translateX(-50%);width:min(88vw,760px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+#hud #prompts27 :is(#action,#brace,#message,#memo13,#gear13){position:relative;inset:auto!important;translate:none;transform:none;max-width:100%;margin:0;white-space:normal;flex:none}
+#hud #prompts27 #gear13{white-space:nowrap;justify-content:center;pointer-events:none}
+#hud #prompts27 #gear13 button{pointer-events:auto}
+#hud #prompts27 #memo13:empty,#hud #prompts27 #message:empty{display:none}
+#hud #prompts27 :is(#message,#memo13){width:100%;max-width:100%;line-height:1.2;text-wrap:pretty}
+#hud #prompts27 #brace{overflow:hidden}
+#hud:has(#cryptNote:not([hidden])) :is(#memo13,#message){visibility:hidden}
+body:has(#kitLayer:not([hidden])) #hud :is(#prompts27,#mobile,#dot,#cryptNote,#radio),
+#hud.watching #prompts27,body.inspecting22 .tools{display:none!important}
+#hud.watching:has(#confirmOff:not([hidden])) #threat{visibility:hidden}
+@media(max-width:1220px){#hud #hints{display:none}}
+@media(max-height:520px) and (orientation:landscape){
+ html:not(.is-touch) #prompts27{bottom:15px;width:55vw;gap:5px}
+ html:not(.is-touch) #condition{top:auto;bottom:var(--pad)}
+ html:not(.is-touch) #condition i{width:44px}
+ html:not(.is-touch) #prompts27 #action{padding:7px 10px;min-height:39px;font-size:16px}
+}
+.is-touch #prompts27{bottom:var(--base);left:var(--mid);width:min(390px,calc(100vw - var(--left) - var(--right) - 2 * max(var(--stack),var(--stick-size)) - 30px));gap:6px}
+.is-touch #hud #prompts27 #gear13{flex-direction:row;align-items:center;gap:6px}
+.is-touch #hud #prompts27 #gear13 button{max-width:100%;min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis}
+.is-touch #hud #prompts27 #gear13 #useKit{flex-shrink:0}
+.is-touch #hud #prompts27 :is(#action,#brace){width:max-content;max-width:100%}
+.is-touch #hud #prompts27 #message{font-size:clamp(13px,3.8vmin,16px)}
+.is-touch #hud #mapCredit{bottom:1px}
+.is-touch #hud #cryptNote{max-height:calc(100dvh - var(--edge) - var(--base) - 172px)}
+@media(orientation:portrait){
+ /* The middle column sits between the two thumbs. Keep the wide action
+    prompt and notices above both the peek keys and the aim button. */
+ .is-touch #hud{--lower27:max(calc(var(--stack) + var(--thumb) + var(--space)),calc(var(--stick-size) + 54px))}
+ .is-touch #prompts27{width:var(--prompt-w)}
+ .is-touch #hud #prompts27 #gear13{flex-direction:column;justify-content:center;min-height:var(--lower27);width:min(155px,calc(100vw - var(--left) - var(--right) - var(--stack) - var(--stick-size) - 20px))}
+ .is-touch #hud #prompts27 #gear13 button{white-space:normal;overflow-wrap:anywhere;line-height:1.12}
+ .is-touch #hud #cryptNote{max-height:calc(100dvh - var(--edge) - var(--base) - var(--lower27) - 191px)}
+}
+@media(orientation:portrait),(max-width:670px){
+ .is-touch #hud #fps{left:84px;top:31px;transform:none;font-size:9px;white-space:nowrap;width:auto}
+ .is-touch #hud #where{top:calc(var(--edge) + 54px)}
+}
+@media(max-width:365px) and (orientation:portrait){
+ .is-touch #hud .bag{gap:3px;font-size:16px}
+ .is-touch #hud .bag svg{width:19px;margin-right:0}
+ .is-touch #hud #gear13 #useKit:before{display:none}
+}
+@media(max-height:360px) and (orientation:landscape){
+ .is-touch #prompts27{gap:4px}
+ .is-touch #hud #prompts27 :is(#action,#brace){min-height:41px;padding:5px 8px;font-size:14px}
+ .is-touch #hud #prompts27 #gear13 button{min-height:40px;font-size:13px;padding:4px 7px}
+}
 </style></head>
 <body>
 <!-- KOSTOLNÍK | Version 0.21.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
@@ -815,7 +867,7 @@ Character, title artwork and decorative materials created for the game using the
  <button id="ranks13"><svg viewBox="0 0 24 24"><path d="M7 3h10v5q0 7-5 7t-5-7zM7 5H3q0 7 6 7m8-7h4q0 7-6 7m-3 3v5m-5 1h10"/></svg>Rebríček</button><div class="footnote"><svg><use href="#headphones"/></svg>Odporúčame hrať so slúchadlami</div>
 </main>
 <div id="hud" hidden>
- <button id="brace" hidden>Podrž dvere</button>
+ 
  <button id="radio" hidden aria-label="Podrž a hovor"><svg viewBox="0 0 24 24"><path d="M6 9v-7m4 7V6h3v3M5 9h13v13H5zM8 12h7m-7 3h7m-7 4h1M17 7q3-2 0-4m3-2q4 4 0 8"/></svg><span id="waveLabel"></span></button>
  <div class="bag"><svg><use href="#key"/></svg><b id="found">0</b><span>/</span>5<time hidden id="shiftClock26"></time><small id="fps" hidden></small></div>
  <div id="tv" hidden>
@@ -837,11 +889,15 @@ Character, title artwork and decorative materials created for the game using the
     <div id="confirmOff" hidden><div><small>VOLITEĽNÁ ÚLOHA</small><h3>Vypnúť počítač?</h3><p>Kostolník ťa už na kamerách neuvidí. Do konca hry však o obraz prídeš aj ty.</p><div><button id="cancelOff">Späť</button><button id="doOff">Vypnúť</button></div></div></div>
    </div>
   </div><div id="where"></div><div id="squad"></div><div id="threat" hidden><svg><use href="#eye"/></svg><span></span><i></i></div>
- <div id="mapCredit" hidden>© OpenStreetMap contributors</div><div id="dot"></div><div id="message" aria-live="polite"></div>
- <button id="action" hidden><kbd>E</kbd><svg aria-hidden="true"><use id="actionSign" href="#handIcon"/></svg><span></span></button>
+ <div id="mapCredit" hidden>© OpenStreetMap contributors</div><div id="dot"></div>
+ 
  <div id="condition"><svg id="isLow"><use href="#crouch"/></svg><svg id="lit"><use href="#lamp"/></svg><svg><use href="#stone"/></svg><b id="ammo">3</b><i><b id="stamina"></b></i></div>
  <div id="hints"><span><kbd>Z/X</kbd> náklon</span><span><kbd>K</kbd> pauza</span><span><kbd>M</kbd> mapa</span><span><kbd>WASD</kbd> pohyb</span><span><kbd>Shift</kbd> beh</span><span><kbd>C</kbd> prikrčiť sa</span><span><kbd>E</kbd> akcia</span><span><kbd>L</kbd> baterka</span><span><kbd>Q</kbd> hod / výstrel</span></div>
- <div id="gear13"><button id="bag13" title="Batoh" aria-label="Batoh a výbava">I · Batoh</button><button id="useKit" hidden aria-label="Vystreliť paintballovú guľôčku">Výstrel</button></div><div id="memo13"></div><div id="mobile">
+ <div id="prompts27"><div id="message" aria-live="polite"></div>
+<div id="memo13"></div>
+<button id="brace" hidden>Podrž dvere</button>
+<button id="action" hidden><kbd>E</kbd><svg aria-hidden="true"><use id="actionSign" href="#handIcon"/></svg><span></span></button>
+<div id="gear13"><button id="bag13" title="Batoh" aria-label="Batoh a výbava">I · Batoh</button><button id="useKit" hidden aria-label="Vystreliť paintballovú guľôčku">Výstrel</button></div></div><div id="mobile">
   <div id="stick"><i></i></div><button id="left26" aria-label="Nakloniť sa vľavo"><svg viewBox="0 0 24 24"><path d="M9 6L3 12l6 6M4 12h10M15 20l5-8"/><circle cx="18" cy="6" r="3"/></svg></button><button id="right26" aria-label="Nakloniť sa vpravo"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M9 6L3 12l6 6M4 12h10M15 20l5-8"/><circle cx="18" cy="6" r="3"/></svg></button>
   <button id="flash" aria-label="Baterka"><svg><use href="#lamp"/></svg></button>
   <button id="duck" aria-label="Prikrčiť sa"><svg><use href="#crouch"/></svg></button>
@@ -922,7 +978,7 @@ Character, title artwork and decorative materials created for the game using the
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · v0.24.0</small>
+  <small class="version">KOSTOLNÍK · v0.24.1</small>
   
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
   <label for="sensitivity">Citlivosť pohľadu</label><input id="sensitivity" type="range" min="25" max="180" value="92">
@@ -996,7 +1052,7 @@ float pack26(vec2 p){
 }
 uniform int yard23;
 uniform vec4 cutout;
-uniform float inside;
+uniform vec4 inside; // depth, half width, low and high edges of this opening
 in vec3 P,N;
 in vec4 C;
 in vec2 T;
@@ -1016,10 +1072,10 @@ float footShade(vec4 actor,vec2 axis){
 }
 
 void main(){
- if(inside>0.){
+ if(inside.x>0. && P.y>inside.z && P.y<inside.w){
    vec2 offset=P.xz-cutout.xy;
    float t=dot(offset,cutout.zw);
-   if(t<inside && t>-.46 && abs(dot(offset,vec2(cutout.w,-cutout.z)))<.825 && abs(P.y-eye.y)<1.9)discard;
+   if(t<inside.x && t>-.305 && abs(dot(offset,vec2(cutout.w,-cutout.z)))<inside.y)discard;
  }
  vec4 texel=texture(skin,T,surface==7?-.51:-.20);
  if(surface==7&&!economy){
@@ -1551,6 +1607,9 @@ function tickSnow26(dt){
  const ease=v=>{v=clamp(v);return v*v*(3-2*v)};
  sashAngle26=windType26===1&&age>0&&age<7.5?
    ease(age/.59)*ease((7.5-age)/1.07)*(.866+.163*sin(4*age)+.11*sin(8.7*age)/(1.+age)):0;
+ if(sashAngle26>0)for(const p of teamPlayers())if(p.floor===1&&p.z>14.45&&p.z<16.62&&p.x>5.28){
+   sashAngle26=min(sashAngle26,clamp((6.47-p.x)/1.13,0,1.1))
+ }
  dip26=windType26===2&&age>0&&age<3.6?ease(age/.29)*ease((3.6-age)/2.34)*(.34+.169*sin(7.4*age)):0;
 }
 function hingedSash26(a){
@@ -1903,7 +1962,7 @@ function framePlanes(cam,fx,fy,fz,rx,rz,ux,uy,uz,zx,zy){
   else if(x< -7.3&&z<11.2&&y<4.2){ymax=14.9;xmin=-17.8}
   // Stay behind the sanctuary wall when the old sacristy door is closed
   // or outside the view. Keep the wall itself and all of its trim.
-  if(x< -5.58&&x> -17.2&&z< -7.08&&y<4.2){
+  if(x< -5.58&&x> -17.2&&z< -7.08&&y<4.2&&roomAt(x,z,0)?.num===10){
    const passage=passages.find(d=>d.type==='existing');
    if(passage&&passage.angle<.001&&!passage.open||!visibleSphere(-5.24,1.56,-14.92,1.68)){
     xmax=-4.38;ymax=5.28
@@ -2131,10 +2190,11 @@ function render(cam,g,monitor=false,tile=null){
  const o=cam.cover;
  if(o){
    gl.uniform4f(loc.cutout,o.cx,o.cz,o.s,-o.co);
-   gl.uniform1f(loc.inside,o.booth?.785:o.linen?1.06:o.beech?.773:.594)
+   gl.uniform4f(loc.inside,o.booth?.747:o.linen?.464:o.beech?.74:.557,o.booth?.364:o.linen?.695:.461,o.base+(o.booth?1.114:.151),o.base+2.17)
  }
- drawBuildings(cam,monitor);const wet25=gardenDraw23(cam,monitor);
- if(o)gl.uniform1f(loc.inside,0);
+ drawBuildings(cam,monitor);
+ if(o)gl.uniform4f(loc.inside,0,0,0,0);
+ const wet25=gardenDraw23(cam,monitor);
  drawCachedScene();
  if(typeof drawExit==='function')drawExit(cam);
  if(typeof drawFriends==='function')drawFriends(cam);
@@ -3445,10 +3505,14 @@ function grabView(captor,elapsedSeconds){
      yaw:faceYaw+PI,pitch:-.061+.088*settle,lamp:.44-.16*settle,fov:lens+(innerWidth<innerHeight?.22:0),
      faceYaw,captor,grab:0,elapsed:t}
  }
- const d=.753-.187*grab-.083*pull-.060*jolt+.009*sin(t*34)*grab,
+ let d=.753-.187*grab-.083*pull-.060*jolt+.009*sin(t*34)*grab;
+ const
        wobble=.024*sin(69*t)*jolt+.009*sin(25*t)*grab,
        offset=groundAt(captor.x,captor.z,captor.floor),
        h=1.715-.024*grab+.028*pull;
+ for(let r=.30;r<d+.05;r+=.045){
+   if(!clearAt(captor.x+r*s,captor.z-r*c,.115,1.41,captor.floor)){d=max(.25,r-.05);break}
+ }
  return {x:captor.x+d*s+wobble*c,z:captor.z-d*c+wobble*s,y:offset+h-.125*(1-grab)-.014*jolt+.006*sin(47*t)*grab,
    yaw:faceYaw+PI+.029*sin(36*t)*grab,pitch:.115*(1-grab)+.024*sin(t*49)*grab,
    lamp:.44+.13*sin(24*t)+.14*jolt,fov:1.07-.116*pull+(innerWidth<innerHeight?.23:0),
@@ -4215,7 +4279,7 @@ function gardenDraw23(cam,monitor){
  if(!inYard&&(!portal||escapeStart>=0)||cryptView(cam)||!parkMesh23)return;
  const clip=[xmin,xmax,ymin,ymax,zmin,zmax];
  xmin=ymin=zmin=-2000;xmax=ymax=zmax=2000;
- gl.uniform1i(loc.yard23,1);draw(parkMesh23);draw(exteriorTower24);
+ gl.uniform1i(loc.yard23,1);draw(parkMesh23);if(inYard)draw(exteriorTower24);
  // The belfry and ground view share one distant city. Cut out the old city
  // shell around the playable footprint so neither door opens onto a fake wall.
  gl.uniform1i(loc.yard23,2);gl.uniform1i(loc.city,1);
@@ -4860,7 +4924,7 @@ function staircase(s){
 }
 
 </script>
-<script src="basilica24.js"></script>
+<script src="basilica24.js?v=0.24.1"></script>
 <script>
 'use strict';
 // Parish and monastery meet at the two inconspicuous doors. The vestibule
@@ -9930,8 +9994,8 @@ function hideCamera(p,c){
  // opposite jamb while the player turns, just like peering round a door.
  const offset=clamp(rad(p.yaw-a.yaw),-1.37,1.37),base=groundAt(cx,cz,p.floor);
  const bob=.0028*sin(time*1.16);
- const advance=booth?min(.48,.601-.335*cos(offset))+bob:min(.337,.396-.265*cos(offset))+bob;
- const side=-(booth?.27:.238-.084*sin(offset)**4)*sin(offset)+.0027*sin(time*1.84);
+ const advance=(booth?.272+.16*sin(offset)**2:.121+.142*sin(offset)**2)+bob;
+ const side=-(booth?.223:.157)*sin(offset)+.0027*sin(time*1.84);
  c.x=cx+side*co+s*advance;c.z=cz+side*s-co*advance;c.y=base+(booth?1.507:1.425)+.005*cos(time*1.96)+.08*sin(c.pitch);
  c.fov=innerWidth<innerHeight?1.39:1.043;
  c.cover={cx,cz,s,co,base,booth,beech,linen,loft:!!p.floor,dark:beech&&(cx> -18.6||cz<0),key:a};
@@ -9983,7 +10047,7 @@ function drawShelter(o){
     metal(i*.348,y,-d+.064,.056,.084,.013,0x715235);
     screw(i*.345,y+.017,-d+.071);screw(i*.345,y+.064,-d+.071)
    }
-   fabric(i,.226,.194,-.578,1.34,.813,0xffccb9,'velvet',0xd1a461);
+   fabric(i,.224,.194,-.601,1.34,.813,0xffccb9,'velvet',0xd1a461);
    // Interior screens on either side of the seat.
    for(let n=0;n<9;n++)wood(i*.382,1.09,-.52+n*.078,.025,.901,.016,0x9c745a);
    for(let n=0;n<10;n++)wood(i*.369,1.16+n*.085,-.205,.019,.017,.687,0xcda683);
@@ -10028,7 +10092,7 @@ function drawShelter(o){
    metal(i*(gap+.065),1.028,face+.043,.042,.121,.016,0x876846);
    for(let y of [1.047,1.127])screw(i*(gap+.065),y,face+.052,.01);
    if(!linen){
-    fabric(i,i>0?.247:.251,.221,-.22,1.64,.364,i>0?(beech?0xdacdb8:0xa69b91):(beech?0x315347:0x35282a),'friarLinen',beech&&i<0?0xcaaa62:0);
+    fabric(i,i>0?.292:.296,.195,-.22,1.64,.364,i>0?(beech?0xdacdb8:0xa69b91):(beech?0x315347:0x35282a),'friarLinen',beech&&i<0?0xcaaa62:0);
     rod([i*.27,1.993,-.124],[i*.542,1.824,-.197],.019,.011,'wood',0xb28b56,.075,7)
    }
   }
@@ -10036,13 +10100,13 @@ function drawShelter(o){
   if(linen){
    for(let y of [1.095,1.823]){wood(0,y,-.01,w*2,.056,.737,0xb89979);metal(0,y+.006,-.013,w*2,.018,.761)}
    for(let i=0;i<5;i++)box(.325+.012*sin(i*3),1.15+.032*i,-.236,.274,.03,.203,'plain',i===2?0xa9a39b:0xc6bba9,.043);
-   cyl(-.269,1.145,-.232,.101,.023,'plain',bronze,.114);
-   cyl(-.269,1.168,-.232,.044,.155,'plain',gold,.156,12,.023);
-   cyl(-.269,1.323,-.232,.028,.118,'plain',0xc7a569,.138,18,.088);
-   cyl(-.269,1.441,-.232,.088,.014,'plain',gold,.204)
+   cyl(-.354,1.145,-.232,.101,.023,'plain',bronze,.114);
+   cyl(-.354,1.168,-.232,.044,.155,'plain',gold,.156,12,.023);
+   cyl(-.354,1.323,-.232,.028,.118,'plain',0xc7a569,.138,18,.088);
+   cyl(-.354,1.441,-.232,.088,.014,'plain',gold,.204)
   }
  }
- model=prev;shellMesh=flush(shellMesh,false);draw(shellMesh)
+ model=prev;shellMesh=flush(shellMesh,true);draw(shellMesh)
 }
 
 </script>
@@ -10203,16 +10267,103 @@ function leanStep26(p,dt){
  const amount=ok?(Number(!!held.KeyX)-Number(!!held.KeyZ)):0;
  p.corner26=mix(p.corner26||0,amount,1-Math.exp(-dt*13))
 }
-function offset26(p,c){
- if(p.hidden||p.tied||p.peeking||p.lookout||!p.corner26||abs(p.corner26)<.01||scan22)return;
- const side=Math.sign(p.corner26),maxStep=.54*abs(p.corner26),dx=cos(p.yaw)*side,dz=sin(p.yaw)*side;
- let i=0;
- for(;i<maxStep;i+=.035){
-   const r=min(maxStep,i+.035),x=p.x+r*dx,z=p.z+r*dz;
-   if(!clearAt(x,z,.138,p.crouch?.65:1.04,p.floor)||abs(groundAt(x,z,p.floor)-groundAt(p.x,p.z,p.floor))>.24)break
+
+// Architectural stops for surfaces that sit in front of the room outline.
+// Registered before building any pathfinding maps. Leave the choir tower door,
+// garden path, main aisle and the stairs to the crypt clear.
+function fitWalls27(){
+ const f=activeFloor;
+ activeFloor=0;
+ for(const [x,z] of sealed)solid(x,z+(z>22?-.245:.245),1.67,.285,2.53);
+ solid(-31.5,26.67,4.93,.44,3);
+ for(const sign of [-1,1]){
+  solid(2.06*sign,19.1,1.08,.88,3.54);
  }
- i=min(maxStep,i);c.x+=i*dx;c.z+=i*dz;c.y-=.11*(i/.54)**2;
- // Shouldering the wall also angles the view slightly inward.
+ solid(4.64,19.046,4.18,.698,3.6);
+ for(const z of [14,18.98])solid(7.5485,z,.515,.84,3.4);
+ activeFloor=1;
+ solid(6.875,16.93,.39,5.08,4.25);
+ for(const sign of [-1,1]){
+  solid(4.73*sign,19.48,4.8,.22,4.22);
+  // Folded leaves project from the chapel recess into the room.
+  solid(-6.465,-16.37+sign*1.275,1.49,.38,3.43);
+ }
+ solid(4.29,19.127,1.32,.39,1.82);
+ // Wood rail along the service flight to the loft.
+ for(activeFloor=1;activeFloor<=5;activeFloor++){
+  for(const sign of [-1,1])solid(-30.5,12.5+.761*sign,9.64,.1,1.16)
+ }
+ activeFloor=f
+}
+function resetLens27(p){
+ p.corner26=p.lean=p.viewBlend=0;
+ p.lookout=p.peeking=false;p.windowSeat=null;
+ backZoom22=null
+}
+// The old closed-door rectangle ceases to apply at 64% travel. Continue
+// colliding with the two actual swung panels, including the gate and single
+// quiet door. Work in the hinge frame used by doorGeometry.
+function leaf27(d,x,z,phase=d.angle){
+ const side=d.axis==='z',single=d.type==='quiet',grille=d.type==='grille';
+ let u=side?z-d.z:x-d.x,v=side?d.x-x:z-d.z;
+ if(grille)v=-v;
+ const span=single?d.w-.103:d.w*.5-(grille?.027:.026);
+ const along=single?u+span*.5:span+(grille?.005:.014)-abs(u);
+ const angle=phase*phase*(3-2*phase)*1.555,k=cos(angle),l=sin(angle);
+ const t=clamp(along*k+v*l,0,span),du=along-k*t,dv=v-l*t;
+ return du*du+dv*dv
+}
+function nearLeaf27(x,z,f,r){
+ if(f>1)return false;
+ const limit=(r+.087)**2;
+ for(const d of passages){
+  if(d.f!==f||d.type==='arch'||d.angle<.001||abs(d.x-x)>2.12||abs(d.z-z)>2.12)continue;
+  if(leaf27(d,x,z)<limit)return true
+ }
+ if(f===1&&sashAngle26>.002&&x>5.32&&z<16.6&&z>14.45){
+  const u=6.971-x,v=z-14.99,c=cos(sashAngle26),s=sin(sashAngle26);
+  if(abs(u*c-v*s-.078)<r+.135&&abs(u*s+v*c-.55)<r+.56)return true
+ }
+ return false
+}
+// When a leaf swings towards a stationary player, give the player space
+// on the same side of the door. Never push through a wall or a threshold.
+function yieldToDoor27(p){
+ if(p.hidden||p.tied||p.floor>1)return;
+ for(const d of passages){
+  if(d.f!==p.floor||d.type==='arch'||abs(p.x-d.x)>2||abs(p.z-d.z)>2)continue;
+  const u=p.x-d.x,v=p.z-d.z,dist=leaf27(d,p.x,p.z);
+  if(dist>=(.22+(d.angle>0?.087:.084))**2)continue;
+  const along=d.axis==='z'?u:v;
+  for(let n=1;n<=6;n++)for(const turn of [0,1,-1,2,-2,3,-3]){
+   const a=turn*.483;
+   const shift=Math.sign(along||1)*n*.052;
+   const dx=shift*(d.axis==='z'?cos(a):sin(a)),dz=shift*(d.axis==='z'?sin(a):cos(a));
+   if(clearAt(p.x+dx,p.z+dz,.22,0,p.floor)){
+     p.x+=dx;p.z+=dz;return
+   }
+  }
+ }
+}
+// Sweep from the current physical eye position. Staying a short distance
+// away from each wall keeps the corners of a wide near plane on this side.
+function shiftLens27(c,dx,dz,f,head){
+ const length=hypot(dx,dz);
+ if(length<.0005)return 0;
+ const n=Math.ceil(length/.034),base=groundAt(c.x,c.z,f);
+ let i=1;
+ for(;i<=n;i++){
+  const t=i/n,x=c.x+dx*t,z=c.z+dz*t;
+  if(!clearAt(x,z,.202,head,f)||floorFor(x,z,f)!==f||abs(groundAt(x,z,f)-base)>.225)break
+ }
+ const t=(i-1)/n;
+ c.x+=dx*t;c.z+=dz*t;return t*length
+}
+function offset26(p,c){
+ if(p.hidden||p.tied||p.peeking||p.lookout||p.lean>.001||p.viewBlend>.001||!p.corner26||abs(p.corner26)<.01||scan22)return;
+ const side=Math.sign(p.corner26),step=.54*p.corner26;
+ const i=shiftLens27(c,cos(p.yaw)*step,sin(p.yaw)*step,p.floor,min(1.11,height-.18));
+ c.y-=.11*(i/.54)**2;
  c.yaw-=side*i*.14
 }
 
@@ -10834,7 +10985,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;doText($('room26'),modeName26(pref26));show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.24.0#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.24.1#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -12392,7 +12543,7 @@ function camera22(c){
  c.fov=mix(c.fov,.711,k);
  c.yaw+=rad(atan2(ux,-uz)-c.yaw)*k;
  c.pitch=mix(c.pitch,atan2(y-c.y,max(.19,distance)),k);
- c.x+=ux*.115*k;c.z+=uz*.115*k
+ shiftLens27(c,ux*.115*k,uz*.115*k,player.floor,min(1.11,height-.18))
 }
 function enter22(action){
  if(scan22||kitOpen()||player.hidden||player.tied||mode!=='play')return;
@@ -14531,7 +14682,13 @@ function drawLoose(a){
  model=null
 }
 function drawProps(cam){
- for(const cell of propCells15.values())if(hypot(cam.x-cell.x,cam.z-cell.z)<37&&visibleSphere(cell.x,cell.y,cell.z,4.9))cacheScenePart(cell.slot,cell.rev,drawCell15,cell);
+ for(const cell of propCells15.values())if(hypot(cam.x-cell.x,cam.z-cell.z)<37&&visibleSphere(cell.x,cell.y,cell.z,4.9)){
+  if(cam.cover?.linen&&abs(cell.x)<=3&&cell.z<=-21){
+    cacheScenePart(cell.slot,'shelf:'+cell.rev,part=>{
+     for(const a of part.list)if(a.fell<0&&(abs(a.x)>.83||abs(a.z+23.22)>.48))drawBody15(a)
+    },cell)
+  }else cacheScenePart(cell.slot,cell.rev,drawCell15,cell)
+ }
  for(const a of looseObjects){
   if(a.body15&&a.fell<0)continue;
   if(a.absent||hypot(cam.x-a.x,cam.z-a.z)>17||!visibleSphere(a.x,a.y-.27,a.z,1.65))continue;
@@ -14753,7 +14910,7 @@ const rescueRow23=[-14.39,-12.97,-9.61,-8.22],chairX=id=>rescueRow23[id],chairZ=
 function takeSeat(p){
  Object.assign(p,{tied:true,hidden:false,lamp:false,crouch:true,brace:-1,floor:0,x:chairX(p.netId),z:chairZ,yaw:PI,pitch:-.19,speed:0,rope:0,working:false,helping:null,peeking:false,lookout:false,viewBlend:0,lean:0,tx:null,netMotion:null});
  if(p===player){
-  if(dialog==='atlas'&&mode==='play')closeAtlas25(false);if(cryptNote)cryptNote.hidden=true;closeKit();if(feed>=0)changeCam(-1);clearInput();$('slits').hidden=true;$('action').classList.remove('leaving');flash=0;height=1.18;
+  if(dialog==='atlas'&&mode==='play')closeAtlas25(false);if(cryptNote)cryptNote.hidden=true;closeKit();if(feed>=0)changeCam(-1);clearInput();resetLens27(p);$('slits').hidden=true;$('action').classList.remove('leaving');flash=0;height=1.18;
   notice('Si priviazaný v starej sakristii. Každý uzol uvoľni zvlášť.',4)
  }else notice('Hráč '+(p.netId+1)+' je priviazaný v starej sakristii.',5)
 }
@@ -16510,6 +16667,7 @@ function notice(s,d=3){doText($('message'),s);$('message').style.opacity=1;notic
 function start(packet){
  if($('start').disabled||guest()&&packet?.t!=='start')return;
  if(scan22)leave22(false);backZoom22=null;
+ if(!$('kitLayer').hidden)closeKit();
  stopTrack24();resetEscape();canvas.style.filter='';$('scareView').style.opacity='';$('again').hidden=!!guest();$('scareView').hidden=true;
  resetTiming();
  $('start').blur();clearInput();level=party?party.level:+$('level').value;resetRules26(packet);resetSecurity();keeperVisible=level!==3;
@@ -16549,7 +16707,7 @@ function resume(remote=false){
 }
 function end(win){
  if(mode!=='play')return;
- mode='end';stopTrack24();mixWeather14(true);closeKit();release();if(win)rankWin();$('hud').hidden=true;$('pauseBtn').hidden=true;$('red').style.opacity=0;$('slits').hidden=true;
+ mode='end';if(dialog)show();if(feed>=0)changeCam(-1);stopTrack24();mixWeather14(true);closeKit();release();if(win)rankWin();$('hud').hidden=true;$('pauseBtn').hidden=true;$('red').style.opacity=0;$('slits').hidden=true;
  let scare=!win&&$('scare').checked;
  const captor=priest.caught?priest:guard;
  const loser=captor.caughtPlayer?.netId;
@@ -16659,13 +16817,13 @@ function interact(){
    audio.fx('locked');notice('Mreža je zamknutá. Von vedú len dvere pod organom.');disturb(player.x,player.z,11,0);break;
   case 'organ':playOrgan();break;
   case 'peek':
-   player.peeking=!player.peeking;
+   player.corner26=0;backZoom22=null;player.peeking=!player.peeking;
    if(player.peeking){player.crouch=false;player.yaw=1.28;player.pitch=-.571}
    else player.pitch=-.022;
    break;
   case 'lookout':
    if(player.lookout){player.lookout=false;player.pitch=-.11}
-   else{player.lookout=true;player.windowSeat=a;player.crouch=false;player.yaw=a.yaw;player.pitch=-.311}
+   else{player.corner26=0;backZoom22=null;player.lookout=true;player.windowSeat=a;player.crouch=false;player.yaw=a.yaw;player.pitch=-.311}
    break;
   case 'rubble':notice('Zvon strhol trámy. Do veže sa už nedá vojsť.',2.6);break;
   case 'peal':
@@ -16675,7 +16833,7 @@ function interact(){
   case 'door':
    openPassage(a.d,true);break;
   case 'in':
-   coverTransition(player,true);player.hidden=true;player.lamp=false;flash=0;player.crouch=false;player.speed=0;
+   resetLens27(player);coverTransition(player,true);player.hidden=true;player.lamp=false;flash=0;player.crouch=false;player.speed=0;
    hideYaw=a.yaw;player.yaw=hideYaw;player.pitch=a.grave?-.351:a.pew?.027:.018;player.booth=a;
    $('slits').hidden=!!a.pew||!!a.grave;$('action').classList.add('leaving');audio.fx('hide');notice(a.grave?'Cez štrbinu vidíš do chodby.':'V úkryte. Počúvaj jeho kroky.',2.35);break;
   case 'out':
@@ -16692,7 +16850,11 @@ function interact(){
 function toggleLight(){if(player?.tied||kitOpen())return;if(mode==='play'&&escapeStart<0&&!player.hidden){if(player.item!==4)player.item=0;player.lamp=!player.lamp;audio.fx('lamp');updateHUD()}}
 function crouch(){if(player?.tied||kitOpen())return;if(mode==='play'&&escapeStart<0&&!player.hidden){player.crouch=!player.crouch;updateHUD()}}
 function clearAt(x,z,r=.22,h=0,floor=player.floor){
- if(party&&gate26>=0&&exitAngle>1.46&&!floor&&abs(x)<1.76&&z>19.12&&z<23.32)return abs(x)<1.1&&z<22.62;
+ if(!floor&&abs(x)<1.69&&z>18.73-r&&z<23.32){
+   return !!party&&gate26>=0&&exitAngle>1.46&&abs(x)<1.07&&z<22.62
+ }
+ if(winter26&&!floor&&abs(z+12.84)<1.1&&hypot(abs(x)-4.44,z+12.84)<.548+r)return false;
+ if(nearLeaf27(x,z,floor,r))return false;
  const f=floorFor(x,z,floor);
  if(collapseBlock14(x,z,f,r)||!walkable(x,z,f)||doorInWay(x,z,f,r))return false;
  return !blocks.some(a=>a[5]===f&&a[4]>h&&x>a[0]-r&&x<a[2]+r&&z>a[1]-r&&z<a[3]+r)
@@ -16709,6 +16871,7 @@ function throwStone(){
  stones.push({floor:player.floor,x,z,y:height,X:x,Z:z,H:height-.13+groundAt(x,z,player.floor),u:u*len,v:v*len,life:0,dur:.32+len*.059})
 }
 function walk(dt){
+ yieldToDoor27(player);
  let p=player;if(p.tied){p.speed=0;p.brace=-1;height=1.18;return}
  let dx=Number(!!held.KeyD)-Number(!!held.KeyA)+moveX,dy=Number(!!held.KeyW)-Number(!!held.KeyS)+moveY;
  if(feed>=0&&(dx||dy))changeCam(-1);
@@ -16804,7 +16967,7 @@ function frameView(){
  if(feed>=0){drawWall();return}
  let p=player,bob=clamp(p.speed/3),x=p.x,z=p.z;
  if(p.hidden){x=p.booth.x;z=p.booth.z}
- if(p.lean>.001){x=mix(x,-4.59,p.lean);z=mix(z,-16.05,p.lean)}
+ if(p.lean>.001&&!p.hidden&&!p.tied){x=mix(x,-5.69,p.lean);z=mix(z,-16.37,p.lean)}
  const a15=aimFocus15();bob*=1-a15;
  let camera={x,z,y:(p.hidden?(p.booth.bed?.169:p.booth.pew?.238:1.46):height)+groundAt(x,z,p.floor)+.009*sin(time*1.86)+.036*sin(step*2)*bob,yaw:p.yaw+.004*sin(step)*bob,pitch:p.pitch+.005*sin(step)*bob,
   lamp:flash,fov:1.174+.074*sprint+(innerWidth<innerHeight?.19:0)};
@@ -16822,7 +16985,9 @@ function frameView(){
  }
  if(impactShake>time&&!matchMedia('(prefers-reduced-motion: reduce)').matches){camera.pitch+=sin(85*time)*(impactShake-time)*.106;camera.yaw+=cos(53*time)*(impactShake-time)*.046}
  if(!watchReducedMotion?.matches&&time>=watchFired&&time-watchFired<.41&&!p.hidden){const t=time-watchFired;const power=[1,.52,1.14][weapon15()]*(1-.38*a15);camera.pitch+=.17*power*Math.exp(-10*t)*sin(23*t);camera.yaw+=.018*power*Math.exp(-11*t)*sin(30*t)}
- if(scan22||backZoom22)camera22(camera);else offset26(p,camera);
+ if(!p.hidden&&!p.tied&&!p.peeking&&!p.lookout&&!(p.viewBlend>.001||p.lean>.001)){
+   if(scan22||backZoom22)camera22(camera);else offset26(p,camera)
+ }
  render(camera,threatGuard())
 }
 function frame(now){
@@ -16942,7 +17107,7 @@ async function boot(){
   }));
   // A stale CDN edge must not prevent a game from starting.
   images.devotional17??=images.surfaces;images.material17??=images.details;images.relief17??=images.surfaces;
-  initWall();drawDeskStatus();basilica();friarFinish();preload22();
+  initWall();drawDeskStatus();basilica();friarFinish();fitWalls27();preload22();
   for(const name of Object.keys(images))delete images[name];
   setupLobby();$('start').disabled=false;$('start').firstChild.textContent='Vstúpiť do baziliky';
   paintFront26();requestAnimationFrame(frame)
