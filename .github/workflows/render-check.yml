@@ -1,0 +1,15 @@
+name: Check game rendering
+on:
+  push:
+    branches: [visual-v030]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node render-check.cjs
