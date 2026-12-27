@@ -108,6 +108,49 @@ function pull19(x,y,z,vertical=false){
  if(vertical)box(x,y-L-.009,z+.04,.018,L*2+.018,.018,'plain',gold,.146);
  else box(x,y-.009,z+.04,L*2+.018,.018,.018,'plain',gold,.146)
 }
+function doorCase41(w,h,rich){
+ const g=w*.5,stain=0xa48671;
+ for(const i of [-1,1]){
+  const X=i*(g+.047);
+  // A stopped, bevelled lining. The central recess catches the closing leaf.
+  eased29(X,0,0,.112,h+.011,.31,'carvedOak',stain,.024,.004);
+  for(const j of [-1,1]){
+   if(!rich)upright41(g,i,j,h,[[.036,.15],[.043,.168,0xa27b56],[.056,.174,0xd7b28e],[.073,.161,0xb3987f],[.081,.16,0x71533d],[.12,.177,0xc0a389],[.15,.175,0xaf896d],[.162,.097,0x694833]]);
+   // Dark pencil line and rounded bead on the frame's inner arris.
+   const bead=[[.004,.154],[.008,.16,0x583826],[.012,.164,0xc3915d],[.019,.164,0xdeb388],[.024,.157,0x966541],[.029,.154,0x6a4832]];
+   upright41(g,i,j,h,bead);
+  }
+  box(i*(g-.019),.025,-.054,.031,h-.027,.025,'carvedOak',0x886650,.017);
+  // The fixed hinge knuckles line up with the two leaf-mounted straps.
+  for(const b of [.255,2.127]){
+   const x=i*(g-.013),z=.055;
+   for(const [a,rad,L,c] of [[-.01,.014,.026,0xc89b69],[.015,.012,.107,0x91623d],[.122,.013,.021,0xc49b70]]){
+    cyl(x,b+a,z,rad,L,'brass',c,.046,8)
+   }
+   box(i*(g-.012),b+.007,z,.006,.124,.068,'brass',0x947253,.044)
+  }
+  eased29(i*(g+.078),.001,0,.202,.259,.36,'stone',0xbdad94,.019,.008)
+ }
+}
+function doorPlate41(ctx,name){
+ const g=ctx.createLinearGradient(0,0,16,106);
+ for(const [p,c] of [[0,'#34251c'],[.11,'#64503a'],[.37,'#463427'],[.64,'#36261e'],[.89,'#291d17'],[1,'#674c35']])g.addColorStop(p,c);
+ ctx.fillStyle=g;ctx.fillRect(0,0,512,106);
+ for(let i=0;i<134;i++){
+  ctx.fillStyle=i%3?'#1e120911':'#ebd7b518';ctx.fillRect(i*167%512,i*61%106,9+i*13%65,.75)
+ }
+ const gilt=ctx.createLinearGradient(0,0,0,106);
+ for(const [p,c] of [[0,'#b88851'],[.32,'#fff0c5'],[.67,'#ebc792'],[1,'#b88750']])gilt.addColorStop(p,c);
+ ctx.strokeStyle=gilt;ctx.lineWidth=1.6;ctx.strokeRect(7,7,498,92);
+ ctx.lineWidth=.85;ctx.strokeRect(11,11,490,84);
+ for(const x of [25,487]){
+  ctx.beginPath();ctx.arc(x,53,5,0,TAU);ctx.fillStyle=gilt;ctx.fill();
+  ctx.fillStyle='#452e18';ctx.fillRect(x-4,52,8,2)
+ }
+ ctx.font='bold 54px Georgia,serif';ctx.textBaseline='middle';ctx.textAlign='center';
+ ctx.fillStyle='#100c09';ctx.fillText(name,257,57,418);
+ ctx.fillStyle=gilt;ctx.fillText(name,256,55,418)
+}
 function doorGeometry(d){
   const a=d.angle*d.angle*(3-2*d.angle)*1.555+(d.judder||0)*.24*abs(sin(time*47)),k=cos(a),l=sin(a),B=d.axis==='z'?PI/2:0,
     base=groundAt(d.x,d.z,d.f),h=d.type==='existing'?2.409:2.464,w=d.w*.5-.026;
@@ -1148,6 +1191,9 @@ function roomSurface21({f,axis,at,a,b,style,lintel=0}){
   const count=max(1,Math.round(w/(hall?3.37:3.47))),bay=w/count;
   const baseCol=lodging?[0xebd2b7,0xaeccd1,0xd1dfba,0xecc699][Math.abs(Math.floor(r.x0))%4]:
     stair?0xb7c9cc:wing?0xc1cfce:hall?(f?0xe4c6a9:0xcfdfda):gate?0xffcd74:grand?0xffddbc:0xf0dec8;
+  // Hall flooring is three steps lower than the adjoining sacristy.
+  // Reference both returns to the height of the same doorway threshold.
+  if(lintel)lintel+=(groundAt(X,Z,f)-base);
   if(vestry&&lintel){sacristyWall30(w,.109,lintel);continue}
   if(lintel){
    // The plaster and cornice continue across openings. A decorative wall seam
@@ -4323,7 +4369,13 @@ function sacristyWall30(w,d,low=0){
  if(low===0){
   box(0,.001,d+.022,w,.116,.044,'stone',0xb7af9f,.048);
   box(0,.117,d+.016,w,.011,.032,'milk32',0xcebaa0,.048);
-  box(0,1.176,d+.012,w,.008,.003,'milk32',0xd1bb95,.028)
+  // Lay each course directly on this solid wall segment. The applied
+  // moulding and base, including their end returns, stop inside the jamb.
+  if(!rich34||lower31){
+   sweep35(1,[[1.136,.01],[1.149,.025,0x927c61],[1.165,.026,0xf4dbb8],[1.177,.036,0xb49b77],[1.195,.036,0xffedcc],[1.204,.01,0xfff1d8]],
+    (u,y,v)=>[(u-.5)*w,y,d+v],'milk32',.033,w*.62);
+  }
+  box(0,.128,d+.024,w,.013,.047,'milk32',0xeadfc8,.034)
  }
 }
 function vestryBay32(x,z,w,d,y,r,cut=false){
@@ -8155,12 +8207,6 @@ function sacristyCharacter33(){
     let p=f(1,.21*q);rod(p,[p[0]+.004*q,p[1]-.041-.007*sin(q),p[2]+.007*cos(q)],.003,.002,'plain',0xd1ae64,.11,4)
    }
  }
- // The rolled lath and plaster line follows the low return on the sacristy wall.
- model=[-11.2,.333,-7,-1,0];
- for(const [x,w] of [[-1.727,4.522],[3.795,3.349]]){
-   for(const [y,b,d,c] of [[1.168,.017,.127,0xcca778],[1.185,.009,.121,0xead8bb],[.131,.014,.134,0xeadfc8]])
-     box(x,y,d,w,b,.022,'milk32',c,.037)
- }
  // A sanctuary handbook and censer bell on the low preparation cupboard.
  model=[-16.38,.333,-14.92,0,-1];
  const x=-4.211,y=.908,z=.298;
@@ -9422,6 +9468,17 @@ function casement35(w,h,niche,x,z){
 
 // Three-sided door cases. The inside edge never crosses the moving leaf,
 // locks, or labels. Read the actual jamb width and both wall orientations.
+function upright41(g,s,d,h,path){
+ // Run the UVs continuously around the moulded edges, from one piece of
+ // vertical-grain oak. A matching pair of rails can use different stock.
+ let u=.17+.29*s+.091*d+.346*model[0]+.163*model[2];
+ for(let k=1;k<path.length;k++){
+  const [a,p]=path[k-1],[b,q,c]=path[k],v=u+.98*hypot(a-b,p-q);
+  const x=s*(g+a),y=s*(g+b);
+  quad([x,h,d*p],[y,h,d*q],[y,.01,d*q],[x,.01,d*p],'carvedOak',c,.027,v,1.69,u,.03);
+  u=v
+ }
+}
 function portal35(w,h,arch,quiet=false){
  const g=w/2,M=arch?'stone':'wood';
  const section=quiet?
@@ -9429,7 +9486,8 @@ function portal35(w,h,arch,quiet=false){
   [[.044,.15],[.061,.192,0xf5cf9e],[.087,.197,0xdcb98d],[.113,.172,0xa47756],[.148,.19,0xe2be92],[.179,.191,0xf6ddb9],[.188,.176,0xd0a17b],[.198,.099,0x83674b]];
  for(const d of [-1,1]){
   for(const s of [-1,1]){
-   sweep35(1,section,(t,x,q)=>[(g+x)*s,t*h,d*q],M,.049,1.28);
+   if(arch)sweep35(1,section,(t,x,q)=>[(g+x)*s,t*h,d*q],M,.049,1.28);
+   else upright41(g,s,d,h,section);
    box(s*(g+.116),.001,d*.149,.196,.24,.135,'stone',0xd1b29a,.053);
    box(s*(g+.116),.222,d*.155,.209,.029,.141,'stone',0xf3dbba,.049);
    if(arch)box(s*(g+.108),h-.059,d*.154,.262,.074,.164,'plaster',0xdfc2a3,.048)
