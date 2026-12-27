@@ -451,7 +451,7 @@ function decorate(){
   [-14,3.8,1,-PI/2],[-14,12.25,1,-PI/2],[-14,-8.95,1,-PI/2],
   [-11.9,-23,1,0],[-16.9,-23,1,0]
  ])nightPane(x,z,f,a,w,h);
- for(let [x,z,f,a,w,h,id] of [[-10.55,21.85,0,PI/2,1.31,1.34,'landscape'],[-26.44,20,0,PI,1.52,1.174,'landscape'],[-29.84,16,1,0,1.09,1.39,'michael17'],[-36,15.31,1,PI/2,1.074,1.433,'joseph17']])paintingAt(x,z,f,a,id,w,h);
+ for(let [x,z,f,a,w,h,id] of [[-10.55,22.26,0,PI/2,1.31,1.34,'landscape'],[-26.44,20,0,PI,1.52,1.174,'landscape'],[-29.84,16,1,0,1.09,1.39,'michael17'],[-36,15.31,1,PI/2,1.074,1.433,'joseph17']])paintingAt(x,z,f,a,id,w,h);
  for(let [f,centres] of [
   [0,[[-47.5,3.94],[-47.5,-5.66],[-39.82,-4.75],[-39.82,5.82],[-39,18.84],[-46.1,11.6],[-46.1,19],[-47.66,25.1],[-40.4,25.1],[-31.71,18],[-23.64,17.92],[-21.68,24.38],[-12.26,18.23],[-12.27,9.23],[-12.22,-3.39],[-11.26,-10.65],[-11.23,-19.68]]],
   [1,[[-46,18.77],[-38.16,12.53],[-29.42,18],[-17.11,18],[-33.27,23.13],[-27.76,23.13],[-22.1,23.13],[-16.6,23.13],[-12.32,17.96],[-12.275,5.98],[-12.27,-10.81],[-12.68,-18.54],[-17.86,-18.54]]]
@@ -648,9 +648,10 @@ function sacristies(){
    const [cx,,cz]=xf([x,0,0]);
    if(h>1.8&&!closets.some(([u,v,,f])=>!f&&hypot(u-cx,v-cz)<.12)&&!(cx<-24&&cz>23&&cz<25)){
     registerCabinet(x,.145,.404,w-.025,h-.199,skin,true);
-    for(let y of [.544,.99,1.431,1.84])maple(x,y,0,w-.048,.033,.761,body);
-    linen(x-.18,1.873,.03,.349);linen(x-.182,1.873+.125,.031,.346);
-    missal(x,1.464,.038);chalice(x+.22,.577,.11);
+    for(let y of [.544,.99])maple(x,y,0,w-.048,.033,.761,body);
+    rod([x-w*.5,2.014,.204],[x+w*.5,2.014,.204],.013,.013,'brass',0xf3cb87,.174,8);
+    
+    missal(x+.23,.146,.114);chalice(x+.22,.577,.11);
     linen(x-.18,.577,.09,.353);
     return
    }
@@ -1286,7 +1287,7 @@ function passageDetails21(){
   [-7,1.91,1,west,1.68,1.46,'upperMarian'],
   [-10.55,2.22,0,west,1.42,1.61,'michael17'],[-14,-3.65,0,east,.987,1.346,'joseph17'],
   [-10.55,10.99,0,west,1.37,1.66,'gabriel17'],
-  [-10.55,-8.39,1,west,1.26,1.49,'paul17'],[-14,-1.62,1,east,1.22,1.53,'gabriel17'],[-10.55,2.45,1,west,1.47,1.65,'joseph17'],
+  [-10.55,-8.39,1,west,1.26,1.49,'paul17'],[-14,-2.433,1,east,1.22,1.53,'gabriel17'],[-10.55,2.45,1,west,1.47,1.65,'joseph17'],
   [-12.28,21,1,PI,1.27,1.54,'upperMarian'],
   [-19.99,16,0,0,1.15,1.6,'paul17'],[-33.27,16,0,0,1.12,1.37,'gabriel17'],
   [-24.92,20,1,PI,1.07,1.36,'michael17'],[-22.12,16,1,0,1.03,1.47,'joseph17'],
@@ -1317,8 +1318,7 @@ function passageDetails21(){
    if(j%5===0)c.fillText(['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'][j/5],0,-114);
    c.fillRect(-1.5,-161,3,j%5===0?14:7);c.rotate(PI/30)
   }
-  c.save();c.rotate(-.97);c.fillRect(-7,-94,14,106);c.restore();
-  c.save();c.rotate(.92);c.fillRect(-4,-132,8,152);c.restore();
+
   c.fillStyle='#9e631a';c.beginPath();c.arc(0,0,12,0,TAU);c.fill()
  },false);
  for(const args of [[-14,4.71,0,east],[-18.5,18.02,0,east],[-38.49,22,0,PI]]){
@@ -1327,10 +1327,9 @@ function passageDetails21(){
   box(0,1.414,.277,.298,.606,.022,'plain',0x291e17,.089);
   for(const i of sides){
    box(.20*i,1.411,.299,.043,.639,.069,'wood',0xd1a87b,.076);
-   box(0,1.064+(i+1)*.426,.208,.612,.07,.262,'wood',0xe8c39c,.043)
+   box(0,1.238+(i+1)*.344,.208,.612,.07,.262,'wood',0xe8c39c,.043)
   }
-  box(0,1.604,.308,.023,.404,.027,'plain',brass,.122);
-  oval(0,1.567,.311,.105,.106,.022,'brass',0xffd69a,.145,10);
+
   box(0,1.95,.208,.666,.688,.226,'wood',0xae8b61,.072);
   wall(0,1.982,.326,.607,.607,'dial21',white,.177);
   hoop(0,2.284,.333,.295,.021,brass,.126,24);
@@ -1490,6 +1489,387 @@ function lightField29(){
  low29=high29=null
 }
 
+// The notices, envelopes and thumbtacks share two small static atlases.
+// Draw the letterpress at startup to let a player actually read the board.
+function parishNotices45(){
+ for(let kind=0;kind<2;kind++)paint('notices45'+kind,lower31?704:1152,lower31?416:680,(c,W,H)=>{
+  c.scale(W/1152,H/680);
+  const r=roll14(3317+kind),ink='#392622',red='#913a36',blue='#294754';
+  c.fillStyle=kind?'#33473e':'#71513d';c.fillRect(0,0,1152,680);
+  for(let i=0;i<24000;i++){
+   c.fillStyle=i%3?'#1f120a32':'#f1ce982d';c.fillRect(r()*1152,r()*680,1+6*r(),1+r())
+  }
+  function text(m,x,y,size,color=ink,font='Georgia',align='center'){
+   c.font=size+'px '+font;c.textAlign=align;c.fillStyle=color;c.fillText(m,x,y)
+  }
+  function page(x,y,w,h,ang,col,label){
+   c.save();c.translate(x,y);c.rotate(ang);c.shadowBlur=9;c.shadowColor='#080708cc';c.shadowOffsetY=6;
+   let a=c.createLinearGradient(0,0,w,h);
+   a.addColorStop(0,col);a.addColorStop(.52,'#d7c6a9');a.addColorStop(.54,col);a.addColorStop(1,'#eee0ca');
+   c.fillStyle=a;c.fillRect(0,0,w,h);c.shadowColor='transparent';
+   c.strokeStyle='#71372475';c.lineWidth=1;c.strokeRect(12,13,w-24,h-26);
+   if(label)text(label,w/2,47,24,red)
+  }
+  function pin(x,y){
+   c.beginPath();c.arc(x+1,y+6,10,0,TAU);c.fillStyle='#280d046b';c.fill();
+   let g=c.createRadialGradient(x-3,y-2,1,x,y,10);
+   g.addColorStop(0,'#fff2bb');g.addColorStop(.4,'#c29b67');g.addColorStop(1,'#451819');
+   c.beginPath();c.arc(x,y,9,0,TAU);c.fillStyle=g;c.fill()
+  }
+  function done(w){pin(w/2,11);c.restore()}
+  page(29,62,329,459,-.046,'#f8f2d8');
+  c.drawImage(images.devotional17,kind?631:4,kind?631:4,619,619,18,18,293,293);
+  text(kind?'SVÄTÝ JOZEF':'AVE MARIA',165,365,31,blue);
+  text(kind?'Patrón rodín a pracujúcich':'Modlitba posvätného ruženca',165,408,20);done(329);
+  page(392,24,355,486,.034,'#f9f4e4',kind?'SCHOLA CANTORUM':'FARSKÉ OZNAMY');
+  text(kind?'Nácvik speváckeho zboru':'Bazilika Narodenia Panny Márie',177,84,20);
+  text('Vranov nad Topľou',177,111,17);
+  let rows=kind?['Introitus','Kyrie','Gloria','Žalm','Sanctus','Agnus Dei','Communio']:['Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota','Nedeľa'];
+  for(let i=0;i<7;i++){
+   let y=166+35*i;
+   c.fillStyle='#4228145a';c.fillRect(27,y-25,301,1);
+   text(rows[i],32,y,20,i===6?red:ink,'Georgia','left');
+   text(kind?['I','XVI','VIII','C','VIII','XVI','III'][i]:i===6?'7.00   9.00   11.00':'6.30     18.00',321,y,20,blue,'Georgia','right')
+  }
+  text(kind?'Piatok po svätej omši':'Adorácia vo štvrtok večer',177,439,20,red);done(355);
+  page(789,58,306,321,-.074,'#f6ead1',kind?'LAUDATE':'KALENDÁR');
+  if(kind){
+   for(let j=0;j<3;j++){
+    for(let i=0;i<5;i++){c.fillStyle='#37241d';c.fillRect(27,79+j*77+i*7,250,1)}
+    for(let i=0;i<13;i++){let x=34+19*i,y=79+j*77+3.5*Math.floor(9*r());c.fillRect(x,y,8,7);if(i%3===0)c.fillRect(x+7,y-14,1,18)}
+    text(['Lau - dá - te   Dó - mi - num','om - nes   gen - tes','Al - le - lú - ia'][j],152,130+j*77,16)
+   }
+  }else for(let i=0;i<=31;i++){
+   let x=40+i%7*37,y=95+Math.floor(i/7)*41;
+   if(i)text(''+i,x,y,19,i%7===6?red:ink);
+   if(i===8||i===22){c.strokeStyle=red;c.lineWidth=2;c.beginPath();c.ellipse(x,y-7,18,15,-.14,0,TAU);c.stroke()}
+  }
+  done(306);
+  page(808,405,294,204,.05,'#f3d996',kind?'Spoločná modlitba':'Miništranti');
+  text(kind?'Ranné chvály':'Stretnutie v sobotu',147,97,22,blue,'Segoe Print');
+  text(kind?'v kaplnke':'po rannej svätej omši',147,139,20,blue,'Segoe Print');done(294);
+  page(197,538,444,117,-.026,'#e1ddc2');text(kind?'Cantate Domino canticum novum':'Ad maiorem Dei gloriam',222,73,23,blue,'Georgia');done(444)
+ },false)
+}
+function furnishHalls45(f){
+ if(!f)parishNotices45();
+ const old=model,two=[-1,1],warm=0xd5ac7f,umber=0x9b6b46,br=0xdaac64;
+ const set=(x,z,q=0)=>model=[x,f*upperY,z,Math.round(cos(q*PI/2)),Math.round(sin(q*PI/2))];
+ const wood=(x,y,z,w,h,d,c=warm)=>box(x,y,z,w,h,d,'wood',c,.081);
+ const block=(x,z,w,d,h)=>{
+  const [u,,v]=xf([x,0,z]);solid(u,v,model[4]?d:w,model[4]?w:d,h)
+ };
+ function notices(k){
+  wood(0,1.34,.154,1.841,1.104,.094,umber);
+  wall(0,1.386,.205,1.748,1.011,'notices45'+k,white,.194);
+  for(let a of two){
+   wood(a*.905,1.314,.21,.062,1.161,.091);
+   wood(a*.876,1.358,.229,.013,1.076,.071,0xf2c47d);
+   wood(0,1.862+.546*a,.21,1.865,.069,.083);
+   wood(0,1.886+.513*a,.239,1.765,.015,.04,0xf4c885)
+  }
+  // Leaflet trough and a row of devotional cards leaning against the wall.
+  wood(0,.935,.229,1.742,.05,.255);
+  for(let i=0;i<6;i++){
+   const x=(i-2.5)*.274,h=1.177+.012*(i%3);
+   wood(x,.981,.198,.231,h-.989,.071,0xeeeece);
+   quad([x-.111,h,.228],[x+.111,h,.228],[x+.111,.99,.31],[x-.111,.99,.31],
+      ['gabriel17','joseph17','michael17','paul17'][(i+k)%4],0xe8cda3,.177)
+  }
+  wood(0,.949,.34,1.761,.086,.036);
+  box(0,1.024,.362,1.747,.008,.01,'brass',br,.142)
+ }
+ function heat(){
+  // Enamel radiator fins, shut-off tap and two pipe runs.
+  const cream=0xc4bda9;
+  for(let i=0;i<15;i++){
+   const x=(i-7)*.09;
+   box(x,.213,.262,.074,.665,.137,'plain',cream,.095);
+   box(x,.232,.329,.046,.621,.024,'plain',0xdddbc9,.089)
+  }
+  for(const a of two){
+   const h=a===-1?.288:.794;
+   rod([-.712,h,.258],[.715,h,.258],.029,.029,'plain',cream,.088,7);
+   cyl(.776*a,0,.259,.017,h+.015,'brass',0x967964,.071,7);
+   rod([a*.704,h,.259],[a*.781,h,.259],.024,.024,'brass',br,.108,8);
+   cyl(.776*a,h-.03,.259,.038,.057,'brass',0x8c785a,.109,7)
+  }
+  cyl(.776,.819,.259,.042,.101,'plain',cream,.108,9);
+  block(0,.237,1.44,.184,.871)
+ }
+ function stack(x,y,z,n){
+  for(let i=0;i<n;i++){
+   let w=.205-.017*(i%3),d=.293-i*.005;
+   let color=[0x783732,0x584333,0x43514a,0x3c4047][i%4];
+   for(let k of [0,.038])box(x,y+k,z,w,.005,d,'velvet',color,.119);
+   box(x,y+.005,z,w-.009,.033,d-.011,'plain',0xe8d8ae,.131);
+   box(x-w/2,y,z,.014,.042,d,'velvet',color,.133);
+   box(x+.037,y+.018,z+d/2,.016,.008,.032,'velvet',0x9c2020,.121);
+   if(i===n-1){
+    box(x,y+.0438,z,.071,.001,.008,'brass',br,.174);
+    box(x,y+.0438,z+.013,.008,.001,.1,'brass',br,.174)
+   }
+   x+=.013;y+=.043
+  }
+ }
+ function palm(x,y,z,S,seed,cream=false){
+  const r=roll14(seed),vase=cream?0xd4c597:0xb46342;
+  lathe29(x,y,z,[[0,.163],[.032,.174],[.046,.164],[.07,.136],[.352,.204],[.361,.223],[.414,.222],[.421,.203]].map(([h,w])=>[h*S,w*S]),'plaster',vase,.115,14);
+  cyl(x,y+.421*S,z,.185*S,.005*S,'plain',0x33211b,.07,12);
+  for(let i=0;i<24;i++){
+   const t=i*2.3999,si=sin(t),co=cos(t),len=.59+.51*r(),d=.128+.357*r(),w=.034+.063*r();
+   const base=[x+co*.053*S,y+.412*S,z+si*.052*S];
+   const p=(u,m)=>{
+    const l=u<.3?.46*u:d*(.38+.62*(u-.3)/.7);
+    return [x+S*(co*l+si*m*w),y+S*(.419+len*u-.915*d*1.35*u**4+m*w*co),z+S*(si*l*.751-co*m*w)]
+   };
+   rod(base,p(.3,0),.005*S,.003*S,'plain',0x596c35,.1,3);
+   const steps=lower31?3:6;
+   for(let j=0;j<steps;j++){
+    let u=j/steps,v=(j+1)/steps,a=.3+.7*u,b=.3+.7*v;
+    quad(p(a,-1),p(a,1),p(b,1),p(b,-1),'botany41',[0x456736,0x75914c,0x4c7550,0x3d6435][i%4],.103,.999,.998-v*.247,.501,.998-u*.247)
+   }
+  }
+  if(!y)block(x,z,.391*S,.396*S,.68*S)
+ }
+ function seat(w,n,upholstered=false){
+  const h=upholstered?.47:.441;
+  wood(0,.321,.396,w-.11,.104,.38,umber);
+  for(let i=0;i<4;i++)wood(0,.401,.225+i*.123,w,.04,.119);
+  for(let i=0;i<3;i++)wood(0,.558+i*.123,.213-.019*i,w-.089,.09,.038);
+  wood(0,.9,.16,w+.037,.054,.084);
+  wood(0,.938,.16,w+.045,.022,.087,0xe6be8f);
+  for(const a of two){
+   const x=a*(w*.5-.062);
+   for(let z of [.222,.582])lathe29(x,0,z,[[0,.046],[.057,.05],[.069,.037],[.19,.031],[.263,.046],[.295,.033],[.311,.046],[.402,.046]],'wood',warm,.093,7);
+   rod([x,.351,.238],[x,.926,.16],.042,.037,'wood',warm,.088,7);
+   wood(x,.45,.571,.048,.207,.061);wood(x,.634,.416,.083,.045,.491);
+   box(x,.68,.622,.017,.002,.021,'brass',br,.123)
+  }
+  if(upholstered){
+   box(0,.441,.412,w-.191,.029,.422,'velvet',0x9e3431,.11);
+   box(0,.439,.62,w-.195,.009,.009,'velvet',0xe5a25e,.113)
+  }
+  if(n)stack(w*.24,h,.438,n);
+  block(0,.407,w,.434,.85)
+ }
+ function consoleTable(w){
+  for(let x of [-w*.44,w*.44])for(let z of [.221,.571])
+   lathe29(x,0,z,[[0,.049],[.071,.052],[.117,.027],[.48,.038],[.51,.05],[.561,.028],[.621,.045],[.792,.049]],'wood',warm,.107,9);
+  wood(0,.717,.392,w-.091,.108,.397,umber);
+  wood(0,.798,.392,w,.056,.507);
+  wood(0,.849,.392,w+.017,.019,.517,0xebc99b);
+  box(0,.869,.395,.412,.006,.498,'cloth',0xeae3d9,.147);
+  box(0,.715,.651,.412,.16,.009,'cloth',0xf3efe2,.142);
+  block(0,.39,w,.483,.86)
+ }
+ function mail(){
+  // Oak pigeonholes in the monastery, brass label pulls and invitation envelopes.
+  wood(0,1.14,.161,1.641,.845,.035,0x705543);
+  for(let j=0;j<=4;j++)wood((j-2)*.405,1.153,.291,.033,.848,.281);
+  for(let j=0;j<=3;j++)wood(0,1.127+.278*j,.294,1.64,.036,.298);
+  wood(0,1.995,.296,1.704,.032,.32);
+  for(let i=0;i<12;i++){
+   let x=(i%4-1.5)*.405,y=1.163+.278*Math.floor(i/4);
+   wood(x,y,.435,.387,.085,.023,umber);
+   box(x,y+.013,.452,.142,.054,.011,'brass',br,.132);
+   box(x,y+.02,.459,.113,.039,.004,'plain',0xe2d6ad,.148);
+   if(i%4===0||i===7)continue;
+   for(let k=0;k<1+(i%3);k++){
+    const u=x-.132+.017*k,v=y+.162+.021*k,b=.23+.042*k;
+    const color=[0xe9d9b8,0xc0986e,0xece3d6][(i+k)%3];
+    quad([u,v,b],[u+.266,v-.021,b],[u+.266,y,.398],[u,y,.398],'plain',color,.149);
+    quad([u,v,b+.004],[u+.266,v-.021,b+.004],[u+.131,y+.065,b+.134],[u+.131,y+.065,b+.134],'plain',0xd1c4ac,.126)
+   }
+  }
+  block(0,.245,1.64,.385,1.94)
+ }
+ if(!f){
+  set(-14,.119,-1);notices(0);
+  set(-10.55,2.246,1);seat(2.07,2);palm(-1.48,0,.51,1.067,538);
+  set(-14,2,-1);heat();
+  set(-14,6.53,-1);palm(0,0,.521,1.33,231,true);
+  set(-10.55,10.75,1);seat(2.32,0,true);
+  set(-14,11,-1);heat();
+  set(-10.55,14.67,1);palm(.018,0,.508,1.239,993);
+  set(-10.55,22.26,1);consoleTable(1.69);palm(0,.876,.389,.72,897,true);stack(-.579,.868,.386,3);
+  set(-24.57,16);heat();
+  set(-16.24,16);heat();
+  set(-26.66,20,2);seat(2.041,2);
+  set(-29.213,16);palm(0,0,.487,1.13,522,true);
+  set(-33.15,16);seat(1.932,0,true);
+  set(-51,15.148,-1);seat(2.239,3,true);
+  set(-43.881,22,2);consoleTable(2.241);stack(.62,.868,.392,2);palm(0,.876,.39,.825,623,true);
+  set(-36,13.55,1);mail();seat(1.687,1);
+  set(-51,20.967,-1);palm(0,0,.57,1.43,246)
+ }else{
+  set(-14,-8.95,-1);heat();
+  set(-10.55,-8.211,1);seat(1.953,3,true);
+  set(-14,-5.013,-1);palm(0,0,.535,1.34,378);
+  set(-14,3.8,-1);heat();
+  set(-10.55,2.476,1);consoleTable(1.67);palm(0,.876,.397,.639,845,true);stack(-.49,.868,.415,2);
+  set(-14,9.931,-1);notices(1);
+  // Under the choir lamp, old music parts and a hinged rack for hymnals.
+  set(-10.55,10.885,1);
+  wood(0,1.453,.165,1.397,.934,.067,umber);
+  mitre19(0,1.453,.199,1.397,.934,1,[[0,0],[.016,.03,br],[.043,.022,0x6e3920],[.061,.014,0xc88955]],'wood',.126);
+  wall(0,1.505,.202,1.281,.83,'friarLinen',0x604836,.103);
+  for(let i of [-1,0,1]){
+   let u=.389*i,side=i===0?.752:.502,py=1.585+(i+1)*.025;
+   quad([u-.174,py+.633,.214],[u+.174,py+.633,.214],[u+.174,py,.222],[u-.174,py,.222],'paper46',i===1?0xf9d894:white,.152,side+.245,.495,side,.006);
+   box(u,py+.604,.216,.041,.046,.017,'brass',br,.142)
+  }
+  wood(0,.82,.253,1.442,.052,.281);
+  for(let i=-5;i<=5;i++){
+   let h=.243+.026*cos(i*4.8),u=.114*i;
+   box(u,.872,.211,.105,h,.089,'velvet',[0x754432,0x303743,0x4c5136][(i+6)%3],.127);
+   box(u,.872+h-.014,.215,.099,.009,.083,'plain',0xe8c294,.136);
+   box(u,1.022,.259,.055,.009,.009,'brass',br,.158);
+   box(u,.994,.26,.009,.052,.009,'brass',br,.151)
+  }
+  for(let i of [-1,1])wood(i*.685,.85,.247,.043,.194,.276);
+  rod([-.69,.972,.331],[.69,.972,.331],.009,.009,'brass',br,.132,7);
+  block(0,.248,1.437,.264,1.177);
+  set(-14,12.25,-1);heat();
+  set(-12.31,21,2);seat(1.985,0,true);palm(1.36,0,.506,1.08,467,true);
+  set(-32.2,16);heat();set(-25.12,16);heat();set(-18.2,16);heat();
+  set(-30.034,16);seat(1.771,0);
+  set(-24.83,20,2);seat(1.82,2,true);
+  set(-16.2,16);palm(0,0,.524,1.25,382,true);
+  set(-45.15,22,2);seat(2.91,2,true);palm(1.987,0,.59,1.499,445);
+  set(-51,18.99,-1);heat();
+  set(-51,11.68,-1);heat();
+  set(-38.64,22,2);consoleTable(1.823);palm(0,.876,.39,.775,542);stack(.549,.868,.42,3);
+  set(-16.9,-23);heat();set(-11.9,-23);heat();
+  set(-20.1,-23);palm(0,0,.62,1.337,134,true);
+  set(-8.98,-23);consoleTable(1.738);stack(-.55,.868,.431,2);
+  lathe29(0,.874,.409,[[0,.09],[.026,.111],[.067,.079],[.194,.127],[.265,.087],[.289,.091]],'brass',br,.158,14);
+  posy41(0,1.16,.41,1,1.11,3,5653);
+  // Ruby votive glasses with a cream wax insert and scorched wick.
+  for(let i=0;i<4;i++){
+   const x=.322+.118*i,z=.409+(i%2?.088:-.07);
+   cyl(x,.871,z,.057,.127,'plain',0x96201b,.174,11,.053);
+   cyl(x,.997,z,.046,.001,'plain',0xffe6bc,.181,10);
+   cyl(x,.999,z,.004,.022,'plain',0x32221b,.078,4);
+  }
+ }
+ model=old
+}
+
+// A work table for setting out the linens in the old sacristy. The long
+// dimension follows the aisle, with the doorway and the rescue row clear.
+function preparation45(){
+ const old=model,oak=0xd6ac7d,G=0xffdb94,cream=0xfff8e6;
+ const width=2.522,z=-12.121,x=-8.728;
+ model=[x,.333,z,0,1];
+ solid(x,z,1.083,width,.944);
+ for(const side of [-1,1]){
+  const X=1.126*side;
+  for(const k of [-1,1]){
+   const Z=.41*k;
+   lathe29(X,0,Z,[[0,.047],[.069,.058],[.084,.049],[.139,.05],[.158,.063],[.19,.059],[.211,.046],[.521,.061],[.599,.049],[.646,.066],[.661,.061],[.698,.069],[.734,.051],[.81,.062]],'wood',oak,.089,10);
+   box(X,.72,Z,.13,.11,.13,'wood',oak,.084)
+  }
+  box(X,.18,0,.057,.086,.836,'wood',oak,.067);
+  box(0,.714,.414*side,2.246,.118,.043,'wood',oak,.063);
+  box(0,.709,.435*side,2.312,.022,.028,'wood',0xf3cb98,.082)
+ }
+ box(0,.174,0,2.233,.079,.084,'wood',oak,.077);
+ edge29(0,.816,0,width,.072,1.047,.041,.016,'wood',oak,0,.106);
+ // Table linen draped over the edges. Both the shape and the light break
+ // along each fold so that the hem stays in relief as the torch moves.
+ let last;
+ for(let j=0;j<=42;j++){
+  const t=j/42,a=1.495*(t-.5);
+  const p=(b,k,h)=>[a+.008*k*sin(t*12),.89-h-.015*k*sin(t*14.46)-k*(.009*cos(t*25)+.0023*cos(32*t)),b*(.526+k*(.014+.018*sin(48*t)+.012*sin(t*79)))];
+  const row=[p(-1,1,.225),p(-1,.98,.207),p(-1,.94,.197),p(-1,.26,.042),p(-1,0,0),p(1,0,0),p(1,.26,.042),p(1,.94,.197),p(1,.98,.207),p(1,1,.225)];
+  if(last)for(let k=1;k<row.length;k++){
+   let edge=k===2||k===8;
+   quad(last[k-1],row[k-1],row[k],last[k],edge?'brocade21':'friarLinen',edge?0xcb9b53:cream,.107,t,k/9,t-1/42,(k-1)/9)
+  }
+  last=row
+ }
+ // Embroidered purificators and a green burse.
+ for(let i=0;i<5;i++){
+  const a=.46+sin(i*13.187)*.021,b=.89+.041*i;
+  edge29(a,b,.148,.394,.041,.331,.017,.007,'friarLinen',cream,0,.136);
+  for(const v of [-1,1])box(a+.125*v,b+.003,.314,.007,.034,.002,'plain',0x992c2e,.118)
+ }
+ box(.46,1.095,.148,.354,.048,.314,'greenChasuble',cream,.105);
+ box(.46,1.144,.148,.014,.002,.131,'brass',G,.163);
+ box(.46,1.144,.127,.098,.002,.012,'brass',G,.163);
+ // Open Roman missal, brass page corners and ribbon bookmarks.
+ for(const side of [-1,1]){
+  const X=-.351;
+  const P=(u,v,h)=>[X+side*u,.912+.069*(1-(1-u/.303)**2)+h,-.06+v];
+  for(let i=0;i<10;i++){
+   const j=i*.0303,k=j+.0303,uv=.5+.5*side*i/10;
+   quad(P(j,-.209,0),P(k,-.209,0),P(k,.209,0),P(j,.209,0),'missale41',0xffeed9,.163,uv+.05*side,1,uv,0);
+   for(const a of [-1,1])quad(P(j,a*.209,0),P(k,a*.209,0),P(k,a*.209,-.018),P(j,a*.209,-.018),'plain',0xd7b376,.11);
+   quad(P(j,-.219,-.018),P(k,-.219,-.018),P(k,.219,-.018),P(j,.219,-.018),'velvet',0x7d2229,.104)
+  }
+  quad(P(.303,-.209,0),P(.303,.209,0),P(.303,.209,-.018),P(.303,-.209,-.018),'plain',0xd7b376,.135)
+ }
+ for(let i of [-1,0,1]){
+  const a=-.351+i*.027,d=.243+i*.025;
+  quad([a-.007,.923,.13],[a+.006,.923,.13],[a+.011,.894,d],[a-.006,.894,d],'velvet',[0xddad49,0x972939,0x44655c][i+1],.108)
+ }
+ // A tray for the two cruets, their handles and cork stoppers.
+ lathe29(.962,.888,.125,[[0,.212],[.009,.231],[.027,.239],[.035,.231],[.011,.209],[.011,.001]],'brass',0xd6c6a9,.131,20);
+ for(let i of [-1,1]){
+  const a=.962+.095*i;
+  lathe29(a,.9,.125,[[0,.049],[.019,.051],[.049,.066],[.102,.067],[.132,.061],[.174,.025],[.205,.023],[.212,.033],[.222,.027]],'brass',i>0?0xc0cde0:0xc1967b,.161,16);
+  lathe29(a,1.11,.125,[[0,.02],[.025,.023],[.029,.017],[.038,.017],[.048,.025],[.065,.001]],'brass',G,.145,10);
+  const Q=t=>[a+i*(.041+.069*sin(t*PI)),1.035+.055*cos(t*PI),.125];
+  for(let j=0;j<10;j++)rod(Q(j/10),Q((j+1)/10),.006,.006,'brass',G,.155,6)
+ }
+ // Tall pivoting task lamp with a rolled metal shade and fabric-covered cord.
+ const A=[-.99,.89,-.239],B=[-1.11,1.316,-.259],C=[-.824,1.581,-.156];
+ lathe29(-.99,.888,-.239,[[0,.143],[.018,.143],[.044,.101],[.046,.072],[.088,.028]],'brass',0x998365,.095,16);
+ for(let s of [-1,1]){
+  const U=P=>[P[0],P[1],P[2]+s*.02];
+  rod(U(A),U(B),.011,.011,'brass',G,.095,8);
+  rod(U(B),U(C),.011,.011,'brass',G,.092,8)
+ }
+ for(const p of [A,B,C])oval(...p,.029,.026,.037,'brass',0x5c513e,.111,7);
+ lathe29(C[0],1.385,C[2],[[0,.168],[.013,.167],[.139,.092],[.17,.041],[.199,.035],[.201,.001]],'plain',0x33564c,.106,20);
+ lathe29(C[0],1.38,C[2],[[0,.165],[.013,.172],[.024,.171]],'brass',G,.179,20);
+ cyl(C[0],1.384,C[2],.163,.006,'plain',cream,.52,16);
+ oval(C[0],1.385,C[2],.055,.052,.055,'plain',0xffd69a,.865,10);
+ glints.push([...xf([C[0],1.356,C[2]]),.571,0xfeba82,.22]);
+ const T=t=>[-.99-.039*sin(t*6),.899-.878*t,-.521-.074*sin(t*2.9)];
+ rod(A,T(0),.007,.007,'plain',0x242123,.089,5);
+ for(let j=0;j<8;j++)rod(T(j/8),T((j+1)/8),.007,.007,'plain',0x28251f,.081,5);
+ // Paper archive boxes beneath the far end of the shelf.
+ for(const k of [-1,1]){
+  edge29(k*.776,0,.241,.453,.299,.286,.009,.006,'friarLinen',0xca9e78,0,.086);
+  box(k*.776,.295,.241,.468,.033,.297,'plain',0xdbc2a4,.104);
+  wall(k*.776,.136,.385,.149,.061,'plain',0x6a4833,.088);
+  wall(k*.776,.147,.387,.128,.045,'plain',cream,.109)
+ }
+ model=old
+}
+// Render the same sliding garments to other players and to the studio monitors.
+function hanging45(a,list){
+ model=[a.x,a.y,a.z,a.c,a.s];
+ const maxW=a.w*.464;
+ for(let i=0;i<3;i++){
+  const it=list[i],spot=a.spots22[i],moved=spot!=null;
+  const x=moved?(x22(spot)<500?-1:1)*(maxW*(.86-.089*i)):(i-1)*maxW*.58;
+  const w=maxW*(moved?.275:.681),z=-.196+.043*i,mat=it.m===2?'alb':it.m===4?'greenChasuble':'redChasuble';
+  const p=t=>[x-.021*cos(5.383*t),2.014+.023*sin(5.383*t),z];
+  for(let j=0;j<7;j++)rod(p(j/7),p((j+1)/7),.003,.003,'brass',0xd0a76e,.15,4);
+  for(const s of [-1,1])rod(p(1),[x+s*w*.452,1.899,z],.011,.011,'wood',0xc59563,.108,5);
+  const point=(k,j)=>{
+   const u=k/10,v=j/5,t=u*2-1;
+   return [x+t*w*.5*(j===0?.369:j===1?.92:1),1.983-.88*v-.02*t*t*(1-v)+v*.025*sin(10*u+i),z+.025+.021*sin(u*PI*8+v+i)+.021*v]
+  };
+  for(let k=0;k<10;k++)for(let j=0;j<5;j++)
+   quad(point(k,j),point(k+1,j),point(k+1,j+1),point(k,j+1),mat,white,.112,(k+1)/10,(j+1)/5,k/10,j/5)
+ }
+}
+
+
 function extension(){
  const volume32=naveVolume32();volume32.scan();bakeNaveLight();
  // Opaque foreground first to reduce overdraw on the long aisle.
@@ -1509,10 +1889,10 @@ function extension(){
  decorate();detailsIV();ceiling21();passageDetails21();buildVolumes22();
  volume32.scan();project29();sharedBuilding=flush({},false);
  activeFloor=0;grille();sacristies();furnishMonastery();model=null;furnishCapture();
- domestic21(0);
- volume32.scan();project29();groundMesh=flush({},false);
+ domestic21(0);preparation45();
+ furnishHalls45(0);volume32.scan();project29();groundMesh=flush({},false);
  activeFloor=1;loft();mountRecorder24();volume32.scan();project29();choirMesh=flush({},false);
- furnishUpper();model=null;
+ furnishUpper(volume32);model=null;
  volume32.scan();project29();organMesh=flush({},false);volume32.submit();activeFloor=0;
  for(let f of [0,1])for(let r of rooms[f])if(r.m!=='park')for(let i=0;i<24;i++){
    let x=mix(r.x0,r.x1,rnd()),z=mix(r.z0,r.z1,rnd());
@@ -1690,7 +2070,266 @@ function bedLinen16(w,y,head,tail,cloth){
 }
 // Fixed room fittings, laid out clear of the movable props and search points.
 // Coordinates on a local wall run left to right with positive depth toward us.
+function furnish46(f){
+ const saved=model,wood=0xc39a72,ink=0x392c28,bronze=0xd6ac6b,
+        cream=0xf5ebd6,blue=0x365568,carmine=0x973b34;
+ const set=(x,z,q=0,y=0)=>{model=[x,upperY*f+y,z,Math.round(cos(q*PI/2)),Math.round(sin(q*PI/2))]};
+ const oak=(x,y,z,w,h,d,c=wood)=>box(x,y,z,w,h,d,'wood',c,.096);
+ const trim=(x,y,z,w,h,d,c=bronze)=>box(x,y,z,w,h,d,'brass',c,.122);
+ const rectangle=(x,y,z,w,h)=>[[x-w/2,y+h,z],[x+w/2,y+h,z],[x+w/2,y,z],[x-w/2,y,z]];
+ const horizontal=(x,y,z,w,d)=>[[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2]];
+ // The same small print atlas supplies the refectory, laundry and study.
+ if(!f)paint('paper46',1024,1024,(c,W,H)=>{
+  function text(t,x,y,size,fill='#38291f',font='Georgia'){
+   c.fillStyle=fill;c.font=size+'px '+font;c.textAlign='center';c.fillText(t,x,y)
+  }
+  let seed=903;
+  const rand=()=>((seed=Math.imul(seed,48271)>>>0)/4294967296);
+  const fill=(x,y,w,h,ink)=>{c.fillStyle=ink;c.fillRect(x,y,w,h)};
+  const rim=(x,y,w,h,a,col)=>{c.strokeStyle=col;c.lineWidth=a;c.strokeRect(x,y,w,h)};
+  const chalk='#eee7d4';
+  fill(0,0,512,512,'#273d37');
+  rim(16,16,480,480,2,'#acb5a1');rim(20,20,472,472,.7,'#eee1c8');
+  text('Jedálny lístok',256,100,52,chalk,'cursive');
+  text('✧     ─────     ✧',256,149,25,'#b59d65');
+  for(const [i,t] of ['Šošovicová polievka','Pstruh na masle','Varené zemiaky','Jablková štrúdľa'].entries())
+    text(t,256,207+i*52,32,chalk,'cursive');
+  text('Dobrú chuť!',256,448,33,'#fbd08d','cursive');
+  for(let n=0;n<24000;n++)fill(511*rand(),510*rand(),2,1,rand()<.5?'#ddd1a01a':'#20252131');
+  // A set of printed music parts, with staves rather than a playable score.
+  for(let i=0;i<2;i++){
+   let x=512+256*i;
+   fill(x,0,256,512,i?'#e7d8b8':'#f0e4ca');
+   rim(x+9,10,238,490,1.3,'#81634e');
+   text(i?'Liturgia hodín':'Spevácky zbor',x+128,53,26,'#842516');
+   text(i?'V E Š P E R Y':'B A Z I L I K A',x+128,82,12);
+   for(let j=0;j<7;j++){
+    const y=114+j*53;
+    if(!i)for(let k=0;k<5;k++)fill(x+21,y+6*k,213,1.5,'#433022');
+    else for(let k=0;k<4;k++)fill(x+22,y+9*k,158+rand()*53,3.8,k===0?'#ab5839':'#553522');
+    if(!i)for(let k=0;k<5;k++)fill(x+21+k*53,y,1,25,'#654437')
+   }
+  }
+  fill(0,512,512,512,'#ebe2cc');
+  for(let i=0;i<512;i+=32){
+   fill(i,512,16,512,'#921e255e');fill(0,i+512,512,16,'#921e255e');
+   fill(i+22,512,2,512,'#a22f2cb1');fill(0,i+534,512,2,'#a22f2cb1')
+  }
+  // Old astronomical print, nested circles, zodiac divisions, star groups.
+  fill(512,512,512,512,'#243342');rim(527,527,482,482,2,'#ae894a');
+  text('COELUM  BOREALE',768,584,28,'#edd19e');
+  text('V R A N O V     •     N A D     T O P Ľ O U',768,975,12,'#edd19e');
+  c.save();c.translate(768,773);c.strokeStyle='#c39860';
+  for(let r of [45,90,135,172,184]){
+   c.lineWidth=r>150?2:1;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke()
+  }
+  for(let i=0;i<120;i++){
+   c.rotate(Math.PI/60);fill(-.8,173,1.6,i%5?5:12,'#ceae78');
+   if(!(i%10))fill(-.6,0,1.2,172,'#ae96688a');
+   for(let j=0;j<4;j++){
+    const s=1+rand()*2.5;
+    fill(-s/2,170*Math.sqrt(rand()),s,s,chalk)
+   }
+  }
+  c.restore()
+ },false);
+ const patch=(pts,id,col=white,e=.14)=>{
+  const [x,y,w,h]=[[0,0,512,512],[512,0,256,512],[768,0,256,512],[0,512,512,512],[512,512,512,512]][id];
+  quad(...pts,'paper46',col,e,(x+w-3)/1024,(y+h-3)/1024,(x+3)/1024,(y+3)/1024)
+ };
+ const frame=(x,y,z,w,h,mat,style=0)=>{
+  oak(x,y,z-.017,w,h,.064,style?0x56372b:wood);
+  mitre19(x,y,z+.016,w,h,1,[[0,0],[.016,.031,0xcdb27c],[.032,.021,0x714832],[.057,.012,0x4b3224],[.067,.023,0xd7b375],[.071,.009,0x6f5537]],'wood',.136);
+  const p=rectangle(x,y+.068,z+.025,w-.136,h-.136);
+  if(typeof mat==='number')patch(p,mat);else quad(...p,mat,white,.146)
+ };
+ const rug=(x,z,w,d,tint=white,y=.014,reps=1)=>{
+  quad(...horizontal(x,y-.002,z,w+.023,d+.022),'friarLinen',0x2d1f1b,.036);
+  quad(...horizontal(x,y,z,w,d),'weave21',tint,.105,1,reps)
+ };
+ const shelf=(x,y,z,w,d)=>{
+  oak(x,y,z+d*.5,w,.045,d);trim(x,y+.008,z+d,w,.006,.007);
+  for(let i of [-1,1]){
+   const u=x+i*(w*.5-.122);
+   oak(u,y-.19,z+.034,.05,.19,.068,0x895e42);
+   rod([u,y-.16,z+.044],[u,y-.024,z+d*.86],.026,.03,'wood',wood,.091,6)
+  }
+ };
+ // Soft fabric hanging by the upper seam. The pinched shoulders, winding
+ // pleats and varying hem give a little thickness even from the side.
+ function linen(x,y,z,w,h,col,kind=0){
+  const n=kind?20:12;
+  const p=(j,k)=>{
+   const u=j/n-.5,v=[0,.087,.34,.91,.934,1][k],a=2*PI*u;
+   const wave=sin(a*4+v*.63)*.078+sin(a*6.37-.2+v)*.019;
+   return [x+w*(u*([.11,.94,1,.92,.92,.91][k])+sin(4*v)*u*.046),
+    y-h*v-(k===1?.137*abs(u):0)+(k>1?.016*sin(14*u+v):0),
+    z+.034+wave*w*Math.sqrt(v)+.051*v+.012*sin(4*v)]
+  };
+  for(let j=0;j<n;j++)for(let k=0;k<5;k++){
+   const band=k===3||kind===1&&(j===9||j===10);
+   quad(p(j,k),p(j+1,k),p(j+1,k+1),p(j,k+1),band?'brass':kind?'brocade21':'friarLinen',band?bronze:col,.105,(j+1)/n,(k+1)/5,j/n,k/5)
+  }
+  if(kind===1){
+   trim(x,y-h*.336,z+.113,.172,.028,.018);
+   trim(x,y-h*.336-.121,z+.116,.033,.212,.021)
+  }
+ }
+ function rack(x,z,w,tone,vest=false){
+  oak(x,2.026,z,w,.151,.078,0x86583f);
+  trim(x,2.157,z+.043,w,.006,.007);
+  for(let i of [-1,0,1]){
+   const u=x+i*w*.38;
+   rod([u,2.09,z],[u,2.113,z+.117],.022,.015,'brass',bronze,.14,8);
+   oval(u,2.114,z+.121,.028,.028,.026,'brass',bronze,.15,6)
+  }
+  linen(x,2.11,z+.054,vest?.77:.574,vest?1.49:1.04,tone,vest?1:0);
+  if(!vest)linen(x+w*.38,2.112,z+.064,.285,.799,cream)
+ }
+ function stack(x,y,z,col,n=3){
+  for(let j=0;j<n;j++){
+   let dx=x+.018*sin(j*13.9);
+   edge29(dx,y+j*.082,z,.472,.082,.364,.033,.021,'friarLinen',j%3?cream:col,0,.127);
+   for(let i of [-1,1])wall(dx+i*.143,y+.012+j*.082,z+.183,.013,.058,'brocade21',j%3?col:bronze,.15)
+  }
+ }
+ function lamp(x,y,z,c){
+  lathe29(x,y,z,[[0,.106],[.013,.11],[.026,.089],[.034,.03],[.071,.025],[.078,.014],[.31,.014]],'brass',bronze,.118,12);
+  for(let i of [-1,1]){
+   rod([x,y+.272,z+i*.008],[x+.169,y+.36,z+i*.037],.006,.006,'brass',bronze,.154,6)
+  }
+  const C=x+.177;
+  lathe29(C,y,z,[[.237,.121],[.25,.126],[.345,.068],[.36,.039],[.373,.028],[.373,0]],'plain',c,.18,16);
+  cyl(C,y+.234,z,.119,.012,'brass',bronze,.26,16);
+  oval(C,y+.235,z,.056,.031,.056,'plain',0xffdfa4,.926,8);
+  glints.push([...xf([C,y+.216,z]),.506,0xfeba82,.21])
+ }
+ function cup(x,y,z,col){
+  if(col===0x334537||col===blue)warmMugs45.push(xf([x,y+.102,z]));
+  lathe29(x,y,z,[[0,.034],[.008,.038],[.097,.0475],[.103,.046,cream],[.101,.042],[.083,.04,ink],[.083,0,0x472e22]],'plain',col,.157,12);
+  const p=i=>[x-.038-.038*sin(i*PI/6),y+.052+.031*cos(i*PI/6),z];
+  for(let i=0;i<6;i++)rod(p(i),p(i+1),.006,.006,'plain',col,.12,5)
+ }
+ if(!f){
+  // Guest rooms. Pressed travel linen, coat pegs, writing sets, framed prints.
+  for(let [x,s,col] of [[-47.6,-1,0x904339],[-40.5,1,0x48677f]]){
+   set(s<0?-51:-37,25.79,s);
+   frame(0,1.367,.178,1.816,1.174,s<0?'landscape':4);
+   set(s<0?-51:-37,23.137,s);rack(0,.201,1.21,col);
+   set(x,27.08,2);
+   cup(.486,.804,.17,cream);
+   set(s<0?-44.84:-43.16,24.14,-s);stack(0,2.234,0,col,2);
+   set(x-s*2.03,22);frame(0,1.36,.174,.655,.86,s>0?'paul17':'saint');
+  }
+  // Old sacristy. Archival prints, wall-mounted processional crosses, storage.
+  set(-11.36,-15.878,0,.333);
+  rug(0,0,1.814,8.591,0xe6b69b,.017,3);
+  set(-15.101,-7,2,.333);
+  frame(0,1.281,.185,1.096,1.412,'joseph17',1);
+  for(let i of [-1,1]){
+   const x=i*.924;
+   oak(x,.62,.298,.055,2.127,.059,0xb08a6b);
+   oak(x,2.405,.295,.578,.055,.062,0xb08a6b);
+   trim(x,1.938,.337,.019,.78,.024);trim(x,2.421,.337,.535,.019,.024);
+   for(let h of [.73,1.73]){
+    oak(x,h,.215,.146,.069,.168);trim(x,h,.324,.082,.069,.047)
+   }
+   for(let h of [.63,1.81,1.921,2.697])cyl(x,h,.297,.049,.051,'brass',bronze,.167,9)
+  }
+  set(-16.374,-18.755,-1,.333);
+  stack(.32,2.351,.026,0x495c58);stack(-.223,2.351,.046,carmine,2);
+  set(-7,-8.529,1,.333);rack(0,.2,1.54,0x385b43,true);
+  // Binders on the old presses.
+  set(-16.38,-16.77,-1,.333);
+  for(let k=0;k<8;k++){
+   let x=k*.106;
+   box(x,2.351,0,.098,.353,.296,'friarLinen',k%3?0x506365:0x804d3d,.094);
+   wall(x,2.491,.149,.071,.165,'plain',cream,.139);
+   wall(x,2.616,.15,.051,.011,'plain',ink,.072);
+   wall(x,2.601,.15,.051,.004,'plain',ink,.072);
+   oval(x,2.418,.149,.016,.016,.005,'plain',ink,.077,6)
+  }
+  // Dressing room and desk in the anteroom.
+  set(-21.819,24.777);
+  rug(0,0,1.472,2.932,0xbfd2d7,.018);
+  set(-24.377,24.656,-1);
+  stack(-.567,2.28,0,carmine,2);stack(.074,2.28,0,blue);
+  set(-16.25,27.18,2);
+  lamp(-.995,.852,-.102,0x8e5732);cup(.075,.852,-.164,blue);
+  set(-17.935,25.47,-1);stack(0,2.28,0,blue,3);
+  // Breakfast. Copper-lit blue and white porcelain and checked linen.
+  set(-44,3.951,1);shelf(0,1.612,.158,1.56,.198);
+  shelf(0,2.047,.158,1.56,.198);
+  for(let k=0;k<2;k++)for(let j=-1;j<2;j++){
+   const x=j*.464,y=1.838+k*.435;
+   const at=a=>[x,y,.216+a];
+   let t=0,r=.005;
+   for(let [a,n,col] of [[.002,.173,cream],[.021,.18,blue],[.025,.16,cream],[.023,.154,blue],[.004,.121,cream],[.004,.101,blue],[.004,0,cream]]){
+    rod(at(t),at(a),r,n,'plain',col,.178,16);r=n;t=a
+   }
+   for(let i=0;i<8;i++){
+    const a=PI*i/4;
+    rod([x,y,.223],[x+.073*cos(a),y+.073*sin(a),.223],.015,.004,'plain',blue,.182,5)
+   }
+  }
+  set(-47.6,4);
+  for(let z of [-1.875,-.625,.625,1.875])for(let s of [-1,1]){
+   let x=.496*s;
+   box(x,.812,z,.112,.012,.154,'friarLinen',cream,.113);
+   patch(horizontal(x,.825,z,.112,.154),3)
+  }
+  lathe29(0,.798,.818,[[0,.121],[.091,.179],[.105,.18],[.106,.167],[.027,.107]],'wood',wood,.127,16);
+  for(let j=0;j<4;j++)oval(.094*cos(j*2.4),.894+.015*j,.818+.064*sin(j*2.4),.086,.059,.071,'friarLinen',j%2?0xcf8e50:0xe9b572,.133,8);
+  // Kitchen wall. Chalk board and patterned cloth, pantry shelf.
+  set(-44,-8.06,1);
+  frame(0,1.29,.17,1.497,1.41,0,1);
+  shelf(0,1.214,.159,1.554,.144);
+  for(let j=0;j<3;j++)box(.302+j*.103,1.259,.25,.07,.012,.014,'plain',cream,.195);
+  set(-45.554,-1,2);
+  shelf(0,1.538,.154,1.669,.241);
+  for(let j=-2;j<=2;j++){
+   let x=j*.29;
+   lathe29(x,1.583,.28,[[0,.073],[.216,.083],[.224,.1,blue],[.257,.093],[.268,.021],[.277,.026,blue],[.283,.021],[.283,0]],'plain',cream,.15,12);
+   wall(x,1.645,.365,.071,.094,'plain',j%2?blue:carmine,.163)
+  }
+  set(-47.39,-10);
+  patch(rectangle(.675,1.667,.342,.308,.762),3);
+  for(let i=0;i<3;i++){
+   let x=.551+i*.12;
+   rod([x,2.43,.322],[x,2.43,.356],.021,.021,'brass',bronze,.183,6)
+  }
+  // Study. Astronomical print, programme and a coffee cup.
+  set(-36,6.432,1);
+  frame(0,1.31,.172,1.308,1.375,4,1);
+  for(let s of [-1,1])frame(1.095*s,1.53,.168,.564,.87,s<0?1:2,1);
+  set(-37.92,1.646,1);
+  rug(0,0,3.477,2.742,0x96b4ba,.015);
+  set(-39.716,-5.374);
+  cup(1.108,.83,.297,0x334537);
+ }else{
+  // Private rooms. Distinguish the musician, preacher, stargazer and reader.
+  for(let j=0;j<4;j++){
+   let m=-33.25+j*5.5,s=j%2?-1:1;
+   set(m+s*1.873,26.5,2);
+   if(j===0||j===3){
+    frame(0,1.262,.172,.84,1.258,j===0?1:2,1);
+    shelf(0,1.149,.159,1.173,.206);
+    box(.273,1.194,.259,.318,.074,.164,'friarLinen',0xe8c698,.13);
+    trim(.273,1.267,.259,.33,.014,.172,0x72443b)
+   }else if(j===1)rack(0,.19,1.094,0x6a2840,true);
+   else frame(0,1.426,.174,1.152,1.176,4,1);
+   set(m-s*.56,25.785,2);
+   lamp(-.719,.83,-.21,[0x516353,0x863e30,0x35526b,0x86653b][j]);
+   cup(.641,.831,.16,j%2?cream:blue);
+   set(m-s*1.815,20);
+   if(j!==1)rack(0,.189,1.215,[0x424548,cream,0x37534d,0x453544][j]);
+   else frame(0,1.321,.187,.846,1.112,'paul17');
+  }
+ }
+ model=saved
+}
 function domestic21(f){
+ furnish46(f);
  const old=model,br=0xf2c57d,ink=0x382e2a,red=0xa4493f,oak=0xc48e66;
  const set=(x,z,q=0,y=0)=>{model=[x,upperY*f+y,z,Math.round(cos(q*PI/2)),Math.round(sin(q*PI/2))]};
  const timber=(x,y,z,w,h,d,c=oak)=>box(x,y,z,w,h,d,'wood',c,.072);
@@ -2345,7 +2984,7 @@ function furnishMonastery(){
 
 'use strict';
 // Upper-storey furniture. All dimensions below are in metres above the gallery floor.
-function furnishUpper(){
+function furnishUpper(v45){
  const saved=model, F=4.3, both=[-1,1];
  function at(x,z,q=0){
   model=[x,F,z,Math.round(cos(q*PI/2)),Math.round(sin(q*PI/2))]
@@ -2550,7 +3189,7 @@ function furnishUpper(){
  ivory(0,1.057,1.918,2.39,.022,.981);
  wall(0,.892,2.418,2.388,.184,'cloth',white,.154);
  domestic21(1);
- project29();upperMesh=flush({},false);
+ furnishHalls45(1);v45.scan();project29();upperMesh=flush({},false);
  // Raised choir instrument. Only the supports and the player console touch
  // the deck. Looking toward the nave, one sees under the full wind chest.
  at(0,16.365,2);
@@ -2708,42 +3347,46 @@ function radioInput30(r){
  return slot.request
 }
 // An independent title player: no suspended gameplay graphs, no overlapping scores.
-let titlePlayer31,titleReady31=false,titleMuted31=false,titlePending31=false;
+let titlePlayer31,titleReady31=false,titleIntent31=false;
 function titleSound31(enable=true){
- const p=titlePlayer31;if(!p)return;
- const play=enable&&mode==='menu'&&!document.hidden&&!audio.muted&&!titleMuted31&&vigil30.volume>0;
- if(!play){p.pause();if(!enable&&p.currentTime)try{p.currentTime=0}catch{}return}
- p.volume=.8*vigil30.volume;
- if(p.paused&&!titlePending31){
-  titlePending31=true;
-  const promise=p.play();
-  Promise.resolve(promise).catch(()=>{}).finally(()=>{titlePending31=false})
- }
+ const p=titlePlayer31;
+ if(!enable||mode!=='menu'||document.hidden||audio.muted||vigil30.volume<=0)titleIntent31=false;
+ if(!p)return;
+ if(!titleIntent31){
+   p.pause();
+   if(!enable&&p.currentTime)try{p.currentTime=0}catch{}
+ }else p.volume=.8*vigil30.volume;
+ icon45()
+}
+function icon45(){
+ const b=$('title31');
+ const yes=titleIntent31;
+ b.setAttribute('aria-pressed',String(yes));
+ b.title=yes?'Zastaviť hudbu v ponuke':'Prehrať hudbu v ponuke';
+ b.setAttribute('aria-label',b.title)
 }
 function setupTitle31(){
  if(titleReady31||typeof Audio!=='function')return;
  titleReady31=true;
  const b=$('title31'),p=titlePlayer31=new Audio();
- try{titleMuted31=localStorage.getItem('kostolnik.menu31')==='0'}catch{}
- p.preload='none';p.src='sfx14/matins31.mp3';p.loop=true;
- function icon(){
-  const yes=!p.paused&&!p.ended;
-  b.setAttribute('aria-pressed',String(yes));b.title=yes?'Stíšiť hudbu v ponuke':'Prehrať hudbu v ponuke';b.setAttribute('aria-label',b.title)
- }
- p.onplaying=p.onpause=icon;icon();
- b.onclick=()=>{
-  titleMuted31=!p.paused;
-  if(!titleMuted31&&audio.muted)$('audio').click();
-  if(!titleMuted31&&vigil30.volume===0){$('music30').value=45;$('music30').oninput()}
-  try{localStorage.setItem('kostolnik.menu31',titleMuted31?'0':'1')}catch{}
-  titleSound31()
+ p.preload='none';p.loop=true;
+ let request=0;
+ icon45();
+ p.onplaying=()=>{if(!titleIntent31)p.pause();icon45()};
+ p.onerror=()=>{titleIntent31=false;icon45()};
+ b.onclick=async()=>{
+   if(mode!=='menu')return;
+   const serial=++request;
+   if(titleIntent31){titleIntent31=false;titleSound31();return}
+   if(audio.muted)$('audio').click();
+   if(vigil30.volume===0){$('music30').value=45;$('music30').oninput()}
+   if(!p.src)p.src='sfx14/matins31.mp3';
+   titleIntent31=true;titleSound31();
+   if(!titleIntent31)return;
+   try{await p.play()}catch{if(serial===request){titleIntent31=false;icon45()}}
  };
- function gesture(e){
-  if(mode==='menu'&&!e.repeat&&e.target!==b&&e.target!==$('audio')&&e.target!==$('start')&&p.paused)titleSound31()
- }
- for(let name of ['pointerup','keydown','click'])document.addEventListener(name,gesture,true);
  document.addEventListener('visibilitychange',()=>titleSound31());
- titleSound31()
+ window.addEventListener('pagehide',()=>titleSound31(false))
 }
 function sealed31(){return !cryptState?.open30||time-cryptState.movedAt31<1.64}
 function drawSeal31(){
@@ -2799,7 +3442,7 @@ function beginScore30(){
    const src=c.createBufferSource(),gain=c.createGain(),low=c.createBiquadFilter();
    low.type='lowpass';low.frequency.value=id==='gale'?500:17500;low.Q.value=-3;
    src.buffer=buf;src.loop=true;src.loopEnd=end/buf.sampleRate;gain.gain.value=0;
-   src.connect(low);low.connect(gain);gain.connect(audio.out);
+   src.connect(low);low.connect(gain);if(id==='gale')outsideBus45(c,gain,'gale');else gain.connect(audio.out);
    Object.assign(bus,{level:gain.gain,cut:low.frequency,src});src.start(0,0)
   }).catch(()=>{delete mix[id]})
  }
@@ -2813,8 +3456,8 @@ function soundscape30(silent){
  const outside=!quiet&&winter26&&!inCrypt(player.x,player.z,player.floor);
  if(m.gale?.level){
   const wet=outside?rainLevel14:0,gust=.86+.19*sin(time*.8)+.09*sin(time*1.63);
-  m.gale.level.setTargetAtTime((wet>0?.037+wet*.84:0)*gust*(voice?.49:1),t,quiet?.06:.32);
-  m.gale.cut.setTargetAtTime(460+12300*wet*wet,t,.33)
+  m.gale.level.setTargetAtTime((wet>0?.019+wet*(.532+.337*panes45.port):0)*gust*(voice?.75:1),t,quiet?.06:.32);
+  m.gale.cut.setTargetAtTime(15600,t,.25)
  }
  if(m.advent?.level){
   const chased=!quiet&&(guard?.mode==='chase'||priest?.mode==='chase');
