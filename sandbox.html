@@ -15734,7 +15734,7 @@ function applyGuard(a,v,snap){
  const captive=v[22]>=0?teamMember(v[22]):null;
  a.grab39=captive&&!captive.tied?{p:captive,end:v[23]}:null;
  if(a.grab39&&captive===player&&!held39(player)&&v[23]>time){
-  player.lash24={grab:true,at:time-.08,white:a===priest,x:player.x,z:player.z,f:player.floor,yaw:player.yaw}
+  player.lash24={grab:true,at:time-.08,white:a===priest,x:player.x,z:player.z,f:player.floor,yaw:Math.atan2(x-player.x,player.z-z)}
  }
  a.floor=f;a.speed=s;a.alert=alert;a.mode=mode;a.inspection=inspection;a.awareness=awareness;a.prey=teamMember(id)
 }
@@ -19195,14 +19195,14 @@ function makeActor({a,cam}){
 let watchFired=-5;
 function watchGunActive(){
  const p=player;
- const visible=mode==='play'&&p?.item===4&&kitWorld&&!p.hidden&&!p.tied&&
+ const visible=mode==='play'&&p?.item===4&&kitWorld&&!held39(p)&&!p.hidden&&!p.tied&&
    !p.peeking&&!p.lookout&&feed<0&&escapeStart<0&&!kitOpen();
  return visible
 }
 
 let aimButton15=false,aimTouch15=false,aimBlend15=0,aimLast15=0,aimVisible15;
 function aimAvailable15(){
- return mode==='play'&&player?.item===4&&!player.tied&&!player.hidden&&
+ return mode==='play'&&player?.item===4&&!held39(player)&&!player.tied&&!player.hidden&&
      !player.lookout&&!player.peeking&&feed<0&&escapeStart<0&&!kitOpen()
 }
 function aiming15(){return (aimButton15||aimTouch15)&&aimAvailable15()}
@@ -22772,9 +22772,11 @@ function frameView(){
  if(held39(p)&&!watchReducedMotion?.matches){
     const t=fallEase15(clamp((time-p.lash24.at)*6));
     camera.yaw+=rad(p.lash24.yaw-camera.yaw)*t;
-    camera.pitch=mix(camera.pitch,p.crouch?.19:.035,t);
+    // Draw the eye up with the blocked wrists as the player comes out from under a pew.
+    camera.y+=p.crouch?.56*t:0;
+    camera.pitch=mix(camera.pitch,p.crouch?.257:.035,t);
   }
- if(p.lash24&&time-p.lash24.at<.38&&!p.hidden&&!watchReducedMotion?.matches){
+ if(p.lash24&&!p.lash24.grab&&time-p.lash24.at<.38&&!p.hidden&&!watchReducedMotion?.matches){
    const u=(time-p.lash24.at)/.38;
    camera.pitch-=.107*sin(u*PI);camera.fov+=.09*sin(u*PI)
  }
