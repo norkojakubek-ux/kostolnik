@@ -978,7 +978,120 @@ body:has(#kitLayer:not([hidden])) #hud :is(#prompts27,#mobile,#dot,#cryptNote,#r
  #pin30 .open30{align-self:start}
  #pin30 button{min-height:44px}
 }
-</style><style>#menu[hidden]~.tools #title31{display:none}#title31[aria-pressed=true]{border-color:#e6ce9aa8;color:#ffe2a9}#title31[aria-pressed=true] #muted31{display:none}#title31 svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}</style></head>
+</style><style>#menu[hidden]~.tools #title31{display:none}#title31[aria-pressed=true]{border-color:#e6ce9aa8;color:#ffe2a9}#title31[aria-pressed=true] #muted31{display:none}#title31 svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}</style><style>/* Handset, its live-call indicator and its landscape layout. */
+#phoneBtn40{position:relative}
+#phoneBtn40 i,#badge40{position:absolute;background:#202021;border:1px solid #aa9267;border-radius:20px;bottom:-4px;right:-4px;font:600 10px/16px system-ui;min-width:17px}
+#badge40{top:-3px;bottom:auto;color:#13271e;background:#afd7b6;border:0;padding:1px 5px}
+.is-touch #phoneBtn40 i{display:none}
+#phoneBtn40.lit40{border-color:#9ae9c3;color:#b1f5d2;background:#16332ce6}
+#phoneBtn40.flat40{opacity:.6;color:#ffae97}
+#ear40{pointer-events:auto;position:absolute;top:calc(var(--edge) + 52px);right:var(--right,var(--pad));min-height:42px;padding:7px 13px;color:#d9ffef;background:#0d2f29eb;border-radius:30px;border:1px solid #7fdab57d;font:600 13px/1.2 system-ui}
+#ear40:before{content:'';border-radius:50%;height:7px;width:7px;background:#8df9b8;box-shadow:0 0 6px #9cfcba9c}
+#ear40.off40:before{background:#ffb16d;box-shadow:none}
+#hud.watching #ear40,body:has(#kitLayer:not([hidden])) #ear40{display:none}
+@media(max-width:620px){.tools:has(#phoneBtn40:not([hidden])){gap:4px} .tools:has(#phoneBtn40:not([hidden])) button{width:39px;height:40px}}
+@media(max-width:444px){.tools:has(#phoneBtn40:not([hidden])) #screen{display:none}#ear40{gap:5px;font-size:12px;padding:5px 8px}}
+@media(max-width:350px){.tools:has(#phoneBtn40:not([hidden])){display:grid;grid-template-columns:repeat(3,34px)}.tools:has(#phoneBtn40:not([hidden])) #audio{display:none}}
+body:has(#phone40:not([hidden])) :is(#hud,.tools){visibility:hidden!important}
+#phone40{
+ position:fixed;inset:0;display:grid;place-items:center;z-index:211;
+ padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+ background:radial-gradient(ellipse at center,#070c1040,#05070be0);color:#f7faf9;
+ font:14px/1.35 system-ui,sans-serif;letter-spacing:normal;text-shadow:none;
+ grid-template: minmax(0,1fr)/minmax(0,1fr);
+}
+#device40{
+ position:relative;display:grid;grid-template-rows:auto auto minmax(0,1fr);
+ height:min(714px,100%);width:min(360px,100%);min-height:0;
+ background:radial-gradient(ellipse at 70% 0%,#30464699,transparent 58%),linear-gradient(130deg,#142326,#10171d 58%,#0c1419);
+ border:5px solid #060809;border-radius:42px;overflow:hidden;
+ box-shadow:inset 0 0 0 1px #e0f6ff21,0 0 0 1px #68747b,0 0 0 3px #35373b,0 25px 64px #010305a6;
+}
+#device40 :where(button,input){font:inherit;letter-spacing:0;text-transform:none;text-shadow:none;box-shadow:none;margin:0}
+#device40 button{gap:7px;min-height:40px;font-weight:600;white-space:nowrap;touch-action:manipulation}
+#device40 button:focus-visible,#device40 input:focus-visible{outline:2px solid #a6e3d2;outline-offset:1px}
+#device40 button:disabled{opacity:.5;cursor:default}
+#device40>header{display:flex;justify-content:space-between;align-items:center;font:600 12px/1 system-ui;font-variant-numeric:tabular-nums;padding:12px 23px 4px}
+#device40>header div{display:flex;align-items:center;gap:6px}
+#device40>header i{position:absolute;left:50%;transform:translateX(-50%);background:radial-gradient(circle at 87% 45%,#344249 0,#091018 3px,#040405 5px);height:19px;width:76px;border-radius:20px}
+#device40>header svg{height:13px;width:17px;stroke-width:2.6px}
+#battery40{position:relative;display:block;width:21px;height:11px;border:1px solid #d5e0dc94;border-radius:3px}
+#battery40:before,#battery40:after{content:'';position:absolute;top:1px;left:1px;border-radius:1px;width:calc(var(--cell,1)*17px);height:7px;background:var(--charge,#aff6cf)}
+#battery40:after{width:2px;height:5px;left:21px;top:2px;opacity:.72}
+#team40{min-width:0;padding:0 14px 12px}
+#who40{display:flex;align-items:center;gap:9px;padding:12px 0}
+#who40 h2{color:#f4f9fa;font:650 17px/1.25 system-ui;letter-spacing:-.03em;margin:0}
+#count40{color:#b4c6c5;font-size:12px}
+#device40 #phoneClose40{background:#ebfff014;border-radius:50%;margin-left:auto;width:40px}
+#stack40{display:flex;flex-direction:row-reverse;align-items:center;max-width:84px;padding-left:9px}
+#stack40 div{display:flex;border-radius:50%;height:34px;width:34px;overflow:hidden;background:linear-gradient(150deg,#967249,#282127);margin-left:-13px;border:2px solid #1d2b2f;flex:none}
+#stack40 div.talking40{border-color:#a6f1c7}
+#stack40 div svg{transform:translateY(3px) scale(1.46)}
+#stack40 div:first-child{margin-left:-12px}
+#group40{display:grid;position:relative;gap:7px;border-radius:20px;border:1px solid #d4efeb26;overflow:hidden;padding:15px 14px 12px;background:linear-gradient(105deg,#132728f7,#16282baa),linear-gradient(0deg,#07141c94,transparent),url(art13/title.webp) 65% 38% / cover}
+#group40 small{display:flex;align-items:center;gap:6px;color:#a6e8cd;font:600 10px/1.3 system-ui;letter-spacing:.135em}
+#group40 small svg{width:16px;height:16px}
+#whoCalls40{font:600 17px/1.25 system-ui;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#actions40{display:flex;gap:7px;margin-top:3px}
+#actions40 button,#chatSend40{background:#97e3c2;color:#0a2b26;border-radius:23px;padding:0 12px;flex:1}
+#actions40 svg,#chatSend40 svg{width:18px;height:18px;stroke-width:1.9}
+#actions40.live40 #call40{background:#843938;color:#fff4ed}
+#actions40.live40 #call40 svg{transform:rotate(135deg)}
+#actions40 #mute40{background:#344a4f;color:white}
+#hint40{font-size:12px;color:#ccd8d9;line-height:1.35}
+#hint40.warn40{color:#ffcca8}
+#chatPane40{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+#chatLog40{overflow:auto;flex:1;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain;touch-action:pan-y;padding:5px 16px 10px;scrollbar-width:thin}
+#chatLog40:empty:before{content:'Správy vidia iba hráči v tomto kole.';align-self:center;text-align:center;margin:auto;color:#aab8bc;font-size:13px;max-width:24ch}
+#chatLog40 div{max-width:86%;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap;flex:none;user-select:text;background:#29353e;padding:8px 13px 10px;border-radius:18px 18px 18px 4px;font-size:15px}
+#chatLog40 span{display:block;color:#ecd3ac;font:600 11px/1.2 system-ui;margin-bottom:3px}
+#chatLog40 div.me40{align-self:flex-end;background:#19493f;border-radius:18px 18px 4px 18px}
+#chatLog40 .me40 span{color:#9fe0c6}
+#chatForm40{display:flex;align-items:center;gap:8px;padding:11px 14px 19px;border-top:1px solid #d5faff13}
+#chatIn40{width:0;min-width:0;flex:1;border:1px solid #ffffff1a;background:#ffffff0d;user-select:text;touch-action:auto;padding:10px 14px;border-radius:22px;font-size:16px;line-height:1.25;color:#fafcfd}
+#chatIn40::placeholder{color:#a7b5b7}
+#chatForm40 #chatSend40{flex:none;padding:0;width:42px;min-height:42px}
+#chatForm40 svg{stroke-width:2.6}
+@media(max-height:610px) and (min-width:484px){
+ #device40{width:min(724px,100%);height:min(370px,100%);grid-template: auto minmax(0,1fr)/44% minmax(0,1fr);border-radius:31px}
+ #device40>header{grid-column:span 2}
+ #team40{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:0 12px 10px}
+ #group40{padding:10px 12px}
+ #chatPane40{border-left:1px solid #ffffff18;margin-top:8px}
+ #chatForm40{padding:10px 12px}
+ #who40{padding:6px 0 10px}
+ #who40 h2{font-size:16px}
+ #stack40 div{width:29px;height:29px}
+ #actions40 button{padding:0 8px}
+ #stack40 div+div+div{display:none}
+}
+@media(max-height:500px){
+ #device40>header{padding-top:7px}
+ #who40{padding-block:5px}#whoCalls40{font-size:14px}
+ #group40{gap:4px;padding-block:7px}
+ #group40 small{display:none}
+ #chatForm40{padding-block:6px}
+}
+#phone40.keyboard40 #device40{display:grid;grid-template: minmax(0,1fr)/minmax(0,1fr);width:min(560px,100%);border-radius:20px}
+#phone40.keyboard40 #team40,#phone40.keyboard40 header{display:none}
+
+#phone40.keyboard40 #chatPane40{margin:0;padding-top:4px}
+#phone40.keyboard40 #chatForm40{padding-inline:7px}
+#done40{border-radius:50%;background:#eef1ef18;width:40px}
+#phone40:not(.keyboard40) #done40{display:none}
+
+@media(max-height:610px) and (min-width:484px) and (max-width:640px){
+ #stack40{display:none}#team40{padding-inline:6px}#who40 h2{font-size:14px}#count40{font-size:11px}
+ #group40{padding-inline:7px}#actions40 button{padding-inline:5px;font-size:12px;gap:4px}#actions40 button svg{width:15px}
+}
+@media(max-height:370px){#device40>header{display:none}#device40{grid-template-rows:auto minmax(0,1fr)}
+ #group40{padding:0 6px 6px}#actions40{margin:0}#team40{padding-bottom:5px}#whoCalls40{font-size:13px}
+ #hint40{font-size:11px}#device40{max-height:100%}#who40{padding:4px 0}
+}
+@media(max-height:370px) and (min-width:484px){#device40{grid-template-rows:minmax(0,1fr)}}
+@media(max-height:310px) and (max-width:483px){#whoCalls40,#hint40{display:none}#group40{border:0;background:none}}
+#phone40.keyboard40 #device40{grid-template-rows:minmax(0,1fr)}
+</style></head>
 <body class="booting36">
 <style>
 /* The keeper is framed by the same illustration as the menu, including
@@ -1125,7 +1238,7 @@ const loading36=(()=>{
  #menu #start:disabled{position:relative;overflow:hidden;opacity:.82}
  #menu #start:disabled::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:var(--ready,2%);background:#fff5cb;box-shadow:0 -1px 8px #fff3cc90;transition:width .18s ease-out}
 </style>
-<!-- KOSTOLNÍK | Version 0.39.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.40.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -1201,7 +1314,29 @@ Character, title artwork and decorative materials created for the game using the
  </section>
  <button id="ranks13"><svg viewBox="0 0 24 24"><path d="M7 3h10v5q0 7-5 7t-5-7zM7 5H3q0 7 6 7m8-7h4q0 7-6 7m-3 3v5m-5 1h10"/></svg>Rebríček</button><div class="footnote"><svg><use href="#headphones"/></svg>Odporúčame hrať so slúchadlami</div>
 </main>
+<section id="phone40" role="dialog" aria-modal="true" aria-labelledby="teamTitle40" hidden>
+ <div id="device40">
+  <header><span id="clock40">23:00</span><i></i><div><svg width="20" height="14" viewBox="0 0 20 14" stroke-width="2.6"><path d="M2 12v-1m5 1V8m5 4V5m5 7V2"/></svg><span id="percent40">100 %</span><span id="battery40"></span></div></header>
+  <div id="team40">
+   <div id="who40"><div id="stack40"></div><div><h2 id="teamTitle40">Naša skupina</h2><span id="count40"></span></div>
+    <button id="phoneClose40" aria-label="Odložiť telefón" title="Odložiť telefón (Esc)"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+   </div>
+   <div id="group40"><small><svg><use href="#headphones"/></svg> SKUPINOVÝ HOVOR</small><span id="whoCalls40"></span>
+    <div id="actions40">
+     <button id="call40"><svg viewBox="0 0 24 24"><path d="M7.5 3.2c-.6-1-2.2-1.2-3.4-.2L2.4 4.7c-1.5 2 1.8 7.5 5.3 11 3.5 3.6 9.5 7.1 11.6 5.6l1.8-1.9c1.2-1.2.9-2.7-.3-3.4l-3.5-2q-1.1-.6-2 .2l-1.7 1.6a17 17 0 0 1-5.8-5.7l1.7-1.8q.8-.9.1-2Z"/></svg><span id="callLabel40">Zavolať</span></button>
+     <button id="mute40" hidden><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4M9 22h6"/><path id="off40" d="M3 3l18 18"/></svg><span id="micLabel40">Stíšiť</span></button>
+    </div>
+    <span id="hint40" role="status"></span>
+   </div>
+  </div>
+  <div id="chatPane40">
+   <div id="chatLog40" role="log" aria-label="Skupinový čet" aria-live="polite"></div>
+   <form id="chatForm40" autocomplete="off"><button type="button" id="done40" aria-label="Skryť klávesnicu"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button><input id="chatIn40" type="text" maxlength="160" placeholder="Správa pre tím" enterkeyhint="send" autocomplete="off" aria-label="Správa pre tím"><button id="chatSend40" aria-label="Odoslať"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form>
+  </div>
+ </div>
+</section>
 <div id="hud" hidden>
+<button id="ear40" hidden></button>
  
  <button id="radio" hidden aria-label="Podrž a hovor"><svg viewBox="0 0 24 24"><path d="M6 9v-7m4 7V6h3v3M5 9h13v13H5zM8 12h7m-7 3h7m-7 4h1M17 7q3-2 0-4m3-2q4 4 0 8"/></svg><span id="waveLabel"></span></button>
  <div class="bag"><svg><use href="#key"/></svg><b id="found">0</b><span>/</span>5<time hidden id="shiftClock26"></time><small id="fps" hidden></small></div>
@@ -1266,7 +1401,8 @@ Character, title artwork and decorative materials created for the game using the
  <div id="alarm22" hidden role="status"></div>
 </section>
 
-<section hidden id="kitLayer" role="dialog" aria-modal="true" aria-labelledby="kitTitle"><div id="kitCard"><header><h2 id="kitTitle"></h2><button id="closeKit" aria-label="Zavrieť">×</button></header><div id="kitBody"></div></div></section><div class="tools"><button id="title31" aria-label="Hudba v ponuke" title="Hudba v ponuke" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V6L20 3V14M9 10L20 7"/><ellipse cx="6" cy="17" rx="3" ry="2.4"/><ellipse cx="17" cy="14" rx="3" ry="2.4"/><path id="muted31" d="M3 3l18 18"/></svg></button><button id="audio" aria-label="Zvuk" title="Zvuk"><svg><use href="#speaker"/></svg></button><button id="screen" aria-label="Celá obrazovka" title="Celá obrazovka"><svg><use href="#full"/></svg></button><button id="mapBtn" aria-label="Mapa" title="Mapa (M)" hidden><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></svg></button><button id="pauseBtn" aria-label="Pauza" title="Pauza (K)" hidden><svg><use href="#pause"/></svg></button></div>
+<section hidden id="kitLayer" role="dialog" aria-modal="true" aria-labelledby="kitTitle"><div id="kitCard"><header><h2 id="kitTitle"></h2><button id="closeKit" aria-label="Zavrieť">×</button></header><div id="kitBody"></div></div></section><div class="tools"><button id="title31" aria-label="Hudba v ponuke" title="Hudba v ponuke" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V6L20 3V14M9 10L20 7"/><ellipse cx="6" cy="17" rx="3" ry="2.4"/><ellipse cx="17" cy="14" rx="3" ry="2.4"/><path id="muted31" d="M3 3l18 18"/></svg></button><button id="audio" aria-label="Zvuk" title="Zvuk"><svg><use href="#speaker"/></svg></button><button id="screen" aria-label="Celá obrazovka" title="Celá obrazovka"><svg><use href="#full"/></svg></button><button id="phoneBtn40" aria-label="Telefón (P)" title="Telefón (P)" hidden><svg viewBox="0 0 24 24"><rect x="5.4" y="1.6" width="13.2" height="20.8" rx="3"/><path d="M10 4h4m-3.5 15.6h3"/></svg><i>P</i><b hidden id="badge40"></b></button>
+<button id="mapBtn" aria-label="Mapa" title="Mapa (M)" hidden><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></svg></button><button id="pauseBtn" aria-label="Pauza" title="Pauza (K)" hidden><svg><use href="#pause"/></svg></button></div>
 <div id="veil" hidden>
  <section class="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
  <button id="close" aria-label="Zavrieť"><svg><use href="#closeIcon"/></svg></button>
@@ -1295,7 +1431,7 @@ Character, title artwork and decorative materials created for the game using the
   <textarea id="ticket" rows="2" placeholder="Sem vlož ponuku alebo odpoveď" aria-label="Údaje pre spojenie" spellcheck="false"></textarea>
   <button id="directUse" class="secondary">Potvrdiť spojenie</button><button id="directCopy" class="secondary" hidden>Kopírovať</button>
  </details>
- <small>Hra cez internet využíva herný server. Kód zdieľaj iba s priateľmi. Hostiteľ musí nechať hru otvorenú. V online hre podrž V alebo tlačidlo vysielačky. Tvoj hlas počujú ostatní hráči v miestnosti. Blízki strážcovia ťa môžu začuť, ak budeš kričať.</small>
+ <small>Hra cez internet využíva herný server. Kód zdieľaj iba s priateľmi. Hostiteľ musí nechať hru otvorenú. V online hre podrž V alebo tlačidlo vysielačky. Tvoj hlas počujú ostatní hráči v miestnosti. Blízki strážcovia ťa môžu začuť, ak budeš kričať. Telefón (P) ponúka tichý hovor a tímový čet. Mikrofón zapneš vstupom do hovoru.</small>
  <button id="quitRoom" class="secondary">Späť</button>
 </div><div id="tutorial" hidden>
  <p>Päť kľúčov sa zakaždým ukrýva inde. Hľadaj na laviciach, na stoloch aj na zemi. Niektoré sa môžu ukrývať v zásuvkách a skriniach. Iba na ľahkej úrovni svietia. Každý kľúč otvorí jeden zámok na hlavných dverách pod organom. Môžeš sa k nim priebežne vracať.</p>
@@ -1315,10 +1451,10 @@ Character, title artwork and decorative materials created for the game using the
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · v0.39.0</small>
+  <small class="version">KOSTOLNÍK · v0.40.0</small>
   
   <label for="music30">Hlasitosť hudby</label><input id="music30" type="range" min="0" max="100" value="55">
-  <label for="radioVolume39">Hlasitosť vysielačky</label><input id="radioVolume39" type="range" min="0" max="100" value="75">
+  <label for="radioVolume39">Hlasitosť spoluhráčov</label><input id="radioVolume39" type="range" min="0" max="100" value="75">
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
   <label for="sensitivity">Citlivosť pohľadu</label><input id="sensitivity" type="range" min="25" max="180" value="92">
   <label for="quality">Rozlíšenie</label><select id="quality"><option value="auto" selected>Automatické · cieľ 60 FPS</option><option value="native">Natívne · až 4K a viac</option><option value="1">Vysoké</option><option value=".78">Stredné</option><option value=".56">Nízke · vyšší výkon</option></select>
@@ -5408,7 +5544,7 @@ function project39(cam,sy,cy,cp,sp,zoom,aspect,ok){
  gl.uniform2f(loc.chamber31,crypt31.c,crypt31.s);gl.uniform1i(loc.midwinter26,+winter26);gl.uniform1f(loc.windDip26,dip26);
  gl.uniform1f(loc.detail34,monitor?0:enhanced34()&&atlas34?1:transport34?.25:0);
  gl.uniform1i(loc.economy,+(monitor||factor<=.6||(display28==='auto'&&light34())||(display28!=='ultra'&&detailMode==='auto'&&factor<(hardware34==='studio'?.70:.82))));
- const heldShot=!monitor&&!cam.monitor&&!cam.captor&&watchGunActive();
+ const heldShot=!phoneOpen40()&&!monitor&&!cam.monitor&&!cam.captor&&watchGunActive();
  const burst=heldShot?watchShotLight():0;
  gl.uniform1f(loc.lamp,cam.lamp);gl.uniform1f(loc.exposure,exposure*(cam.monitor?1.52:1));
  gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,tex.vestry33||tex.plain);gl.activeTexture(gl.TEXTURE9);gl.bindTexture(gl.TEXTURE_2D,tex.relief32);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tex.vespers37||tex.plain);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tex.volume);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.field);gl.activeTexture(gl.TEXTURE0);
@@ -8785,7 +8921,7 @@ function staircase(s){
 }
 
 </script>
-<script src="basilica24.js?v=0.39.0"></script>
+<script src="basilica24.js?v=0.40.0"></script>
 <script>
 'use strict';
 // Parish and monastery meet at the two inconspicuous doors. The vestibule
@@ -15020,9 +15156,9 @@ function broadcast(data){if(party)for(let c of party.links.values())if(!party.ho
 const iceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});
 const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
-const worldProtocol=29;
+const worldProtocol=30;
 const roomCodes={
- version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.39.0 a použite novú pozvánku.'],
+ version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.40.0 a použite novú pozvánku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
  serverJoin:['Hostiteľ nepotvrdil pripojenie.','Nechaj okno hostiteľa otvorené v popredí a skús sa pripojiť znova.'],
  invalid:['Neplatné údaje hry.','Otvorte obaja najnovšiu verziu hry a založte novú miestnosť.'],
@@ -15066,6 +15202,7 @@ function stopJoin(r){
  $('joinProgress').hidden=true
 }
 function disband(){
+ resetPhone40();
  dropInput30();let old=party;party=null;
  if(!old)return;
  old.online?.stop();old.seq++;clearInterval(old.clock);clearTimeout(old.retry);clearTimeout(old.reconnect);
@@ -15140,7 +15277,12 @@ function roomOpen(r){
 function sendRoster(r,id,c){
  const late=mode!=='menu';
  const ids=late&&!r.roster.includes(id)?[...r.roster,id]:r.roster.slice();
- transmit(c,{t:'room',v:worldProtocol,opts26:pref26,ids,id,d:r.level,late})
+ const message={t:'room',v:worldProtocol,opts26:pref26,ids,id,d:r.level,late};
+ if(!r.online){
+  message.voice40=r.seedVoice40??=codeFor(32);
+  directSetup40(r,message.voice40)
+ }
+ transmit(c,message)
 }
 function roomList(){
  if(mode!=='menu')return;
@@ -15245,6 +15387,10 @@ function linkPlayer(r,c,dual=false,reverse=false){
    if(r.links.get(slot)!==c)return;
    if(!r.host&&m.t==='reject'&&mode==='menu'){showFailure(r,m.why==='version'?'version':m.why==='full'?'full':'playing');return}
    if(c.refused)return;
+   if(m.t==='speech40'){
+    if(!r.online&&(!r.host||c.confirmed))directSpeech40(r,slot,m);
+    return
+   }
    if(m.v!==worldProtocol){
     if(!r.host&&m.t==='room'&&mode==='menu'){showFailure(r,'version');return}
     if(r.host&&(m.t==='hello'||m.t==='ready')){
@@ -15254,6 +15400,7 @@ function linkPlayer(r,c,dual=false,reverse=false){
    if(!r.host&&m.t==='room'&&mode==='menu'&&Array.isArray(m.ids)&&m.ids.length<=4&&m.ids.every(validId)&&m.ids[0]===0&&
       m.id>0&&m.ids.includes(m.id)&&validId(m.d)){
     const first=r.id<0;
+    if(!r.online)directSetup40(r,m.voice40);
     r.opts26=m.opts26|0;doText($('room26'),modeName26(r.opts26));r.id=m.id;presentRoster(m.ids,m.d);
     if(!m.late)stopJoin(r);
     else if(first)progress(r,3,'Pripájam ťa do rozohraného kola…',26000,'slot');
@@ -15503,7 +15650,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;doText($('room26'),modeName26(pref26));show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.39.0#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.40.0#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -15548,7 +15695,7 @@ async function connectRoom(host){
  const raw=$('joinId').value.trim().toUpperCase();
  const code=host?codeFor(11):raw.split('#JOIN=').pop().replace(/[\s-]/g,'');
  if(!host&&/^[A-HJ-NP-Z2-9]{9}$/.test(code))return connectDirect(false);
- if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.39.0 a vytvorte novú hru.');return}
+ if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.40.0 a vytvorte novú hru.');return}
  if(location.protocol==='file:'){
   lobbyUI('Na hru cez server otvor zverejnenú verziu. Zo súboru môžeš použiť priame spojenie cez WebRTC.');return
  }
@@ -15748,6 +15895,7 @@ function roundIntro(r){
   k:(kitWorld.initialSlots24??=keys.map(k=>[k.id,k.slot,k.angle])),g:[packGuard(guard),packGuard(priest)]}
 }
 function startTeam(packet){
+ resetPhone40();
  const r=party;r.last=r.nextLock=0;r.round=r.host?r.round+1:packet.n;
  r.arrivals=0;r.arriving=!r.host&&!!packet.late;
  r.team=r.roster.map((id,i)=>makeMember(r,id,plan.start[0]+(i-(r.roster.length-1)/2)*.65,plan.start[1]));
@@ -15822,15 +15970,21 @@ function reconcileTeam(r,m){
  return true
 }
 function worldFrame(r){
- return {t:'state',n:r.round,grid39:+cut39,seal30:+!!cryptState?.open30,duty26:shared26(r),s:quant(time),paused:false,inc:r.team.map(p=>p.incarnation||0),p:r.team.map(pose),g:[packGuard(guard),packGuard(priest)],
+ return {t:'state',n:r.round,ph40:phoneFrame40(r),grid39:+cut39,seal30:+!!cryptState?.open30,duty26:shared26(r),s:quant(time),paused:false,inc:r.team.map(p=>p.incarnation||0),p:r.team.map(pose),g:[packGuard(guard),packGuard(priest)],
    extra:worldFlags(),furn:cabinetState(),rummage:encode22(),bash:braceState(),d:passages.map(a=>+a.open).join(''),k:keys.map(k=>k.used?2:k.taken?1:0),kr39:kitWorld.kr39||0,rings39:rings39(),loot24:locations24(),music24:kitWorld.track24||0,o:+cctv.on,l:lastPeal,e:escapeStart>=0}
 }
 function sendFrame(force=false){
  if(!party||mode!=='play')return;
  let r=party,now=performance.now();if(!force&&now-r.last<54)return;
  r.last=now;
- if(!r.host){if(!r.arriving)broadcast({t:'move',n:r.round,p:pose(player),name:player.alias});return}
- if(r.links.size)broadcast(worldFrame(r))
+ if(!r.host){if(!r.arriving)broadcast({t:'move',n:r.round,p:pose(player),name:player.alias,ph40:phoneIntent40()});return}
+ if(r.links.size){
+  const frame=worldFrame(r);
+  for(const [id,c] of r.links)if(c.confirmed){
+   const q=teamMember(id),mail=q?.mail40?.[0];
+   transmit(c,mail||q?.miss40?{...frame,mail40:mail,miss40:q.miss40}:frame)
+  }
+ }
 }
 
 function requestUse(a){
@@ -15853,7 +16007,8 @@ function hostInput(m,id){
  if(m.t==='pause')return; // ignore old clients
  if(mode!=='play')return;
  let p=teamMember(id);if(!p)return;if(m.t==='use'&&m.kit){acceptCommand(p,m);sendFrame(true);return}
- if(m.t==='move')p.alias=shortName(m.name);
+ if(m.t==='move'){p.alias=shortName(m.name);phoneMove40(p,m.ph40)}
+ if(m.t==='use'&&m.a==='chat40'){phoneRelay40(p,m);return}
  if(!setPose(p,m.p,m.t!=='move'))return;
  if(m.t==='move'||p.hidden)return;
  if(m.t==='noise'){
@@ -15923,7 +16078,7 @@ function receiveWorld(m){
   stopJoin(r);r.roster=m.ids;r.level=m.d;start(m);return
  }
  if(m.n!==r.round||!['play','paused'].includes(mode))return;
- if(m.t==='miss25'){notice('Odovzdanie sa nepodarilo. Pristúp bližšie.');return}
+ 
  if(m.t==='pause')return;
  if(m.t==='end'){
    if(m.w&&Number.isFinite(m.elapsed))r.winTime=m.elapsed;
@@ -15935,6 +16090,7 @@ function receiveWorld(m){
  if(m.t!=='state'||!Array.isArray(m.p)||!m.k||!m.g||typeof m.d!=='string')return;
  if(!Number.isFinite(m.s)||r.netAt>m.s||(m.kr39||0)<(kitWorld.kr39||0)||m.extra?.[11]<(kitWorld.pass25||0)||!reconcileTeam(r,m))return;
  const initial=r.arriving;
+ readPhone40(m);
  if(escapeStart<0){if(initial||m.s-time>.65)time=m.s;r.drift=m.s-time}r.netAt=m.s;
  // Read old events as state, without ringing bells, playing past shots or
  // awarding the ledger bonus a second time on the new client.
@@ -16077,7 +16233,7 @@ function nextSample25(pred,k,step){
 function packVoice25(m,pcm){
  const block=new Uint8Array(4+(pcm.length>>1));
  let pred=Math.round(clamp(pcm[0],-1,1)*32767),i=m.step25??32;
- block[0]=0xa4|(pcm.length&1);block[1]=i;block[2]=pred&255;block[3]=pred>>8;
+ block[0]=(m.phone40?(0xb0|(m.seat40<<1)):0xa4)|(pcm.length&1);block[1]=i;block[2]=pred&255;block[3]=pred>>8;
  for(let j=1;j<pcm.length;j++){
   const step=stepRadio25[i],v=pcm[j]*32767-pred;
   const k=(v<0?8:0)|Math.min(7,Math.floor(Math.abs(v)*4/step));
@@ -16112,8 +16268,17 @@ function capture25(m,samples,sr){
    const x=m.sum/sr;m.sum=m.phase=0;
    m.energy+=x*x;m.buf[m.at++]=x;
    if(m.at===speechBlock25){
-    player.talk=micLevel39(m,sqrt(m.energy/m.at));
-    sealSpeech(m,packVoice25(m,m.buf));m.at=m.energy=0
+    const rms=sqrt(m.energy/m.at);
+    if(m.phone40){
+     // Skip silence. A short tail keeps soft consonants intact without
+     // transmitting a continuous stream of quiet room noise.
+     if(rms>.0021)m.tail40=3;
+     if(m.tail40>0&&phoneAudience40()){m.tail40--;sealSpeech(m,packVoice25(m,m.buf))}
+    }else{
+     player.talk=micLevel39(m,rms);
+     sealSpeech(m,packVoice25(m,m.buf))
+    }
+    m.at=m.energy=0
    }
   }
  }
@@ -16130,7 +16295,8 @@ function clearReception39(){
   audio.duckUntil25=0;audio._ease(audio.radioDuck25.gain,1,.04)
  }
 }
-function playSpeech25(ph,pcm){
+function playSpeech25(ph,pcm,caller40){
+ const phone=caller40!==undefined;ph.caller40=caller40;
  const c=audio.c,now=c.currentTime;
  if(!radioGain39()||document.hidden||ph.until>now+.68)return;
  // Leave room for poll jitter, increasing only after an underrun. A long
@@ -16148,7 +16314,7 @@ function playSpeech25(ph,pcm){
  // Quick attenuation on loud peaks, slower recovery through syllables.
  // Don't normalise the residual microphone noise to the level of speech.
  const active=rms>.0022;
- const target=active?clamp(.174/rms,.25,26):Math.min(ph.level25||1,2.4);
+ const target=active?clamp((phone?.125:.174)/rms,.25,26):Math.min(ph.level25||1,2.4);
  const old=fresh?target:ph.level25;
  const next=(!ph.spoke39||target<old)?target:Math.min(target,old*1.42+.5);
  ph.spoke39=active;ph.level25=next;
@@ -16157,19 +16323,87 @@ function playSpeech25(ph,pcm){
   const edge=Math.min(1,fresh?j/30:1,pcm.length<speechBlock25?(ch.length-1-j)/35:1);
   ch[j]=.78*Math.tanh(g*pcm[j]/.78)*edge
  }
- const src=c.createBufferSource();src.buffer=buf;src.connect(audio.speech25);
+ const src=c.createBufferSource();src.buffer=buf;src.connect(phone?audio.radioVolume39:audio.speech25);
  (ph.sources39??=new Set()).add(src);
  src.onended=()=>{ph.sources39.delete(src);src.disconnect()};
  src.start(ph.until);ph.until+=buf.duration;
  if(active){
-  radioUntil=Math.max(radioUntil,performance.now()+1000*(ph.until-now)+148);
+  if(!phone)radioUntil=Math.max(radioUntil,performance.now()+1000*(ph.until-now)+148);
   const d=audio.radioDuck25.gain;
   audio.duckUntil25=Math.max(audio.duckUntil25||0,ph.until+.08);
   d.cancelScheduledValues(now);
-  d.setTargetAtTime(.32,now,.035);d.setTargetAtTime(1,audio.duckUntil25,.19)
+  d.setTargetAtTime(phone?.52:.32,now,.035);d.setTargetAtTime(1,audio.duckUntil25,.19)
  }
 }
-function radioSupported(){return mode==='play'&&party?.online&&party.radio&&feed<0&&escapeStart<0}
+function radioSupported(){return mode==='play'&&party?.radio&&feed<0&&escapeStart<0&&!phoneJoined40()}
+// Direct voice uses the same packet format as the hosted relay. Each live
+// link has its own sender ID, so a player reclaiming a seat starts fresh.
+async function directSetup40(r,seed){
+ if(r.online||r.radio||r.voiceSetup40||typeof seed!=='string'||!/^[A-HJ-NP-Z2-9]{32}$/.test(seed))return;
+ r.voiceSetup40=true;
+ try{
+  const channel=await radioRoom(seed);
+  if(party!==r||r.online)return;
+  channel.pid=codeFor(16);r.radio=channel
+ }catch{r.voiceSetup40=false}
+}
+function directSend40(r,m){
+ for(const [id,c] of r.links){
+  if(r.host&&(!c.confirmed||id===m.sender)||c.dataChannel?.bufferedAmount>32768)continue;
+  transmit(c,m)
+ }
+}
+function directSpeech40(r,slot,m){
+ if(!r.radio||mode!=='play'||r.round!==m.n||!validId(m.sender)||m.sender===r.id||
+   r.host&&m.sender!==slot||!teamMember(m.sender)||typeof m.pid!=='string'||
+   !/^[A-HJ-NP-Z2-9]{16}$/.test(m.pid)||!Number.isSafeInteger(m.seq)||m.seq<=0||
+   typeof m.b!=='string'||m.b.length>1480)return;
+ if(r.host)directSend40(r,{t:'speech40',pid:m.pid,n:r.round,sender:slot,seq:m.seq,b:m.b});
+ receiveRadio(r.radio,[{pid:m.pid,frames:[{n:m.seq,b:m.b}],sender:m.sender}])
+}
+// Only an explicit join or unmute can call phoneSpeak40. Reopening menus,
+// releasing V or changing camera views must not turn a call into open radio.
+function phoneValid40(){
+ return mode==='play'&&!!party?.radio&&phoneJoined40()&&phoneMic40()&&!document.hidden&&!audio.muted
+}
+function phoneAudience40(){
+ return party.team.some(p=>p.netId!==party.id&&phonePeer40(p.netId))
+}
+function phoneAbort40(msg){
+ dropInput30();
+ if(mode==='play'&&phoneJoined40())phoneFail40(msg)
+}
+function phoneSilence40(){
+ if(!phoneJoined40()){dropInput30();return}
+ stopTalking(true);
+ if(party?.radio)party.radio.out.length=0
+}
+async function phoneSpeak40(){
+ if(!phoneJoined40()||!phoneMic40())return false;
+ if(!phoneValid40()||!audio.c||!navigator.mediaDevices?.getUserMedia){
+  phoneAbort40(audio.muted?'Najskôr zapni zvuk v hre.':'Hovor vyžaduje pripojenie a povolený mikrofón.');
+  return false
+ }
+ if(micSession?.phone40)return true;
+ stopTalking();syncVoice40();party.radio.out.length=0;
+ return talk('phone40')
+}
+function voiceStillLive40(m){
+ return micSession===m&&party?.radio===m.r&&party.round===m.round40&&!document.hidden&&
+  (m.phone40?phoneValid40():radioSupported())
+}
+function syncVoice40(){
+ const m=micSession;
+ if(m&&!voiceStillLive40(m)){
+  if(m.phone40)phoneSilence40();else stopTalking()
+ }
+ if(!party?.radio)return;
+ for(const ph of party.radio.phones.values()){
+  if(!ph.sources39?.size)continue;
+  const valid=ph.caller40===undefined?!phoneJoined40():phoneJoined40()&&phonePeer40(ph.caller40);
+  if(!valid){clearReception39();break}
+ }
+}
 function setupRadio(){
  // Bind release to the specific key or pointer that started a transmission.
  const radio=$('radio');
@@ -16183,9 +16417,12 @@ function setupRadio(){
  radio.oncontextmenu=e=>e.preventDefault();
  window.addEventListener('keydown',e=>{if(!dialog&&!document.hidden&&!kitOpen()&&e.code==='KeyV'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&radioSupported())talk()});
  window.addEventListener('keyup',e=>{if(e.code==='KeyV'&&micSession?.source39==='key')stopTalking()});
- window.addEventListener('pagehide',dropInput30);
+ window.addEventListener('pagehide',()=>{if(micSession?.phone40)phoneAbort40('Mikrofón sa vypol.');else dropInput30()});
  window.addEventListener('blur',stopTalking);
- document.addEventListener('visibilitychange',()=>{if(document.hidden){stopTalking();clearReception39()}})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){
+  if(micSession?.phone40)phoneAbort40('Mikrofón sa vypol po skrytí hry.');
+  else{stopTalking();clearReception39()}
+ }})
 }
 function radioHUD(){
  const el=$('radio');el.hidden=!radioSupported();if(el.hidden)return;
@@ -16195,7 +16432,8 @@ function radioHUD(){
  el.style.setProperty('--level',Math.round(player.talk*100)+'%');
  doText($('waveLabel'),radioActive?(!micSession?.node?'Mikrofón…':player.talk>=shout39?'Príliš nahlas!':'Vysielaš'):radioUntil>performance.now()?'Príjem':touch?'Vysielačka':'V  ·  Vysielačka')
 }
-function stopTalking(){
+function stopTalking(force40=false){
+ if(micSession?.phone40&&force40!==true)return;
  const m=micSession;micSession=null;radioActive=false;
  if(player)player.talk=0;
  if(!m)return;
@@ -16203,19 +16441,20 @@ function stopTalking(){
  m.src?.disconnect();m.node?.disconnect();m.silence?.disconnect();
  if(m.node?.port){m.node.port.postMessage(0);m.node.port.onmessage=null;m.node.port.close()}
  if(m.node&&'onaudioprocess' in m.node)m.node.onaudioprocess=null;
- if(m.at>32&&party?.radio===m.r&&mode==='play'&&!document.hidden)sealSpeech(m,packVoice25(m,m.buf.subarray(0,m.at)))
+ if(!m.phone40&&m.at>32&&party?.radio===m.r&&mode==='play'&&!document.hidden&&!phoneJoined40())sealSpeech(m,packVoice25(m,m.buf.subarray(0,m.at)))
 }
 async function talk(source39='key'){
- if(!radioSupported()||radioActive||dialog||document.hidden||kitOpen())return;
+ const phone40=source39==='phone40';
+ if(micSession||(phone40?!phoneValid40():!radioSupported()||dialog||document.hidden||kitOpen()))return false;
  if(!navigator.mediaDevices?.getUserMedia||!audio.c||audio.muted){notice('Povoľ zvuk a mikrofón pre túto stránku.');return}
- radioActive=true;
- const m=micSession={source39,r:party.radio,at:0,buf:new Float32Array(speechBlock25),sum:0,phase:0,energy:0};
+ radioActive=!phone40;
+ const m=micSession={source39,phone40,seat40:party.id,round40:party.round,r:party.radio,at:0,buf:new Float32Array(speechBlock25),sum:0,phase:0,energy:0};
  try{
   const c=audio.c;c.resume().catch(()=>{});
   const stream=await radioInput30(m.r);
-  if(micSession!==m||party?.radio!==m.r||document.hidden||!radioSupported()){if(m===micSession)stopTalking();return}
+  if(!voiceStillLive40(m)){if(m===micSession)syncVoice40();return false}
   m.stream=stream;m.src=c.createMediaStreamSource(stream);
-  const write=samples=>{if(micSession===m)capture25(m,samples,c.sampleRate)};
+  const write=samples=>{if(voiceStillLive40(m))capture25(m,samples,c.sampleRate)};
   if(c.audioWorklet&&typeof AudioWorkletNode!=="undefined")try{
    if(talk.owner!==c){talk.owner=c;talk.ready=null}
    if(!talk.ready){
@@ -16230,6 +16469,7 @@ async function talk(source39='key'){
   }catch{talk.ready=Promise.resolve(false)}
   if(m!==micSession)return;
   if(!m.node){m.node=c.createScriptProcessor(512,1,1);m.node.onaudioprocess=e=>write(e.inputBuffer.getChannelData(0))}
+  if(!voiceStillLive40(m)){if(m===micSession)syncVoice40();return false}
   stream.getAudioTracks()[0].enabled=true;
   m.silence=c.createGain();m.silence.gain.value=0;
   const cut=Math.min(c.sampleRate*.45,6840);
@@ -16237,27 +16477,37 @@ async function talk(source39='key'){
    .connect(audio._filter('lowpass',cut,.5412))
    .connect(audio._filter('lowpass',cut,1.3066))
    .connect(m.node);m.node.connect(m.silence);m.silence.connect(c.destination)
- }catch(e){if(m===micSession){stopTalking();notice(touch?'Skontroluj povolenie mikrofónu a podrž vysielačku znova.':'Mikrofón sa nepodarilo zapnúť. Skontroluj povolenie a podrž V znova.',4)}}
+  return true
+ }catch(e){
+  if(m===micSession&&phone40){phoneAbort40('Skontroluj povolenie mikrofónu a zapni ho znova.');return false}
+  if(m===micSession){stopTalking();notice(touch?'Skontroluj povolenie mikrofónu a podrž vysielačku znova.':'Mikrofón sa nepodarilo zapnúť. Skontroluj povolenie a podrž V znova.',4)}}
 }
 const radioHeader=(pid,n)=>new TextEncoder().encode(pid+'-'+n);
 async function sealSpeech(m,chunk){
  const r=m.r,n=++r.seq,iv=crypto.getRandomValues(new Uint8Array(12));
  try{
   const buf=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:radioHeader(r.pid,n)},r.key,chunk);
-  if(party?.radio!==r||mode!=='play')return;
+  if(party?.radio!==r||mode!=='play'||party.round!==m.round40||
+    (m.phone40?!voiceStillLive40(m)||!phoneAudience40():phoneJoined40()))return;
   const b=btoa(String.fromCharCode(...iv,...new Uint8Array(buf)));
-  r.out.push({n,b,at:performance.now()});r.out.sort((a,b)=>a.n-b.n);if(r.out.length>5)r.out.shift();
+  if(!party.online){
+   directSend40(party,{t:'speech40',pid:r.pid,n:party.round,sender:party.id,seq:n,b});return
+  }
+  r.out.push({n,b,at:performance.now(),phone40:m.phone40});r.out.sort((a,b)=>a.n-b.n);if(r.out.length>5)r.out.shift();
   if(!m.sent39||m!==micSession)party.online?.wake?.();m.sent39=true
- }catch{if(m===micSession){stopTalking();notice('Spojenie vysielačky zlyhalo.')}}
+ }catch{if(m===micSession){
+  if(m.phone40)phoneAbort40('Hovor sa prerušil.');
+  else{stopTalking();notice('Spojenie vysielačky zlyhalo.')}
+ }}
 }
 function outgoingRadio(r){
  if(!r)return [];
  if(!radioActive&&mode!=='play')r.out.length=0;
- return r.out.filter(a=>performance.now()-a.at<560).map(({n,b})=>({n,b}))
+ return r.out.filter(a=>performance.now()-a.at<560&&(a.phone40?phoneValid40()&&phoneAudience40():!phoneJoined40())).map(({n,b})=>({n,b}))
 }
 function receiveRadio(r,packets){
  if(!r||!Array.isArray(packets)||mode!=='play')return;
- for(let {pid,frames} of packets){
+ for(let {pid,frames,sender} of packets){
   if(!Array.isArray(frames)||pid===r.pid)continue;
   if(!r.phones.has(pid))r.phones.set(pid,{last:0,until:0,line:Promise.resolve()});
   const ph=r.phones.get(pid);
@@ -16269,13 +16519,20 @@ function receiveRadio(r,packets){
     const bytes=Uint8Array.from(atob(b),ch=>ch.charCodeAt(0));
     const data=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12),additionalData:radioHeader(pid,n)},r.key,bytes.slice(12)));
     if(party?.radio!==r||r.phones.get(pid)!==ph||mode!=='play'||audio.muted||!data.length)return;
+    let caller40;
+    if((data[0]&0xf8)===0xb0){
+     caller40=(data[0]>>1)&3;
+     if(!phoneJoined40()||caller40===party.id||!phonePeer40(caller40)||sender!==undefined&&caller40!==sender)return;
+     data[0]=0xa4|(data[0]&1)
+    }else if(phoneJoined40())return;
     const pcm=unpackVoice25(data);
-    if(pcm)playSpeech25(ph,pcm)
+    if(pcm)playSpeech25(ph,pcm,caller40)
    }).catch(()=>{})
   }
  }
 }
 function checkVoices(){
+ if(party)syncVoice40();
  if(!party||guest()||!keeperVisible)return;
  for(const p of teamPlayers()){
   if(p!==player&&time-p.lastPose>.65)p.talk=0;
@@ -20337,7 +20594,7 @@ function useGear(a,p,code){
  if(a.kind==='give25'||a.kind==='ring39'){
   if(!(a.kind==='give25'?giveMarker25:passKey39)(p,a.id,code)){
    if(p===player)notice('Odovzdanie sa nepodarilo. Pristúp bližšie.');
-   else transmit(party.links.get(p.netId),{t:'miss25',n:party.round})
+   else p.miss40=(p.miss40||0)+1
   }
   return
  }
@@ -20449,6 +20706,7 @@ const shortName=s=>String(s||'').replace(/[^a-zA-Z0-9 À-ž_.-]/g,'').trim().sli
 function myAlias(){return shortName($('alias13').value)}
 function playerTag(p){return p.alias||'Hráč '+(p.netId+1)}
 function closeKit(){
+ if(phoneOpen40())closePhone40(false);
  pinKey30=null;
  showingPass25=null;
  if(scan22){leave22(false);return}
@@ -22321,8 +22579,271 @@ function front26(){
  paintFront26()
 }
 
+// One phone per seat and round. Only the host spends authoritative charge.
+// Guests predict the display until the next snapshot. An empty cell cannot
+// be revived by a delayed move, and reused seats have fresh mailboxes.
+let phone40;
+const phoneOpen40=()=>!!phone40?.open;
+function phoneJoined40(){return !!(phone40?.joined&&party&&phone40.battery>0&&mode==='play'&&escapeStart<0)}
+function phoneMic40(){return !!(phoneJoined40()&&phone40.mic)}
+function phonePeer40(id){
+ if(!party||!validId(id))return false;
+ if(id===party.id)return phoneJoined40();
+ const p=teamMember(id);return !!(p?.call40&&p.cell40>0)
+}
+function phoneIntent40(){return [phoneJoined40()?(phoneMic40()?2:1):0,+phoneOpen40(),phone40?.ack||0]}
+function phoneMove40(p,v){
+ if(!Array.isArray(v)||v.length!==3)return;
+ p.call40=p.cell40!==0&&[1,2].includes(v[0])?v[0]:0;
+ p.screen40=v[1]===1;
+ if(p.mail40?.length&&p.mail40[0][0]===v[2])p.mail40.shift()
+}
+function phoneFrame40(r){
+ return r.team.map(p=>[p===player?phoneIntent40()[0]:p.call40||0,Math.ceil((p===player?phone40.battery:(p.cell40??100))*100)])
+}
+function readPhone40(m){
+ if(!phone40)return;
+ if(Array.isArray(m.ph40))party.team.forEach((p,i)=>{
+  const v=m.ph40[i];if(!Array.isArray(v)||![0,1,2].includes(v[0])||!Number.isInteger(v[1]))return;
+  p.cell40=clamp(v[1]/100,0,100);
+  if(p!==player)p.call40=p.cell40?v[0]:0;
+  else if(phone40.battery&&p.cell40===0)deadPhone40();
+  else if(phone40.battery>0&&Math.abs(phone40.battery-p.cell40)>.24)phone40.battery=p.cell40
+ });
+ if(m.miss40&&m.miss40!==phone40.miss){
+  phone40.miss=m.miss40;notice('Odovzdanie sa nepodarilo. Pristúp bližšie.')
+ }
+ const a=m.mail40;
+ if(Array.isArray(a)&&Number.isSafeInteger(a[0])&&a[0]>phone40.ack){
+  phone40.ack=a[0];
+  if(phone40.battery>0&&validId(a[1])&&typeof a[2]==='string'&&typeof a[3]==='string'&&a[3].length<=1010)phoneRead40(a)
+ }
+}
+function resetPhone40(){
+ const old=phone40;
+ phone40={battery:100,joined:false,mic:false,open:false,ack:0,unread:0,serial:0,miss:0,warn:'',stamp:0,chain:Promise.resolve()};
+ if(old?.joined)phoneSilence40();
+ $('phoneBtn40').hidden=$('ear40').hidden=$('phone40').hidden=true;
+ $('chatLog40').replaceChildren();$('chatIn40').value='';
+ if($('phone40').contains(document.activeElement))document.activeElement.blur()
+}
+function deadPhone40(){
+ const a=phone40;if(!a)return;
+ const call=a.joined;
+ a.battery=0;a.joined=a.mic=false;
+ if(call)phoneSilence40();
+ if(a.open)closePhone40(false);
+ notice('Telefón sa vybil. Vysielačka ešte funguje.',4);
+ phoneHUD40()
+}
+function phoneTick40(dt){
+ const a=phone40;if(!a)return;
+ if(escapeStart>=0){if(a.open||a.joined)resetPhone40();return}
+ const spend=(n,call,lit)=>Math.max(0,n-dt*100/(call?600:lit?2400:7200));
+ if(a.battery>0){
+   const b=a.battery;a.battery=spend(b,a.joined,a.open);
+   if(!a.battery)deadPhone40();
+   else if(b>15&&a.battery<=15)notice('Telefón · zostáva 15 % batérie.',3)
+ }
+ if(party.host)for(const p of party.team){
+   if(p===player)continue;
+   p.cell40=spend(p.cell40??100,p.call40,p.screen40);
+   if(!p.cell40){p.call40=0;if(p.mail40?.length)p.mail40.length=0}
+ }
+}
+function phoneFail40(warning){
+ if(!phone40?.joined)return;
+ phone40.mic=false;phone40.warn=warning;
+ if(!phoneOpen40())notice(warning,4);
+ phoneHUD40();sendFrame(true)
+}
+function phoneToggle40(mute=false){
+ const a=phone40;
+ if(!a?.battery||!a.open||!party||mode!=='play'||escapeStart>=0)return;
+ a.warn='';
+ if(mute){if(!a.joined)return;a.mic=!a.mic}
+ else if(a.joined)a.joined=a.mic=false;
+ else{
+  if(!party.radio){a.warn='Hlasové spojenie ešte nie je pripravené.';phoneHUD40();return}
+  if(audio.muted){a.warn='Najskôr zapni zvuk v hre.';phoneHUD40();return}
+  stopTalking();a.joined=a.mic=true;a.since=time
+ }
+ if(a.mic){
+  const n=++a.stamp;
+  phoneSpeak40().then(ok=>{
+   if(!ok&&a===phone40&&a.stamp===n&&a.mic)phoneFail40('Mikrofón sa nepodarilo pripojiť.')
+  }).catch(()=>{if(a===phone40&&a.stamp===n&&a.mic){phoneSilence40();phoneFail40('Skontroluj mikrofón.')}})
+ }else{a.stamp++;phoneSilence40()}
+ sendFrame(true);radioHUD();phoneHUD40()
+}
+// Each addressed snapshot repeats just the first unacknowledged message.
+// No chat history goes to a newly joined player or into local storage.
+function phoneRelay40(p,m){
+ if(!p||!phone40||!party?.host||p.cell40===0||p===player&&!phone40.battery||typeof m.b!=='string'||
+   m.b.length>1010||m.b.length<38||!Number.isSafeInteger(m.i)||m.i<1||m.i<=(p.sent40||0)||
+   m.inc!==p.incarnation||!p.netId&&p!==player)return;
+ p.sent40=m.i;
+ const now=performance.now();
+ if(p.nextChat40>now+700)return;
+ p.nextChat40=Math.max(now,p.nextChat40||0)+410;
+ const mail=[++phone40.serial,p.netId,shortName(playerTag(p)),m.b,m.i,p.incarnation,Math.floor(time)];
+ for(const q of party.team){
+   if(q===p||q.cell40===0)continue;
+   if(q===player){if(phone40.battery>0)phoneRead40(mail);continue}
+   const queue=q.mail40??=[];
+   if(queue.length>=32)queue.splice(1,1);
+   queue.push(mail)
+ }
+ sendFrame(true)
+}
+const chatHeader40=(id,i,inc)=>new TextEncoder().encode(['chat40',party.round,id,i,inc].join('/'));
+function phoneRead40(mail){
+ const a=phone40,r=party;
+ a.chain=a.chain.then(async()=>{
+  if(a!==phone40||party!==r||!a.battery||!r.radio)return;
+  const [,id,name,b,i,inc,t]=mail,buf=Uint8Array.from(atob(b),ch=>ch.charCodeAt(0));
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:chatHeader40(id,i,inc)},r.radio.key,buf.slice(12));
+  if(a===phone40&&party===r&&a.battery)chatLine40(shortName(name)||'Hráč '+(id+1),new TextDecoder().decode(raw),false,t)
+ }).catch(()=>{})
+}
+function chatLine40(name,text,mine,t){
+ const a=phone40,log=$('chatLog40'),line=document.createElement('div'),label=document.createElement('span');
+ const scroll=mine||log.scrollHeight-log.scrollTop-log.clientHeight<45;
+ line.className=mine?'me40':'';
+ label.textContent=name+'  ·  '+stamp(Number.isFinite(t)?t:time);
+ line.append(label,document.createTextNode(text.slice(0,160)));
+ if(log.childElementCount>=64)log.firstElementChild.remove();
+ log.append(line);if(scroll)log.scrollTop=log.scrollHeight;
+ if(!mine&&!a.open)a.unread++;
+ phoneHUD40()
+}
+async function chatWrite40(e){
+ e.preventDefault();
+ const a=phone40,r=party,input=$('chatIn40'),text=input.value.trim().slice(0,160);
+ if(!a?.open||!text||!r||!a.battery||a.sending||a.next>performance.now())return;
+ if(!r.radio||r.team.length<2){a.warn=r.radio?'Počkaj na spoluhráča.':'Pripája sa čet…';phoneHUD40();return}
+ a.sending=true;
+ try{
+  const iv=crypto.getRandomValues(new Uint8Array(12)),i=a.i=(a.i||0)+1,inc=player.incarnation;
+  const msg=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:chatHeader40(r.id,i,inc)},r.radio.key,new TextEncoder().encode(text));
+  if(a!==phone40||r!==party||!a.battery)return;
+  const b=btoa(String.fromCharCode(...iv,...new Uint8Array(msg)));
+  const m={t:'use',a:'chat40',n:r.round,i,inc,b};
+  if(r.host)phoneRelay40(player,m);else broadcast(m);
+  a.next=performance.now()+400;
+  if(input.value.trim()===text)input.value='';
+  a.warn='';chatLine40('Ty',text,true,time);
+  if(!touch&&a.open)input.focus({preventScroll:true})
+ }catch{if(a===phone40){a.warn='Správu sa nepodarilo odoslať.';phoneHUD40()}}
+ finally{a.sending=false}
+}
+function phoneHUD40(){
+ const a=phone40,btn=$('phoneBtn40'),status=$('ear40');
+ if(!a||!party||mode!=='play'||escapeStart>=0||dialog||feed>=0){
+  if(!btn.hidden)btn.hidden=true;if(!status.hidden)status.hidden=true;return
+ }
+ const cell=Math.ceil(a.battery),joined=phoneJoined40(),mic=phoneMic40(),members=party.team;
+ const live=members.filter(p=>phonePeer40(p.netId));
+ const badge=$('badge40'),incoming=!joined&&live.length>0&&cell;
+ if(btn.hidden)btn.hidden=false;
+ btn.classList.toggle('lit40',!!(joined||incoming));
+ btn.classList.toggle('flat40',!cell);
+ const count=cell&&(a.unread||incoming);
+ badge.hidden=!count;
+ if(count)doText(badge,a.unread?String(Math.min(a.unread,99)):'☎');
+ status.hidden=!joined;
+ if(joined){
+  status.classList.toggle('off40',!mic);
+  doText(status,(mic?'Hovor':'Stíšené')+' · '+live.length+' · '+cell+' %');
+  status.title='Telefón (P)'
+ }
+ if(!a.open)return;
+ const roster=members.map(p=>[p.netId,p.incarnation,p.alias,p.robe,p.look.join(''),+phonePeer40(p.netId)].join('/')).join('|');
+ if(a.roster!==roster){
+  a.roster=roster;
+  const stack=$('stack40');stack.replaceChildren();
+  for(const p of members){
+   const el=document.createElement('div');el.title=playerTag(p);el.innerHTML=portrait(cleanLook(p.look),true,p.robe);
+   el.classList.toggle('talking40',phonePeer40(p.netId));stack.prepend(el)
+  }
+  doText($('count40'),members.length+' v hre'+(live.length?'  ·  '+live.length+' v hovore':''))
+ }
+ doText($('clock40'),night26?clock26():new Date((time+82800)*1000).toISOString().slice(11,16));
+ if(a.prev!==cell){
+  a.prev=cell;doText($('percent40'),cell+' %');
+  $('battery40').style.setProperty('--cell',cell/100);
+  $('battery40').style.setProperty('--charge',cell<=15?'#ff857c':'#aff6cf')
+ }
+ const others=live.filter(p=>p.netId!==party.id).map(playerTag).join(', ');
+ const who=others||(joined?'Čakáš na ostatných…':'Tiché spojenie');
+ doText($('whoCalls40'),who);$('whoCalls40').title=who;
+ $('actions40').classList.toggle('live40',joined);
+ $('mute40').hidden=!joined;
+ $('off40').style.display=mic?'none':'';
+ doText($('micLabel40'),mic?'Stíšiť':'Zapnúť');
+ $('mute40').setAttribute('aria-label',mic?'Stíšiť mikrofón':'Zapnúť mikrofón');
+ doText($('callLabel40'),joined?'Zložiť':others?'Pridať sa':'Zavolať');
+ $('hint40').classList.toggle('warn40',!!a.warn);
+ doText($('hint40'),a.warn||(joined?stamp(time-a.since)+'  ·  '+(mic?'Mikrofón zapnutý':'Mikrofón vypnutý'):'Bez zvonenia. Hovor zapne mikrofón.'))
+}
+function phoneFit40(){
+ const panel=$('phone40');if(!phoneOpen40())return;
+ const view=window.visualViewport,h=view?.height??innerHeight;
+ panel.style.height=h+'px';panel.style.top=(view?.offsetTop||0)+'px';
+ panel.classList.toggle('keyboard40',h<innerHeight-65||h<260&&$('chatIn40')===document.activeElement);
+ const log=$('chatLog40');log.scrollTop=log.scrollHeight
+}
+function closePhone40(recapture=true){
+ if(!phoneOpen40())return;
+ phone40.open=false;document.activeElement?.blur();$('phone40').hidden=true;
+ clearInput();resetLook30();
+ if(recapture&&mode==='play'&&!dialog&&feed<0)capture();
+ phoneHUD40()
+}
+function openPhone40(){
+ if(!phone40||!party||mode!=='play'||dialog||kitOpen()||feed>=0||escapeStart>=0||held39(player))return;
+ if(phone40.open){closePhone40();return}
+ if(!phone40.battery){notice('Vybitá batéria · použi vysielačku.');return}
+ phone40.open=true;phone40.unread=0;
+ release();$('phone40').hidden=false;phoneHUD40();phoneFit40();
+ $('phoneClose40').focus({preventScroll:true})
+}
+function setupPhone40(){
+ resetPhone40();
+ $('phoneBtn40').onclick=$('ear40').onclick=openPhone40;
+ // Use native click. A synthetic pointer-up click can also activate the overlay behind the finger.
+ $('call40').onclick=()=>phoneToggle40();
+ $('mute40').onclick=()=>phoneToggle40(true);
+ $('phoneClose40').onclick=()=>closePhone40();
+ $('phone40').onpointerdown=e=>{if(e.target===$('phone40')){e.preventDefault();closePhone40()}};
+ $('chatForm40').onsubmit=chatWrite40;
+ $('done40').onclick=()=>{$('chatIn40').blur();phoneFit40()};
+ $('chatIn40').onfocus=()=>requestAnimationFrame(phoneFit40);
+ $('chatIn40').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});
+ window.visualViewport?.addEventListener('resize',phoneFit40);
+ window.visualViewport?.addEventListener('scroll',phoneFit40);
+ window.addEventListener('resize',phoneFit40);
+ window.addEventListener('keydown',e=>{
+   if(phoneOpen40()){
+    e.stopImmediatePropagation();
+    if(e.code==='Escape'||e.code==='KeyP'&&e.target!==$('chatIn40')&&!e.ctrlKey&&!e.metaKey){
+     e.preventDefault();if(!e.repeat&&!e.isComposing)closePhone40()
+    }else if(e.key==='Tab'){
+     const list=Array.from($('phone40').querySelectorAll('button,input')).filter(b=>b.offsetWidth&&!b.disabled);
+     if(!list.length)return;
+     const i=list.indexOf(document.activeElement);
+     e.preventDefault();list[(i+(e.shiftKey?-1:1)+list.length)%list.length].focus({preventScroll:true})
+    }
+    return
+   }
+   if(e.code==='KeyP'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&party&&mode==='play'&&!dialog&&!kitOpen()){
+    e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)openPhone40()
+   }
+ },true)
+}
+
 function setup(){
- setupAim15();
+ setupPhone40();setupAim15();
  // Keep full material quality and the Ultra lens enabled by default on
  // discrete RTX-class GPUs. Resolution alone can follow the frame budget.
  device28();
@@ -22334,7 +22855,7 @@ function setup(){
  on('how',()=>show('tutorial'));on('settings',()=>show('prefs'));on('pauseHelp',()=>show('tutorial'));on('pausePrefs',()=>show('prefs'));on('close',back);
  document.querySelectorAll('.back').forEach(el=>el.onclick=back);
  document.querySelectorAll('.leave').forEach(el=>el.onclick=menu);
- on('audio',()=>{dropInput30();audio.mute(!audio.muted);titleSound31();$('audio').querySelector('use').setAttribute('href',audio.muted?'#mute':'#speaker');$('audio').setAttribute('aria-pressed',String(!audio.muted))});
+ on('audio',()=>{if(micSession?.phone40)phoneAbort40('Mikrofón sa vypol spolu so zvukom.');else dropInput30();audio.mute(!audio.muted);titleSound31();$('audio').querySelector('use').setAttribute('href',audio.muted?'#mute':'#speaker');$('audio').setAttribute('aria-pressed',String(!audio.muted))});
  if(!document.fullscreenEnabled)$('screen').hidden=true;
  on('screen',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}});
  on('leaveCamera',()=>{if(mode==='play')changeCam(-1)});on('action',interact);on('flash',toggleLight);on('duck',crouch);on('toss',throwStone);
@@ -22354,6 +22875,7 @@ function show(id='',title=''){
   cmds.push([touch?'Batoh':'I','Výbava'],[touch?'Výstrel':'Q / klik','Vystreliť paintballovú guľôčku'],[touch?'Mieriť':'Pravé tlačidlo','Zamieriť'],[touch?'Podrž dvere':'Podrž R','Držať dvere zavreté'],[touch?'Podrž vysielačku':'Podrž V','Hovoriť v online hre']);
   cmds.push([touch?'Šípky pri páčke':'Z / X','Podrž a nakloň sa za roh.'],['Nočná služba','Na mape nájdi päť náhodných úloh. Použi akciu a zostaň stáť. Hlučné práce môžu privolať strážcov. S každou hodinou sú ostražitejší. Po splnení úloh odíď najskôr o 06:00.'],['Stopy','Po návrate zo záhrady zanecháš stopy. Strážcovia môžu sledovať aj otvorené zásuvky.'],['Únik v tíme','Cez otvorenú bránu musíte prejsť všetci. Vonku môžeš počkať alebo sa vrátiť po ostatných.']);
   cmds.push(['Spoluhráči','Použiť môžeš len vlastné kľúče. V batohu môžeš podať kľúč alebo vystreľovač hráčovi do 2 m.']);
+  cmds.push([touch?'Telefón':'P','Tímový čet a tichý skupinový hovor. Zatvorením telefónu hovor pokračuje.']);
   cmds.push(['Hlavný istič','V starej sakristii pri dverách do baziliky. Vypne osvetlenie, kamery a prehrávač aj v kláštore. Sviečky, baterky a lampáš zostanú svietiť.']);
   cmds.push(['Účinok','Farba zastaví hliadku na 15 s. Zásah hlavy na 20 s.']);
   dest.querySelector('.commands').innerHTML=cmds.map(([a,b])=>'<b>'+a+'</b><span>'+b+'</span>').join('')
@@ -22363,7 +22885,7 @@ function show(id='',title=''){
 function back(){if(dialog==='wardrobe'){closeLooks();return}if(dialog==='lobby'){disband();show();return}if(mode==='paused'||livePanel39()){if(dialog==='pauseView')resume();else show('pauseView')}else if(mode==='play'&&dialog==='atlas')closeAtlas25();else if(mode==='end')menu();else show()}
 function clearInput(){resetAim15();stopTalking();if(player)player.brace=-1;held={};endStick();lookId=null;dragging=false}
 function capture(){
- if(dialog)return;
+ if(dialog||phoneOpen40())return;
  if(!touch&&canvas.requestPointerLock)try{let r=canvas.requestPointerLock();r?.catch(()=>{})}catch{}
 }
 function release(){if(document.pointerLockElement)document.exitPointerLock();locked=false;clearInput()}
@@ -22438,7 +22960,7 @@ function resume(remote=false){
 }
 function end(win){
  if(mode!=='play')return;
- dropInput30();mode='end';if(dialog)show();if(feed>=0)changeCam(-1);stopTrack24();mixWeather14(true);closeKit();release();if(win)rankWin();$('hud').hidden=true;$('pauseBtn').hidden=true;$('red').style.opacity=0;$('slits').hidden=true;
+ resetPhone40();dropInput30();mode='end';if(dialog)show();if(feed>=0)changeCam(-1);stopTrack24();mixWeather14(true);closeKit();release();if(win)rankWin();$('hud').hidden=true;$('pauseBtn').hidden=true;$('red').style.opacity=0;$('slits').hidden=true;
  let scare=!win&&$('scare').checked;
  const captor=priest.caught?priest:guard;
  const loser=captor.caughtPlayer?.netId;
@@ -22609,7 +23131,7 @@ function throwStone(){
  stones.push({floor:player.floor,x,z,y:height,X:x,Z:z,H:height-.13+groundAt(x,z,player.floor),u:u*len,v:v*len,life:0,dur:.32+len*.059})
 }
 function walk(dt){
- if(held39(player)){player.speed=0;return}
+ if(held39(player)||phoneOpen40()){player.speed=0;return}
  yieldToDoor27(player);
  let p=player;if(p.tied){p.speed=0;p.brace=-1;height=1.18;return}
  let dx=Number(!!held.KeyD)-Number(!!held.KeyA)+moveX,dy=Number(!!held.KeyW)-Number(!!held.KeyS)+moveY;
@@ -22661,7 +23183,7 @@ function updateHUD(){
  if(time>noticeUntil)$('message').style.opacity=0;
  $('mapCredit').hidden=p.floor!==13;
  if(feed>=0)doText($('tvtime'),night26?clock26():new Date((time+82800)*1000).toISOString().slice(11,19));
- updatePack();action=near();braceHUD();radioHUD();$('action').classList.toggle('atExit',action?.kind==='exit'||action?.kind==='camera');$('action').hidden=!action;
+ updatePack();action=near();braceHUD();radioHUD();phoneHUD40();$('action').classList.toggle('atExit',action?.kind==='exit'||action?.kind==='camera');$('action').hidden=!action;
  $('action').classList.toggle('viewing',!!p.peeking||action?.kind==='key'||action?.kind==='lookout'||p.hidden);
  if(action){
   doText($('action').querySelector('span'),action.label);
@@ -22685,6 +23207,7 @@ function updateHUD(){
  $('red').style.opacity=p.out26||covered||teammate?0:chasing?.61+.21*sin(time*8):watcher.alert*.41
 }
 function tick(dt){
+ if(party)phoneTick40(dt);
  if(guest()&&party.drift){const adjust=clamp(party.drift,-dt*.08,dt*.08);time+=adjust;party.drift-=adjust}
  time+=dt;ambient24();stepStorm14(dt);mixWeather14();
  if(escapeStart>=0){if(radioActive)stopTalking();if(advanceEscape(dt)&&(!guest()||party.won))end(true);return}

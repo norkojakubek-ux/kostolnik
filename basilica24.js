@@ -3768,7 +3768,8 @@ function furnishUpper(v45){
 // between presses. No stream is connected to the radio until an active press.
 let input30=null;
 function dropInput30(){
- const slot=input30;input30=null;stopTalking();clearReception39();
+ const slot=input30;input30=null;stopTalking(true);clearReception39();
+ if(party?.radio)party.radio.out.length=0;
  if(slot?.stream)for(const tr of slot.stream.getTracks()){tr.onended=null;tr.stop()}
 }
 function radioInput30(r){
@@ -3787,8 +3788,12 @@ function radioInput30(r){
    throw Error('Radio closed')
   }
   slot.stream=stream;
-  track.onended=()=>{if(input30===slot)dropInput30()};
-  if(!micSession&&mode==='play'&&!document.hidden)notice(touch?'Mikrofón je pripravený. Podrž vysielačku.':'Mikrofón je pripravený. Podrž V.',3);
+  track.onended=()=>{
+   if(input30!==slot)return;
+   if(micSession?.phone40)phoneAbort40('Mikrofón sa odpojil. Znova ho zapni v hovore.');
+   else dropInput30()
+  };
+  if(!micSession&&mode==='play'&&!document.hidden&&!phoneJoined40())notice(touch?'Mikrofón je pripravený. Podrž vysielačku.':'Mikrofón je pripravený. Podrž V.',3);
   return stream
  })().catch(err=>{if(input30===slot)input30=null;throw err});
  return slot.request
