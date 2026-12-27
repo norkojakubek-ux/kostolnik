@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="sk"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kostolník · Vranov nad Topľou">
+<meta property="og:description" content="Päť kľúčov, zamknutá bazilika a kroky v tme. Hraj sám alebo s priateľmi.">
+<meta property="og:image" content="https://norkojakubek-ux.github.io/kostolnik/art31/sanctuary.jpg">
+<meta property="og:image:alt" content="Nočný pohľad na hlavný oltár z lode baziliky priamo z hry.">
+<meta property="og:image:width" content="848"><meta property="og:image:height" content="480">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#060b10"><meta name="robots" content="noindex,nofollow"><title>Kostolník · Skúšobňa</title><meta name="description" content="Skúšobná verzia hry Kostolník. Tri vystreľovače paintballových guľôčok a rýchly presun.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 11v19h7m-7-5h5' stroke='%23dfb672' stroke-width='3'/%3E%3Ccircle cx='16' cy='8' r='6' fill='none' stroke='%23dfb672' stroke-width='3'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1094,7 +1101,7 @@ Character, title artwork and decorative materials created for the game using the
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · v0.31.0</small>
+  <small class="version">KOSTOLNÍK · v0.31.1</small>
   
   <label for="music30">Hlasitosť hudby</label><input id="music30" type="range" min="0" max="100" value="55">
   <label for="brightness">Jas</label><input id="brightness" type="range" min="65" max="185" value="110">
@@ -1167,6 +1174,7 @@ uniform bool outageActive;
 uniform int surface;
 uniform vec3 eye,front,light,right,up;
 uniform bool project39;
+uniform vec3 fill40;
 uniform vec4 rimDepth26[32];
 uniform vec4 guard,prior,shadeAxis;
 uniform vec3 visitor[3];
@@ -1339,7 +1347,19 @@ if(flash>.13&&d>835.&&D.y>.024){
    lit35+=coat35*vec3(.57,.74,.98)*(.57*spec35+.171*streak35+.24*edge35+.05*soft35);
    lit35+=coat35*vec3(1.,.644,.313)*(.53*sweep35+.37*edge35*max(0.,norm.x));
    lit35+=max(0.,norm.x-.42)*paint35*vec3(.49,.26,.12);
-   lit35*=ao35*mix(.73,1.14,direct35);
+   // The torch sits ahead of the wrist. Its spill reaches the raised rail and fingertips.
+   float along40=smoothstep(-.05,.44,-P.z);
+   float lift40=smoothstep(-.145,.012,P.y);
+   float seam40=1.-.39*(1.-smoothstep(.0,.034,abs(P.x)))*(1.-lift40);
+   float wear40=clamp(.47+texture35*2.+.16*sin(P.z*410.+grain35*12.),0.,1.);
+   float seamLight40=smoothstep(.35,.8,edge35)*wear40;
+   vec3 tint40=mix(paint35,vec3(.79,.762,.674),.35);
+   float lantern40=max(.0,fill40.y*(1.4-.54*norm.y)+fill40.z*norm.x*.68);
+   lit35*=ao35*seam40*(fill40.x*vec3(.212,.293,.386)+
+      vec3(.373,.347,.273)*direct35*(.39+.61*along40)*(.71+.29*lift40));
+   lit35+=tint40*vec3(.349,.51,.733)*(.27*streak35+.092*seamLight40)*soft35;
+   lit35+=(paint35*.95+coat35*(.63*sweep35+.37*edge35))*vec3(1.,.51,.19)*lantern40;
+   if(hide35)lit35+=vec3(.051,.053,.058)*grain35*(.39+.61*soft35);
    lit35+=vec3(.094,.14,.204)*pow(1.-NdotV35,2.)*soft35*(hide35?.47:.19);
    lit35+=(paint35*.84+vec3(.18,.09,.028))*vec3(1.,.59,.23)*flash35;
    lit35+=vec3(.18,.23,.27)*skyFlash*soft35;
@@ -1871,7 +1891,7 @@ if(flash>.13&&d>835.&&D.y>.024){
  // The room still has a silhouette when all lamps are out.
  vec3 ambient37=vec3(.025,.046,.083);
  bool church37=abs(P.x)<7.075 && P.y>=-.012 && P.y<15.71 && P.z<19.56 && P.z> -23.84 &&
-   (P.z> -10.14||abs(P.x)<5.08);
+   (P.z> -10.14||abs(P.x)<5.08||P.y>8.46&&P.z> -11.12);
  vec3 lux37=vec3(.0);
  float warm37=0.;
  if(church37){
@@ -1925,6 +1945,12 @@ if(flash>.13&&d>835.&&D.y>.024){
    accent37+=vec3(.64,.431,.198)*exp(-.14*(P.z+19.2)*(P.z+19.2))*wall37*smoothstep(5.3,8.5,P.y)*(1.-outage.r)*.15;
    vec3 soft37=ambient37*(.59+.45*max(0.,norm.y)+.11*aisle37);
    L=soft37+L*vec3(.056,.071,.093)+lux37+accent37+blue37*(glass37+.57*shaft);
+   if(P.y>8.5){
+     float crown40=smoothstep(8.5,12.4,P.y);
+     float axial40=exp(-.051*(P.z+11.7)*(P.z+11.7));
+     float relief40=.5+.5*max(0.,dot(norm,vec3(-.709,-.581,-.397)));
+     L+=crown40*relief40*(vec3(.034,.042,.062)+vec3(.078,.04,.011)*axial40*(1.-outage.r));
+   }
    if(midwinter26){
      vec3 pine37=vec3(abs(P.x)-4.21,P.y-2.33,P.z+12.84);
      L+=vec3(1.,.389,.082)*(.52/(1.+dot(pine37,pine37)*2.21)+.096/(1.+2.39*(P.z-14.16)*(P.z-14.16)+(P.y-4.64)*(P.y-4.64)));
@@ -3069,7 +3095,7 @@ function initGL(){
  gl.linkProgram(program);
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);
- for(let k of 'slide31 eye front right up focus time lamp size guard prior shadeAxis visitors visitor rimDepth26 light skin project39 map irradiance echo naveDepth rose patina carving32 vestry33 hall33 apse33 desk33 bounce33 walls32 court32 surface exposure add city yard23 cutout inside economy skyFlash chamber31 midwinter26 windDip26 film28'.split(' '))loc[k]=gl.getUniformLocation(program,k);
+ for(let k of 'slide31 eye front right up focus time lamp size guard prior shadeAxis visitors visitor rimDepth26 light skin project39 fill40 map irradiance echo naveDepth rose patina carving32 vestry33 hall33 apse33 desk33 bounce33 walls32 court32 surface exposure add city yard23 cutout inside economy skyFlash chamber31 midwinter26 windDip26 film28'.split(' '))loc[k]=gl.getUniformLocation(program,k);
  gl.uniform1i(loc.skin,0);gl.uniform1i(loc.map,1);gl.uniform1i(loc.irradiance,2);gl.uniform1i(loc.echo,3);gl.uniform1i(loc.naveDepth,5);gl.uniform1i(loc.rose,6);gl.uniform1i(loc.patina,7);gl.uniform1i(loc.carving32,9);gl.uniform1i(loc.walls32,10);gl.uniform1i(loc.court32,11);gl.uniform1i(loc.bounce33,12);gl.uniform1i(loc.vestry33,8);gl.uniform1i(loc.hall33,13);gl.uniform1i(loc.apse33,14);gl.uniform1i(loc.desk33,15);
   loc.outageActive=gl.getUniformLocation(program,'outageActive');
   gl.uniform1i(gl.getUniformLocation(program,'outageField'),4);
@@ -3721,7 +3747,13 @@ function project39(cam,sy,cy,cp,sp,zoom,aspect,ok){
  if(monitor){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
   tex[monitor]=real
- }else if(heldShot)watchDrawGun(aspect,burst);
+ }else if(heldShot){
+   const a=lantern[0]-x,b=lantern[1]-y,c=lantern[2]-z;
+   const glow=lantern[1]<-30?0:1/(1.1+a*a+b*b+c*c);
+   const env=cryptView(cam)?.46:y<4.2&&inPark23(x,z)?1.21:.91;
+   gl.uniform3f(loc.fill40,env,glow,glow*(a*cy+c*sy));
+   watchDrawGun(aspect,burst)
+ }
  if(beamOn39){selectDepth39(yardDepth39);gl.uniform1i(loc.project39,0)}
  if(lensTier28)finishFilm28(cam,sy,cy,sp,cp,zoom,aspect);beamOn39=false;
 }
@@ -5323,7 +5355,7 @@ function normal21(p,x,y,z,shade){
 // Radius, height and wrinkles follow the moving bone. A fitted shoulder cap
 // and gathered hem replace spheres and rigid tubes at elbows and knees.
 function limb21(a,b,profile,i,m,col,e,depth=1){
- const n=figureTier===2?5:figureTier===1?8:15;
+ const n=figureTier===2?5:figureTier===1?8:m==='watchPoplin'?24:15;
  const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],L=hypot(x,y,z)||1,
    h=hypot(y,z)||1,V=y/h,W=z/h;
  let prev;
@@ -6599,7 +6631,7 @@ function staircase(s){
 }
 
 </script>
-<script src="basilica24.js?v=0.31.0"></script>
+<script src="basilica24.js?v=0.31.1"></script>
 <script>
 'use strict';
 // Parish and monastery meet at the two inconspicuous doors. The vestibule
@@ -12851,7 +12883,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;doText($('room26'),modeName26(pref26));show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab310#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab311#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -15943,8 +15975,8 @@ function keeper(g,grab=0){
     fallPart15(i<0?2:4);
     limb21(knee,ankle,[[-.12,.071,.69],[0,.089,.83,.003],[.09,.088,.99,.004],[.18,.082,.82,.005],[.36,.084,1,.003],[.79,.074,.92,.004],[.86,.079,.99,.006],[.927,.073,.71,.005],[1,.083,.83,.003]],i,'serge35',0x3e4148,.148,1.08);
     shoeLast32(ankle,i,.098,shoe,1);
-    const shoulder=[i*.204,h+.537-.01*a,-.049+.031*a];
-    let elbow=[i*(.263+.026*pace),h+.244+.074*pace+.01*i*sin(2.5*time)*walking,.008+a*.104],
+    const shoulder=[i*.202,h+.514-.01*a,-.052+.031*a];
+    let elbow=[i*(.274+.026*pace),h+.244+.074*pace+.01*i*sin(2.5*time)*walking,.008+a*.104],
         hand=[i*(.306-.021*max(0.,-i)+.012*cos(stride)*walking),h-.03+.091*pace+.041*sin(stride)*walking,(i>0?-.24:-.128)+a*(i>0?.097:.217)-chase*.104];
     if(seated){
       elbow=[i*.294,.898,-.073];
@@ -15965,7 +15997,7 @@ function keeper(g,grab=0){
     }
     let cuff=elbow.map((v,k)=>mix(v,shoulder[k],.215));
     fallPart15(i<0?5:7);
-    limb21(shoulder,cuff,[[-.381,.002,.76],[-.337,.054,.92],[-.278,.076,1,.002],[-.167,.089,.94,.003],[.018,.098,.91,.003],[.16,.101,.93,.005],[.38,.096,.94,.006],[.69,.096,.98,.003],[.92,.093,.86,.002],[1,.094,.91]],i,fabric,coat,.145,1.06);
+    limb21(shoulder,cuff,[[-.467,.013,.73],[-.437,.039,.82],[-.386,.061,.9,.001],[-.3,.078,.97,.002],[-.155,.09,.96,.003],[.046,.095,.913,.003],[.246,.092,.875,.005],[.412,.091,.93,.006],[.524,.093,.98,.005],[.619,.089,.905,.004],[.75,.09,.92,.003],[.91,.094,.9,.002],[1,.094,.91]],i,fabric,coat,.145,1.06);
     if(!figureTier){
        limb21(shoulder,cuff,[[.876,.096,.93,.002],[.89,.098,1,.002],[.989,.097,.96,.002],[1.002,.097,.86,.002]],i,fabric,0xf8ece7,.147,1.068);
        rod(cuff,cuff.map((v,k)=>mix(v,shoulder[k],.017)),.093,.043,'plain',0x74645f,.114,12)
@@ -16295,17 +16327,23 @@ function watchBuildGun(kind){
      const peak=1+.11*max(0,sin(a))**4;
      return start.map((x,k)=>x+f[k]*t+r*(u[k]*cos(a)+v[k]*sin(a)*peak*.91))
    };
-   const rows=[[0,.055,0x29333f],[.37,.052,0x36404b],[.43,.05,0x212835],[.54,.054,0x343e48],[.64,.046,0x232b34],
+   const rows=[[0,.055,0x29333f],[.175,.054,0x303a45],[.228,.054,0x323d49],[.288,.057,0x333d48],
+   [.34,.052,0x283341],[.38,.054,0x303b48],[.423,.05,0x29303c],[.47,.049,0x2d3641],[.51,.053,0x313d4a],
+   [.54,.054,0x333e4a],[.58,.051,0x2c3542],[.604,.049,0x28303b],[.64,.046,0x232b34],
    [.67,.048,0x24212a],[.69,.048,0x654e3a],[.7,.048,0x242122],[.84,.046,0x49372c],[.87,.047,0x6a5241],[.89,.044,0x231e21],[.91,.039,0x352924],[1,.034,0x493931]];
    let prev;
    for(const [t,r,col] of rows){
       const shape=[];
       for(let j=0;j<=24;j++){
          const a=j*TAU/24,f=t<.67?.0032*sin(7*a+.45*sin(t*16))+.0015*sin(5*a+4*t):0;
-         shape.push(pos(t+.012*sin(3*a),a,r+f));
+         const roll40=t<.67?.023*sin(3*a+t*8.2)+.014*cos(4*a-10*t):.007*sin(3*a);
+         shape.push(pos(t+roll40,a,r+f));
          if(prev&&j){
            quad(prev[j-1],prev[j],shape[j],shape[j-1],glove,col,0);
-           const radial=A=>u.map((e,k)=>e*cos(A)+v[k]*sin(A));
+           const radial=A=>u.map((e,k)=>{
+              const a2=t<.67?A+.31*cos(7*A+.45*sin(t*16))+.12*cos(5*A+t*4):A;
+              return e*cos(a2)+v[k]*sin(a2)+axis[k]*(t<.67?.19*cos(t*51+2*A):0)
+           });
            const p=radial(a-TAU/24),q=radial(a);normals29(glove,p,q,q,p)
          }
       }
@@ -16520,6 +16558,13 @@ function watchBuildGun(kind){
    cuff35([-.14,-.214,-.089],[-.023,-.067,-.307],-1);
    detail(-.012,-.056,-.313,.047,.029,.058,leather,glove);
    detail(-.036,-.036,-.315,.021,.036,.055,0x59412f,glove);
+   // Gusset, thumb seam and double row of waxed thread on the inside of the support hand.
+   const curve40=(t,h)=>[-.055-.0018*sin(PI*t)+h,-.043+.018*t+h*.37,-.301-.04*t];
+   for(let j=0;j<7;j++){
+     let t=j/7;
+     line(curve40(t,-.0012),curve40(t+.143,-.0012),.0014,.00145,0x412b20,glove,8);
+     line(curve40(t,-.0022),curve40(t+.081,-.0022),.00044,.00041,0xba9e80,glove,6)
+   }
    line([-.038,-.046,-.279],[-.043,-.008,-.33],.018,.016,0x624734,glove,14);
    line([-.043,-.008,-.33],[-.038,.001,-.361],.016,.013,0x533828,glove,14);
    detail(-.043,-.008,-.33,.016,.016,.016,0x5b412f,glove);
