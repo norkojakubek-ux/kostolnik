@@ -987,8 +987,6 @@ body:has(#kitLayer:not([hidden])) #hud :is(#prompts27,#mobile,#dot,#cryptNote,#r
 #pack30 .barBag43 span{height:6px;display:block;background:linear-gradient(90deg,#9c7144,#f6d79f)}
 #pack30 .barBag43:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#151c21 calc(10% - 2px) 10%)}
 #pack30 .powerBag43 b{color:var(--brass43);font:600 14px/1.3 'Segoe UI',sans-serif;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-#pack30 .powerBag43.charging b{color:var(--jade43)}
-#pack30 .powerBag43.charging .barBag43 span{background:var(--jade43)}
 #pack30 .powerBag43.low .barBag43 span{background:#f1997c}
 #pack30 .powerBag43.low b{color:#ffad92}
 #pack30 .noteBag43{color:#bdc4c6;text-align:right;font-size:13px}
@@ -1090,6 +1088,51 @@ body:has(#kitLayer:not([hidden])) #hud :is(#prompts27,#mobile,#dot,#cryptNote,#r
  #pin30 button{min-height:44px}
 }
 </style><style>#menu[hidden]~.tools #title31{display:none}#title31[aria-pressed=true]{border-color:#e6ce9aa8;color:#ffe2a9}#title31[aria-pressed=true] #muted31{display:none}#title31 svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}</style><style>/* Handset, its live-call indicator and its landscape layout. */
+
+#miniPhone44{
+ position:absolute;z-index:2;right:var(--right,var(--pad));top:calc(var(--edge) + 52px);
+ display:flex;gap:4px;padding:4px;align-items:center;color:#e8fff6;
+ background:linear-gradient(115deg,#11332ef5,#0d1d23f7);border:1px solid #8cc9b27d;
+ box-shadow:0 6px 21px #0005;border-radius:22px;font:600 12px/1.26 system-ui;
+ text-shadow:none;pointer-events:auto;
+}
+#miniPhone44 button{height:42px;width:42px;border-radius:50%;touch-action:none;gap:0;pointer-events:auto}
+#miniPhone44 #miniShow44{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:start;
+ width:128px;border-radius:16px;padding:0 4px 0 11px;text-align:left;color:#c5f3d9}
+#miniWho44{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miniTime44{font-size:11px;font-weight:450;opacity:.84;font-variant-numeric:tabular-nums}
+#miniPhone44 #miniMic44{background:#d4ede91a}
+#miniPhone44 #miniEnd44{background:#aa4844}
+#miniPhone44 svg{height:19px;width:19px}
+#miniPhone44:not(.muted44) .slash44{display:none}
+#miniPhone44.muted44 #miniMic44{color:#ffd39f;background:#543d2b}
+#miniPhone44.muted44 #miniMic44:after{color:#ffd39f}
+body:not(.is-touch) #miniMic44:after,body:not(.is-touch) #miniEnd44:after{content:'J';font:600 9px system-ui;margin-left:2px;opacity:.88}
+body:not(.is-touch) #miniEnd44:after{content:'H'}
+#hud.watching #miniPhone44,body.inspecting22 #miniPhone44,body:has(#kitLayer:not([hidden])) #miniPhone44{display:none}
+#device40 #pinPhone44{flex:0 0 42px;border-radius:14px;padding:0;background:#b9fae81c;color:#b9fae8}
+#device40 #pinPhone44 svg{width:21px;height:21px}
+#phoneBtn40.charging44{border-color:#9ae9c3;color:#b1f5d2}
+@media(max-width:610px){
+ #miniPhone44 #miniShow44{width:103px;padding:0 2px 0 6px}
+ #miniPhone44{gap:2px}
+ #hud:has(#miniPhone44:not([hidden])) :is(#where,#squad){
+  max-width:calc(100vw - 209px - var(--left,var(--pad)) - var(--right,var(--pad)));
+  overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+ }
+ #hud:has(#miniPhone44:not([hidden])) #squad{-webkit-line-clamp:1}
+}
+@media(max-width:360px){
+ #miniPhone44{top:calc(var(--edge) + 52px)}
+ #miniPhone44 #miniShow44{width:90px}
+ #hud:has(#miniPhone44:not([hidden])) :is(#where,#squad){max-width:calc(100vw - 196px - var(--left,var(--pad)) - var(--right,var(--pad)))}
+}
+@media(max-width:343px),(max-width:610px) and (max-height:610px){
+ #device40 #pinPhone44{flex-basis:35px}
+ #device40 #actions40.live40 button{padding-inline:6px;gap:3px}
+ #device40 #actions40.live40 #mute40 svg{display:none}
+}
+
 #phoneBtn40{position:relative}
 #phoneBtn40 i,#badge40{position:absolute;background:#202021;border:1px solid #aa9267;border-radius:20px;bottom:-4px;right:-4px;font:600 10px/16px system-ui;min-width:17px}
 #badge40{top:-3px;bottom:auto;color:#13271e;background:#afd7b6;border:0;padding:1px 5px}
@@ -1202,7 +1245,16 @@ body:has(#phone40:not([hidden])) :is(#hud,.tools){visibility:hidden!important}
 @media(max-height:370px) and (min-width:484px){#device40{grid-template-rows:minmax(0,1fr)}}
 @media(max-height:310px) and (max-width:483px){#whoCalls40,#hint40{display:none}#group40{border:0;background:none}}
 #phone40.keyboard40 #device40{grid-template-rows:minmax(0,1fr)}
-</style></head>
+</style><style>
+#hud #snowBtn44{position:relative;display:flex;align-items:center;justify-content:center;max-width:100%;margin:0;gap:8px;overflow:hidden;padding:7px 13px;border:1px solid #acced794;border-radius:4px;color:#e3f2f6;background:linear-gradient(115deg,#161f27ed,#091119e8);box-shadow:0 2px 11px #0006;line-height:1.13;font-size:15px;touch-action:none;user-select:none;-webkit-touch-callout:none;pointer-events:auto}
+#hud #snowBtn44[hidden]{display:none}
+#snowBtn44 svg{flex:none;width:19px;height:19px;color:#bbe0ea}
+#snowBtn44 i{position:absolute;inset:auto 0 0;height:3px;background:#a9e3fa;transform-origin:left;transform:scaleX(var(--packing,0))}
+#snowBtn44:active,#hud #snowBtn44.ready{color:white;border-color:#c4efff;background:linear-gradient(110deg,#23475be8,#102431ed)}
+.is-touch #snowBtn44 kbd{display:none}
+.is-touch #hud #snowBtn44{min-height:44px;font-size:14px;gap:5px;padding:5px 9px}
+</style>
+</head>
 <body class="booting36">
 <style>
 /* The keeper is framed by the same illustration as the menu, including
@@ -1349,7 +1401,7 @@ const loading36=(()=>{
  #menu #start:disabled{position:relative;overflow:hidden;opacity:.82}
  #menu #start:disabled::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:var(--ready,2%);background:#fff5cb;box-shadow:0 -1px 8px #fff3cc90;transition:width .18s ease-out}
 </style>
-<!-- KOSTOLNÍK | Version 0.43.1, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.44.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -1405,12 +1457,11 @@ Character, title artwork and decorative materials created for the game using the
 </style>
 <style>
 #cell43:not([hidden]){display:inline-flex;align-items:center;gap:7px;line-height:1;font:600 12px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#c0c6c7;text-shadow:0 1px 3px #000;filter:drop-shadow(0 1px 3px #0009)}
-#cell43[data-state=on]{color:#ffdc94}#cell43[data-state=charging]{color:#94dfce}#cell43.low{color:#ff9380}
+#cell43[data-state=on]{color:#ffdc94}#cell43.low{color:#ff9380}
 #cell43 .meter43{width:24px;height:12px;border:1.4px solid currentColor;position:relative;padding:2px;border-radius:3px;box-sizing:border-box;background:#03070bd4}
 #cell43 .meter43::before{content:'';position:absolute;top:2.5px;width:2px;height:5px;right:-3px;background:currentColor;border-radius:0 1px 1px 0}
 #cell43 #bar43{display:block;height:100%;background:currentColor;border-radius:1px}
 #cell43 #pct43{min-width:35px}
-#cell43[data-state=charging] #pct43::after{content:'';display:inline-block;margin-left:3px;background:currentColor;width:7px;height:10px;clip-path:polygon(55% 0,100% 0,61% 40%,100% 40%,15% 100%,36% 55%,0 55%)}
 html:not(.is-touch) #cell43{margin-left:-5px}
 .is-touch #condition{gap:7px}
 .is-touch #cell43:not([hidden]){font-size:11px}
@@ -1675,7 +1726,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
 
 </style>
 <main id="menu">
- <div class="build43"><b>Alpha</b>0.43.1</div>
+ <div class="build43"><b>Alpha</b>0.44.0</div>
  <div class="art"></div><div id="particles"></div>
  <div class="filters26" aria-hidden="true"></div><div class="poster">
   <div class="location"><i></i>Vranov nad Topľou<i></i></div>
@@ -1714,6 +1765,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
     <div id="actions40">
      <button id="call40"><svg viewBox="0 0 24 24"><path d="M7.5 3.2c-.6-1-2.2-1.2-3.4-.2L2.4 4.7c-1.5 2 1.8 7.5 5.3 11 3.5 3.6 9.5 7.1 11.6 5.6l1.8-1.9c1.2-1.2.9-2.7-.3-3.4l-3.5-2q-1.1-.6-2 .2l-1.7 1.6a17 17 0 0 1-5.8-5.7l1.7-1.8q.8-.9.1-2Z"/></svg><span id="callLabel40">Zavolať</span></button>
      <button id="mute40" hidden><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4M9 22h6"/><path id="off40" d="M3 3l18 18"/></svg><span id="micLabel40">Stíšiť</span></button>
+     <button id="pinPhone44" hidden aria-label="Ponechať hovor v malom okne" title="Ponechať malé okno"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 12h7v5h-7zM6 8l3 3m-3 0h3V8"/></svg></button>
     </div>
     <span id="hint40" role="status"></span>
    </div>
@@ -1726,6 +1778,11 @@ html:not(.is-touch) #cell43{margin-left:-5px}
 </section>
 <div id="hud" hidden>
 <button id="ear40" hidden></button>
+<aside id="miniPhone44" aria-label="Skupinový hovor" hidden>
+ <button id="miniShow44" aria-label="Otvoriť telefón" title="Telefón (P)"><span id="miniWho44"></span><span id="miniTime44"></span></button>
+ <button id="miniMic44" aria-label="Stíšiť mikrofón" title="Stíšiť mikrofón (J)"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4M9 22h6"/><path class="slash44" d="M3 3l18 18"/></svg></button>
+ <button id="miniEnd44" aria-label="Zložiť" title="Zložiť (H)"><svg viewBox="0 0 24 24"><path d="M3 16c-1 0-2-1-2-3 0-4 5-6 11-6s11 2 11 6q0 3-2 3h-3q-2 0-2-2v-2q-4-1-8 0v2q0 2-2 2z"/></svg></button>
+</aside>
  
  <button id="radio" hidden aria-label="Podrž a hovor"><svg viewBox="0 0 24 24"><path d="M6 9v-7m4 7V6h3v3M5 9h13v13H5zM8 12h7m-7 3h7m-7 4h1M17 7q3-2 0-4m3-2q4 4 0 8"/></svg><span id="waveLabel"></span></button>
  <div class="bag"><svg><use href="#key"/></svg><b id="found">0</b><span>/</span>5<time hidden id="shiftClock26"></time><small id="fps" hidden></small></div>
@@ -1755,6 +1812,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
  <div id="prompts27"><div id="message" aria-live="polite"></div>
 <div id="memo13"></div>
 <button id="brace" hidden>Podrž dvere</button>
+<button id="snowBtn44" type="button" hidden><kbd>G</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22m-3-19 3 3 3-3M9 20l3-3 3 3M2.5 6.5l19 11M4 10.5l4-1-1-4m10 13-1-4 4-1M2.5 17.5l19-11M4 13.5l4 1-1 4m10-13-1 4 4 1"/></svg><span id="snowLabel44">Podrž 3 s · guľa</span><i></i></button>
 <button id="action" hidden><kbd>E</kbd><svg aria-hidden="true"><use id="actionSign" href="#handIcon"/></svg><span></span></button>
 <div id="gear13"><button id="bag13" title="Batoh" aria-label="Batoh a výbava">I · Batoh</button><button id="useKit" hidden aria-label="Spustiť elektrický výboj">Výboj</button></div></div><div id="mobile">
   <div id="stick"><i></i></div><button id="left26" aria-label="Nakloniť sa vľavo"><svg viewBox="0 0 24 24"><path d="M9 6L3 12l6 6M4 12h10M15 20l5-8"/><circle cx="18" cy="6" r="3"/></svg></button><button id="right26" aria-label="Nakloniť sa vpravo"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M9 6L3 12l6 6M4 12h10M15 20l5-8"/><circle cx="18" cy="6" r="3"/></svg></button>
@@ -1840,7 +1898,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · ALPHA 0.43.1</small>
+  <small class="version">KOSTOLNÍK · ALPHA 0.44.0</small>
   
   <label for="music30">Hlasitosť hudby</label><input id="music30" type="range" min="0" max="100" value="55">
   <label for="radioVolume39">Hlasitosť spoluhráčov</label><input id="radioVolume39" type="range" min="0" max="100" value="75">
@@ -1896,7 +1954,7 @@ const materials34=['walnut','lime','marble','blocks','nap','patina','varnish'];
 const scans34=Object.assign(Object.create(null),{
  wood:1,oak:1,plank:1,beech:1,carvedOak:7,
  lime:2,plaster:2,stucco:2,wash31:2,milk32:2,
- marble32:3,serpentine32:3,stone:3,shaft:3,pavement29:3,tile:3,vestryTile32:3,faience21:3,
+ marble32:3,serpentine32:3,stone:3,shaft:3,pavement29:3,tile:3,cloister44:3,vestryTile32:3,faience21:3,
  masonry:4,fieldstone23:4,cryptHall:4,
  velvet:5,silk32:5,flax32:5,habitLinen:5,serge35:5,friarLinen:5,brocade21:5,
  brass:6,silver41:6,burnished:6,gilt41:6,principal32:6
@@ -2061,6 +2119,8 @@ uniform bool project39;
 uniform vec3 fill40;
 uniform vec2 coil43;
 uniform vec3 extraLight42;
+uniform int torchCount44;
+uniform vec4 source44[3],axis44[3],reach44[24];
 uniform vec4 extraRim42[32];
 uniform vec4 rimDepth26[32];
 uniform vec4 guard,prior,shadeAxis;
@@ -2301,6 +2361,21 @@ if(flash>.13&&d>835.&&D.y>.024){
  // Handheld electric pulse unit. Broad azimuthal reflection over anodised alloy, fine
  // elastomer stipple and a grazing velvet response over the stitched gloves.
  if(surface>=8&&surface<=10){
+   if(C.a<-.5){
+     // Compressed powder, with a diffuse blue shadow and scattered ice crystals.
+     vec2 st44=(P.xy+P.z*vec2(.381,-.72))*4.;
+     float fine44=texture(skin,st44,-.7).g;
+     float middle44=texture(skin,st44*.31).g;
+     float coarse44=texture(skin,st44*.064).g;
+     float grain44=(fine44-.53)*.17+(middle44-.53)*.108+(coarse44-.53)*.048;
+     float soft44=smoothstep(-.89,1.,dot(norm,vec3(-.44,.78,.443))+.17*grain44);
+     float edge44=pow(max(0.,1.-abs(dot(D,norm))),2.);
+     vec3 powder44=mix(vec3(.092,.132,.215),vec3(.554,.654,.747),soft44);
+     powder44*=.413+.216*fill40.x;
+     powder44+=vec3(.055,.078,.099)*edge44+grain44*(.48+.38*soft44);
+     powder44+=.17*smoothstep(.921,.97,fine44)*soft44+.28*skyFlash;
+     color=vec4(clamp(powder44,.026,1.),1.);return;
+   }
    bool alloy=surface==8;
    bool hide35=surface==10;
    vec3 V35=-D;
@@ -2738,7 +2813,8 @@ if(finishDetail34&&timber&&d<7.){
  }
  norm=bump32;refl=reflect(D,norm);
  float upLight=dot(norm,vec3(.53,.79,-.23))*.30+.80;
- float reflected=field.b*field.b;
+ bool hall44=floor2>.5&&P.x> -36.&&P.x< -14.&&P.z>=16.&&P.z<=20.&&P.y<8.56;
+ float reflected=hall44?.004:field.b*field.b;
  vec2 outage=vec2(0.);
  if(outageActive && P.y>-.6 && P.x<8.){
     vec3 address=(P.xzy+vec3(54.,30.,2.))/vec3(64.,64.,28.);
@@ -2869,13 +2945,14 @@ if(finishDetail34&&timber&&d<7.){
     if(churchHall){
       run21=P.x+13.841;
       lateral21=P.z-(above?(P.z< -2.32?-8.95:P.z<8.8?3.8:12.25):(P.z<7.34?2.:11.));
-    }else if(cloister){
+    }else if(cloister&&!above){
       inward21=vec2(0.,1.);
       run21=P.z-16.159;
-      lateral21=P.x-(above?(P.x< -27.7?-32.2:P.x< -20.57?-25.12:-18.2):(P.x< -19.6?-24.57:-16.24));
+      lateral21=P.x-(P.x< -19.6?-24.57:-16.24);
     }else if(P.x< -43.998 && P.z<22. && (!above||P.z>9.)){
       run21=P.x+50.841;
-      lateral21=P.z-(P.z< -1.?-5.45:P.z<9.?4.:P.z<15.62?(above?11.68:11.73):(above?18.99:18.86));
+      lateral21=P.z-(P.z< -1.?-5.45:P.z<9.?4.:P.z<15.62?(above?11.68:11.73):(above?18.38:18.86));
+      if(above&&P.z>15.62){half21=.59;sill21=.82;high21=1.37;}
       if(P.z<9.)half21=.953;
     }else if(above&&P.z>20.&&P.z<26.5&&P.x> -36.&&P.x< -14.){
       inward21=vec2(0.,-1.);
@@ -3474,17 +3551,17 @@ if(detail34>.5&&pool32>.018&&d<9.){
     if(P.z<9.)center38=loft38?vec2(60.):P.x< -44.?vec2(-47.5,P.z<0.?-5.66:3.94):vec2(-39.82,P.z<0.?-4.75:5.82);
     else if(P.z>22.)center38=loft38?vec2(60.):vec2(P.x< -44.?-47.66:-40.4,25.1);
     else center38=P.x< -42.57?vec2(-46.1,P.z<15.32&&!loft38?11.60:18.91):vec2(-39.,loft38?12.53:18.84);
-    if(P.z>17.9)tulip38=vec2(P.x< -44.?(loft38?-47.7:-45.99):-42.,21.55);
+    if(loft38&&P.z>=9.&&P.z<22.)center38=P.x< -41.?vec2(-46.,18.46):P.z<15.44?vec2(-38.16,12.53):vec2(-38.49,18.32);
+    if(P.z>17.9&&!loft38)tulip38=vec2(P.x< -44.?-45.99:-42.,21.55);
     if(P.z<4.)tulip38=vec2(P.x< -47.5?-50.55:P.x< -40.?-43.55:-36.45,P.x< -47.5?.61:P.x< -40.?1.55:2.4);
  }else if(P.z>20.&&P.x< -14.){
     if(loft38)center38=vec2(-33.25+5.5*floor((P.x+36.)/5.5),23.13);
     else center38=vec2(-21.68,24.38);
  }else if(P.z>15.99&&P.z<=20.&&P.x< -14.){
-    center38=vec2(loft38?(P.x< -23.23?-29.42:-17.11):(P.x< -27.675?-31.71:-23.64),18.);
-    if(loft38)tulip38=P.z<17.5?vec2(-20.74,16.45):vec2(P.x< -24.91?-30.4:-19.42,19.55);
-    else tulip38=P.z<18.?vec2(P.x< -24.75?-27.77:-21.74,16.45):vec2(P.x< -29.4?-35.36:-23.44,19.55);
+    center38=vec2(loft38?-31.552+4.368*clamp(floor((P.x+33.736)/4.368),0.,3.):(P.x< -27.675?-31.71:-23.64),18.);
+    if(!loft38)tulip38=P.z<18.?vec2(P.x< -24.75?-27.77:-21.74,16.45):vec2(P.x< -29.4?-35.36:-23.44,19.55);
  }
- vec3 pendant38=vec3(center38.x,3.126,center38.y)-local38;
+ vec3 pendant38=vec3(center38.x,hall44?2.94:3.126,center38.y)-local38;
  vec3 arm38=vec3(tulip38.x,2.278,tulip38.y)-local38;
  float pd38=dot(pendant38,pendant38),wd38=dot(arm38,arm38);
  vec3 pl38=pendant38*inversesqrt(pd38+.0025),wl38=arm38*inversesqrt(wd38+.0025);
@@ -3499,6 +3576,7 @@ if(detail34>.5&&pool32>.018&&d<9.){
        ((1.24*pow(p38,122.)+.76*pow(p38,23.))/(1.+.215*pd38)+
        (.93*pow(a38,61.)+.34*pow(a38,15.))/(1.+.405*wd38));
  }
+ if(hall44)pool38=vec3(1.,.817,.6)*white38*1.52;
  L+=pool38*cover38;
  }else if(P.y>0.){
    L*=vec3(.49,.53,.618);
@@ -3587,6 +3665,25 @@ if(detail34>.5&&pool32>.018&&d<9.){
  }else if(inRoom41&&!glazed){
    L+=vec3(.138,.083,.045)*(1.-outage.r)*(.857+.126*norm.y);
  }
+ // Soft spill off the upper limestone. In darkness the two votives and
+ // the blue window are the only local sources on the stair.
+ if(P.y>=4.295&&P.y<8.5&&P.x< -14.&&P.z>9.&&P.z<22.&&!glazed){
+   if(hall44){
+     float vault44=.5+.5*cos((P.x+31.552)*1.438);
+     float slope44=.5+.5*norm.z;
+     float relief44=.65+.35*open32;
+     L+=vec3(.034,.048,.077)*(.58+.42*vault44)*(.61+.39*slope44)*relief44;
+     L+=vec3(.33,.249,.169)*(1.-outage.r)*relief44*(.73+.27*vault44);
+   }else if(P.x<=-36.){
+     vec3 toVotive44=(P.z>17.23?vec3(-42.62,5.51,19.475):vec3(-40.38,5.5,16.29))-P;
+     float sq44=.01+dot(toVotive44,toVotive44);
+     float side44=.23+.77*max(0.,dot(norm,toVotive44)*inversesqrt(sq44));
+     L+=vec3(.764,.407,.124)*side44*flick*open32*(1.-smoothstep(3.,11.,sq44))/(.36+sq44);
+     vec3 blue44=vec3(-50.72,5.76,18.38)-P;
+     L+=vec3(.164,.276,.47)*(.32+.68*max(0.,dot(norm,normalize(blue44))))*open32/(1.+.117*dot(blue44,blue44));
+     L+=vec3(.022,.032,.054)*open32;
+   }
+ }
  L+=vec3(1.,.448,.121)*glow*flick*.85;
  
  float k=dot(D,front);
@@ -3625,6 +3722,32 @@ if(detail34>.5&&pool32>.018&&d<9.){
  float flash=beam*(.143+.881*incidence)/(1.+raySq*.038);
  
  L+=mix(vec3(.759,.891,1.04),vec3(1.026,1.012,.976),halo)*flash;
+ // Hand-held beams from the other three players. Resolve edges against the
+ // two nearest occlusion samples so a lamp doesn't shine through a doorway.
+ for(int i44=0;i44<torchCount44;i44++){
+   vec3 path44=P-source44[i44].xyz;
+   float sq44=dot(path44,path44);
+   if(sq44>256.||P.y<source44[i44].w||P.y>axis44[i44].w)continue;
+   vec3 fw44=axis44[i44].xyz,dir44=path44*inversesqrt(max(.0001,sq44));
+   float off44=max(0.,1.-dot(fw44,dir44));
+   if(off44>.18)continue;
+   vec2 along44=normalize(fw44.xz);
+   float run44=dot(path44.xz,along44);
+   float side44=dot(path44.xz,vec2(-along44.y,along44.x));
+   float band44=clamp((side44/max(.05,run44)/1.44+.5)*31.,0.,30.999);
+   int j44=32*i44+int(band44);
+   float a44=reach44[j44/4][j44%4],b44=reach44[(j44+1)/4][(j44+1)%4];
+   float rim44=min(min(a44,b44)+.12,mix(a44,b44,fract(band44)));
+   float visible44=1.-smoothstep(rim44+.03,rim44+.155,run44);
+   float wide44=1./(1.+off44*13.);
+   float hot44=.20*wide44*wide44+.25/(1.+off44*46.)+.54*(1.-smoothstep(.029,.086,off44));
+   float scatter44=(.144+.853*abs(dot(norm,dir44)))/(1.+sq44*.038);
+   float edge44=(1.-smoothstep(.108,.18,off44))*(1.-smoothstep(158.,256.,sq44));
+   float hand44=hot44*scatter44*visible44*edge44;
+   flash+=hand44;
+   L+=mix(vec3(.74,.87,1.04),vec3(1.026,1.012,.98),wide44)*hand44;
+ }
+
  bool figure=C.a>15.;
  float amber42=0.,wickSpec42=0.,wax42=0.;
  if(church37&&!glazed&&P.y<6.7&&P.y>-.08){
@@ -4537,6 +4660,7 @@ let shower25,weatherLoc25={};
 let sashAngle26=0,dip26=0,windEvent26=0,windType26=0,windStart26=-100,windNext26=0;
 const sashSlot26={},greens26={},lightString26=[];
 function resetSnow26(){
+ resetBalls44();
  if(winter26){
   snowOutside30(true);
   for(const k of keys){
@@ -5528,7 +5652,7 @@ function initGL(){
  gl.linkProgram(program);
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);
- for(let k of 'detail34 scan34 finishMaps34 cycles34 press43 slide31 eye front right up focus time lamp size guard prior shadeAxis visitors visitor rimDepth26 extraLight42 extraRim42 wallsB42 doorB42 supplyB42 light skin project39 fill40 coil43 map irradiance echo naveDepth rose patina carving32 vestry33 probe42 bounce33 walls32 court32 surface exposure add city yard23 cutout inside economy skyFlash chamber31 midwinter26 windDip26 film28 moonThrough36'.split(' '))loc[k]=gl.getUniformLocation(program,k);
+ for(let k of 'detail34 scan34 finishMaps34 cycles34 press43 slide31 eye front right up focus time lamp size guard prior shadeAxis visitors visitor rimDepth26 extraLight42 extraRim42 torchCount44 source44 axis44 reach44 wallsB42 doorB42 supplyB42 light skin project39 fill40 coil43 map irradiance echo naveDepth rose patina carving32 vestry33 probe42 bounce33 walls32 court32 surface exposure add city yard23 cutout inside economy skyFlash chamber31 midwinter26 windDip26 film28 moonThrough36'.split(' '))loc[k]=gl.getUniformLocation(program,k);
  gl.uniform1i(loc.skin,0);gl.uniform1i(loc.map,1);gl.uniform1i(loc.irradiance,2);gl.uniform1i(loc.echo,3);gl.uniform1i(loc.naveDepth,5);gl.uniform1i(loc.rose,6);gl.uniform1i(loc.patina,7);gl.uniform1i(loc.carving32,9);gl.uniform1i(loc.walls32,10);gl.uniform1i(loc.court32,11);gl.uniform1i(loc.bounce33,12);gl.uniform1i(loc.vestry33,8);gl.uniform1i(loc.probe42,13);gl.uniform1i(loc.finishMaps34,14);gl.uniform1i(loc.cycles34,15);
   loc.wicks39=gl.getUniformLocation(program,'wicks39[0]');
   loc.ion43=gl.getUniformLocation(program,"ion43");
@@ -5959,7 +6083,7 @@ const sheen=Object.create(null);
  sheen.opal29=11;sheen.principal32=34;sheen.watchPoplin=62;sheen.habitLinen=62;sheen.velvet=35;sheen.botany41=66;sheen.silver41=65;sheen.gilt41=64;sheen.hem41=35;sheen.flax32=35;sheen.silk32=35;sheen.serpentine32=32;sheen.carvedOak=33;Object.assign(sheen,{bark23:41,oakSpray23:42,verge31:43,twig31:44,lawn23:45,court23:45,apse23:45});
 for(const [i,names] of [
  [1,'damask21 rim21 rose21 stencil21 brocade21 plaster lime stucco stone masonry panel shaft fresco loftRail bay vault0 vault1 vault2 apseVault'],
- [2,'floor tile faience21 pavement29'],[-2,'weave21'],[3,'brass burnished'],[4,'oak wood beech plank'],[5,'highAltar acanthus side mensa gilt crest saint saint2'],[6,'leadglass'],[-1,'blackGlass'],[7,'face restFace']
+ [2,'floor tile cloister44 faience21 pavement29'],[-2,'weave21'],[3,'brass burnished'],[4,'oak wood beech plank'],[5,'highAltar acanthus side mensa gilt crest saint saint2'],[6,'leadglass'],[-1,'blackGlass'],[7,'face restFace']
 ])for(const key of names.split(' '))sheen[key]=i;
 let lastSurface=-1;
 function draw(mesh){
@@ -6187,7 +6311,7 @@ function project39(cam,sy,cy,cp,sp,zoom,aspect,ok){
    if(secondLight42[1]>-30&&(inPark23(cam.x,cam.z,0)&&cam.y<4.2||secondLight42[0]>5||secondLight42[2]< -23.8)){
     gl.uniform3fv(loc.extraLight42,secondLight42);gl.uniform4fv(loc.extraRim42,extraDepth42)
    }else gl.uniform3f(loc.extraLight42,0,-80,0);
-   gl.uniform1f(loc.lamp,cam.lamp||0);
+   gl.uniform1f(loc.lamp,cam.lamp||0);torches44(cam);
    castFeet(cam)
  }
  function indoor33(){
@@ -6262,7 +6386,7 @@ function project39(cam,sy,cy,cp,sp,zoom,aspect,ok){
  gl.activeTexture(gl.TEXTURE8);gl.bindTexture(gl.TEXTURE_2D,tex.vestry33||tex.plain);gl.activeTexture(gl.TEXTURE9);gl.bindTexture(gl.TEXTURE_2D,tex.relief32);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tex.vespers37||tex.plain);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tex.volume);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.field);gl.activeTexture(gl.TEXTURE0);
  streaming=true;batch={};animatedScene(g,cam);dynamicMesh=flush(dynamicMesh);streaming=false;
  if(loc.wicks39)lightWax39(cam);if(loc.ion43)uploadContact43(cam);
- trimLamp30(cam);trimSecond42(cam);gl.uniform3fv(loc.extraLight42,secondLight42);lampShadow42();castFeet(cam);gl.uniform3fv(loc.light,lantern);lampShadow26();gl.uniform1i(loc.add,0);
+ trimLamp30(cam);trimSecond42(cam);torches44(cam);gl.uniform3fv(loc.extraLight42,secondLight42);lampShadow42();castFeet(cam);gl.uniform3fv(loc.light,lantern);lampShadow26();gl.uniform1i(loc.add,0);
  const real=tex[monitor];
  if(monitor)tex[monitor]=tex.plain;
  const o=cam.cover;
@@ -6282,7 +6406,7 @@ function project39(cam,sy,cy,cp,sp,zoom,aspect,ok){
  if(typeof drawFriends==='function')drawFriends(cam);
  draw(dynamicMesh);
  if(o)drawShelter(o);
- streaming=true;if(!cryptView(cam))effects(cam,g);else cryptEffects(cam);for(const w of tapers43)fire39(cam,...w);easyLights(cam);drawDischarge43(cam);transMesh=flush(transMesh);streaming=false;
+ streaming=true;if(!cryptView(cam))effects(cam,g);else cryptEffects(cam);for(const w of tapers43)fire39(cam,...w);landingGlass44(cam);easyLights(cam);drawDischarge43(cam);transMesh=flush(transMesh);streaming=false;
  gl.depthMask(false);gl.enable(gl.BLEND);gl.uniform1i(loc.add,1);draw(transMesh);
  if(wet25||!monitor&&x>-8&&z>12&&(y>18.6||exitAngle>0&&y<4.2))weatherPass25(cam,zoom,aspect,sy,cy,sp,cp,monitor);
  gl.disable(gl.BLEND);gl.depthMask(true);
@@ -6295,7 +6419,7 @@ function project39(cam,sy,cy,cp,sp,zoom,aspect,ok){
    const env=cryptView(cam)?.46:y<4.2&&inPark23(x,z)?1.21:.91;
    gl.uniform3f(loc.fill40,env,glow,glow*(a*cy+c*sy));
    watchDrawGun(aspect,burst)
- }
+ }else if(winter26&&player?.snow44&&!cam.captor&&!cam.monitor&&freeSnow44(player))drawHands44(aspect);
  if(beamOn39){selectDepth39(yardDepth39);gl.uniform1i(loc.project39,0)}
  if(lensTier28)finishFilm28(cam,sy,cy,sp,cp,zoom,aspect);beamOn39=false;
 }
@@ -7990,6 +8114,57 @@ function trimLamp30(cam){
  }
  if(!lampPath30(x,z,cam.x,cam.z,f))lantern=dark30
 }
+// Remote lamps share the snapshot's pose. A small occlusion fan per live
+// beam is reused for every viewport and monitor, without extra render passes.
+const lightSource44=new Float32Array(12),lightAxes44=new Float32Array(12),lightFan44=new Float32Array(96);
+const lamps44=new WeakMap;
+function torchFan44(p,x,z,sy,cy){
+ let b=lamps44.get(p);
+ if(!b){b={at:-1,depth:new Float32Array(32),dx:new Float32Array(32),dz:new Float32Array(32)};lamps44.set(p,b)}
+ if(b.floor===p.floor&&time>=b.at&&time-b.at<.055&&abs(x-b.x)+abs(z-b.z)<.13&&abs(b.yaw-p.yaw)<.06)return b.depth;
+ b.floor=p.floor;b.at=time;b.x=x;b.z=z;b.yaw=p.yaw;
+ const {dx,dz,depth}=b;depth.fill(17);
+ for(let i=0;i<32;i++){
+   const k=(i/31-.5)*1.44;
+   dx[i]=1/(sy+k*cy||1e-8);dz[i]=1/(k*sy-cy||1e-8)
+ }
+ function block(l,a,r,c){
+   l-=x;r-=x;a-=z;c-=z;
+   if(l>17||r< -17||a>17||c< -17||l<0&&r>0&&a<0&&c>0)return;
+   for(let i=0;i<32;i++){
+    const u=l*dx[i],v=r*dx[i],w=a*dz[i],q=c*dz[i],t=max(min(u,v),min(w,q));
+    if(t>=0&&t<depth[i]&&t<=min(max(u,v),max(w,q)))depth[i]=t
+   }
+ }
+ for(const a of guard._blocks[p.floor]||[])if(a[4]>(p.crouch?.62:1.04))block(a[0],a[1],a[2],a[3]);
+ for(const d of passages)if(d.f===p.floor&&d.type!=='arch'&&d.type!=='gate'&&d.angle<.62){
+   const u=d.axis==='z'?.04:.5*d.w,v=d.axis==='z'?.5*d.w:.04;block(d.x-u,d.z-v,d.x+u,d.z+v)
+ }
+ return depth
+}
+function torches44(cam){
+ if(!loc.torchCount44)return;
+ let n=0;
+ if(party&&party.team&&guard?._blocks)for(const p of party.team){
+   if(n>=3||p===player||!p.lamp||p.tied||p.out26||p.hidden||!lampReady43(p))continue;
+   const y=groundAt(p.x,p.z,p.floor);
+   if(abs(cam.y-y)>12||hypot(cam.x-p.x,cam.z-p.z)>43)continue;
+   const i=n*4,t=p.pitch||0,sy=sin(p.yaw),cy=cos(p.yaw),cp=cos(t);
+   // Keep the source just inside the player's collision radius even when
+   // they have pressed up against a partition.
+   const x=p.x+.127*cy+sy*.106,z=p.z+.127*sy-cy*.106;
+   lightSource44[i]=x;lightSource44[i+1]=y+(p.crouch?.78:1.256)+.14*sin(t);lightSource44[i+2]=z;
+   lightSource44[i+3]=y-.45;
+   lightAxes44[i]=sy*cp;lightAxes44[i+1]=sin(t);lightAxes44[i+2]=-cy*cp;
+   lightAxes44[i+3]=p.floor>1?y+4.4:p.floor?8.53:inCrypt(p.x,p.z,0)?y+3.78:abs(x)<5.35&&z<14.8?12.23:4.19;
+   lightFan44.set(torchFan44(p,x,z,sy,cy),n*32);n++
+ }
+ gl.uniform1i(loc.torchCount44,n);
+ if(n){
+  gl.uniform4fv(loc.source44,lightSource44);gl.uniform4fv(loc.axis44,lightAxes44);gl.uniform4fv(loc.reach44,lightFan44)
+ }
+}
+
 function lampShadow26(){
  const [x,y,z]=lantern;
  if(y< -30||!keeperVisible||time===nextShadow26)return;
@@ -8623,12 +8798,13 @@ function clockArms45(cam){
 }
 function animatedScene(g,cam){
  queuedModels.length=0;clockArms45(cam);
+ drawCradle44(cam);
  if(!cryptView(cam))for(const a of buttons41){
    if(visibleSphere(a.x,a.y,a.z,.314))cacheScenePart(a.slot,cut39?-1:+nave41,switchPiece41,a)
  }
- if(!cryptView(cam)&&visibleSphere(-5.65,1.9,-13.477,.55)){
+ if(!cryptView(cam)&&visibleSphere(-5.65,1.838,-13.206,.855)){
    const t=clamp((time-flipTime39)/.16);
-   cacheScenePart(panelSlot39,(cut39?-1:1)*(1+Math.round(9*t)),lever39,(cut39?-1:1)*(2*t*t*(3-2*t)-1))
+   cacheScenePart(panelSlot39,(cut39?-1:1)*(1+Math.round(9*t)+(litRoom41||litOther42?16:0)+(cctv.on?32:0)),lever39,(cut39?-1:1)*(2*t*t*(3-2*t)-1))
  }
  yuletide26(cam);
  if(winter26&&!cryptView(cam)&&cam.y<9.5)cacheScenePart(casements30,nightWindows.length,snowSills30);
@@ -8675,7 +8851,7 @@ function animatedScene(g,cam){
  }
  drawKeysAndLocks(cam);
  reels24(cam);
- for(let t of stones)oval(t.x,t.y,t.z,.031,.018,.031,'stone',0xd1cdc9,.23,5)
+ drawBalls44(cam);for(let t of stones)oval(t.x,t.y,t.z,.031,.018,.031,'stone',0xd1cdc9,.23,5)
 }
 const waxUniform39=new Float32Array(24),waxNear39=new Float32Array(4);
 function flamePhase39(x,y,z){return TAU*(sin(x*15.19+y*21.73+z*13.4)*817.74%1)}
@@ -8875,7 +9051,7 @@ room(0,4,'Kláštorná chodba',-36,16,-18.5,20,'tile',false);
 room(0,9,'Kostolná chodba',-18.5,16,-14,20,'tile',false);
 room(1,1,'Podesta',-51,9,-41,22,'marble');
 room(1,2,'Predsieň',-41,9,-36,22,'marble');
-room(1,3,'Chodba pri izbách kňazov',-36,16,-14,20,'oak');
+room(1,3,'Chodba pri izbách kňazov',-36,16,-14,20,'tile');
 for(let j=0;j<4;j++)room(1,3,'Izba kňaza '+['I','II','III','IV'][j],-36+5.5*j,20,-30.5+5.5*j,26.5,'oak',false);
 room(1,4,'Horná chodba',-14,-14,-10.55,21,'tile');
 room(1,4,'Schodisko',-10.55,-3.76,-7,7.88,'tile',false);
@@ -8936,7 +9112,7 @@ function layout(){
   const X=(z,a,b,h,t)=>line(f,'x',z,a,b,h,t),Z=(x,a,b,h,t)=>line(f,'z',x,a,b,h,t);
   Z(-51,f?9:-10,f?22:28);
   X(9,-51,-36,f?[]:[[-39.4,1.76,'Pracovňa']]);
-  Z(-36,f?9:-10,22,[...(f?[[12.5,1.58,'Povala']]:[]),[18.28,1.52,'Kláštor','quiet']]);
+  Z(-36,f?9:-10,22,[...(f?[[12.5,1.58,'Povala']]:[]),[18.28,1.52,'Kláštor',f?'landing44':'quiet']]);
   X(16,-36,-14);
   Z(-10.55,f?-14:-7,f?21:24.2,f?[[6.2,2.12,'','arch'],[17.1,2.38,'','arch']]:[[-5.3,1.93,'Schody','grille']]);
   if(!f){
@@ -9598,6 +9774,10 @@ function floors(r){
  for(let [x,z,u,v] of tilesAround(r,r.f)){
   if(r.f)box((x+u)/2,y-.142,(z+v)/2,u-x,.139,v-z,'stone',0x8c8173);
   const surface=(a,b,c,d)=>{
+   if(upperHall44(r)){
+    quad([x,c,a],[u,c,a],[u,d,b],[x,d,b],'cloister44',0xfffcf8,.032,u/3.04,b/3.04,x/3.04,a/3.04);
+    return
+   }
    let tile=!r.f&&(r.num===8||r.num===10)?'vestryTile32':r.m==='marble'?'floor':r.m;
    quad([x,c,a],[u,c,a],[u,d,b],[x,d,b],tile,r.m==='oak'?0xc1ac9b:0xcacdd8,0,u/2,b/2,x/2,a/2)
   };
@@ -9618,6 +9798,7 @@ function makeSection({f,axis,at,a,b,style}){
  let x=axis==='x'?(a+b)*.5:at,z=axis==='z'?(a+b)*.5:at,w=b-a;
  activeFloor=f;let church=style==='church',t=church?.28:.192,base=f*upperY;
  solid(x,z,axis==='x'?w:t,axis==='x'?t:w);
+ if(f===1&&hallSection44(axis,at,a,b))return;
  model=[x,base,z,axis==='x'?1:0,axis==='x'?0:1];
  let tint=f?0xf9e4ca:0xf9ecdf;
  if(!f&&((axis==='z'&&at===-17&&z< -7)||(axis==='x'&&at===-23.8)||(axis==='x'&&at===-7)||(axis==='x'&&at===27)||(axis==='z'&&z>=21&&[ -34,-29,-14,-25,-18.5 ].includes(at))||(axis==='x'&&at===28&&x>-23)||(axis==='x'&&at===20&&x>-23))){
@@ -9649,6 +9830,9 @@ function makeSection({f,axis,at,a,b,style}){
  model=null
 }
 function makeFrame(d){
+ if(d.type==='landing44')return frameLanding44(d);
+ if(d.f===1&&d.name==='Podesta')return archLanding44(d);
+ if(cellDoor44(d))return casing44(d);
  if(d.type==='existing')return;
  if(d.type==='quiet'){quietFrame(d);return}
  let {x,z,f,w,axis}=d,arch=d.type==='arch'||d.type==='grille',y=groundAt(x,z,f);
@@ -9708,6 +9892,7 @@ function makeFrame(d){
  model=null
 }
 function staircase(s){
+ const monastery=s.ax===-40.5;
  const {ax,az,bx,bz,dx,dz,w,len}=s,steps=24,rise=upperY/steps,run=len/steps;
  const p=(a,y,b)=>[ax+dx*a-dz*b,y,az+dz*a+dx*b];
  for(let f of [0,1]){
@@ -9721,6 +9906,11 @@ function staircase(s){
  for(let i=0;i<steps;i++){
   let h=(i+1)*rise;
   box((i+.5)*run,0,0,run+.004,h,w,'plaster',0xab9d87);
+  if(monastery){
+   box((i+.5)*run-.012,h-.047,0,run+.052,.047,w+.05,'stone',0xd6c9b9,.049);
+   box(i*run-.026,h-.023,0,.025,.02,w-.017,'stone',0x9b8e79,.04);
+   continue
+  }
   box((i+.5)*run-.012,h-.047,0,run+.052,.047,w+.05,'wood',0xe4cdb0);
   box(i*run-.035,h-.042,0,.018,.033,w-.08,'wood',0xb79471,.043);
   box((i+.5)*run,h+.001,0,run+.008,.006,w*.58,'velvet',0x884f51);
@@ -9737,21 +9927,23 @@ function staircase(s){
     lathe29(x,h,t,[[1.093,.049],[1.116,.041],[1.134,.034]],'wood',0xb28b6a,.042,12);
     oval(x,h+1.172,t,.061,.061,.061,'wood',0xa47b57,.042,12)
    }else lathe29(x,h,t,spindle,'wood',0xb78d6a,.037,8);
+   if(monastery)continue;
    if(j<steps&&h<upperY-.95)lathe29(x,upperY,t,spindle,'wood',0xb78d6a,.037,8);
    else if(j<steps&&j%6)box(x,h+1.025,t,.044,upperY-h,.044,'wood',0x9a7354)
   }
   rod([0,1.012,t],[len,upperY+1.012,t],.056,.056,'wood',0xca9e79,.042,15);
+  if(monastery)continue;
   rod([0,upperY+.996,t],[len,upperY+.996,t],.055,.055,'wood',0xca9e79,.042,15);
   box(len*.5,upperY-.192,t,len,.213,.088,'wood',0xe3b98a)
  }
- for(let i=-5;i<=5;i++)cyl(0,upperY,i*w/10,.027,1,'plain',bronze,.058,7);
- box(0,upperY+.999,0,.118,.082,w+.11,'wood',0xdabe98);
+ if(!monastery)for(let i=-5;i<=5;i++)cyl(0,upperY,i*w/10,.027,1,'plain',bronze,.058,7);
+ if(!monastery)box(0,upperY+.999,0,.118,.082,w+.11,'wood',0xdabe98);
  box(len+.045,0,0,.12,upperY,w,'plaster');
  model=null
 }
 
 </script>
-<script src="basilica24.js?v=0.43.1"></script>
+<script src="basilica24.js?v=0.44.0"></script>
 <script>
 'use strict';
 // Parish and monastery meet at the two inconspicuous doors. The vestibule
@@ -9787,7 +9979,7 @@ function inspectionSites(priest){
     [-45.9,10.96,1,-46,9.64,'cabinet'],
     [-39.15,11.02,1,-39.25,9.68,'cabinet'],
     [-15.72,18.12,1,-14,18,'door'],
-    [-32.21,17.35,1,-32.2,16,'window']
+    [-32.63,17.35,1,-32.57,16.14,'picture']
   ]:[
     [0,17.12,0,0,19.02,'locks'],
     [4.57,16.04,0,4.62,17.96,'confessional'],
@@ -9987,7 +10179,7 @@ class Pursuit {
     // The full grid is shared by the two pursuers, but only selected during
     // confirmed pursuit and the walk home. Sight still checks the real doors.
     this._homeMap=cached[role];
-    if(this.level&&!cached[2]){
+    if(keeperVisible&&!cached[2]){
       this._across=true;cached[2]=this._bake();this._across=false;
     }
     this._crossMap=cached[2];
@@ -10186,10 +10378,10 @@ class Pursuit {
     if(!this.level)return Number(this.pressure>=.6);
     return this.level+Number(this.pressure>=.45);
   }
-  atHome(x,z,f=0){return this.isPriest===isMonastery(x,z,f)}
+  atHome(x,z,f=0){return !!this.cover44||this.isPriest===isMonastery(x,z,f)||!!this.trap44&&isolated44(x,z,f)===this.trap44}
   owns(x,z,f=0){return this._across||this.atHome(x,z,f)}
   _travel(yes){
-    if(!this.level||this._across===yes)return;
+    if(this._across===yes||yes&&!this.level&&!this.cover44&&!this.return44&&!this.trap44)return;
     this._across=yes;
     Object.assign(this,yes?this._crossMap:this._homeMap);
   }
@@ -10400,6 +10592,7 @@ class Pursuit {
   }
   _route(tx,tz,floor=this.floor){
     if(sealed31()&&inCrypt(tx,tz,floor))return false;
+    if(this.trap44&&isolated44(tx,tz,floor)!==this.trap44)return false;
     if(bellLanded14&&(inTower(this.x,this.z,this.floor)!==inTower(tx,tz,floor)||gateBounds15(tx,tz,floor)))return false;
     this._refreshDoors();
     if(!this.owns(tx,tz,floor))return false;
@@ -10448,6 +10641,7 @@ class Pursuit {
   _advance(){
     this.trick26=null;
     this.mode='patrol';this._wait=0;this._target=null;
+    if((this.trap44||this.return44||this.cover44)&&reassign44(this))return;
     if(bellLanded14&&inTower(this.x,this.z,this.floor)){
       this.inspection=0;this.checking='';
       const step=this.floor===1?1:this.floor===13?-1:(Math.random()<.5?1:-1);
@@ -10457,11 +10651,16 @@ class Pursuit {
     }
     this.inspection=0;this.checking='';
     if(!this.atHome(this.x,this.z,this.floor)){
+      if(this.isPriest&&(isolated44(this.x,this.z,this.floor)==='garden'||
+         serviceKeys[0].door.tagLocked&&serviceKeys[1].door.tagLocked&&!upperSide44(this.x,this.z,this.floor))){
+        this._path=[];return
+      }
       this.mode='return';
       const cost=([x,z,f])=>this._distance(x,z)+22*Math.abs(this.floor-f);
       for(const pt of this._patrol.slice().sort((a,b)=>cost(a)-cost(b))){
         if(this._route(...pt))return;
       }
+      this.mode='patrol';this._path=[];
       return;
     }
     this._travel(false);
@@ -10625,6 +10824,7 @@ class Pursuit {
   }
   _hears(x,z,range,f){
     if(bellLanded14&&inTower(this.x,this.z,this.floor)!==inTower(x,z,f))return false;
+    if(this.trap44&&isolated44(x,z,f)!==this.trap44)return false;
     if(!range||(!this.atHome(x,z,f)&&!(this.mode==='chase'&&this.level)))return false;
     range*=this._tune('hearing');
     if(this._distance(x,z)>range)return false;
@@ -10653,6 +10853,7 @@ class Pursuit {
     if(!this._path.length){
       if(this.mode==='chase')return;
       if(this.mode==='return'){this._advance();return}
+      if(this.mode==='patrol'&&this._target?.post44){workLatch44(this,dt);return}
       const searching=this.mode==='search', t=searching?null:this._target;
       if(this._wait<=0){
         this._duration=t?.kind==='monitors'&&!cut39&&cctv?.on?7+Math.random()*4:
@@ -10877,7 +11078,184 @@ function buildSquad42(side){
  }
  squad42.forEach((a,i)=>{a.index42=i;a.stunUntil=0})
 }
+// A shut door can simply be pushed open. Only a locked cut across *all*
+// routes isolates a patrol. M-03 cuts off the upper wing only if K-08
+// also blocks the long return through the monastery and the sacristy.
+function upperSide44(x,z,f){
+ return f>0||isMonastery(x,z,f)||x> -10.55&&x< -7&&z> -7&&z<4.74
+}
+function isolated44(x,z,f){
+ if(bellLanded14&&inTower(x,z,f))return 'tower';
+ if(inPark23(x,z,f)&&parkDoors23[0].tagLocked&&parkDoors23[1].tagLocked)return 'garden';
+ if(serviceKeys[0].door.tagLocked&&serviceKeys[1].door.tagLocked&&upperSide44(x,z,f))return 'wing';
+ return ''
+}
+function blockedRelief44(g,d){
+ // If a player holds an unlocked door, the standard d6 / door HP rules
+ // apply only when the guard's next step really crosses that opening.
+ if(!(g.cover44||g.trap44||g.return44)||!g._path.length)return false;
+ const [x,z,f]=g._path[0];
+ if(f!==d.f)return false;
+ const side=d.axis==='z',a=side?g.x-d.x:g.z-d.z,b=side?x-d.x:z-d.z;
+ if(a*b>0||abs(a-b)<.00001)return false;
+ return abs(side?mix(g.z,z,a/(a-b))-d.z:mix(g.x,x,a/(a-b))-d.x)<d.w*.5
+}
+function rattleCue44(g){
+ if(!readyAudio26()||distance(g.x,g.z)>18)return;
+ const b=soundPoint26(g);
+ if(bellLanded14&&inTower(g.x,g.z,g.floor)){
+  cue26(b,'stone',.38,.66);cue26(b,'stop',.29,.79,.144);cue26(b,'stone',.18,.82,.39)
+ }else{
+  cue26(b,'handle',.28,1.08);cue26(b,'latch',.28,.97,.131);
+  cue26(b,'handle',.17,.92,.294);cue26(b,'stop',.22,.84,.417)
+ }
+}
+function coordinate44(){
+ // NPC intent is host-only. A new squad starts with no assignments.
+ const lead=keepers42[0];if(!lead||lead.checkRoute44>time)return;
+ lead.checkRoute44=time+.26;
+ const help=[];
+ for(const a of keepers42){
+  const {x,z,floor:f}=a,blocked=isolated44(x,z,f);
+  const detour=!blocked&&(serviceKeys[0].door.tagLocked&&upperSide44(x,z,f)||bellLanded14&&inAttic(x,z,f));
+  if(a.trap44!==blocked){
+   if(a.trap44||blocked){
+    a.return44=!blocked;a.gate44=null;a.attempt44=0;a.since44=time;
+    a.redirect44=true
+   }
+   a.trap44=blocked
+  }
+  if(detour&&!a.return44){a.return44=true;a.redirect44=true}
+  if(blocked&&time-a.since44>1.3)help.push(a)
+ }
+ // In Extreme only one priest crosses over per missing keeper. If the
+ // second man is trapped too, the other priest takes his share of the work.
+ for(const p of priests42){
+  let target=null;
+  const place=isolated44(p.x,p.z,p.floor);
+  if(!place||place==='wing'){
+   const i=help.indexOf(p.cover44);
+   target=help.length?help.splice(i<0?0:i,1)[0]:null
+  }
+  if((p.cover44||null)===target)continue;
+  p.cover44=target;p.round44=0;p.redirect44=true
+ }
+ for(const a of squad42){
+  if(!a.redirect44||a.stunUntil>time||a.caught||a.exam||a.grab39||a.mode==='chase'||a._witness)continue;
+  if(a.relay41&&!a.trap44)continue;
+  if(a.sitting)rise(a);
+  a.redirect44=false;
+  a._advance()
+ }
+}
+// Safe stances on the two sides of each tagged lock. Targets are reached
+// on foot using the ordinary navigation map, including closed swing doors.
+const post44=[
+ [[-9.83,-5.30,0],[-11.27,-5.30,0]],
+ [[-20.54,19.28,0],[-20.54,20.72,0]],
+ [[7.72,16.5,0],[6.28,16.5,0]],
+ [[-11.26,-24.52,0],[-11.26,-23.08,0]]
+];
+function reassign44(g){
+ g._travel(true);
+ g.inspection=0;g.checking='';g._path=[];
+ const go=(pos,goal)=>{
+  if(!g._route(...pos))return false;
+  g._target=goal;g._walkFactor=1.09;return true
+ };
+ const latch=(id,inside,unlock=false)=>{
+  const d=serviceKeys[id].door;
+  return d.tagLocked&&go(post44[id][+inside],{post44:true,d,x:d.x,z:d.z,unlock,id})
+ };
+ if(g.trap44){
+  if(g.trap44==='tower'){
+   // Neither the belfry debris nor the fallen timbers have a usable lock.
+   const upper=g.gate44===null?g.floor>=4:g.gate44;
+   g.gate44=upper;
+   if(go(upper?[-1.95,20.545,5]:[-1.76,20.36,1],{post44:true,x:upper?-2.96:0,z:20.55}))return true
+  }else{
+   const i=g.trap44==='wing'?0:2;
+   let k=g.gate44;
+   if(k==null)k=g._distance(...post44[i][0])<g._distance(...post44[i+1][0])?i:i+1;
+   for(const id of [k,2*i+1-k])if(latch(id,false)){g.gate44=id;return true}
+  }
+ }else if(g.return44){
+  if(!inPark23(g.x,g.z,g.floor)&&!upperSide44(g.x,g.z,g.floor)){
+   g.return44=false;return false
+  }
+  if(go([0,5,0],{x:0,z:17,kind:'locks'}))return true
+ }else if(g.cover44){
+  const k=g.cover44,side=isolated44(g.x,g.z,g.floor);
+  // Walk up to a lock from the correct side. A priest can be on the
+  // same side of both locked entrances as the missing keeper.
+  if(g.level===2){
+   if(side==='wing'){
+    const first=g.floor===1&&g.x> -21||g.x> -11?0:1;
+    if(latch(first,false,true)||latch(1-first,false,true))return true
+   }else if(k.trap44==='wing'){
+    const i=k.gate44??0;
+    if(latch(i,true,true)||latch(1-i,true,true))return true
+   }else if(k.trap44==='garden'&&k.gate44!=null&&time-k.since44>=4){
+    if(latch(k.gate44,true,true))return true
+   }
+  }
+  if(side==='wing'){
+   // Both downstairs passages are padlocked. Check the choir and the
+   // upper hallway before returning to the rooms on the same side.
+   const posts=[[.04,16.96,1],[-12.38,18.27,1],[-12.52,-8.99,1],[-23.2,18.11,1]];
+   if(go(posts[g.round44++%4],null))return true
+  }else{
+   // Begin with an actual pass down the aisle. Then vary the inspections
+   // using existing church focus points, keeping occasional rectory rounds.
+   const next=g.round44++;
+   if(!next&&go([0,5,0],{x:0,z:17,kind:'locks'}))return true;
+   const owner=next%5===4?g:k;
+   const n=owner._patrol.length,start=Math.floor(Math.random()*n);
+   for(let j=0;j<n;j++){
+    const i=(j+start)%n,point=owner._patrol[i],[x,z,f]=point,t=owner._focus[i];
+    if(f>1||owner===k&&f!==Number(next%5===3)||t?.kind==='monitors'||inPark23(x,z,f)||
+       inCrypt(x,z,f)&&sealed31()||g.floor===f&&g._distance(x,z)<2.5)continue;
+    if(go(point,t))return true
+   }
+  }
+ }
+ // A temporary obstruction must not trigger a route search every frame.
+ g._path=[];g._target=null;return true
+}
+function workLatch44(g,dt){
+ const t=g._target;
+ if(t.d&&!t.d.tagLocked){g._target=null;g._wait=0;g.redirect44=true;return}
+ if(g._distance(t.x,t.z)>(t.d?1.12:2.1)){g._target=null;return}
+ if(g._turn(g._bearing(t.x,t.z),dt,5.7)>.16)return;
+ const duration=t.unlock?(extreme42()?.94:1.55):2.9;
+ t.elapsed=(t.elapsed||0)+dt;
+ g.inspection=sin(PI*clamp(t.elapsed/duration));
+ if(!t.touched&&t.elapsed>.31){
+  t.touched=true;g.rattle44=(g.rattle44||0)+1;rattleCue44(g)
+ }
+ if(t.elapsed<duration)return;
+ if(t.unlock){
+  const d=t.d;
+  // Leave ownership of the tagged key untouched. An NPC opening his
+  // own lock isn't evidence of an intruder. The door/lock state is
+  // included in the existing reliable world snapshot for late joiners.
+  const k=g.cover44;
+  if(g.level===2&&k?.trap44&&isolated44(k.x,k.z,k.floor)===k.trap44&&d.tagLocked&&g.floor===d.f&&!d.braced){
+   d.tagLocked=d.unlocked25=false;openPassage(d);
+   if(player.floor===d.f&&distance(d.x,d.z)<10)notice('Kňaz odomkol dvere · '+serviceKeys[t.id].code,1.7)
+  }
+  g._target=null;g.inspection=0;g.redirect44=true;return
+ }
+ g.attempt44++;
+ if(g.trap44==='tower'){if(g.attempt44%3===0)g.gate44=!g.gate44}
+ else if(g.trap44&&g.attempt44%5===0&&g.level<2){
+  g.gate44=(g.gate44^1)
+ }
+ g._advance()
+}
+
 function stepGuards(dt,players){
+ coordinate44();
  players=players.filter(p=>!p.tied&&!(p.safeUntil>time));if(!players.length)return;
  const full=!night26&&keys.length===5&&keys.every(k=>k.taken);
  if(full&&!guard.allKeys25){
@@ -12524,7 +12902,7 @@ function quietFrame(d){
 function quietDoor(d,a){
  const b=d.axis==='z'?PI*.5:0,w=d.w-.103,dx=(cos(a)-1)*w*.5,dz=w*.5*sin(a);
  model=[d.x+dx*cos(b)-dz*sin(b),groundAt(d.x,d.z,d.f),d.z+dz*cos(b)+dx*sin(b),cos(b+a),sin(b+a)];
- scarPanel14(d,1);plainLeaf(w,2.331,0xc79969);model=null
+ scarPanel14(d,1);if(cellDoor44(d))enamelLeaf44(w,2.414,-1,true);else plainLeaf(w,2.331,0xc79969);model=null
 }
 function innerWindow(){
  // A deep, walk-in reveal between the chapel and the sanctuary.
@@ -15188,21 +15566,22 @@ const panelSlot39={},breaker39={x:-5.68,z:-13.477,f:0};
 // light circuits are independent downstream of the sacristy breaker.
 const buttons41=[
  {x:-1.69,y:1.415,z:18.884,f:0,c:-1,s:0,u:-1.69,v:18.244,slot:{}},
- {x:-5.482,y:1.743,z:-12.934,f:0,c:0,s:1,u:-6.122,v:-12.934,slot:{}}
+ {x:-5.598,y:1.795,z:-12.934,f:0,c:0,s:1,u:-6.122,v:-12.934,slot:{}}
 ];
 const chambers41=rooms[0].filter(a=>[1,2,3,5,6].includes(a.num))
- .concat(rooms[1].filter(a=>a.num===3&&a.z0===20));
+ .concat(rooms[1].filter(a=>a.num===3&&a.z0===20),rooms[1].filter(upperHall44));
 let nave41=false,source41=0,alarm41=0,touch41=-3,litRoom41=null,entry41=null,arrival41=0,lampSince41=-3;
 function resetLamps41(){
  cancelSwitch42();litOther42=null;sinceOther42=-3;
  nave41=false;source41=alarm41=arrival41=0;entry41=litRoom41=null;touch41=lampSince41=-3
 }
 function switchPiece41(a){
+ if(a===buttons41[1]){rocker44(.543,nave41?1:-1,false);return}
  model=[a.x,a.y,a.z,a.c,a.s];
  if(!tex.switch41)paint('switch41',512,160,(c,w,h)=>{
    c.fillStyle='#191614';c.fillRect(0,0,w,h);
    c.strokeStyle='#c2a376';c.lineWidth=7;c.strokeRect(10,10,w-20,h-20);
-   c.textAlign='center';c.font='bold 72px Georgia, serif';c.fillStyle='#ffedcd';c.fillText('SVETLÁ',w/2,104,438)
+   c.textAlign='center';c.font='bold 72px Georgia, serif';c.fillStyle='#ffedcd';c.fillText('BAZILIKA',w/2,104,438)
  },false);
  eased29(0,-.117,.009,.202,.299,.033,'brass',0x5b4831,.024,.009);
  eased29(0,-.104,.029,.181,.207,.038,'plain',0xffefd7,.052,.014);
@@ -15260,7 +15639,7 @@ function cancelSwitch42(){
  runner42=null;alarm41=retry42=0
 }
 function freeKeeper42(g){
- return g.stunUntil<=time&&!g.caught&&!g.grab39&&!g.exam&&g.mode!=='chase'&&!g._witness
+ return !g.trap44&&(!g.isPriest||g.cover44&&!isolated44(g.x,g.z,g.floor))&&g.stunUntil<=time&&!g.caught&&!g.grab39&&!g.exam&&g.mode!=='chase'&&!g._witness
 }
 function atPlate42(g,a){
  // The entrance plate is recessed in the jamb. Check the unobstructed
@@ -15301,7 +15680,7 @@ function respond41(){
   return dist
  };
  const list=keepers42.length===1||cost(keepers42[0])<=cost(keepers42[1])?keepers42:[keepers42[1],keepers42[0]];
- for(const k of list){
+ for(const k of list.concat(priests42.filter(p=>p.cover44))){
   if(!freeKeeper42(k))continue;
   if(k.stunUntil){k.stunUntil=0;k._advance()}
   if(!k._search(a.u,a.v,0))continue;
@@ -15342,6 +15721,7 @@ function updateLamps41(){
    continue
   }
   if(g.stunUntil>time||g.grab39||!room||!chambers41.includes(room)||!intactLamp41(room))continue;
+  if(upperHall44(room)&&g.mode==='patrol'&&!g.inspection)continue;
   if(time-g.arrival42>=(g.mode==='patrol'?.62:.26)-.066*g.level)roomLamp41(room,false,!!g.alt42)
  }
 }
@@ -15383,49 +15763,80 @@ function setGrid39(off,silent=false){
  }
  notice(off?'Hlavný istič vypnutý · svetlá aj kamery zhasli.':'Prúd je späť.',2.65)
 }
+// R1. The master and lighting contactor are the two existing networked
+// controls. The smaller lenses report the downstream branch states.
 function panel39(){
- // Recessed powder-coated service box, with a Bakelite surround and
- // porcelain fuses. All fixed parts share the sacristy static mesh.
- const metal=0x9f9e94;
- eased29(0,1.133,.06,.478,.781,.124,'plain',metal,.084,.013);
- eased29(0,1.15,.128,.455,.751,.028,'plain',0xd3cbb6,.086,.009);
- box(0,1.17,.145,.388,.545,.012,'plain',0x373733,.064);
- for(const a of [-1,1])for(const y of [1.185,1.869]){
-   const u=a*.203;
-   rod([u,y,.14],[u,y,.153],.009,.008,'brass',0xa59783,.129,8);
-   box(u,y-.001,.153,.011,.002,.001,'plain',0x383432,.016)
- }
- for(let i=0;i<4;i++){
-   const x=(i-1.5)*.094;
-   box(x,1.19,.155,.091,.143,.044,'plain',0xdedacc,.084);
-   rod([x,1.269,.17],[x,1.269,.20],.04,.037,'plain',0x39352d,.057,12);
-   rod([x,1.269,.2],[x,1.269,.227],.035,.029,'plain',0xf3e7d4,.137,10);
-   rod([x,1.269,.228],[x,1.269,.23],.011,.011,'brass',0xad896a,.103,9)
- }
- box(0,1.358,.158,.347,.345,.034,'plain',0x1e1e1c,.073);
- for(let i of [-1,1])box(i*.106,1.401,.186,.018,.261,.046,'plain',0x585047,.074);
- if(!tex.panel39)paint('panel39',512,144,(c,w,h)=>{
-   c.fillStyle='#e6d9ba';c.fillRect(0,0,w,h);
-   c.fillStyle='#cfa633';c.fillRect(0,0,105,h);c.fillStyle='#241f17';
-   c.beginPath();c.moveTo(52,19);c.lineTo(99,119);c.lineTo(5,119);c.closePath();c.fill();
-   c.fillStyle='#ffc546';c.beginPath();c.moveTo(60,40);c.lineTo(34,83);c.lineTo(51,80);c.lineTo(43,106);c.lineTo(75,63);c.lineTo(56,66);c.fill();
-   c.fillStyle='#191b19';c.textAlign='center';c.font='bold 46px sans-serif';c.fillText('HLAVNÝ ISTIČ',308,67,374);
-   c.font='bold 23px sans-serif';c.fillText('BAZILIKA   /   KLÁŠTOR',308,109)
+ const mid=.2715,ink=0x323532,steel=0x918e85;
+ if(!tex.din44)paint('din44',1024,768,(c,w,h)=>{
+  c.fillStyle='#ded9ca';c.fillRect(0,0,w,h);
+  c.fillStyle='#273638';c.fillRect(0,0,w,98);
+  c.fillStyle='#f9f2d9';c.font='bold 43px sans-serif';c.fillText('R1   /   SAKRISTIA',34,64);
+  c.font='29px monospace';c.textAlign='right';c.fillText('230 V   ~   50 Hz',w-26,61);
+  c.strokeStyle='#85847c';c.lineWidth=3;c.beginPath();c.moveTo(512,115);c.lineTo(512,520);c.stroke();
+  for(let i=0;i<2;i++){
+   const x=i?778:246;c.textAlign='center';c.fillStyle=i?'#233b3d':'#762f22';
+   c.fillRect(x-211,128,422,76);c.font='bold 46px sans-serif';c.fillStyle='#fff9eb';
+   c.fillText(i?'BAZILIKA':'HLAVNÝ ISTIČ',x,182,397);
+   c.font='bold 33px sans-serif';c.fillStyle='#233332';c.fillText(i?'Q1    /    SVETLÁ':'Q0    /    CELÁ BUDOVA',x,250,421);
+   c.font='bold 34px monospace';c.fillText('I',x-151,330);c.fillText('O',x-151,472);
+   c.font='bold 24px sans-serif';c.fillText(i?'B 10':'C 25',x+159,393)
+  }
+  c.fillStyle='#b8b8b0';c.fillRect(0,540,w,228);c.fillStyle='#263338';c.fillRect(0,550,w,3);
+  c.font='bold 33px sans-serif';['ZÁSUVKY','KAMERY','SVETLÁ · FARA'].forEach((t,i)=>c.fillText(t,[171,512,853][i],711,314));
+  for(let i=0;i<14000;i++){
+   c.fillStyle=i%2?'rgba(75,58,27,.035)':'rgba(255,255,255,.04)';
+   c.fillRect(i*577%1024,(i*811+Math.floor(i/15))%768,2,2)
+  }
  },false);
- wall(0,1.744,.148,.374,.112,'panel39',white,.15)
+ eased29(mid,1.005,.062,1.134,.923,.13,'plain',steel,.042,.022);
+ eased29(mid,1.025,.112,1.098,.878,.081,'plain',0xc2bfb7,.059,.012);
+ box(mid,1.058,.151,1.059,.807,.012,'plain',ink,.065);
+ wall(mid,1.075,.16,1.045,.784,'din44',white,.116);
+ for(const side of [-1,1]){
+  const x=mid+side*.541;
+  for(const y of [1.052,1.866]){
+   rod([x,y,.15],[x,y,.16],.009,.008,'brass',0x99978c,.115,9);
+   box(x,y,.161,.011,.002,.001,'plain',ink)
+  }
+  for(const y of [1.208,1.659])cyl(x+.012*side,y,.082,.022,.097,'plain',steel,.072,8)
+ }
+ for(const x of [0,.543]){
+  eased29(x,1.337,.171,.222,.249,.043,'plain',0x333735,.051,.011);
+  for(const i of [-1,0,1]){
+   const u=x+i*.064;
+   eased29(u,1.346,.191,.062,.232,.054,'plain',0xebe6d9,.1,.005);
+   for(const j of [1.37,1.55]){
+    rod([u,j,.214],[u,j,.222],.013,.012,'plain',0x534f49,.079,10);
+    rod([u,j,.221],[u,j,.223],.008,.008,'brass',0xa29988,.098,7);
+    box(u,j,.224,.011,.002,.001,'plain',ink)
+   }
+  }
+  box(x,1.395,.219,.164,.129,.012,'plain',0x282b27,.055)
+ }
+ for(let i=-1;i<=1;i++){
+  const x=mid+i*.348;
+  rod([x,1.227,.159],[x,1.227,.179],.03,.026,'brass',0x514e44,.072,14)
+ }
+}
+function rocker44(x,d,master){
+ model=[-5.478,.333,-13.477,0,1];
+ const col=master?0xc44026:0x38494c,y=1.46+d*.042,z=.272+.008*(1-d*d);
+ for(const i of [-1,0,1]){
+  const u=x+i*.057;
+  rod([u,1.46,.222],[u,y,z],.02,.016,'plain',col,.116,8)
+ }
+ eased29(x,y-.018,z,.186,.036,.039,'plain',col,.119,.006);
+ for(let i=-1;i<=1;i++)box(x,y+i*.006,z+.02,.136,.0017,.002,'plain',master?0x832110:0x192225,.081);
+ if(!cut39)box(x,1.585,.192,.058,.009,.006,'switchLed41',master||nave41?0x91ffc0:0xff9f58,.86)
 }
 function lever39(direction){
- model=[-5.478,.333,-13.477,0,1];
- const h=1.531+.102*direction,z=.263+.021*(1-direction*direction);
- for(const i of [-1,1]){
-  const x=i*.076;
-  rod([x,1.531,.168],[x,h,z],.017,.014,'brass',0xc6b18b,.099,9);
-  rod([x,1.531,.189],[x,1.531,.226],.029,.026,'plain',0x746e5f,.138,10)
+ rocker44(0,direction,true);
+ for(let i=-1;i<=1;i++){
+  const x=.2715+i*.348,on=!cut39&&(i===-1||(!i?cctv.on:litRoom41||litOther42));
+  oval(x,1.227,.18,.021,.021,.011,on?'switchLed41':'plain',on?0x8befad:0x364739,on?.96:.067,8)
  }
- rod([-.134,h,z],[.134,h,z],.032,.032,'plain',0xbd3724,.149,14);
- for(const i of [-1,1])rod([i*.121,h,z],[i*.136,h,z],.034,.03,'plain',0x912013,.123,12);
- if(!cut39)oval(.143,1.661,.185,.014,.014,.011,'plain',0x65ef99,1.1,7)
 }
+
 function shade24(p){
  if(!p.floor&&inPark23(p.x,p.z,0))return 1;
  if(inCrypt(p.x,p.z,p.floor))return 0;
@@ -15605,14 +16016,14 @@ function goalLog(){
  const text=(state,name,info)=>'<p class="'+(state?'done':'')+'">'+(state?'✓  ':'◇  ')+'<b>'+name+'</b> · '+info+'</p>';
  $('sideGoals').innerHTML='<h4>VOLITEĽNÉ ÚLOHY</h4>'+text(!cctv.on,'Ticho na linke',cctv.on?'Vypni počítač v starej sakristii. Prídeš tým aj o svoj prístup ku kamerám.':'Kamerový systém je vypnutý.');
 }
-function localGuard(x=player.x,z=player.z,f=player.floor){const list=isMonastery(x,z,f)?priests42:keepers42;
+function localGuard(x=player.x,z=player.z,f=player.floor){const list=isMonastery(x,z,f)?priests42:priests42.some(a=>a.cover44)?keepers42.concat(priests42.filter(a=>a.cover44)):keepers42;
  if(list.length===1)return list[0];
  const cost=a=>hypot(a.x-x,a.z-z)+(a.floor===f?0:22)+(a.stunUntil>time?32:0);
- return cost(list[0])<=cost(list[1])?list[0]:list[1]}
+ return list.reduce((a,b)=>cost(a)<=cost(b)?a:b)}
 function disturb(x,z,range,f=player.floor){
  if(!keeperVisible)return false;
  if(guest()){if(range===22)broadcast({t:'noise',n:party.round,p:pose(player),x,z});return false}
- let heard=false;for(const a of (isMonastery(x,z,f)?priests42:keepers42))heard=a.noise(x,z,range,f)||heard;return heard
+ let heard=false;for(const a of squad42)if(a.cover44||a.isPriest===isMonastery(x,z,f))heard=a.noise(x,z,range,f)||heard;return heard
 }
 function lensMounts(list=feeds24.slice(0,6)){
  for(let {x,y,z,yaw} of list){
@@ -16364,9 +16775,9 @@ function broadcast(data){if(party)for(let c of party.links.values())if(!party.ho
 const iceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});
 const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
-const worldProtocol=33;
+const worldProtocol=34;
 const roomCodes={
- version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.43.1 a použite novú pozvánku.'],
+ version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.44.0 a použite novú pozvánku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
  serverJoin:['Hostiteľ nepotvrdil pripojenie.','Nechaj okno hostiteľa otvorené v popredí a skús sa pripojiť znova.'],
  invalid:['Neplatné údaje hry.','Otvorte obaja najnovšiu verziu hry a založte novú miestnosť.'],
@@ -16863,7 +17274,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;briefing43(pref26,+$('partyLevel').value);show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.43.1#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.44.0#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -16908,7 +17319,7 @@ async function connectRoom(host){
  const raw=$('joinId').value.trim().toUpperCase();
  const code=host?codeFor(11):raw.split('#JOIN=').pop().replace(/[\s-]/g,'');
  if(!host&&/^[A-HJ-NP-Z2-9]{9}$/.test(code))return connectDirect(false);
- if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.43.1 a vytvorte novú hru.');return}
+ if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.44.0 a vytvorte novú hru.');return}
  if(location.protocol==='file:'){
   lobbyUI('Na hru cez server otvor zverejnenú verziu. Zo súboru môžeš použiť priame spojenie cez WebRTC.');return
  }
@@ -17062,7 +17473,7 @@ const teamPlayers=()=>party?.team.length?party.team:[player];
 const teamMember=id=>party.team.find(p=>p.netId===id);
 const quant=n=>Math.round((n||0)*1000)/1000;
 function pose(p){
- return [p.netId,quant(p.x),quant(p.z),p.floor,quant(rad(p.yaw)),quant(p.speed),+!!p.crouch,+!!p.lamp,+!!p.hidden,p.brace??-1,quant(p.talk),...p.look,p.item||0,p.robe||0,coverCode(p),p.seatRev||0,quant(p.pitch),p.seq=(p.seq||0)+1,+(p===player?aiming15():!!p.aim15),sandbox15?p.testWeapon??-1:-1,0,p.gift25||0]
+ return [p.netId,quant(p.x),quant(p.z),p.floor,quant(rad(p.yaw)),quant(p.speed),+!!p.crouch,+!!p.lamp,+!!p.hidden,p.brace??-1,quant(p.talk),...p.look,p.item||0,p.robe||0,coverCode(p),p.seatRev||0,quant(p.pitch),p.seq=(p.seq||0)+1,+(p===player?aiming15():!!p.aim15),sandbox15?p.testWeapon??-1:-1,guest()?+(!!p.snow44):quant(p.snow44),p.gift25||0]
 }
 function setPose(p,v,immediate=false){
  if(!Array.isArray(v)||v.length!==26||!v.every(Number.isFinite)||abs(v[1])>55||abs(v[2])>40||!Number.isInteger(v[3])||storeys[v[3]]===undefined)return false;
@@ -17080,10 +17491,10 @@ function setPose(p,v,immediate=false){
  const changed=!!h!==!!p.hidden;
  if(changed)coverTransition(p,!!h);p.shelter=clamp(v[18]|0,0,9);
  sampleMotion(p,x,z,yaw,f,immediate||changed);
- p.floor=f;p.speed=clamp(s,0,4.7);p.crouch=!!c;p.lamp=!!l&&!h&&!p.tied&&lampReady43(p);p.hidden=!!h;return true
+ p.floor=f;p.speed=clamp(s,0,4.7);p.crouch=!!c;p.lamp=!!l&&!h&&!p.tied&&lampReady43(p);p.hidden=!!h;if(guest())p.snow44=clamp(v[24],0,3);else p.snowIntent44=!!v[24];return true
 }
 function packGuard(a){
- return [quant(a.x),quant(a.z),a.floor,quant(a.yaw),quant(a.speed),quant(a.alert),a.mode,quant(a.inspection),a.awareness,a.prey?.netId??-1,+!!a.sitting,+!!a.sleeping,quant(a.stunUntil),quant(a.stunYaw),a.exam?.p.netId??-1,a.hitWeapon15??0,a.stunLength24||15,+!!a.allKeys25,a.latches25|0,+decoyDark26(a),a.door39|0,a.pew39|0,a.grab39?.p.netId??-1,quant(a.grab39?.end),quant(a.reach42||0)]
+ return [quant(a.x),quant(a.z),a.floor,quant(a.yaw),quant(a.speed),quant(a.alert),a.mode,quant(a.inspection),a.awareness,a.prey?.netId??-1,+!!a.sitting,+!!a.sleeping,quant(a.stunUntil),quant(a.stunYaw),a.exam?.p.netId??-1,a.hitWeapon15??0,a.stunLength24||15,+!!a.allKeys25,a.latches25|0,+decoyDark26(a),a.door39|0,a.pew39|0,a.grab39?.p.netId??-1,quant(a.grab39?.end),quant(a.reach42||0),2*(a.rattle44||0)+Number(!!a.cover44)]
 }
 function applyGuard(a,v,snap){
  if(!Array.isArray(v)||!['patrol','chase','search','return'].includes(v[6]))return;
@@ -17096,7 +17507,11 @@ function applyGuard(a,v,snap){
  if(a.grab39&&captive===player&&!held39(player)&&v[23]>time){
   player.lash24={grab:true,at:time-.08,white:a.isPriest,x:player.x,z:player.z,f:player.floor,yaw:Math.atan2(x-player.x,player.z-z)}
  }
- a.floor=f;a.speed=s;a.alert=alert;a.mode=mode;a.inspection=inspection;a.awareness=awareness;a.prey=teamMember(id)
+ a.floor=f;a.speed=s;a.alert=alert;a.mode=mode;a.inspection=inspection;a.awareness=awareness;a.prey=teamMember(id);
+ const signal44=v[25]|0,hit44=signal44>>>1;
+ a.cover44=!!(signal44&1);
+ if(hit44&&!snap&&a.rattle44!==hit44)rattleCue44(a);
+ a.rattle44=hit44
 }
 function makeMember(r,id,x,z,incarnation=0){
  const p=r.id===id?player:{speed:0,yaw:0,floor:0,lamp:false,hidden:false,crouch:false,keys:0,ammo:3};
@@ -17109,6 +17524,7 @@ function roundIntro(r){
 }
 function startTeam(packet){
  resetPhone40();
+ phone40.dock=chooseCradle44(roundSeed);
  const r=party;r.last=r.nextLock=0;r.round=r.host?r.round+1:packet.n;
  r.arrivals=0;r.arriving=!r.host&&!!packet.late;
  r.team=r.roster.map((id,i)=>makeMember(r,id,plan.start[0]+(i-(r.roster.length-1)/2)*.65,plan.start[1]));
@@ -17184,7 +17600,7 @@ function reconcileTeam(r,m){
 }
 function worldFrame(r){
  return {t:'state',n:r.round,ph40:phoneFrame40(r),cell43:durations43[difficulty42]?r.team.map(packCell43):undefined,grid39:+cut39,bulbs41:[+nave41,source41,chambers41.indexOf(litRoom41),chambers41.indexOf(litOther42)],seal30:+!!cryptState?.open30,duty26:shared26(r),s:quant(time),paused:false,inc:r.team.map(p=>p.incarnation||0),p:r.team.map(pose),g:squad42.map(packGuard),
-   extra:worldFlags(),furn:cabinetState(),rummage:encode22(),bash:braceState(),d:passages.map(a=>+a.open).join(''),k:keys.map(k=>k.used?2:k.taken?1:0),kr39:kitWorld.kr39||0,rings39:rings39(),loot24:locations24(),music24:kitWorld.track24||0,o:+cctv.on,l:lastPeal,e:escapeStart>=0}
+   snow44:snowState44(),extra:worldFlags(),furn:cabinetState(),rummage:encode22(),bash:braceState(),d:passages.map(a=>+a.open).join(''),k:keys.map(k=>k.used?2:k.taken?1:0),kr39:kitWorld.kr39||0,rings39:rings39(),loot24:locations24(),music24:kitWorld.track24||0,o:+cctv.on,l:lastPeal,e:escapeStart>=0}
 }
 function sendFrame(force=false){
  if(!party||mode!=='play')return;
@@ -17228,6 +17644,7 @@ function hostInput(m,id){
  if(m.t==='move'){p.alias=shortName(m.name);phoneMove40(p,m.ph40)}
  if(m.t==='use'&&m.a==='chat40'){phoneRelay40(p,m);return}
  if(!setPose(p,m.p,m.t!=='move'))return;
+ if(m.t==='use'&&m.a==='snow44'){requestToss44(p);return}
  if(m.t==='move'||p.hidden)return;
  if(m.t==='noise'){
   if(p.ammo>0&&Number.isFinite(m.x)&&Number.isFinite(m.z)&&hypot(m.x-p.x,m.z-p.z)<15){
@@ -17236,6 +17653,10 @@ function hostInput(m,id){
   return
  }
  if(m.t!=='use')return;
+ if(m.a==='dock44'){
+  if(m.inc===p.incarnation)placePhone44(p,m.on);
+  return
+ }
  if(m.a==='seal30'){
   if(!p.tied&&!p.out26&&nearSeal30(p)&&m.i===cryptState.order.join('')){
    breakSeal30();sendFrame(true)
@@ -17324,7 +17745,7 @@ function receiveWorld(m){
   const p=teamMember(v[0]);
   if(p&&p!==player&&p.lastSeq<v[21]&&(!p.tied||p.seatRev!==v[19]))setPose(p,v,initial||!p.lastSeq)
  }
- readFlags(m.extra,m.p);accept26(r,m.duty26);settleKeys24(m.loot24,initial);if(Number.isFinite(m.music24))kitWorld.track24=m.music24;
+ readFlags(m.extra,m.p);readSnow44(m.snow44,initial);accept26(r,m.duty26);settleKeys24(m.loot24,initial);if(Number.isFinite(m.music24))kitWorld.track24=m.music24;
  if(m.grid39===0||m.grid39===1)setGrid39(!!m.grid39,initial);
  if(!cut39&&Array.isArray(m.bulbs41)){
    const [on,button,room,other]=m.bulbs41;roomLamp41(Number.isInteger(other)&&chambers41[other]||null,initial,true);
@@ -17370,12 +17791,12 @@ function drawFriends(cam){
   const h=groundAt(p.x,p.z,p.floor),d=hypot(cam.x-p.x,cam.z-p.z);
   if(d<.32||d>39||!visibleSphere(p.x,h+.85,p.z,1.14))continue;
   const slot=friendSlots[p.netId],near14=d<(touch?5.5:8.5)&&!cam.monitor;
-  if(slot.owner===p&&slot.item===p.item&&slot.charge43===p.rounds&&slot.weapon15===weapon15(p)&&slot.near===near14&&slot.face===!!tex["pilgrim"+p.look[0]]&&abs((p.pitch||0)-slot.aim)<.045&&slot.robe===p.robe&&slot.tied===p.tied&&slot.crouch===p.crouch&&slot.lamp===p.lamp&&slot.look===p.look.join()&&
+  if(slot.owner===p&&slot.snow44===snowStage44(p)&&slot.item===p.item&&slot.charge43===p.rounds&&slot.weapon15===weapon15(p)&&slot.near===near14&&slot.face===!!tex["pilgrim"+p.look[0]]&&abs((p.pitch||0)-slot.aim)<.045&&slot.robe===p.robe&&slot.tied===p.tied&&slot.crouch===p.crouch&&slot.lamp===p.lamp&&slot.look===p.look.join()&&
    time>=slot.at&&(time-slot.at<(d>13||cam.monitor?1/16:1/32)||
    p.speed===0&&slot.speed===0&&abs(p.x-slot.x)+abs(p.z-slot.z)+abs(p.yaw-slot.yaw)<.001)){
     draw(slot.mesh);continue
   }
-  Object.assign(slot,{owner:p,item:p.item,charge43:p.rounds,weapon15:weapon15(p),near:near14,face:!!tex["pilgrim"+p.look[0]],aim:p.pitch||0,robe:p.robe,tied:p.tied,crouch:p.crouch,lamp:p.lamp,look:p.look.join(),at:time,x:p.x,z:p.z,yaw:p.yaw,speed:p.speed});
+  Object.assign(slot,{owner:p,snow44:snowStage44(p),item:p.item,charge43:p.rounds,weapon15:weapon15(p),near:near14,face:!!tex["pilgrim"+p.look[0]],aim:p.pitch||0,robe:p.robe,tied:p.tied,crouch:p.crouch,lamp:p.lamp,look:p.look.join(),at:time,x:p.x,z:p.z,yaw:p.yaw,speed:p.speed});
   batch={};
   model=[p.x,h,p.z,cos(p.yaw),sin(p.yaw)];
   partyFigure(p,near14);
@@ -21935,7 +22356,7 @@ function guardStep(g,dt,list){
  if(g.reach42&&g===runner42&&atPlate42(g,buttons41[source41])){
   const a=buttons41[source41];g._turn(g._bearing(a.x,a.z),dt,8.4);g.speed=0;return
  }
- if(g===guard&&keepWatch(g,dt,list))return;
+ if(g===guard&&!g.trap44&&!g.return44&&keepWatch(g,dt,list))return;
  if(inspectShelters(g,dt,list))return;
  g.tick(dt,list[0],list)
 }
@@ -22342,8 +22763,8 @@ function bagGauge43(ui,p){
  const q=charge43(p),ready=lampReady43(p),finite=Number.isFinite(q);
  const pc=finite?ready?Math.ceil(q*100-1e-8):Math.min(9,Math.floor(q*100)):100;
  const label=finite?pc+' %':'∞';
- const note=!finite?'Neobmedzená výdrž':!ready?'Zapneš ju od 10 %':p.lamp?'Dobíjanie 3 s po vypnutí':pc>=100?'Plne nabitá':p.cooldown43>0?'Nabíjanie o '+Math.ceil(p.cooldown43)+' s':'Nabíja sa';
- const lamp=ui.slots[0],state=(p.lamp?'on':q>=1?'full':p.cooldown43>0?'rest':'charging')+(pc<=15?' low':'');
+ const note=!finite?'Neobmedzená výdrž':!ready?'Vybitá do konca kola':'Zostáva '+Math.ceil(q*durations43[difficulty42])+' s · bez dobíjania';
+ const lamp=ui.slots[0],state=(p.lamp?'on':q>=1?'full':'rest')+(pc<=15?' low':'');
  if(ui.gaugeTag!==state+label+note){
   ui.gaugeTag=state+label+note;
   ui.gauge.className='powerBag43 '+state;ui.bar.style.width=pc+'%';
@@ -22523,7 +22944,7 @@ function showPack(){
  ui.pick=document.createElement('select');ui.pick.setAttribute('aria-label','Predmet na odovzdanie');
  const notes=el(pack,'details');el(notes,'summary','','Použitie výbavy');
  el(notes,'p','','Ornát si vymeníš pri vešiaku v sakristii. Planžetu použiješ automaticky pri zamknutej zásuvke.');
- if(Number.isFinite(charge43(p)))el(notes,'p','','Keď baterku vypneš, o 3 s sa začne nabíjať. Vybitú zapneš opäť pri 10 %.');
+ if(Number.isFinite(charge43(p)))el(notes,'p','','Baterka má jednu batériu na celé kolo. Nabíjačka slúži iba na telefón.');
  if(kitWorld.open)el(notes,'p','','Elektrický výboj omráči hliadku na 15 s, pri zásahu hlavy na 20 s. Rozptylový model vyšle sedem lúčov za jeden náboj. V celej hre nájdeš najviac 15 nábojov.');
  if(party)el(notes,'p','','Pri stoličke rozviažeš spoluhráča rukami za 15 s, zapaľovačom za 5 s alebo nožom za 3 s.');
  refreshPass25();
@@ -22691,7 +23112,8 @@ function pushKit(a,code){
  broadcast({t:'use',kit:true,n:party.round,a:a.kind,i:a.id,rev:player.seatRev||0,p:pose(player),code})
 }
 function resetMember(p){
- Object.assign(p,{energy43:1,cooldown43:0,spent43:false,seatRev:0,tied:false,rope:0,gift25:0,rounds:sandbox15&&p.netId===0?kitWorld.initial43:0,robe:0,item:sandbox15&&p.netId===0?4:0,testWeapon:-1,firedAt15:-3,alias:p===player?myAlias():'',lastSeq:0,seq:0})
+ p.call40=0;p.screen40=p.docked44=false;p.cell40=100;
+ Object.assign(p,{energy43:1,spent43:false,seatRev:0,tied:false,rope:0,gift25:0,rounds:sandbox15&&p.netId===0?kitWorld.initial43:0,robe:0,item:sandbox15&&p.netId===0?4:0,testWeapon:-1,firedAt15:-3,alias:p===player?myAlias():'',lastSeq:0,seq:0})
 }
 
 </script>
@@ -22878,6 +23300,7 @@ function partyFigure(p,near){
   const elbow=shot?[i===1?.254:compact35?-.113:-.132,top-.287+sin(ang)*.2,i>0?-.086:compact35?-.20:-.247]:[x,top-.277,-z*.55],
   hand=shot?aim(i>0?.115:compact35?.164:.388):[x*.91,top-(lit&&i===1?.285:.541),-z*.79-(lit&&i===1?.38:.113)];
 
+  if(p.snow44&&!p.tied){hand[0]=i*(p.snow44===3?.15:.06);hand[1]=top-.28;hand[2]=-.34}
   if(shot){
     hand[0]+=i*(compact35?.025:.02);
     hand[1]-=i>0?.072:.061
@@ -22907,9 +23330,14 @@ function partyFigure(p,near){
   if(i===1&&!p.tied){
    const [x,y,z]=hand;
    if(lit){
-    limb([x,y+.027,z+.095],[x,y+.027,z-.169],.033,.048,0x252731);
-    ball(x,y+.027,z-.169,.042,.042,.008,0xffe6be,1.8);
-   }else if(p.item===1)ball(x,y+.047,z-.018,.046,.039,.037,0x847974);
+    if(!shot){
+      const a=t=>[x,y+.027+t*sin(ang),z-t*cos(ang)];
+      limb(a(-.095),a(.105),.032,.034,0x262b30);
+      limb(a(.105),a(.16),.035,.051,0x4c5560);
+      limb(a(.16),a(.175),.051,.051,0x282e36);
+      limb(a(.175),a(.18),.043,.042,0xfff1de,18.86)
+    }
+   }else if(p.snow44){const r=.037+.014*p.snow44;ball(x-(p.snow44===3?.017:.052),y+.066,z-.022,r,r*.973,r,0xe5f2ff,.313)}else if(p.item===1)ball(x,y+.047,z-.018,.046,.039,.037,0x847974);
    else if(p.item===2){strip(x,y,z-.132,.015,.037,.175,0xb7c1c6,.35);strip(x,y,z,.024,.024,.159,bag)}
    else if(p.item===3)strip(x,y,z-.033,.033,.081,.017,0x99392a)
   }
@@ -22921,6 +23349,11 @@ function partyFigure(p,near){
   const cell=0x66e9ff,live=p.rounds>0,power=live?17.43:16.05;
   const pos=(t,x=0,y=0)=>{const a=aim(t);a[0]+=x;a[1]+=y*cos(ang);a[2]+=y*sin(ang);return a};
   const end=k===1?.335:k===2?.94:.89;
+  if(lit){
+    const mount=t=>pos(t,.054,-.031);
+    limb(mount(end-.156),mount(end-.037),.024,.034,0x232934);
+    limb(mount(end-.037),mount(end-.032),.03,.03,0xfff5df,18.8)
+  }
   limb(pos(.118),pos(.096,0,-.129),.037,.026,bag);
   if(k===1){
     limb(aim(.12),aim(end-.031),.038,.029,tint,.31);
@@ -24329,6 +24762,7 @@ function thumbTap(id){
  },true)
 }
 function setupTouch(){
+ setupSnowButton44();
  for(const [id,key] of [['left26','KeyZ'],['right26','KeyX']])holdButton(id,()=>held[key]=true,()=>held[key]=false);
  for(let id of ['flash','duck','toss','action','mapBtn','pauseBtn','audio','screen','leaveCamera','tvMap','tvPause','allCams','shutdown','cancelOff','doOff'])thumbTap(id);
  document.addEventListener('pointerdown',e=>{
@@ -24375,7 +24809,7 @@ function paintFront26(){
  doText($('watch43'),choice===3?'Bez strážcov':choice===4?'4 strážcovia':'2 strážcovia');
  doText($('life43'),seconds?'Baterka na '+seconds+' s':'Neobmedzené svetlo');
  $('watch43').parentElement.title=choice===4?'Dvaja kostolníci a dvaja kňazi':choice===3?'Prehliadka':'Kostolník a kňaz';
- $('life43').parentElement.title=seconds?'Po vypnutí sa baterka začne nabíjať o 3 s.':'Baterku netreba nabíjať.';
+ $('life43').parentElement.title=seconds?'Jedna batéria na celé kolo.':'Baterku netreba nabíjať.';
  doText($('room26'),modeName26(pref26));
  if(!$('start').disabled)$('start').firstChild.textContent=sandbox15?'Spustiť test':night26?'Začať službu':'Vstúpiť do baziliky'
 }
@@ -24386,6 +24820,158 @@ function front26(){
    on(name,()=>{pref26=yes?pref26|bit:pref26&~bit;paintFront26();try{localStorage.setItem(id,String(pref26))}catch{}})
  }
  paintFront26()
+}
+
+// One mains-powered four-bay cradle is shared by the party. These are clear
+// areas of the actual sideboards, with the local +Z axis facing the player.
+// The round seed is also in the late-join intro. Do not advance the loot RNG.
+const cradleSites44=[
+ // x, z, floor, top height, quarter-turns, distance to wall, depth of counter lip
+ [-48.241,8.392,0,.942,2,.608,.31],
+ [-50.074,11.31,0,.995,-1,.926,.34],
+ [-46.242,9.704,1,.879,0,.704,.33],
+ [-11.255,8.489,1,.879,1,.705,.32],
+ [-20.274,-18.132,1,.879,-1,.726,.32],
+ [-50.247,-5.536,0,.938,-1,.753,.37]
+],cradleCache44={};
+function chooseCradle44(seed){
+ const idx=Math.floor(roll14(Math.imul(seed,0x71aeaf3d)^0xb13a29)()*cradleSites44.length);
+ const [x,z,f,y,q,depth,lip]=cradleSites44[idx];
+ return {idx,x,z,f,y:y+f*upperY,c:Math.round(cos(q*PI/2)),s:Math.round(sin(q*PI/2)),depth,lip,room:locationOf(x,z,f)}
+}
+function drawCradle44(cam){
+ const d=phone40?.dock;
+ if(!d||!party||mode!=='play'||!visibleSphere(d.x,d.y+.13,d.z,.98)||abs(cam.y-d.y)>5)return;
+ let bays=0;
+ for(const p of party.team)if(p.docked44)bays|=1<<p.netId;
+ cacheScenePart(cradleCache44,d.idx*32+(cut39?16:0)+bays,cradlePiece44,{d,bays})
+}
+function cradlePiece44({d,bays}){
+ model=[d.x,d.y,d.z,d.c,d.s];
+ const graphite=0x323839,ceramic=0xeee7d8,warm=0x9d8b72;
+ const shape=(x,y,z,w,h,b,col,k=.09)=>box(x,y,z,w,h,b,'plain',col,k);
+ const lit=cut39?.079:1.04;
+ // Short woven power lead disappears behind the cabinet. A trunk relief
+ // on the back of the dock keeps the wire slightly raised at its end.
+ const cord=t=>[.095+.021*sin(t*5.7)-.143*t,.016+.015*(1-t)**3-.137*t**10,-.071-t*(d.depth-.278)];
+ for(let j=0;j<10;j++)rod(cord(j/10),cord((j+1)/10),.006,.006,'plain',graphite,.099,6);
+ shape(.096,.018,-.095,.035,.021,.057,graphite);
+ edge29(0,.002,0,.456,.039,.18,.022,.005,'plain',graphite);
+ edge29(0,.041,0,.45,.019,.177,.019,.004,'plain',ceramic);
+ shape(0,.06,-.049,.439,.065,.037,0xd6cbb9);
+ for(let i=0;i<4;i++){
+   const x=(i-1.5)*.11,on=(bays>>i)&1;
+   shape(x,.06,.008,.102,.008,.07,graphite);
+   shape(x,.06,.043,.1,.036,.014,ceramic);
+   shape(x,.068,.005,.014,.006,.006,warm);
+   shape(x,.021,.091,.032,.006,.003,on?0x89eab3:0xb8ddf1,lit);
+   if(!on)continue;
+   shape(x,.069,.004,.094,.186,.018,0xa6a7a5);
+   shape(x,.07,.009,.092,.183,.015,0x171b22);
+   shape(x,.079,.017,.084,.162,.003,0x102329,.24);
+   shape(x,.246,.017,.024,.003,.003,0x373a38);
+   const c=cut39?0xb54925:0x84f1b1;
+   for(const i of [-1,1]){
+    shape(x+.023*i,.147,.019,.002,.025,.002,c,lit);
+    shape(x,.159+.012*i,.019,.045,.002,.002,c,lit)
+   }
+   shape(x+.026,.156,.019,.003,.008,.002,c,lit);
+   if(!cut39)shape(x-.008,.151,.02,.023,.016,.002,c,lit)
+ }
+ // Inlaid bolt on the central divider is visible even with no handsets.
+ const zinc=cut39?warm:0xa7fae6;
+ shape(0,.06,.054,.035,.037,.009,graphite);
+ const mark=[[.005,.091],[-.006,.078],[.006,.078],[-.004,.065]];
+ for(let i=1;i<mark.length;i++)rod([...mark[i-1],.059],[...mark[i],.059],.0018,.0018,'plain',zinc,lit,5)
+}
+function cradleNear44(p){
+ const d=phone40?.dock;
+ if(!party||!d||d.f!==p.floor||p.tied||p.out26||p.hidden||held39(p)||p.peeking||p.lookout)return;
+ const x=d.x-p.x,z=d.z-p.z,dist=hypot(x,z);
+ if(dist>1.68||x*d.s-z*d.c<.16||x*sin(p.yaw)-z*cos(p.yaw)<dist*.782)return;
+ // Aim just in front of the counter, which may have high cabinets overhead.
+ if(!guard._clear(p.x,p.z,d.x-d.s*d.lip,d.z+d.c*d.lip,1.8,p.floor))return;
+ const cell=Math.ceil(phone40.battery);
+ const label=p.docked44?'Vziať telefón · '+cell+' %'+(cut39?' · bez prúdu':''):
+   cut39?'Nabíjačka bez prúdu':phoneJoined40()?'Zložiť a nechať telefón nabíjať':'Nechať telefón na nabíjačke';
+ return {kind:'dock44',label}
+}
+function dockLocal44(on){
+ const a=phone40;
+ if(on){
+  const joined=a.joined;
+  a.joined=a.mic=a.popup44=false;a.stamp++;
+  if(joined)phoneSilence40();
+  if(a.open)closePhone40();
+  notice('Telefón ostal na nabíjačke · '+a.dock.room,3.8)
+ }else notice('Telefón máš pri sebe · '+Math.ceil(a.battery)+' %',2.4);
+ radioHUD();phoneHUD40()
+}
+function placePhone44(p,on){
+ if(!party?.host||typeof on!=='boolean'||on===!!p.docked44||!cradleNear44(p)||on&&cut39)return false;
+ p.docked44=on;p.call40=0;p.screen40=false;
+ if(p.mail40)p.mail40.length=0;
+ if(p===player)dockLocal44(on);
+ changed39();sendFrame(true);return true
+}
+function useCradle44(){
+ if(cut39&&!player.docked44){notice('Zapni hlavný istič v starej sakristii.');return}
+ if(guest())broadcast({t:'use',a:'dock44',n:party.round,on:!player.docked44,inc:player.incarnation,p:pose(player)});
+ else placePhone44(player,!player.docked44)
+}
+// Blend a vibrating motor and its case resonance. Direct to the local mix
+// only, with no simulation noise, spatial reverb or microphone transmission.
+function buzzPhone44(){
+ const c=audio.c;
+ if(!c||!audio.master||audio.muted||audio.paused||c.state!=='running'||document.hidden)return;
+ const a=phone40,sr=c.sampleRate;
+ if(!a.buzz44){
+  const b=c.createBuffer(1,Math.ceil(.71*sr),sr),v=b.getChannelData(0);
+  let u=0;
+  for(let i=0;i<v.length;i++){
+    const t=i/sr% .395,env=clamp(t/.033)*clamp((.304-t)/.074);
+    u+=TAU*(106+35*env+3.1*sin(103*t))/sr;
+    v[i]=env*(.064*sin(u)+.045*sin(2*u+.52)+.013*sin(4*u)+.009*sin(7*u))*(.86+.14*sin(82*t))
+  }
+  a.buzz44=b
+ }
+ const source=c.createBufferSource();source.buffer=a.buzz44;source.connect(audio.master);
+ source.onended=()=>source.disconnect();source.start()
+}
+function ringPhone44(a){
+ const ringing=!player.docked44&&a.battery>0&&party.team.some(p=>p!==player&&phonePeer40(p.netId));
+ if(!ringing){a.ringing44=false;return}
+ // One short double pulse per incoming call. Muting or hanging up while
+ // others stay on the line must not cause another notification.
+ if(!a.ringing44&&!a.joined)buzzPhone44();
+ a.ringing44=true
+}
+function miniPhone44(a,joined,mic,live,cell){
+ const win=$('miniPhone44'),pinned=joined&&!a.open&&a.popup44;
+ if(!pinned){if(!win.hidden)win.hidden=true;return}
+ if(win.hidden)win.hidden=false;
+ const others=live.filter(p=>p!==player),who=others.length?playerTag(others[0])+(others.length>1?' +'+(others.length-1):''):'Čakáš na tím';
+ doText($('miniWho44'),who);
+ doText($('miniTime44'),stamp(time-a.since)+' · '+cell+' %');
+ win.classList.toggle('muted44',!mic);
+ if(a.wasLive44!==mic){
+  a.wasLive44=mic;
+  const lbl=(mic?'Stíšiť':'Zapnúť')+' mikrofón';
+  $('miniMic44').title=lbl+' (J)';$('miniMic44').setAttribute('aria-label',lbl)
+ }
+}
+function setupMini44(){
+ $('pinPhone44').onclick=()=>{if(phoneJoined40()){phone40.popup44=true;closePhone40()}};
+ $('miniShow44').onclick=openPhone40;
+ $('miniMic44').onclick=()=>phoneToggle40(true);
+ $('miniEnd44').onclick=()=>phoneToggle40();
+ for(const id of ['phoneBtn40','ear40','miniShow44','miniMic44','miniEnd44'])thumbTap(id);
+ window.addEventListener('keydown',e=>{
+  if(!['KeyH','KeyJ'].includes(e.code)||e.ctrlKey||e.altKey||e.metaKey||!phoneJoined40()||
+     !phone40.popup44||phoneOpen40()||dialog||feed>=0||kitOpen()||scan22||e.isComposing)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(!e.repeat)phoneToggle40(e.code==='KeyJ')
+ },true)
 }
 
 // One phone per seat and round. Only the host spends authoritative charge.
@@ -24403,19 +24989,22 @@ function phonePeer40(id){
 function phoneIntent40(){return [phoneJoined40()?(phoneMic40()?2:1):0,+phoneOpen40(),phone40?.ack||0]}
 function phoneMove40(p,v){
  if(!Array.isArray(v)||v.length!==3)return;
- p.call40=p.cell40!==0&&[1,2].includes(v[0])?v[0]:0;
- p.screen40=v[1]===1;
+ p.call40=!p.docked44&&p.cell40!==0&&[1,2].includes(v[0])?v[0]:0;
+ p.screen40=!p.docked44&&v[1]===1;
  if(p.mail40?.length&&p.mail40[0][0]===v[2])p.mail40.shift()
 }
 function phoneFrame40(r){
- return r.team.map(p=>[p===player?phoneIntent40()[0]:p.call40||0,Math.ceil((p===player?phone40.battery:(p.cell40??100))*100)])
+ return r.team.map(p=>[p===player?phoneIntent40()[0]:p.call40||0,Math.ceil((p===player?phone40.battery:(p.cell40??100))*100),p.docked44?1:0])
 }
 function readPhone40(m){
  if(!phone40)return;
  if(Array.isArray(m.ph40))party.team.forEach((p,i)=>{
   const v=m.ph40[i];if(!Array.isArray(v)||![0,1,2].includes(v[0])||!Number.isInteger(v[1]))return;
   p.cell40=clamp(v[1]/100,0,100);
-  if(p!==player)p.call40=p.cell40?v[0]:0;
+  const before=p.docked44;p.docked44=v[2]===1;
+  if(p!==player)p.call40=!p.docked44&&p.cell40?v[0]:0;
+  else if(before!==p.docked44){phone40.battery=p.cell40;dockLocal44(p.docked44)}
+  else if(p.docked44)phone40.battery=p.cell40;
   else if(phone40.battery&&p.cell40===0)deadPhone40();
   else if(phone40.battery>0&&Math.abs(phone40.battery-p.cell40)>.24)phone40.battery=p.cell40
  });
@@ -24425,38 +25014,43 @@ function readPhone40(m){
  const a=m.mail40;
  if(Array.isArray(a)&&Number.isSafeInteger(a[0])&&a[0]>phone40.ack){
   phone40.ack=a[0];
-  if(phone40.battery>0&&validId(a[1])&&typeof a[2]==='string'&&typeof a[3]==='string'&&a[3].length<=1010)phoneRead40(a)
+  if(!player.docked44&&phone40.battery>0&&validId(a[1])&&typeof a[2]==='string'&&typeof a[3]==='string'&&a[3].length<=1010)phoneRead40(a)
  }
 }
 function resetPhone40(){
  const old=phone40;
  phone40={battery:100,joined:false,mic:false,open:false,ack:0,unread:0,serial:0,miss:0,warn:'',stamp:0,chain:Promise.resolve()};
  if(old?.joined)phoneSilence40();
- $('phoneBtn40').hidden=$('ear40').hidden=$('phone40').hidden=true;
+ $('miniPhone44').hidden=$('phoneBtn40').hidden=$('ear40').hidden=$('phone40').hidden=true;
  $('chatLog40').replaceChildren();$('chatIn40').value='';
  if($('phone40').contains(document.activeElement))document.activeElement.blur()
 }
 function deadPhone40(){
  const a=phone40;if(!a)return;
  const call=a.joined;
- a.battery=0;a.joined=a.mic=false;
+ a.battery=0;a.joined=a.mic=a.popup44=false;
  if(call)phoneSilence40();
  if(a.open)closePhone40(false);
- notice('Telefón sa vybil. Vysielačka ešte funguje.',4);
+ notice('Telefón sa vybil. Vysielačka funguje. Hľadaj nabíjačku.',4);
  phoneHUD40()
 }
 function phoneTick40(dt){
  const a=phone40;if(!a)return;
  if(escapeStart>=0){if(a.open||a.joined)resetPhone40();return}
  const spend=(n,call,lit)=>Math.max(0,n-dt*100/(call?600:lit?2400:7200));
- if(a.battery>0){
+ ringPhone44(a);
+ const refill=n=>cut39?n:min(100,n+dt*100/60);
+ if(player.docked44){
+   if(party.host)a.battery=refill(a.battery)
+ }else if(a.battery>0){
    const b=a.battery;a.battery=spend(b,a.joined,a.open);
+   if(!party.host)a.battery=max(.00001,a.battery);
    if(!a.battery)deadPhone40();
    else if(b>15&&a.battery<=15)notice('Telefón · zostáva 15 % batérie.',3)
  }
  if(party.host)for(const p of party.team){
    if(p===player)continue;
-   p.cell40=spend(p.cell40??100,p.call40,p.screen40);
+   p.cell40=p.docked44?refill(p.cell40):spend(p.cell40??100,p.call40,p.screen40);
    if(!p.cell40){p.call40=0;if(p.mail40?.length)p.mail40.length=0}
  }
 }
@@ -24468,14 +25062,14 @@ function phoneFail40(warning){
 }
 function phoneToggle40(mute=false){
  const a=phone40;
- if(!a?.battery||!a.open||!party||mode!=='play'||escapeStart>=0)return;
+ if(!a?.battery||player.docked44||(!a.open&&!(a.joined&&a.popup44))||!party||mode!=='play'||escapeStart>=0)return;
  a.warn='';
  if(mute){if(!a.joined)return;a.mic=!a.mic}
- else if(a.joined)a.joined=a.mic=false;
+ else if(a.joined)a.joined=a.mic=a.popup44=false;
  else{
   if(!party.radio){a.warn='Hlasové spojenie ešte nie je pripravené.';phoneHUD40();return}
   if(audio.muted){a.warn='Najskôr zapni zvuk v hre.';phoneHUD40();return}
-  stopTalking();a.joined=a.mic=true;a.since=time
+  stopTalking();if(!a.ringing44)buzzPhone44();a.joined=a.mic=true;a.since=time
  }
  if(a.mic){
   const n=++a.stamp;
@@ -24488,7 +25082,7 @@ function phoneToggle40(mute=false){
 // Each addressed snapshot repeats just the first unacknowledged message.
 // No chat history goes to a newly joined player or into local storage.
 function phoneRelay40(p,m){
- if(!p||!phone40||!party?.host||p.cell40===0||p===player&&!phone40.battery||typeof m.b!=='string'||
+ if(!p||p.docked44||!phone40||!party?.host||p.cell40===0||p===player&&!phone40.battery||typeof m.b!=='string'||
    m.b.length>1010||m.b.length<38||!Number.isSafeInteger(m.i)||m.i<1||m.i<=(p.sent40||0)||
    m.inc!==p.incarnation||!p.netId&&p!==player)return;
  p.sent40=m.i;
@@ -24497,7 +25091,7 @@ function phoneRelay40(p,m){
  p.nextChat40=Math.max(now,p.nextChat40||0)+410;
  const mail=[++phone40.serial,p.netId,shortName(playerTag(p)),m.b,m.i,p.incarnation,Math.floor(time)];
  for(const q of party.team){
-   if(q===p||q.cell40===0)continue;
+   if(q===p||q.docked44||q.cell40===0)continue;
    if(q===player){if(phone40.battery>0)phoneRead40(mail);continue}
    const queue=q.mail40??=[];
    if(queue.length>=32)queue.splice(1,1);
@@ -24509,10 +25103,10 @@ const chatHeader40=(id,i,inc)=>new TextEncoder().encode(['chat40',party.round,id
 function phoneRead40(mail){
  const a=phone40,r=party;
  a.chain=a.chain.then(async()=>{
-  if(a!==phone40||party!==r||!a.battery||!r.radio)return;
+  if(a!==phone40||player.docked44||party!==r||!a.battery||!r.radio)return;
   const [,id,name,b,i,inc,t]=mail,buf=Uint8Array.from(atob(b),ch=>ch.charCodeAt(0));
   const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:chatHeader40(id,i,inc)},r.radio.key,buf.slice(12));
-  if(a===phone40&&party===r&&a.battery)chatLine40(shortName(name)||'Hráč '+(id+1),new TextDecoder().decode(raw),false,t)
+  if(a===phone40&&!player.docked44&&party===r&&a.battery)chatLine40(shortName(name)||'Hráč '+(id+1),new TextDecoder().decode(raw),false,t)
  }).catch(()=>{})
 }
 function chatLine40(name,text,mine,t){
@@ -24535,7 +25129,7 @@ async function chatWrite40(e){
  try{
   const iv=crypto.getRandomValues(new Uint8Array(12)),i=a.i=(a.i||0)+1,inc=player.incarnation;
   const msg=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:chatHeader40(r.id,i,inc)},r.radio.key,new TextEncoder().encode(text));
-  if(a!==phone40||r!==party||!a.battery)return;
+  if(a!==phone40||r!==party||player.docked44||!a.battery)return;
   const b=btoa(String.fromCharCode(...iv,...new Uint8Array(msg)));
   const m={t:'use',a:'chat40',n:r.round,i,inc,b};
   if(r.host)phoneRelay40(player,m);else broadcast(m);
@@ -24549,18 +25143,20 @@ async function chatWrite40(e){
 function phoneHUD40(){
  const a=phone40,btn=$('phoneBtn40'),status=$('ear40');
  if(!a||!party||mode!=='play'||escapeStart>=0||dialog||feed>=0){
-  if(!btn.hidden)btn.hidden=true;if(!status.hidden)status.hidden=true;return
+  if(!btn.hidden)btn.hidden=true;if(!status.hidden)status.hidden=true;if(!$('miniPhone44').hidden)$('miniPhone44').hidden=true;return
  }
  const cell=Math.ceil(a.battery),joined=phoneJoined40(),mic=phoneMic40(),members=party.team;
  const live=members.filter(p=>phonePeer40(p.netId));
- const badge=$('badge40'),incoming=!joined&&live.length>0&&cell;
+ const badge=$('badge40'),incoming=!player.docked44&&!joined&&live.length>0&&cell;
  if(btn.hidden)btn.hidden=false;
  btn.classList.toggle('lit40',!!(joined||incoming));
  btn.classList.toggle('flat40',!cell);
- const count=cell&&(a.unread||incoming);
+ btn.classList.toggle('charging44',!!player.docked44&&!cut39);
+ const count=player.docked44||cell&&(a.unread||incoming);
  badge.hidden=!count;
- if(count)doText(badge,a.unread?String(Math.min(a.unread,99)):'☎');
- status.hidden=!joined;
+ if(count)doText(badge,player.docked44?(cut39?'×':'ϟ')+cell:a.unread?String(Math.min(a.unread,99)):'☎');
+ miniPhone44(a,joined,mic,live,cell);
+ status.hidden=!joined||!!a.popup44;
  if(joined){
   status.classList.toggle('off40',!mic);
   doText(status,(mic?'Hovor':'Stíšené')+' · '+live.length+' · '+cell+' %');
@@ -24587,13 +25183,13 @@ function phoneHUD40(){
  const who=others||(joined?'Čakáš na ostatných…':'Tiché spojenie');
  doText($('whoCalls40'),who);$('whoCalls40').title=who;
  $('actions40').classList.toggle('live40',joined);
- $('mute40').hidden=!joined;
+ $('pinPhone44').hidden=$('mute40').hidden=!joined;
  $('off40').style.display=mic?'none':'';
  doText($('micLabel40'),mic?'Stíšiť':'Zapnúť');
  $('mute40').setAttribute('aria-label',mic?'Stíšiť mikrofón':'Zapnúť mikrofón');
  doText($('callLabel40'),joined?'Zložiť':others?'Pridať sa':'Zavolať');
  $('hint40').classList.toggle('warn40',!!a.warn);
- doText($('hint40'),a.warn||(joined?stamp(time-a.since)+'  ·  '+(mic?'Mikrofón zapnutý':'Mikrofón vypnutý'):'Bez zvonenia. Hovor zapne mikrofón.'))
+ doText($('hint40'),a.warn||(joined?stamp(time-a.since)+' · '+(mic?'Hovoríš':'Stíšené')+' · ▣ Malé okno':'Vibráciu počuješ iba ty. Hovor zapne mikrofón.'))
 }
 function phoneFit40(){
  const panel=$('phone40');if(!phoneOpen40())return;
@@ -24612,12 +25208,15 @@ function closePhone40(recapture=true){
 function openPhone40(){
  if(!phone40||!party||mode!=='play'||dialog||kitOpen()||feed>=0||escapeStart>=0||held39(player))return;
  if(phone40.open){closePhone40();return}
- if(!phone40.battery){notice('Vybitá batéria · použi vysielačku.');return}
+ if(player.docked44){notice('Telefón · '+phone40.dock.room+' · '+Math.ceil(phone40.battery)+' %'+(cut39?' · bez prúdu':''));return}
+ if(!phone40.battery){notice('Telefón je vybitý. Hľadaj nabíjačku alebo použi vysielačku.');return}
+ phone40.popup44=false;
  phone40.open=true;phone40.unread=0;
  release();$('phone40').hidden=false;phoneHUD40();phoneFit40();
  $('phoneClose40').focus({preventScroll:true})
 }
 function setupPhone40(){
+ setupMini44();
  resetPhone40();
  $('phoneBtn40').onclick=$('ear40').onclick=openPhone40;
  // Use native click. A synthetic pointer-up click can also activate the overlay behind the finger.
@@ -24683,9 +25282,12 @@ function show(id='',title=''){
   let cmds=touch?[['Ľavý kruh','Pohyb, za okrajom šprint'],['Ťah po obraze','Rozhliadanie'],['Ťukni na výzvu','Použiť, vziať alebo ukryť sa'],['Bežec','Podrž na šprint'],['Drep','Prikrčiť sa alebo vstať'],['Baterka','Zapnúť alebo zhasnúť'],['Mapa','Plán budovy a nápoveda'],['Oblúk','Hodiť kamienok'],['Ponuka','Úlohy a kľúče']]:[['W A S D','Pohyb'],['Myš / šípky','Rozhliadanie'],['E','Vziať, ukryť sa, otvoriť'],['Shift / C','Šprint / prikrčenie'],['L (F) / Q','Baterka / kamienok'],['M','Mapa počas hry'],['K','Otvoriť alebo zavrieť ponuku']];
   cmds.push([touch?'Batoh':'I','Výbava'],[touch?'Výboj':'Q / klik','Spustiť elektrický výboj'],[touch?'Mieriť':'Pravé tlačidlo','Zamieriť'],[touch?'Podrž dvere':'Podrž R','Držať dvere zavreté'],[touch?'Podrž vysielačku':'Podrž V','Hovoriť v online hre']);
   cmds.push([touch?'Šípky pri páčke':'Z / X','Podrž a nakloň sa za roh.'],['Nočná služba','Na mape nájdi päť náhodných úloh. Použi akciu a zostaň stáť. Hlučné práce môžu privolať strážcov. S každou hodinou sú ostražitejší. Po splnení úloh odíď najskôr o 06:00.'],['Stopy','Po návrate zo záhrady zanecháš stopy. Strážcovia môžu sledovať aj otvorené zásuvky.'],['Únik v tíme','Cez otvorenú bránu musíte prejsť všetci. Vonku môžeš počkať alebo sa vrátiť po ostatných.']);
+  cmds.push([touch?'Snehová guľa':'G · snehová guľa','V zime vonku podrž 3 s. Zamier a stlač znova. Zásah omráči strážcu na 3 s.']);
   cmds.push(['Spoluhráči','Použiť môžeš len vlastné kľúče. V batohu môžeš podať kľúč alebo paralyzér hráčovi do 2 m.']);
-  cmds.push([touch?'Telefón':'P','Tímový čet a tichý skupinový hovor. Zatvorením telefónu hovor pokračuje.']);
-  cmds.push(['Výdrž baterky','Normálna 120 s, ťažká 90 s, extrém 60 s. Na ľahkej a pri prehliadke svieti bez obmedzenia. Po 3 s v tme sa začne nabíjať. Vybitú zapneš od 10 %. Na vyššej obťažnosti si strážcovia skôr všimnú aj svetlo na stene.']);
+  cmds.push([touch?'Telefón':'P','Tímový čet a tichý hovor. Vibráciu strážcovia nepočujú. Tlačidlom ▣ ponecháš hovor v malom okne.']);
+  if(!touch)cmds.push(['Malé okno','J stíši alebo zapne mikrofón, H zloží hovor a P otvorí telefón.']);
+  cmds.push(['Nabíjačka','V každom kole je na inom mieste. Telefón nechaj v stojane a vráť sa poň. Plné nabitie trvá minútu. Keď je istič vypnutý, nabíjanie sa zastaví.']);
+  cmds.push(['Výdrž baterky','Normálna 120 s, ťažká 90 s, extrém 60 s. Na ľahkej a pri prehliadke svieti bez obmedzenia. Baterka sa nedá dobiť. Svetlo tvojho lúča vidia aj spoluhráči. Na vyššej obťažnosti si strážcovia skôr všimnú aj svetlo na stene.']);
   cmds.push(['Osvetlenie','Vypínače na zárubni hlavnej brány a vedľa ističa rozsvietia celú baziliku. Kostolník musí prísť k vypínaču, aby zhasol. V tme vidí lúč baterky zďaleka. Kňaz nosí sviečku a v izbe, ktorú kontroluje, si zažne svetlo.']);
   cmds.push(['Hlavný istič','V starej sakristii pri dverách do baziliky. Vypne osvetlenie, kamery a prehrávač aj v kláštore. Sviečky, baterky a lampáš zostanú svietiť.']);
   cmds.push(['Paralyzér','Výboj omráči hliadku na 15 s, pri zásahu hlavy na 20 s. V schránke sú 2 až 5 nábojov. Spolu s nábojmi zo zásuviek ich za jedno kolo nájdeš najviac 15 pre celý tím.']);
@@ -24694,7 +25296,7 @@ function show(id='',title=''){
  $('veil').querySelector('.panel').scrollTop=0;
 }
 function back(){if(dialog==='wardrobe'){closeLooks();return}if(dialog==='lobby'){disband();show();return}if(mode==='paused'||livePanel39()){if(dialog==='pauseView')resume();else show('pauseView')}else if(mode==='play'&&dialog==='atlas')closeAtlas25();else if(mode==='end')menu();else show()}
-function clearInput(){resetAim15();stopTalking();if(player)player.brace=-1;held={};endStick();lookId=null;dragging=false}
+function clearInput(){if(player?.snow44<3)player.snow44=0;resetAim15();stopTalking();if(player)player.brace=-1;held={};endStick();lookId=null;dragging=false}
 function capture(){
  if(dialog||phoneOpen40())return;
  if(!touch&&canvas.requestPointerLock)try{let r=canvas.requestPointerLock();r?.catch(()=>{})}catch{}
@@ -24761,7 +25363,7 @@ function status43(fresh=false){
  const light=$('light43');
  light.classList.toggle('low43',charge<=.15);
  doText(light.lastElementChild,charge===Infinity?'∞':(player.spent43?min(9,Math.floor(charge*100)):Math.ceil(charge*100-1e-8))+' %');
- light.title=charge===Infinity?'Neobmedzené svetlo':!lampReady43()?'Baterka sa nabíja':player.lamp?'Baterka svieti':'Baterka je vypnutá';
+ light.title=charge===Infinity?'Neobmedzené svetlo':!lampReady43()?'Baterka je vybitá':player.lamp?'Baterka svieti':'Baterka je vypnutá';
  const complete=night26?player.keys:locksOpen(),segments=$('locks43').children;
  for(let i=0;i<5;i++){
   segments[i].classList.toggle('done43',i<complete);
@@ -24838,6 +25440,7 @@ function near(){
  if(!p.floor&&pulpitHeight30(p.x,p.z)>.42)return null;
  const low24=p.crouch&&cabinetNear(p);if(low24?.piece)return low24;
  const available=keyAction(p);if(available)return available;
+ const dock=cradleNear44(p);if(dock)return dock;
  const supply=gearNear(p);if(supply)return supply;
  const extra24=recorderAction24(p)||robeAction24(p);if(extra24)return extra24;
  const secret=cryptNear(p);
@@ -24884,6 +25487,7 @@ function localAction43(){
 function interact(){
  if(mode!=='play'||escapeStart>=0||kitOpen())return;
  const a=localAction43();if(!a)return;
+ if(a.kind==='dock44'){useCradle44();return}
  if(a.kind==='closeJournal43'){cryptNote.hidden=true;return}
  if(a.kind==='volume'||a.kind==='cabinet'&&a.piece){enter22(a);return}
  if(requestUse(a))return;
@@ -24954,11 +25558,11 @@ function interact(){
  else if(guest()&&(a.kind==='in'||a.kind==='out')){sendFrame(true);party.online?.wake?.()}
  updateHUD()
 }
-// Flashlight capacity and recovery in seconds by difficulty. Tour uses ID 3.
-const durations43=[0,120,90,0,60],refills43=[0,75,90,0,105];
+// Non-rechargeable flashlight capacity in seconds by difficulty. Tour uses ID 3.
+const durations43=[0,120,90,0,60];
 function charge43(p=player){return durations43[difficulty42]?(p?.energy43??1):Infinity}
 function lampReady43(p=player){return charge43(p)===Infinity||(!p?.spent43&&charge43(p)>0)}
-function emptyCell43(){notice('Baterka sa nabíja. Zapneš ju od 10 %.',2)}
+function emptyCell43(){notice('Baterka je vybitá do konca kola.',2)}
 function stopLamp43(p){
  const on=p.lamp;
  p.lamp=false;
@@ -24967,17 +25571,11 @@ function stopLamp43(p){
 function tickCell43(p,dt,authoritative){
  if(p.lamp){
   const before=charge43(p);
-  p.cooldown43=3;
   // Guests predict the gauge. Only the host decides exactly when a cell dies.
   p.energy43=max(authoritative?0:.000001,before-dt/durations43[difficulty42]);
   if(authoritative&&p.energy43<1e-8){
    p.energy43=0;p.spent43=true;stopLamp43(p)
   }else if(p===player&&before>.15&&p.energy43<=.15)notice('Baterka má už len 15 %.',2)
- }else if(p.energy43<1){
-  const elapsed=max(0,dt-p.cooldown43);
-  p.cooldown43=max(0,p.cooldown43-dt);
-  p.energy43=min(1,p.energy43+elapsed/refills43[difficulty42]);
-  if(authoritative&&p.spent43&&p.energy43>=.1-1e-8)p.spent43=false
  }
 }
 function tickLamp43(dt){
@@ -24985,19 +25583,15 @@ function tickLamp43(dt){
  if(party?.host){for(const member of party.team)tickCell43(member,dt,true)}
  else tickCell43(player,dt,!guest())
 }
-// Each team entry is in pose order. Magnitude encodes energy and recharge
-// delay, negative values indicate a depleted cell awaiting its restart level.
-function packCell43(p){
- return (p.spent43?-1:1)*(1+Math.ceil(p.energy43*10000-1e-8)*301+Math.round(p.cooldown43*100))
-}
+// Pose order, in ten-thousandths. Only a new round supplies a new cell.
+function packCell43(p){return Math.ceil((p.energy43??1)*10000-1e-8)}
 function readCells43(m){
  if(!durations43[difficulty42]||!Array.isArray(m.cell43))return;
  for(let i=0;i<m.p.length;i++){
   const p=teamMember(m.p[i][0]),n=m.cell43[i];
-  if(!p||!Number.isInteger(n)||!n||abs(n)>3010301)continue;
-  const a=abs(n)-1;
-  p.energy43=Math.floor(a/301)/10000;p.cooldown43=(a%301)/100;p.spent43=n<0;
-  if(!lampReady43(p))stopLamp43(p)
+  if(!p||!Number.isInteger(n)||n<0||n>10000)continue;
+  p.energy43=n/10000;p.spent43=!n;
+  if(!n)stopLamp43(p)
  }
 }
 function drawCell43(){
@@ -25005,13 +25599,13 @@ function drawCell43(){
  if(el.hidden!==(q===Infinity))el.hidden=q===Infinity;
  if(q===Infinity)return;
  const pc=player.spent43?min(9,Math.floor(q*100)):Math.ceil(q*100-1e-8);
- const state=player.lamp?'on':q>=1?'full':player.cooldown43>0?'rest':'charging';
+ const state=player.lamp?'on':q>=1?'full':'rest';
  const key=state+pc;
  if(el.dataset.key===key)return;
  el.dataset.key=key;el.dataset.state=state;
  el.classList.toggle('low',pc<=15);
  $('bar43').style.width=pc+'%';doText($('pct43'),pc+'%');
- el.setAttribute('aria-label','Baterka '+pc+' %'+(state==='charging'?', nabíja sa':''))
+ el.setAttribute('aria-label','Baterka '+pc+' %')
 }
 function toggleLight(){if(player?.tied||kitOpen())return;if(mode==='play'&&escapeStart<0&&!player.hidden){if(!player.lamp&&!lampReady43()){emptyCell43();return}if(player.item!==4)player.item=0;player.lamp=!player.lamp;audio.fx('lamp');updateHUD()}}
 function crouch(){if(player?.tied||kitOpen())return;if(mode==='play'&&escapeStart<0&&!player.hidden){player.crouch=!player.crouch;updateHUD()}}
@@ -25073,6 +25667,7 @@ function walk(dt){
  if(stones.length)stones=stones.filter(t=>t.life<t.dur)
 }
 function updateHUD(){
+ snowUI44();
  syncAim15();
  $('hud').classList.toggle('scenery',!!player.lookout);
  let p=player;
@@ -25120,7 +25715,7 @@ function tick(dt){
  if(escapeStart>=0){if(radioActive)stopTalking();if(advanceEscape(dt)&&(!guest()||party.won))end(true);return}
  if(party){blendTeam(dt);resolveGraveOverlap()}
  updateBrace();animatePassages(dt);animateCabinets(dt);walk(dt);advanceRopes(dt);stepProps(dt);checkVoices(dt);
- leanStep26(player,dt);tickPosts26();if(stepExit26(dt))return;
+ tickBalls44(dt);leanStep26(player,dt);tickPosts26();if(stepExit26(dt))return;
  tickEvidence26(dt);tickSnow26(dt);tickAudio26(dt);
  if(party?.host&&party.team.length&&party.team.every(p=>p.tied)){end(false);return}
  const watcher=threatGuard(),old=watcher.mode;
@@ -25239,6 +25834,7 @@ document.addEventListener('keydown',e=>{
  if(mode!=='play'||e.ctrlKey||e.altKey||e.metaKey)return;
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code))e.preventDefault();
  held[e.code]=true;if(e.repeat)return;
+ if(e.code==='KeyG')pressSnow44();
  if(e.code==='KeyE'||e.code==='Space')interact();
  if(e.code==='KeyL'||e.code==='KeyF')toggleLight();if(e.code==='KeyC')crouch();if(e.code==='KeyQ'){if(player.item===4)useEquipped();else throwStone()}
  
@@ -25266,6 +25862,7 @@ document.addEventListener('mousemove',e=>{if(locked){let f=+$('sensitivity').val
 canvas.onpointerdown=e=>{
  if(kitOpen())return;
  if(mode!=='play'||feed>=0||escapeStart>=0)return;
+ if(locked&&e.button===0&&player?.snow44===3){pressSnow44();return}
  if(locked){if(e.button===0){if(player.item===4&&player.rounds)useEquipped();else interact()}return}
  if(lookId!==null||e.button!==0)return;
  if(e.pointerType==='mouse'&&!touch)capture();
