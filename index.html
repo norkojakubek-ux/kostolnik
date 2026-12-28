@@ -1349,7 +1349,7 @@ const loading36=(()=>{
  #menu #start:disabled{position:relative;overflow:hidden;opacity:.82}
  #menu #start:disabled::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:var(--ready,2%);background:#fff5cb;box-shadow:0 -1px 8px #fff3cc90;transition:width .18s ease-out}
 </style>
-<!-- KOSTOLNÍK | Version 0.43.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.43.1, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -1675,7 +1675,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
 
 </style>
 <main id="menu">
- <div class="build43"><b>Alpha</b>0.43.0</div>
+ <div class="build43"><b>Alpha</b>0.43.1</div>
  <div class="art"></div><div id="particles"></div>
  <div class="filters26" aria-hidden="true"></div><div class="poster">
   <div class="location"><i></i>Vranov nad Topľou<i></i></div>
@@ -1840,7 +1840,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · ALPHA 0.43.0</small>
+  <small class="version">KOSTOLNÍK · ALPHA 0.43.1</small>
   
   <label for="music30">Hlasitosť hudby</label><input id="music30" type="range" min="0" max="100" value="55">
   <label for="radioVolume39">Hlasitosť spoluhráčov</label><input id="radioVolume39" type="range" min="0" max="100" value="75">
@@ -9751,7 +9751,7 @@ function staircase(s){
 }
 
 </script>
-<script src="basilica24.js?v=0.43.0"></script>
+<script src="basilica24.js?v=0.43.1"></script>
 <script>
 'use strict';
 // Parish and monastery meet at the two inconspicuous doors. The vestibule
@@ -10748,7 +10748,8 @@ class Pursuit {
     const dazzle41=torch43?beamToward41(this,p,d):0;
     const baseRange24=(this._tune('sight')+(torch43?this.tuning.lamp*torch43.range:0)+(chasing?1.5+.4*k:0))*
                  (p.crouch?(p.lamp?.72:.52):1);
-    const reach=visualRange24(this,p,baseRange24,dazzle41);
+    const darkness=clamp(shade24(p)*2.35);
+    const reach=visualRange24(this,p,baseRange24,dazzle41,darkness);
     const same=samePrey(this.prey,p);
     const visible=(inside||k>0)&&this._grace<=0&&!p.hidden&&!(p.coverUntil>time)&&d<reach&&
       (look>this._tune('cone')-(chasing?.52:0)-(torch43?torch43.edge+torch43.cone*dazzle41:0)||d<(p.crouch&&!p.lamp?.88:1.28))&&this._sight(p.x,p.z,f,p.crouch?.77:1.60);
@@ -10764,7 +10765,7 @@ class Pursuit {
     const grab=visible&&(k>0||same&&this.alert>=.72)&&d<[.63,.70,.74][k]&&this._sight(p.x,p.z,f,0);
     const score=grab?200:witnessed?140:visible?100-d+(same?1.4:0):
       audible?45+radius-d:(same?1:0);
-    return {p,d,f,heading,reach,visible,audible,witnessed,grab,same,score,dazzle41};
+    return {p,d,f,heading,reach,visible,audible,witnessed,grab,same,score,dazzle41,darkness};
   }
   tick(dt,p,roster){
     if(this.caught||!(dt>0))return;
@@ -10812,7 +10813,11 @@ class Pursuit {
       if(this._witness||chasing)this.alert=1;
       else{
         const light43=p.lamp?beamRisk43(this):null;
-        const rate=this._tune('notice')*(light43?light43.notice+best.dazzle41*light43.direct:1)*(p.crouch?.78:1);
+        // Use the selected player's light only. The crypt keeps its own
+        // visibility range, but has the same dark adaptation as unlit rooms.
+        const dark=best.darkness||Number(inCrypt(p.x,p.z,f));
+        const contrast=light43?(light43.notice+best.dazzle41*light43.direct)*(1+.75*dark):1+.10*dark;
+        const rate=this._tune('notice')*contrast*(p.crouch?.78:1);
         this.alert=Math.min(1,this.alert+dt*rate*(.58+1.64*(1-d/reach)**1.35+(d<2?.9:0)));
       }
       if(this.alert>=1){
@@ -15448,8 +15453,7 @@ function beamToward41(g,p,d){
  const u=clamp((axial/max(.025,hypot(d,elevation))-.78)*5.45);
  return u*u*(3-2*u)
 }
-function visualRange24(g,p,base,aim=0){
- const dim=shade24(p);
+function visualRange24(g,p,base,aim,dim){
  if(!dim)return base;
  // The keeper's flame is omnidirectional but sight still requires a clear
  // line and the guard's normal view cone. The priest carries no lantern.
@@ -15466,9 +15470,9 @@ function visualRange24(g,p,base,aim=0){
    const risk=beamRisk43(g);
    const source=risk.source*(p.crouch?.78:1)+(g.mode==='chase'?1.25:0);
    const dazzling=max(base,risk.aim)*(p.crouch?.92:1.);
-   return mix(base,max(reach,mix(source,dazzling,aim)),clamp(dim*2.35))
+   return mix(base,max(reach,mix(source,dazzling,aim)),dim)
  }
- return mix(base,min(base,reach),clamp(dim*2.35))
+ return mix(base,min(base,reach),dim)
 }
 function visibleOnCamera(v,p){
  if(cut39||v.broken15||p.out26||p.tied||p.safeUntil>time||p.coverUntil>time||p.hidden||p.floor!==Number(v.y>6))return false;
@@ -16362,7 +16366,7 @@ const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
 const worldProtocol=33;
 const roomCodes={
- version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.43.0 a použite novú pozvánku.'],
+ version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.43.1 a použite novú pozvánku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
  serverJoin:['Hostiteľ nepotvrdil pripojenie.','Nechaj okno hostiteľa otvorené v popredí a skús sa pripojiť znova.'],
  invalid:['Neplatné údaje hry.','Otvorte obaja najnovšiu verziu hry a založte novú miestnosť.'],
@@ -16859,7 +16863,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;briefing43(pref26,+$('partyLevel').value);show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.43.0#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.43.1#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -16904,7 +16908,7 @@ async function connectRoom(host){
  const raw=$('joinId').value.trim().toUpperCase();
  const code=host?codeFor(11):raw.split('#JOIN=').pop().replace(/[\s-]/g,'');
  if(!host&&/^[A-HJ-NP-Z2-9]{9}$/.test(code))return connectDirect(false);
- if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.43.0 a vytvorte novú hru.');return}
+ if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.43.1 a vytvorte novú hru.');return}
  if(location.protocol==='file:'){
   lobbyUI('Na hru cez server otvor zverejnenú verziu. Zo súboru môžeš použiť priame spojenie cez WebRTC.');return
  }
