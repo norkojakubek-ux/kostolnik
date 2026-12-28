@@ -1254,6 +1254,89 @@ body:has(#phone40:not([hidden])) :is(#hud,.tools){visibility:hidden!important}
 .is-touch #snowBtn44 kbd{display:none}
 .is-touch #hud #snowBtn44{min-height:44px;font-size:14px;gap:5px;padding:5px 9px}
 </style>
+<style>
+#kitLayer:has(#gridView45){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:#03060aaf}
+#kitLayer #kitCard:has(#gridView45){width:min(882px,100%);min-height:0;max-height:100%;padding:14px 19px 18px;background:linear-gradient(125deg,#222924,#111818 55%,#111819);border-color:#9c906b;border-radius:6px;box-shadow:0 12px 80px #000b,inset 0 0 0 3px #0e1313,inset 0 0 0 4px #90998533}
+#kitCard:has(#gridView45) header{padding:0 2px 10px;margin-bottom:12px;border-color:#94896f66}
+#kitCard:has(#gridView45) #kitTitle{font:normal clamp(17px,2.4vw,25px)/1.2 var(--serif);color:#e9dfc5;letter-spacing:.028em}
+#kitCard:has(#gridView45) #closeKit{width:37px;min-height:34px;color:#edddba;font:24px/1 system-ui;border-radius:3px;border:1px solid #98988865}
+#kitBody:has(#gridView45){padding:0;min-height:0;overscroll-behavior:contain}
+#gridView45{display:grid;grid-template-columns:1.28fr 1fr;gap:16px;min-width:0;font:15px/1.26 system-ui,sans-serif;--gold:#ffda8b;--green:#99e5bd}
+#kitBody #gridView45 button{margin:0;letter-spacing:normal;color:inherit;text-transform:none;text-shadow:none;box-shadow:none;font:inherit;min-width:0;touch-action:manipulation;cursor:pointer}
+#gridView45 .map45{min-width:0;display:grid;grid-template-rows:auto minmax(185px,1fr) auto;grid-template-columns:minmax(0,1fr);position:relative;background:repeating-linear-gradient(90deg,#6eabaf0e 0 1px,transparent 1px 18px),repeating-linear-gradient(#6eabaf0e 0 1px,transparent 1px 18px),radial-gradient(ellipse at 60% 48%,#142c2c,#0c1618);border:1px solid #778f8c56;box-shadow:0 2px 12px #0006 inset;border-radius:3px}
+#gridView45 .floors45,#gridView45 .legend45{display:flex;align-items:center;gap:4px;padding:12px 14px;min-width:0}
+#gridView45 .floors45 em,#gridView45 .legend45 b,#gridView45 strong{font:normal 12px/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.055em;color:#acb9ae}
+#gridView45 .floors45 em,#gridView45 .legend45 b{margin-left:auto}
+#gridView45 .legend45{grid-row:3;font-size:13px;border-top:1px solid #7182814f}
+#gridView45 .legend45 span{display:inline-flex;align-items:center;gap:9px;color:var(--green)}
+#gridView45 .legend45 span:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 9px}
+#gridView45.lost45 .legend45 span{color:#ffa37f}
+#kitBody #gridView45 .floors45 button{font-size:13px;min-height:36px;padding:2px 12px;border-radius:3px;border:1px solid #bad1c33d;color:#c0cec8}
+#kitBody #gridView45 .floors45 [aria-pressed=true]{color:#1c211f;border-color:#e7d4a9;background:#e7d4a9;font-weight:600}
+#gridView45 svg{position:absolute;inset:0;grid-row:2 / 3;grid-column:1 / 2;width:100%;height:100%}
+#gridView45 svg g[data-id]{fill:#253d40;stroke:#8baaa6;stroke-width:.137;cursor:pointer}
+#gridView45 svg g.on45{fill:#81542b;stroke:#ffd389}
+#gridView45 svg g.match45{stroke:white;stroke-width:.23}
+#gridView45 svg circle{fill:#0a1a1c;stroke-width:.108}
+#gridView45 svg text{font:bold 1.415px/1 ui-monospace,monospace;text-anchor:middle;fill:#d7e4dc;stroke:none;pointer-events:none}
+#gridView45 svg .on45 circle{fill:var(--gold);stroke:var(--gold)}
+#gridView45 svg .on45 text{fill:#382415}
+#gridView45.lost45 svg g[data-id]{opacity:.64;cursor:default}
+#gridView45 .lines45{display:grid;gap:4px;margin-top:10px}
+#kitBody #gridView45 .switch45{width:100%;background:linear-gradient(180deg,#313937,#272f2f);padding:4px 11px;border:1px solid #78847b5c;border-radius:4px;box-shadow:inset 0 1px 0 #ffffff09,0 1px 1px #0007;display:grid;grid-template-columns:23px 1fr 30px 39px;text-align:left;gap:10px;min-height:43px;line-height:1.1}
+#gridView45 .switch45 small,#gridView45 .switch45 b{color:#b0bdb7;font:12px ui-monospace,monospace;letter-spacing:.055em}
+#gridView45 .switch45 i{width:39px;height:20px;position:relative;border-radius:3px;background:#101718;box-shadow:inset 0 1px 2px #0009,0 1px #fffffe29}
+#gridView45 .switch45 i:before{content:'';position:absolute;left:2px;top:2px;width:17px;height:16px;border-radius:2px;background:linear-gradient(#bcbfb8,#747f7c);transition:transform .125s}
+#gridView45 .switch45.on45 i:before{transform:translateX(18px);background:linear-gradient(#ffeac1,#d89a4e);box-shadow:0 0 8px #f7bd565e}
+#kitBody #gridView45 .on45.switch45{border-color:#be985b8c;background:linear-gradient(#403d31,#332f27)}
+#gridView45 .switch45.on45 span,#gridView45 .switch45.on45 b{color:var(--gold)}
+#kitBody #gridView45 .switch45[data-id="-1"]{min-height:51px;background:#462f27;border-color:#ff99654d}
+#kitBody #gridView45 .on45[data-id="-1"]{background:#1d3932;border-color:#6bc4a580}
+#gridView45 .switch45[data-id="-1"] span{font-weight:600}
+#gridView45 .on45[data-id="-1"] :is(small,b,span){color:var(--green)}
+#gridView45 .on45[data-id="-1"] i:before{background:linear-gradient(#a6facd,#66a994);box-shadow:0 0 8px #51c17a5e}
+#kitBody #gridView45 button:focus-visible,#kitBody #gridView45 button.match45:enabled{border-color:#f5dcaa;outline:none}
+#kitBody #gridView45 button:disabled{opacity:.52;cursor:default}
+@media(max-height:594px),(max-width:760px){
+ #kitLayer:has(#gridView45){padding:5px}
+ #kitLayer #kitCard:has(#gridView45){padding:7px 10px 10px}
+ #kitCard:has(#gridView45) header{margin-bottom:5px;padding:0 0 4px}
+ #gridView45{gap:7px;grid-template-columns:1fr 1fr;font-size:13px}
+ #gridView45 .floors45,#gridView45 .legend45{padding:7px 9px}
+ #gridView45 .lines45{gap:2px;margin-top:5px}
+ #gridView45 .floors45 em{display:none}
+
+ #kitBody #gridView45 .switch45,#kitBody #gridView45 .switch45[data-id="-1"]{padding:3px 7px;gap:6px;min-height:clamp(33px,8.31dvh,41px);grid-template-columns:18px 1fr 25px 39px}
+}
+@media(max-width:550px){
+ #gridView45{grid-template-columns:100%;font-size:14px}
+ #gridView45 .map45{grid-template-rows:auto minmax(125px,23dvh) auto}
+ #kitBody #gridView45 .switch45,#kitBody #gridView45 .switch45[data-id="-1"]{min-height:40px}
+ #kitLayer:has(#gridView45){padding:3px}
+ #kitCard:has(#gridView45) #kitTitle{font-size:16px}
+}
+@media(max-height:435px) and (min-width:551px){
+ #gridView45 .map45{grid-template-rows:auto minmax(142px,1fr) auto;position:sticky;top:0;max-height:calc(100dvh - 74px)}
+ #gridView45 .legend45{font-size:12px}
+ #kitLayer #kitCard:has(#gridView45){padding:5px 9px 7px}
+ #kitCard:has(#gridView45) header{padding-bottom:2px;margin-bottom:3px}
+ #gridView45 .floors45 {padding:4px 8px}
+}
+
+@media(max-height:376px) and (min-width:551px){
+ #kitBody #gridView45 .rack45:has(.lines45 button:nth-child(8)){align-self:start}
+ #kitBody #gridView45:has(.lines45 button:nth-child(8)){grid-template-columns: minmax(185px,34%) 1fr}
+ #gridView45 .lines45:has(button:nth-child(8)){grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #kitBody #gridView45 .lines45:has(button:nth-child(8)) .switch45{grid-template-columns:17px minmax(0,1fr) 25px;min-height:clamp(43px,12.7dvh,49px);padding:3px 6px;font-size:12.5px;line-height:1.13}
+ #gridView45 .lines45:has(button:nth-child(8)) .switch45 i{display:none}
+ #gridView45:has(.lines45 button:nth-child(8)) .legend45 b{font-size:0}
+ #gridView45:has(.lines45 button:nth-child(8)) .legend45{justify-content:center}
+ #gridView45 .map45{min-height:0;max-height:calc(100dvh - 68px)}
+}
+@media(min-height:377px) and (max-height:390px) and (min-width:551px){
+ #kitBody #gridView45 .lines45:has(button:nth-child(8)) .switch45{min-height:32px}
+}
+</style>
 </head>
 <body class="booting36">
 <style>
@@ -1401,7 +1484,7 @@ const loading36=(()=>{
  #menu #start:disabled{position:relative;overflow:hidden;opacity:.82}
  #menu #start:disabled::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:var(--ready,2%);background:#fff5cb;box-shadow:0 -1px 8px #fff3cc90;transition:width .18s ease-out}
 </style>
-<!-- KOSTOLNÍK | Version 0.44.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.45.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -1726,7 +1809,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
 
 </style>
 <main id="menu">
- <div class="build43"><b>Alpha</b>0.44.0</div>
+ <div class="build43"><b>Alpha</b>0.45.0</div>
  <div class="art"></div><div id="particles"></div>
  <div class="filters26" aria-hidden="true"></div><div class="poster">
   <div class="location"><i></i>Vranov nad Topľou<i></i></div>
@@ -1898,7 +1981,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · ALPHA 0.44.0</small>
+  <small class="version">KOSTOLNÍK · ALPHA 0.45.0</small>
   
   <label for="music30">Hlasitosť hudby</label><input id="music30" type="range" min="0" max="100" value="55">
   <label for="radioVolume39">Hlasitosť spoluhráčov</label><input id="radioVolume39" type="range" min="0" max="100" value="75">
@@ -2101,6 +2184,33 @@ uniform highp sampler2DShadow court32;
  }
 uniform highp sampler3D outageField,walls32;
 uniform bool outageActive,blackout39;
+uniform highp int branches45;
+highp int railId45(float x,float y,float z){
+ if(y<-.51||z< -23.86||x>7.12||x< -51.12||z>28.12)return 30;
+ bool hi=y>=4.295;
+ if(hi&&z>19.39&&x>=-2.67&&x<=2.67)return 9;
+ if(x< -2.64&&z>11.30&&z<24.15&&y>9.52)return 10;
+ if(x>=-36.&&x< -25.6&&z>11.55&&z<13.45&&y>4.18+.614*max(0.,x+35.3))return 10;
+ if(x< -36.){
+   if(hi)return x< -41.?19:20;
+   if(z>=22.)return x< -44.?15:16;
+   if(z>=9.)return 14;
+   return x>=-44.?13:z< -1.?12:11;
+ }
+ if(z>=16.&&x< -14.){
+   if(hi)return z<20.?21:x< -30.5?22:x< -25.?23:x< -19.5?24:25;
+   if(z<20.)return x< -18.5?17:2;
+   return x< -26.?18:x< -18.5?3:4;
+ }
+ if(x>=(z< -10.?-5.241:-7.02)&&z<19.56&&y<15.71)return hi&&z>=14.45?8:0;
+ if(x>=-5.24)return 30;
+ if(hi&&z< -14.)return 7;
+ if(!hi&&z< -7.)return 1;
+ if(x>=-10.55&&z<=7.88&&z>=-7.)return 5;
+ if(x< -14.||z>24.2)return 30;
+ return hi?6:2;
+}
+
 uniform vec4 wallsB42,doorB42;
 uniform vec3 supplyB42;
 uniform vec4 walls41;     // xz bounds of the one local room on the priest's circuit
@@ -2822,13 +2932,14 @@ if(finishDetail34&&timber&&d<7.){
  }
  // Grid failure masks the building circuits without modifying damaged bulbs.
  bool indoor41=yard23==0&&P.y>-.51;
- bool naveZone41=abs(P.x)<(P.z< -10.14?5.241:7.075)&&P.z> -23.84&&P.z<19.56&&P.y<15.71;
  vec2 span41=min(P.xz-walls41.xy,walls41.zw-P.xz);
  bool inRoom41=supply41.z>0.&&min(span41.x,span41.y)>=0.&&P.y>=supply41.y-.02&&P.y<supply41.y+4.24;
  vec2 spanB42=min(P.xz-wallsB42.xy,wallsB42.zw-P.xz);
  bool inRoomB42=supplyB42.z>0.&&min(spanB42.x,spanB42.y)>=0.&&P.y>=supplyB42.y-.02&&P.y<supplyB42.y+4.24;
- float current41=blackout39?0.:naveZone41?supply41.x:inRoom41?supply41.z:inRoomB42?supplyB42.z:0.;
- inRoom41=inRoom41||inRoomB42;
+ highp int feed45=branches45==0?30:railId45(P.x,P.y,P.z);
+ bool manual45=((branches45 >> feed45)&1)!=0;
+ float current41=manual45?(feed45==0?supply41.x:1.):inRoom41?supply41.z:inRoomB42?supplyB42.z:0.;
+ inRoom41=inRoom41||inRoomB42||manual45;
  bool unpowered39=indoor41&&current41<.003;
  if(indoor41)outage.r=1.-(1.-outage.r)*current41;
  float warm=field.g*field.g*(1.-outage.r);
@@ -3550,13 +3661,13 @@ if(detail34>.5&&pool32>.018&&d<9.){
  }else if(P.x< -36.){
     if(P.z<9.)center38=loft38?vec2(60.):P.x< -44.?vec2(-47.5,P.z<0.?-5.66:3.94):vec2(-39.82,P.z<0.?-4.75:5.82);
     else if(P.z>22.)center38=loft38?vec2(60.):vec2(P.x< -44.?-47.66:-40.4,25.1);
-    else center38=P.x< -42.57?vec2(-46.1,P.z<15.32&&!loft38?11.60:18.91):vec2(-39.,loft38?12.53:18.84);
+    else center38=P.x< -42.57?vec2(-46.1,P.z<15.32&&!loft38?11.60:20.56):vec2(-39.,loft38?12.53:18.84);
     if(loft38&&P.z>=9.&&P.z<22.)center38=P.x< -41.?vec2(-46.,18.46):P.z<15.44?vec2(-38.16,12.53):vec2(-38.49,18.32);
     if(P.z>17.9&&!loft38)tulip38=vec2(P.x< -44.?-45.99:-42.,21.55);
     if(P.z<4.)tulip38=vec2(P.x< -47.5?-50.55:P.x< -40.?-43.55:-36.45,P.x< -47.5?.61:P.x< -40.?1.55:2.4);
  }else if(P.z>20.&&P.x< -14.){
     if(loft38)center38=vec2(-33.25+5.5*floor((P.x+36.)/5.5),23.13);
-    else center38=vec2(-21.68,24.38);
+    else center38=P.x< -26.?vec2(-31.5,23.5):P.x< -18.5?vec2(-21.68,24.38):vec2(-16.24,24.3);
  }else if(P.z>15.99&&P.z<=20.&&P.x< -14.){
     center38=vec2(loft38?-31.552+4.368*clamp(floor((P.x+33.736)/4.368),0.,3.):(P.x< -27.675?-31.71:-23.64),18.);
     if(!loft38)tulip38=P.z<18.?vec2(P.x< -24.75?-27.77:-21.74,16.45):vec2(P.x< -29.4?-35.36:-23.44,19.55);
@@ -3664,6 +3775,11 @@ if(detail34>.5&&pool32>.018&&d<9.){
    L+=(1.-outage.r)*vec3(1.,.724,.429)*(.131+.686*bounceN+glazeN)*(.44+.56*open32);
  }else if(inRoom41&&!glazed){
    L+=vec3(.138,.083,.045)*(1.-outage.r)*(.857+.126*norm.y);
+   if(manual45&&(feed45==9||feed45==10)){
+      vec3 task45=feed45==9?vec3(-P.x,2.75-mod(P.y-4.295,5.9),22.78-P.z):vec3(mod(-P.x,5.)-2.5,11.44-P.y,12.54-P.z);
+      float rr45=dot(task45,task45);
+      L+=vec3(.69,.419,.205)*(1.-outage.r)*(.3+.7*max(0.,dot(norm,task45)*inversesqrt(rr45+.02)))/(1.+.54*rr45);
+   }
  }
  // Soft spill off the upper limestone. In darkness the two votives and
  // the blue window are the only local sources on the stair.
@@ -5657,7 +5773,7 @@ function initGL(){
   loc.wicks39=gl.getUniformLocation(program,'wicks39[0]');
   loc.ion43=gl.getUniformLocation(program,"ion43");
   loc.votive42=gl.getUniformLocation(program,'votive42[0]');
-  loc.blackout39=gl.getUniformLocation(program,'blackout39');
+  loc.branches45=gl.getUniformLocation(program,"branches45");loc.blackout39=gl.getUniformLocation(program,'blackout39');
   loc.supply41=gl.getUniformLocation(program,'supply41');
   loc.walls41=gl.getUniformLocation(program,'walls41');
   loc.door41=gl.getUniformLocation(program,'door41');
@@ -6100,7 +6216,7 @@ function draw(mesh){
   }
   if(winter26?(k==='oakSpray23'||k==='verge31'||k==='fallen34'||k.startsWith('blossom23')):k==='twig31')continue;
   if(loc!==local33.loc){
-    gl.bindTexture(gl.TEXTURE_2D,winter26&&k.startsWith('vtLeaves')&&k!=='vtLeaves5'&&tex.twig31?tex.twig31:(((cut39||!cctv?.on)&&(k.startsWith('live')||k==='deskInfo'))||(k.startsWith('live')&&cameras[+k.slice(4)]?.broken15))?tex.dead:tex[k]);
+    gl.bindTexture(gl.TEXTURE_2D,winter26&&k.startsWith('vtLeaves')&&k!=='vtLeaves5'&&tex.twig31?tex.twig31:(((cut39||!cctv?.on)&&(k.startsWith('live')||k==='deskInfo'))||(k.startsWith('live')&&deadFeed45(cameras[+k.slice(4)])))?tex.dead:tex[k]);
     const material=winter26&&k==='hedge23'?-3:(k==='deskInfo'||k.startsWith('live'))?99:sheen[k]||0;
     if(material!==lastSurface){gl.uniform1i(loc.surface,material);lastSurface=material}
     if(loc.scan34)gl.uniform1i(loc.scan34,scans34[k]||0);
@@ -6349,7 +6465,7 @@ function project39(cam,sy,cy,cp,sp,zoom,aspect,ok){
  gl.uniform2f(loc.focus,zoom/aspect,zoom);
  gl.uniform2f(loc.size,monitor?feedW42:canvas.width,monitor?feedH42:canvas.height);gl.uniform1f(loc.time,time);gl.uniform1f(loc.moonThrough36,cloudTransmission36(time));
  gl.uniform1f(loc.skyFlash,cryptView(cam)?0:stormFlash14);
- gl.uniform1i(loc.blackout39,+cut39);
+ gl.uniform1i(loc.blackout39,+cut39);gl.uniform1i(loc.branches45,powered45());
  const room41=litRoom41;
  if(room41){
     gl.uniform4f(loc.walls41,room41.x0,room41.z0,room41.x1,room41.z1);
@@ -8110,7 +8226,7 @@ function trimLamp30(cam){
  if(!guard.sitting&&!guard.sleeping&&guard.stunUntil<=time&&!lampPath30(guard.x,guard.z,x,z,f)){lantern=dark30;return}
  if((cam.y-4.3)*(y-4.3)<0){
   const k=(4.3-y)/(cam.y-y),a=x+(cam.x-x)*k,b=z+(cam.z-z)*k;
-  if((abs(a)>6.94||b>14.35||b< -19)&&!onFlight(a,b,f)){lantern=dark30;return}
+  if((abs(a)>6.94||b>14.35||b< -19)&&!overWell45(a,b)&&!onFlight(a,b,f)){lantern=dark30;return}
  }
  if(!lampPath30(x,z,cam.x,cam.z,f))lantern=dark30
 }
@@ -8192,7 +8308,7 @@ function trimSecond42(cam){
  if(!keepers42[1].sitting&&!keepers42[1].sleeping&&keepers42[1].stunUntil<=time&&!lampPath30(keepers42[1].x,keepers42[1].z,x,z,f)){secondLight42=dark30;return}
  if((cam.y-4.3)*(y-4.3)<0){
   const k=(4.3-y)/(cam.y-y),a=x+(cam.x-x)*k,b=z+(cam.z-z)*k;
-  if((abs(a)>6.94||b>14.35||b< -19)&&!onFlight(a,b,f)){secondLight42=dark30;return}
+  if((abs(a)>6.94||b>14.35||b< -19)&&!overWell45(a,b)&&!onFlight(a,b,f)){secondLight42=dark30;return}
  }
  if(!lampPath30(x,z,cam.x,cam.z,f))secondLight42=dark30
 }
@@ -8506,7 +8622,7 @@ function presentTaper43(g,cam,w){
  if(abs(cam.y-y)>4.37)return;
  if((cam.y-upperY)*(y-upperY)<0){
   const k=(upperY-y)/(cam.y-y),a=x+(cam.x-x)*k,b=z+(cam.z-z)*k;
-  if((abs(a)>6.94||b>14.35||b< -19)&&!onFlight(a,b,g.floor))return
+  if((abs(a)>6.94||b>14.35||b< -19)&&!overWell45(a,b)&&!onFlight(a,b,g.floor))return
  }
  if(lampPath30(g.x,g.z,x,z,g.floor)&&lampPath30(x,z,cam.x,cam.z,g.floor))tapers43.push(w)
 }
@@ -8798,13 +8914,13 @@ function clockArms45(cam){
 }
 function animatedScene(g,cam){
  queuedModels.length=0;clockArms45(cam);
- drawCradle44(cam);
+ drawCradle44(cam);drawPanels45(cam);
  if(!cryptView(cam))for(const a of buttons41){
    if(visibleSphere(a.x,a.y,a.z,.314))cacheScenePart(a.slot,cut39?-1:+nave41,switchPiece41,a)
  }
  if(!cryptView(cam)&&visibleSphere(-5.65,1.838,-13.206,.855)){
    const t=clamp((time-flipTime39)/.16);
-   cacheScenePart(panelSlot39,(cut39?-1:1)*(1+Math.round(9*t)+(litRoom41||litOther42?16:0)+(cctv.on?32:0)),lever39,(cut39?-1:1)*(2*t*t*(3-2*t)-1))
+   cacheScenePart(panelSlot39,(cut39?-1:1)*(1+Math.round(9*t)+(powered45()&boards45[0].bits?16:0)+(cctv.on?32:0)),lever39,(cut39?-1:1)*(2*t*t*(3-2*t)-1))
  }
  yuletide26(cam);
  if(winter26&&!cryptView(cam)&&cam.y<9.5)cacheScenePart(casements30,nightWindows.length,snowSills30);
@@ -9060,7 +9176,7 @@ room(1,5,'Kaplnka',-21,-23,-7,-14,'oak');
 room(1,6,'Chór s organom',-7,14.45,7,19.4,'oak');
 room(1,5,'Kaplnka',-7,-17.96,-5.24,-14.78,'tile',false);
 mapMarkers[0][3][2]=-44.8;mapMarkers[0][3][3]=18.69;
-mapMarkers[1][0][3]=18.8;mapMarkers[1][3][2]=-12.275;mapMarkers[1][3][3]=8.1;
+mapMarkers[1][0][3]=20.81;mapMarkers[1][3][2]=-12.275;mapMarkers[1][3][3]=8.1;
 // Each landing is linked only to the adjoining steps above and below it.
 const inAttic=(x,z,f)=>f>=2&&f<=5&&x< -2.626||f===1&&x>=-36&&x< -33.9&&z>11.5&&z<13.5;
 const inTower=(x,z,f)=>f>1&&!inAttic(x,z,f)||f===1&&z>19.405&&abs(x)<2.64;
@@ -9088,7 +9204,10 @@ for(let f=1;f<=13;f++){
  }
 }
 function roomAt(x,z,f=0){for(let r of inCrypt(x,z,f)?cryptRooms:rooms[f])if(x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1)return r}
-function walkable(x,z,f=0){return !!roomAt(x,z,f)}
+function overWell45(x,z){
+ return x> -49&&x< -42.72&&z>16.3&&z<19.61
+}
+function walkable(x,z,f=0){return !(f===1&&overWell45(x,z))&&!!roomAt(x,z,f)}
 function locationOf(x,z,f){
  let s=onFlight(x,z,f);
  if(s)return s.name;
@@ -9691,7 +9810,7 @@ closets.push([-14.573,21.41,-PI/2,0],[-17.935,24.741,PI/2,0],[-24.38,21.347,PI/2
 for(let j=0;j<4;j++)closets.push([-33.25+j*5.5+(j%2?-1:1)*1.72,20.7,PI,1]);
 function patrolTour(side){
  const near=[[0,4.76],[side*5,4.76],[side*5,13.1],[0,13.1],[0,-2.61],[0,-11.89],[-2.8,-14.92]];
- const far=[[-9,-14.92],[-12.25,-8.84],[-12.25,8.2],[-12.25,18.25],[-16.25,18.25],[-16.25,22.45],[-20.54,22.45],[-20.54,18.35],[-37.9,18.48],[-39.4,6],[-38.66,18.31],[-49.82,15.05,1],[-45.3,18.57,1],[-25.2,18.13,1],[-12.32,18.12,1],[-5,16.23,1],[-11.9,17.07,1],[-11.48,-18.42,1],[-9.175,-8.23,1],[-9.175,3.54],[-11.85,-9.62],[-8.23,-15.1],[-3.4,-15.01]];
+ const far=[[-9,-14.92],[-12.25,-8.84],[-12.25,8.2],[-12.25,18.25],[-16.25,18.25],[-16.25,22.45],[-20.54,22.45],[-20.54,18.35],[-37.9,18.48],[-39.4,6],[-38.66,18.31],[-49.82,15.05,1],[-45.3,20.64,1],[-25.2,18.13,1],[-12.32,18.12,1],[-5,16.23,1],[-11.9,17.07,1],[-11.48,-18.42,1],[-9.175,-8.23,1],[-9.175,3.54],[-11.85,-9.62],[-8.23,-15.1],[-3.4,-15.01]];
  return near.concat(far).map(([x,z,f])=>[x,z,f||0])
 }
 
@@ -9758,7 +9877,7 @@ function conventMaterials(){
 // Cut a rectangular stairwell out of every upper slab and the ceiling below it.
 function tilesAround(r,cut){
  let parts=[[r.x0,r.z0,r.x1,r.z1]];
- if(cut)for(let s of stairs){
+ if(cut)for(let s of [...stairs,{ax:-49,bx:-42.72,az:17.955,bz:17.955,dx:1,dz:0,w:3.31}]){
   let x=min(s.ax,s.bx)-abs(s.dz)*s.w*.5,z=min(s.az,s.bz)-abs(s.dx)*s.w*.5,
   X=max(s.ax,s.bx)+abs(s.dz)*s.w*.5,Z=max(s.az,s.bz)+abs(s.dx)*s.w*.5;
   parts=parts.flatMap(([l,t,h,b])=>{
@@ -9917,7 +10036,7 @@ function staircase(s){
   box(i*run-.009,h-rise,0,.024,rise,w*.58,'velvet',0x6a4940)
  }
  for(let i of [-1,1]){
-  let t=i*w*.5;
+  let t=i*(w*.5-(monastery?.245:0));
   for(let j=0;j<=steps;j++){
    let h=j*rise,x=j*run;
    const spindle=[[0,.022],[.13,.025],[.257,.018],[.37,.034],[.404,.031],[.438,.019],[.766,.022],[.827,.031],[.881,.024],[1.016,.022]];
@@ -9943,7 +10062,7 @@ function staircase(s){
 }
 
 </script>
-<script src="basilica24.js?v=0.44.0"></script>
+<script src="basilica24.js?v=0.45.0"></script>
 <script>
 'use strict';
 // Parish and monastery meet at the two inconspicuous doors. The vestibule
@@ -9955,7 +10074,7 @@ function isMonastery(x,z,f=0){
 function createPriest(level){
   const patrol=[[-39.4,18.3,0],[-37.8,11.1,0],[-39.4,6.6,0],[-46.2,5.75,0],
     [-31.5,18.2,0],[-38.8,17.4,0],[-40.5,18.41,0],[-47.6,18.32,0],
-    [-49.8,15.05,1],[-45.3,18.54,1],[-34.82,18.4,1],[-23.2,18.11,1],[-37.18,18.27,1]];
+    [-49.8,15.05,1],[-45.3,20.66,1],[-34.82,18.4,1],[-23.2,18.11,1],[-37.18,18.27,1]];
   
   const spawn=patrol[Math.floor(Math.random()*patrol.length)];
   return new Pursuit({bounds:plan.bounds,blocks,patrol,spawn,level,isPriest:true});
@@ -10435,7 +10554,7 @@ class Pursuit {
           const z=oz+j*cell,row=base+j*W;
           for(let i=left;i<=end;i++){
             const x=ox+i*cell;
-            if(!this.owns(x,z,f))continue;
+            if(!this.owns(x,z,f)||f===1&&overWell45(x,z))continue;
             let belongs=true;
             for(let k=0;k<flights.length;k++){
               const s=flights[k];
@@ -11373,6 +11492,7 @@ function paintMap(f){
   s+=line(-34,gate.z,-29,gate.z,'#e07759',.46)+line(-1.465,19.33,1.465,19.33,'#f3dead',.51);
   s+=line(-5.09,-10,4.93,-10,'#242d32',.31)+line(-16.88,-10,-7.11,-10,'#242d32',.32)
  }else{
+  s+=rect(-49,16.3,-42.72,19.61,'#10151a',attr('#b8a37d',.15));
   s+=rect(-2.16,14.95,2.16,17.55,'#88765c77');
   for(let x of [-1.89,1.89])for(let z of [15.16,17.57])s+=rect(x-.17,z-.17,x+.17,z+.17,'#d3b88a');
   s+=line(-7,-17.90,-7,-14.84,'#5bf0fa',.39)+line(-7,17.1,-7,17.19,'#2c3333',.35);
@@ -11404,7 +11524,7 @@ function paintMap(f){
    s+='<text x="'+X(z)+'" y="'+(Y(x)+.674)+'" text-anchor="middle" fill="'+(key?'#ffcd70':'#f7e4c4')+'" font-family="Georgia,serif" font-size="2.29" stroke="#14181c" stroke-width=".24" paint-order="stroke">'+n+'</text>'
  }
  if(!inCrypt(p.x,p.z,p.floor)&&(p.floor===f||f===1&&inAttic(p.x,p.z,p.floor))&&!(f&&inTower(p.x,p.z,p.floor)))s+='<g transform="translate('+X(p.z)+' '+Y(p.x)+') rotate('+(p.yaw*180/PI)+')"><circle r="1.46" fill="#60ece6" opacity=".21"/><path d="M1.72 0L-.91 -1L-.49 0L-.91 1Z" stroke="#071d25" fill="#84fff0" stroke-width=".17"/></g>';
- s+=mapKeyMarker(f);
+ s+=gridMarker45(f)+mapKeyMarker(f);
  if(f&&inTower(p.x,p.z,p.floor))s+='<path d="M2.3 51l.8 -.8 .8 .8 -.8 .8Z" fill="#94f4ec"/>';
  $('chart').innerHTML=s+'</svg>';
  $('lower').classList.toggle('chosen',f===0);$('higher').classList.toggle('chosen',f===1);
@@ -11458,11 +11578,11 @@ function storeWave26(k,pcm){
 // A blocked worker or a very early sound falls back to one lazy sample.
 function primeAudio26(bank){
  if(typeof Worker==='undefined'||typeof Blob==='undefined')return;
- const names=['tile','ring','wood','creak','wick','hinge','slide','handle','sleeve','rug','gate','vault30','gravel','snow','mud','stone','latch','stop','press'];
+ const names=['tile','ring','wood','creak','wick','hinge','slide','handle','sleeve','rug','gate','vault30','gravel','snow','mud','stone','latch','stop','press','arc450','arc451','arc452','contact450','contact451','contact452','contact453','contact454','contact455'];
  let url,worker;
  const tidy=()=>{worker?.terminate();if(url)URL.revokeObjectURL(url);url=null};
  try{
-  const code='const PI=Math.PI,TAU=PI*2;'+variants28.toString()+';'+renderWave26.toString()+
+  const code='const PI=Math.PI,TAU=PI*2;'+variants28.toString()+';'+renderArc45.toString()+';'+renderWave26.toString()+
    ';onmessage=e=>{for(let i=0;i<4;i++)for(let name of e.data)if(i<variants28(name)){let p=renderWave26(name,i);postMessage([name+i,p],[p.buffer])}postMessage(null)}';
   url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
   worker=new Worker(url);worker.onerror=tidy;
@@ -11474,9 +11594,103 @@ function primeAudio26(bank){
  }catch{tidy()}
 }
 function variants28(name){
+ if(name.startsWith('arc45'))return 3;
  return /^(vault30|wood|creak|hinge|gate|handle|slide|press|latch|stop)$/.test(name)?4:2
 }
+function renderArc45(name,index){
+ const rate=24000,tau=Math.PI*2,contact=name.startsWith('contact45'),k=+name.slice(-1);
+ const pocket=k===1,scope=k===2,reset=[.204,.094,.267][k];
+ const n=Math.ceil(rate*(contact?(k===5?.335:.228):reset+(pocket?.119:.19)));
+ const out=new Float32Array(n);
+ const scale=[.979,1.022,1][index],rnd=Math.random;
+ // A damped resonator with an exponential pitch drop. Add a little
+ // inharmonic modulation to the coil, keeping percussion transients clean.
+ function ring(t,seconds,hz,level,end=hz,bend=.024,fm=0){
+  let j=Math.floor(t*rate),p=0,f=(hz-end)*tau/rate,vol=level;
+  const limit=Math.min(n,j+Math.floor(seconds*rate)),base=end*tau/rate;
+  const fade=Math.exp(-5.65/(seconds*rate)),decay=Math.exp(-1/(bend*rate));
+  for(;j<limit;j++){
+   p+=base+f;f*=decay;
+   out[j]+=vol*Math.sin(p+(fm?fm*Math.sin(1.47*p):0));vol*=fade
+  }
+ }
+ function grit(t,seconds,lo,hi,gain,rise=.00032){
+  let i=Math.floor(t*rate),a=0,b=0,c=0;
+  const l=1-Math.exp(-tau*lo/rate),h=1-Math.exp(-tau*hi/rate);
+  const a0=i,limit=Math.min(n,i+Math.floor(seconds*rate)),fade=Math.exp(-5.4/(rate*seconds));
+  for(;i<limit;i++){
+   a+=h*(2*rnd()-1-a);b+=h*(a-b);c+=l*(b-c);
+   out[i]+=gain*(b-c)*Math.min(1,(i-a0)/(rate*rise));gain*=fade
+  }
+ }
+ function spark(t,g){
+  grit(t,.014,1900,8350,1.12*g,.00009);
+  grit(t+.0013,.022,520,3830,.55*g);
+  ring(t,.012,2280+620*rnd(),.19*g,439,.002,1.22)
+ }
+ function clack(t,g,h){
+  grit(t,.026,630,6820,g);
+  ring(t,.029,679*h,.33*g,296*h,.005);
+  ring(t+.0003,.035,2137*h,.18*g);
+  ring(t+.001,.05,3784*h,.07*g)
+ }
+ if(contact){
+  // The target speaks only after host confirmation. Keep its onset short,
+  // then let a distinct material ring come through the electrical tick.
+  const h=[511,265,2330,1185,1640,156][k]*scale;
+  const dur=[.109,.106,.166,.216,.107,.177][k];
+  spark(.0001,.79);
+  grit(.002,.076,k===1?85:360,k===5?1700:3850,.9);
+  ring(.001,dur,h,.41,k===5?64:k===1?201:h*.972);
+  ring(.001,dur*.69,h*1.713,.19);
+  if(k===2||k===3)ring(.002,.169,h*2.636,.124);
+  if(k===4||k===5){
+   const times=k===4?[.012,.029,.057,.118]:[.014,.023,.042,.062,.088,.106,.143,.208,.246];
+   for(const at of times){
+    const g=(1-at*3)*(.64+.46*rnd());
+    spark(at+.004*rnd(),g);ring(at,.05,540+220*rnd(),.16*g,142,.012,.98)
+   }
+  }
+ }else{
+  // Layer a ceramic switch, capacitor crack and pressure wave. The second
+  // harmonic of the bass survives on speakers that roll off below 100 Hz.
+  clack(0,.51,scale);
+  spark(.002,1.23);
+  const base=[55,94,63][k]*scale,L=[.262,.133,.322][k];
+  const h=[1010,1610,1350][k]*scale,d=[.14,.074,.198][k];
+  ring(.003,L,base*4,.516,base,.012);
+  ring(.004,L*.82,base*7.9,.26,base*2.013,.011);
+  ring(.004,L*.41,base*10,.119,base*3.13,.009);
+  grit(.002,L*.75,64,1140,1.28);
+  grit(.001,d,660,6990,.84);
+  ring(.002,d,h,.255,h*.173,d*.14,.97);
+  ring(.0025,d*.74,h*1.61,.14,h*.227,d*.15,1.22);
+  // A fan of staggered arcs, a short sidearm doublet, or a tight
+  // discharge followed by a longer, pitched-down coil resonance.
+  if(scope){
+   ring(.009,.206,2390*scale,.18,337,.028,1.13);
+   grit(.016,.192,280,2140,.85,.009)
+  }
+  const times=pocket?[.012,.031,.042]:scope?[.016,.031,.061,.084,.126]:[.007,.012,.018,.023,.031,.052,.086];
+  for(const at of times)spark(at+.003*rnd(),(.52+.39*rnd())*(1-at*5));
+  // A faint spring release and two asymmetric latch clicks. All end
+  // inside the model's normal trigger interval, including pitch drift.
+  const a=reset+(index-1)*.003,g=pocket?.32:.46,b=a+[.066,.034,.094][k];
+  grit(a-.024,b-a+.041,650,4670,.301,.02);
+  clack(a,g*.66,1.21*scale);clack(b,g,.82*scale);
+  ring(a,b-a+.043,756*scale,.05,1403,.033,.58);
+  ring(b,.074,314,.113,162,.012)
+ }
+ // Round the peaks before the shared master limiter and remove any DC.
+ let low=0;
+ for(let j=0;j<n;j++){
+  const y=Math.tanh(1.24*out[j]);low+=.005*(y-low);
+  out[j]=.88*(y-low)*Math.min(1,(n-j-1)/180)
+ }
+ return out
+}
 function renderWave26(name,index){
+ if(name.startsWith('arc45')||name.startsWith('contact45'))return renderArc45(name,index);
  const rate=24000,dur=name==='creak'||name==='hinge'||name==='slide'||name==='gate'?.58:.39;
  const a=new Float32Array(Math.ceil(rate*dur)),j=index?1.09:.94;
  // Broad-band friction with separate rise and release and a moving cutoff.
@@ -11704,6 +11918,7 @@ function material26(p){
  if(inCrypt(x,z,f))return 'vault30';
  if(inTower(x,z,f)||inAttic(x,z,f)||!f&&pulpitHeight30(x,z)>0)return 'wood';
  const stair=onFlight(x,z,f);
+ if(stair===stairs[0])return 'tile';
  if(stair)return Math.abs(across(stair,x,z))<stair.w*.29?'rug':'wood';
  const r=roomAt(x,z,f);
  if(r?.m==='church'&&z< -13.1)return 'rug';
@@ -11715,6 +11930,7 @@ function walls26(x,z,f,listener=player){
  const u=listener.x,v=listener.z,pf=listener.floor;
  if(f!==pf){
   if(abs(pf-f)===1&&(onFlight(u,v,pf)||onFlight(x,z,f)))return .47;
+  if((f===0&&pf===1||f===1&&pf===0)&&overWell45(mix(x,u,f?.31:.69),mix(z,v,f?.31:.69)))return .31;
   if((f===0&&pf===1||f===1&&pf===0)&&abs(x)<6.98&&abs(u)<6.98&&z> -10&&v> -10&&z<19.39&&v<19.39){
    // Test the sightline at the choir slab, keeping the open gallery live.
    const a=f===1?z:v,b=f===1?v:z;
@@ -15072,7 +15288,7 @@ const walks42=[
  [2,0,-40,12.1,-37.1,20.45],[2,0,-49.81,.32,-46.3,7.5],
  [2,0,-43.1,-8.6,-37,.53],[2,0,-49.69,-8,-45.1,-2.45],
  [3,1,-34.9,16.88,-24.86,19.14],[3,1,-23.28,16.9,-14.92,19.03],
- [3,1,-40,10.03,-37.24,20.5],[3,1,-49.65,17.13,-42.48,20.5],
+ [3,1,-40,10.03,-37.24,20.5],[3,1,-49.65,20.11,-42.48,21.29],
  ...Array.from({length:4},(_,i)=>[3,1,-34.1+i*5.5,21.2,-32.4+i*5.5,24.29]),
  [4,1,-13.23,-12.9,-11.27,-4],[4,1,-13.22,-2.2,-11.3,6.17],
  [4,1,-13.23,9.8,-11.27,15.1],[4,1,-19.91,-21,-9.6,-15.4],
@@ -15386,6 +15602,7 @@ let cameras=feeds24.slice(0,6),overview=6;
 let tileWidthUniform;
 let cctv=null,displayPass=null,signal=[],lastTile=-1,geometryStamp='',squares=[];
 function resetSecurity(){
+ mask45=trips45=0;view45=null;for(const g of priests42)g.heldOff45=null;
  cut39=false;flipTime39=-2;resetLamps41();
  overview=[6,8,12,6][level]||6;
  cameras=feeds24.slice(0,overview);
@@ -15483,7 +15700,7 @@ function refreshWall(count=1){
  if(cut39||!cctv.on)return;
  for(let j=0;j<count;j++){
   lastTile=(lastTile+1)%overview;let v=cameras[lastTile];
-  if(!v.broken15)render(v,v.wing?priest:guard,'live'+lastTile);
+  if(!deadFeed45(v))render(v,v.wing?priest:guard,'live'+lastTile);
   signal[lastTile]=time
  }
 }
@@ -15511,7 +15728,7 @@ function layoutWall(){
 function drawWall(){
  resize();layoutWall();
  if(feed!==overview){
-  let c=cameras[feed];if(c.broken15){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);return}render(c,localGuard(c.x,c.z,c.y>6?1:0),false,squares[feed]);return
+  let c=cameras[feed];if(deadFeed45(c)){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);return}render(c,localGuard(c.x,c.z,c.y>6?1:0),false,squares[feed]);return
  }
  if(signal.length!==overview){refreshWall(1);lastCapture=time}
  else if(time-lastCapture>(touch?.029:max(.033,.336/overview))||time<lastCapture){lastCapture=time;refreshWall()}
@@ -15519,7 +15736,7 @@ function drawWall(){
  gl.disable(gl.DEPTH_TEST);gl.useProgram(displayPass);gl.activeTexture(gl.TEXTURE0);
  gl.uniform1f(tileWidthUniform,Math.min(1,squares[0][2]*9/(16*squares[0][3])));
  for(let i=0;i<overview;i++){
-   gl.viewport(...squares[i]);gl.bindTexture(gl.TEXTURE_2D,cameras[i].broken15?tex.dead:tex['live'+i]);gl.drawArrays(gl.TRIANGLES,0,3)
+   gl.viewport(...squares[i]);gl.bindTexture(gl.TEXTURE_2D,deadFeed45(cameras[i])?tex.dead:tex['live'+i]);gl.drawArrays(gl.TRIANGLES,0,3)
  }
  gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.viewport(0,0,canvas.width,canvas.height)
 }
@@ -15552,7 +15769,7 @@ function drawDeskStatus(){
   c.fillStyle='#a1b5b4';c.font='24px monospace';c.fillText('STARÁ SAKRISTIA',34,105);
   for(let j=0;j<6;j++){
    c.fillStyle='#18302f';c.fillRect(34+j*119,144,106,46);
-   c.fillStyle=cameras[j].broken15?'#de6a56':'#6fb59d';c.fillRect(47+j*119,162,10,10);
+   c.fillStyle=deadFeed45(cameras[j])?'#de6a56':'#6fb59d';c.fillRect(47+j*119,162,10,10);
    c.fillStyle='#d7efdd';c.fillText('0'+(1+j),75+j*119,175)
   }
  },false)
@@ -15600,7 +15817,7 @@ function switchPiece41(a){
 }
 function switchAt41(p){
  if(p.floor||p.hidden||p.out26||p.tied)return -1;
- for(let i=0;i<2;i++){
+ for(let i=0;i<1;i++){
   const a=buttons41[i],x=a.x-a.s*.087-p.x,z=a.z+a.c*.087-p.z;
   if(x*x+z*z>2.37||x*a.s-z*a.c<.012)continue;
   const forward=x*sin(p.yaw)-z*cos(p.yaw);
@@ -15708,11 +15925,11 @@ function intactLamp41(room){
 }
 function updateLamps41(){
  if(alarm41)respond41();
- if(cut39||!keeperVisible)return;
+ if(!keeperVisible)return;
  for(const g of priests42){
-  const room=g.floor<=1&&g.x< -14?roomAt(g.x,g.z,g.floor):null;
+  const room=g.floor<=1&&g.x< -14&&!boardOff45(g.floor+1)?roomAt(g.x,g.z,g.floor):null;
   if(room!==g.enter42){
-   g.enter42=room;g.arrival42=time;
+   g.enter42=room;g.arrival42=time;g.heldOff45=null;
    roomLamp41(null,false,!!g.alt42)
   }
   const lamp=g.alt42?litOther42:litRoom41;
@@ -15720,7 +15937,7 @@ function updateLamps41(){
    if(!intactLamp41(lamp))roomLamp41(null,true,!!g.alt42);
    continue
   }
-  if(g.stunUntil>time||g.grab39||!room||!chambers41.includes(room)||!intactLamp41(room))continue;
+  if(g.stunUntil>time||g.grab39||!room||room===g.heldOff45||!chambers41.includes(room)||!intactLamp41(room))continue;
   if(upperHall44(room)&&g.mode==='patrol'&&!g.inspection)continue;
   if(time-g.arrival42>=(g.mode==='patrol'?.62:.26)-.066*g.level)roomLamp41(room,false,!!g.alt42)
  }
@@ -15729,14 +15946,205 @@ function roomOn42(r,x,y,z){
  return !!r&&x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1&&y>=r.f*upperY-.02&&y<r.f*upperY+4.24
 }
 function inCircuit41(x,y,z){
- if(cut39)return false;
- if(nave41&&abs(x)<(z< -10.14?5.241:7.075)&&z<19.56&&z> -23.84&&y<15.71)return true;
- return roomOn42(litRoom41,x,y,z)||roomOn42(litOther42,x,y,z)
+ return !!(powered45()&(1<<railId45(x,y,z)))||roomOn42(litRoom41,x,y,z)||roomOn42(litOther42,x,y,z)
 }
-function nearBreaker39(p){
- const dx=breaker39.x-p.x,dz=breaker39.z-p.z,r=hypot(dx,dz);
- return !p.floor&&!p.tied&&!p.out26&&!p.hidden&&dx>0&&r<1.56&&abs(dz)<1.17&&
-     dx*sin(p.yaw)-dz*cos(p.yaw)>.69*r&&guard._clear(p.x,p.z,breaker39.x,breaker39.z,1.88,0)
+function railId45(x,y,z){
+ if(y<-.51||z< -23.86||x>7.12||x< -51.12||z>28.12)return 30;
+ const hi=y>=4.295;
+ if(hi&&z>19.39&&x>=-2.67&&x<=2.67)return 9;
+ if(x< -2.64&&z>11.30&&z<24.15&&y>9.52)return 10;
+ if(x>=-36.&&x< -25.6&&z>11.55&&z<13.45&&y>4.18+.614*Math.max(0.,x+35.3))return 10;
+ if(x< -36.){
+   if(hi)return x< -41.?19:20;
+   if(z>=22.)return x< -44.?15:16;
+   if(z>=9.)return 14;
+   return x>=-44.?13:z< -1.?12:11;
+ }
+ if(z>=16.&&x< -14.){
+   if(hi)return z<20.?21:x< -30.5?22:x< -25.?23:x< -19.5?24:25;
+   if(z<20.)return x< -18.5?17:2;
+   return x< -26.?18:x< -18.5?3:4;
+ }
+ if(x>=(z< -10.?-5.241:-7.02)&&z<19.56&&y<15.71)return hi&&z>=14.45?8:0;
+ if(x>=-5.24)return 30;
+ if(hi&&z< -14.)return 7;
+ if(!hi&&z< -7.)return 1;
+ if(x>=-10.55&&z<=7.88&&z>=-7.)return 5;
+ if(x< -14.||z>24.2)return 30;
+ return hi?6:2;
+}
+// R1 serves the church only. The rectory has a local distribution board on each floor.
+// Bit 0 uses the latching nave contactor so that the keeper can reset it in person.
+const boards45=[
+ {x:-5.68,z:-13.2055,f:0,c:0,s:1,title:'Kostol',pages:[[0,1,2,3,4,5],[6,7,8,9]]},
+ {x:-36.168,z:16.48,f:0,c:0,s:1,title:'Fara · prízemie',slot:{},pages:[[14,11,12,13,15,16,17,18]]},
+ {x:-31.378,z:19.8,f:1,c:-1,s:0,title:'Fara · poschodie',slot:{},pages:[[19,20,21,22,23,24,25,10]]}
+];
+const circuitNames45=['Bazilika','Stará sakristia','Kostolná chodba','Sakristia','Predná sakristia','Schodisko','Horná chodba','Kaplnka','Chór s organom','Zvonica','Povala','Jedáleň','Kuchyňa','Pracovňa','Hlavná hala','Hosťovská izba I','Hosťovská izba II','Kláštorná chodba','Zamrežaný východ','Podesta','Predsieň','Chodba pri izbách','Izba kňaza I','Izba kňaza II','Izba kňaza III','Izba kňaza IV'];
+for(const a of boards45){
+ a.ids=a.pages.flat();a.bits=a.ids.reduce((m,i)=>m|(1<<i),0)
+}
+let mask45=0,trips45=0,view45=null;
+function boardOff45(id){return id===0?cut39:!!(trips45&id)}
+function powered45(){
+ return (mask45|+nave41)&((cut39?0:boards45[0].bits)|(trips45&1?0:boards45[1].bits)|(trips45&2?0:boards45[2].bits))
+}
+function roomLine45(r){return r?railId45((r.x0+r.x1)/2,r.f*upperY+1.6,(r.z0+r.z1)/2):30}
+function active45(){return powered45()|((1<<roomLine45(litRoom41))|(1<<roomLine45(litOther42)))&0x3ffffff}
+function dockCut45(){const d=phone40?.dock;return d?boardOff45(zone45(d.x,d.z,d.f)):cut39}
+function zone45(x,z,f){
+ const bit=1<<railId45(x,upperY*f+1.6,z);
+ return boards45[1].bits&bit?1:boards45[2].bits&bit?2:0
+}
+function deadFeed45(c){if(!c||c.broken15)return true;const id=zone45(c.x,c.z,+(c.y>6));return id!==0&&boardOff45(id)}
+function boardAt45(p){
+ if(!p||p.hidden||p.tied||p.out26||held39(p))return -1;
+ for(let id=0;id<3;id++){
+   const a=boards45[id];if(p.floor!==a.f)continue;
+   const dx=a.x-p.x,dz=a.z-p.z,r=hypot(dx,dz);
+   if(r>1.68||dx*a.s-dz*a.c<.025||dx*sin(p.yaw)-dz*cos(p.yaw)<.58*r)continue;
+   if(guard._clear(p.x,p.z,a.x,a.z,1.88,a.f))return id
+ }
+ return -1
+}
+function applyBoards45(v,silent){
+ if(!Array.isArray(v)||v.length!==2||!v.every(Number.isInteger))return;
+ const prev=mask45,off=trips45;
+ mask45=v[0]&0x3fffffe;trips45=v[1]&3;
+ if(trips45!==off){cameras15();lastCapture=-2;signal.length=0}
+ if(!silent)boards45.forEach((a,i)=>{
+   if((off^trips45)&i)switchClick41(a,!boardOff45(i));
+   else if((prev^mask45)&a.bits)switchClick41(a,!!((prev^mask45)&mask45&a.bits))
+ })
+}
+function operate45(p,id,line,on){
+ if(guest()||!Number.isInteger(id)||!boards45[id]||boardAt45(p)!==id||!Number.isInteger(line)||typeof on!=='boolean')return;
+ const a=boards45[id],off=boardOff45(id);
+ if(line===-1){
+   if(on!==off)return;
+   if(id===0){trip39(!on);return}
+   applyBoards45([mask45,trips45^id],false);
+   if(!on){
+    if(litRoom41?.f===a.f)roomLamp41(null,true);
+    if(litOther42?.f===a.f)roomLamp41(null,true,true);
+    for(const g of priests42)if(g.enter42?.f===a.f)g.enter42=null
+   }
+ }else{
+   if(off||!a.ids.includes(line)||!!(active45()&(1<<line))===on)return;
+   if(line===0){press41(1);return}
+   const manual=(mask45&(1<<line))!==0;
+   if(!on&&id){
+     for(const g of priests42)if(roomLine45(g.enter42)===line)g.heldOff45=g.enter42;
+     if(roomLine45(litRoom41)===line)roomLamp41(null,true);
+     if(roomLine45(litOther42)===line)roomLamp41(null,true,true)
+   }
+   applyBoards45([on?mask45|(1<<line):mask45&~(1<<line),trips45],false);
+   if(!on&&!manual)switchClick41(a,false)
+ }
+ disturb(a.x,a.z,line===-1?10.6:4.7,a.f)
+}
+function boardToggle45(line){
+ if(!view45||boardAt45(player)!==view45.id)return;
+ const id=view45.id;
+ const on=line===-1?boardOff45(id):!(active45()&(1<<line));
+ if(guest())broadcast({t:'use',n:party.round,p:pose(player),a:'breaker39',id45:id,line45:line,on45:on});
+ else operate45(player,id,line,on);
+ refreshBoard45()
+}
+function gridMarker45(f){
+ return boards45.map((a,i)=>a.f===f?'<g transform="translate('+(28-a.z)+' '+(51+a.x)+')"><rect x="-1.12" y="-.72" width="2.24" height="1.44" rx=".26" fill="#19262c" stroke="#edba6d" stroke-width=".114"/><text y=".375" fill="#ffda91" text-anchor="middle" font-family="monospace" font-size="1.13">R'+(i+1)+'</text></g>':'').join('')
+}
+function gridBox45(id){
+ const a=boards45[id],key='label45'+id;
+ model=[a.x,upperY*a.f,a.z,a.c,a.s];
+ if(!tex[key])paint(key,768,144,(c,w,h)=>{
+   c.fillStyle='#20302e';c.fillRect(0,0,w,h);
+   c.fillStyle='#e1b461';c.fillRect(0,0,144,h);
+   c.font='bold 72px sans-serif';c.fillStyle='#151d21';c.fillText('R'+(id+1),28,98);
+   c.fillStyle='#fff3db';c.font='bold 47px sans-serif';c.fillText('FARA   /   '+(id===1?'PRÍZEMIE':'POSCHODIE'),171,70);
+   c.font='28px monospace';c.fillText('230 V  ~  50 Hz     Q0  /  L1 – L8',173,116,573)
+ },false);
+ const on=!boardOff45(id),m=active45();
+ if(!tex.key45)paint('key45',900,72,(c,w,h)=>{
+   c.fillStyle='#efe9d9';c.fillRect(0,0,w,h);c.fillStyle='#201e1c';c.font='bold 47px monospace';
+   c.textAlign='center';
+   for(let i=0;i<9;i++)c.fillText(i?'0'+i:'Q0',50+i*100,54)
+ },false);
+ box(0,1.194,-.035,.836,.858,.211,'plain',0x444543,.045);
+ eased29(0,1.216,.066,.813,.811,.082,'plain',0xd1cbbb,.075,.016);
+ wall(0,1.829,.111,.717,.136,key,white,.146);
+ for(const x of [-.373,.373])for(const y of [1.256,1.984])rod([x,y,.106],[x,y,.117],.013,.011,'brass',0x716b61,.077,8);
+ box(0,1.389,.112,.716,.363,.018,'plain',0x2a2926,.038);
+ for(let k=0;k<9;k++){
+   const x=(k-4)*.076,lit=k?!!(m&(1<<a.ids[k-1])):on;
+   box(x,1.409,.141,.073,.309,.06,'plain',0xe8e5d6,.113);
+   box(x,1.48,.173,.066,.152,.014,'plain',0x383934,.035);
+   box(x,lit?1.557:1.474,.197,.064,.071,.047,'plain',k?0x51616a:0xc24620,.14);
+   box(x,1.667,.173,.038,.016,.009,lit?'switchLed41':'plain',lit?0x91ffc0:0x50443d,lit?.98:.087);
+   box(x,1.442,.173,.038,.006,.003,'plain',0x837969,.087)
+ }
+ wall(0,1.759,.112,.684,.057,'key45',white,.153);
+ for(let k=0;k<6;k++)box(0,1.259+.016*k,.11,.375,.006,.006,'plain',0x524f41,.053)
+}
+function drawPanels45(cam){
+ for(let id=1;id<=2;id++){
+   const a=boards45[id];
+   if(visibleSphere(a.x,a.f*upperY+1.65,a.z,.76))cacheScenePart(a.slot,(active45()&a.bits)|+boardOff45(id),gridBox45,id)
+ }
+}
+function openBoard45(id,page=0){
+ if(boardAt45(player)!==id)return;
+ const a=boards45[id],body=sheet('Rozvádzač R'+(id+1)+'   ·   '+a.title,'');
+ const root=document.createElement('div');root.id='gridView45';body.replaceChildren(root);
+ view45={id,page,root};
+ const ids=a.pages[page],f=page||a.f;
+ const list=rooms[f].filter(r=>r.m!=='park'&&r.m!=='tower'&&ids.includes(roomLine45(r))).map(r=>[roomLine45(r),-r.z1,r.x0,r.z1-r.z0,r.x1-r.x0]);
+ if(ids.includes(9))list.push([9,-26.26,-2.6,6.86,5.2]);
+ if(ids.includes(10))list.push([10,-13.6,-36,2.4,10.4]);
+ const x=Math.min(...list.map(r=>r[1])),y=Math.min(...list.map(r=>r[2])),w=Math.max(...list.map(r=>r[1]+r[3]))-x,h=Math.max(...list.map(r=>r[2]+r[4]))-y;
+ const tag=i=>String(a.ids.indexOf(i)+1).padStart(2,'0');
+ const tab=(label,i)=>'<button data-floor="'+i+'" aria-pressed="'+(page===i)+'">'+label+'</button>';
+ const row=i=>'<button type="button" class="switch45" role="switch" aria-checked="false" data-id="'+i+'"><small>'+(i<0?'⚡':tag(i))+'</small><span>'+(i<0?'Hlavný istič':circuitNames45[i])+'</span><b></b><i></i></button>';
+ const plan=ids.map(i=>{
+   const set=list.filter(q=>q[0]===i);
+   if(!set.length)return '';
+   const [,u,v,r,t]=set.sort((l,m)=>m[3]*m[4]-l[3]*l[4])[0];
+   return '<g data-id="'+i+'"><title>'+circuitNames45[i]+'</title>'+set.map(([,X,Y,W,H])=>'<rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'"/>').join('')+'<g transform="translate('+(u+r/2)+' '+(v+t/2)+')"><circle r="1.38"/><text y=".48">'+tag(i)+'</text></g></g>'
+ }).join('');
+ root.innerHTML='<div class="map45"><div class="floors45">'+(id===0?tab('Prízemie',0)+tab('Poschodie',1):'<strong>Pôdorys</strong>')+'<em>230 V &nbsp; ~ &nbsp; 50 Hz</em></div><svg aria-hidden="true" viewBox="'+[x-2,y-2,w+4,h+4].join(' ')+'">'+plan+'</svg><div class="legend45"><span></span><b></b></div></div><div class="rack45">'+row(-1)+'<div class="lines45">'+ids.map(row).join('')+'</div></div>';
+ root.onclick=e=>{
+   const b=e.target.closest('[data-id],[data-floor]');if(!b)return;
+   if(b.dataset.floor!=null){if(page!==+b.dataset.floor)openBoard45(id,+b.dataset.floor);return}
+   boardToggle45(+b.dataset.id)
+ };
+ root.onpointerover=root.onfocusin=e=>{
+  const k=e.target.closest('[data-id]')?.dataset.id;
+  for(const node of root.querySelectorAll('[data-id]'))node.classList.toggle('match45',k===node.dataset.id)
+ };
+ root.onpointerleave=()=>root.querySelectorAll('.match45').forEach(el=>el.classList.remove('match45'));
+ pinKey30=e=>{if(e.code!=='KeyE')return false;e.preventDefault();if(!e.repeat)closeKit();return true};
+ refreshBoard45()
+}
+function refreshBoard45(){
+ if(!view45)return;
+ const {id,root}=view45;
+ if(!root.isConnected||!kitOpen()){view45=null;return}
+ if(boardAt45(player)!==id){closeKit();return}
+ const a=boards45[id],off=boardOff45(id),m=active45()&a.bits,rev=m+(off?-1:0);
+ if(view45.rev===rev)return;
+ view45.rev=rev;
+ root.classList.toggle('lost45',off);
+ root.querySelector('.legend45 span').textContent=off?'Bez napájania':'Pod napätím';
+ root.querySelector('.legend45 b').textContent='Zapnuté  '+a.ids.filter(i=>m&(1<<i)).length+' / '+a.ids.length;
+ for(const node of root.querySelectorAll('[data-id]')){
+   const i=+node.dataset.id,on=i<0?!off:!!(m&(1<<i));
+   node.classList.toggle('on45',on);
+   if(node.tagName==='BUTTON'){
+     node.disabled=off&&i>=0;
+     node.setAttribute('aria-checked',String(on));
+     node.querySelector('b').textContent=on?'ZAP':off&&i>=0?'—':'VYP'
+   }
+ }
 }
 function trip39(off){
  if(guest()||time-flipTime39<.55||off===cut39)return;
@@ -15746,7 +16154,7 @@ function trip39(off){
 function setGrid39(off,silent=false){
  if(off===cut39)return;
  cut39=off;flipTime39=silent?-2:time;
- if(off){lightNave41(false,source41,true);roomLamp41(null,true);roomLamp41(null,true,true);for(const g of priests42)g.enter42=null}
+ if(off)lightNave41(false,source41,true);
  if(off){
    kitWorld.track24=0;stopTrack24();
    cctv.checking=false;cctv.glimpse=0;cctv.seen=-1;
@@ -15761,7 +16169,7 @@ function setGrid39(off,silent=false){
   cue26(b,'latch',.36,off?.796:1.02,.049);
   cue26(b,'stop',.26,.621,.079)
  }
- notice(off?'Hlavný istič vypnutý · svetlá aj kamery zhasli.':'Prúd je späť.',2.65)
+ notice(off?'Kostol · napájanie vypnuté.':'Kostol · napájanie obnovené.',1.58)
 }
 // R1. The master and lighting contactor are the two existing networked
 // controls. The smaller lenses report the downstream branch states.
@@ -15777,12 +16185,12 @@ function panel39(){
    const x=i?778:246;c.textAlign='center';c.fillStyle=i?'#233b3d':'#762f22';
    c.fillRect(x-211,128,422,76);c.font='bold 46px sans-serif';c.fillStyle='#fff9eb';
    c.fillText(i?'BAZILIKA':'HLAVNÝ ISTIČ',x,182,397);
-   c.font='bold 33px sans-serif';c.fillStyle='#233332';c.fillText(i?'Q1    /    SVETLÁ':'Q0    /    CELÁ BUDOVA',x,250,421);
+   c.font='bold 33px sans-serif';c.fillStyle='#233332';c.fillText(i?'Q1    /    SVETLÁ':'Q0    /    KOSTOL',x,250,421);
    c.font='bold 34px monospace';c.fillText('I',x-151,330);c.fillText('O',x-151,472);
    c.font='bold 24px sans-serif';c.fillText(i?'B 10':'C 25',x+159,393)
   }
   c.fillStyle='#b8b8b0';c.fillRect(0,540,w,228);c.fillStyle='#263338';c.fillRect(0,550,w,3);
-  c.font='bold 33px sans-serif';['ZÁSUVKY','KAMERY','SVETLÁ · FARA'].forEach((t,i)=>c.fillText(t,[171,512,853][i],711,314));
+  c.font='bold 33px sans-serif';['ZÁSUVKY','KAMERY','OSVETLENIE'].forEach((t,i)=>c.fillText(t,[171,512,853][i],711,314));
   for(let i=0;i<14000;i++){
    c.fillStyle=i%2?'rgba(75,58,27,.035)':'rgba(255,255,255,.04)';
    c.fillRect(i*577%1024,(i*811+Math.floor(i/15))%768,2,2)
@@ -15832,7 +16240,7 @@ function rocker44(x,d,master){
 function lever39(direction){
  rocker44(0,direction,true);
  for(let i=-1;i<=1;i++){
-  const x=.2715+i*.348,on=!cut39&&(i===-1||(!i?cctv.on:litRoom41||litOther42));
+  const x=.2715+i*.348,on=!cut39&&(i===-1||(!i?cctv.on:powered45()&boards45[0].bits));
   oval(x,1.227,.18,.021,.021,.011,on?'switchLed41':'plain',on?0x8befad:0x364739,on?.96:.067,8)
  }
 }
@@ -15840,7 +16248,7 @@ function lever39(direction){
 function shade24(p){
  if(!p.floor&&inPark23(p.x,p.z,0))return 1;
  if(inCrypt(p.x,p.z,p.floor))return 0;
- if(!inCircuit41(p.x,1.4+(p.floor||0)*upperY,p.z))return 1;
+ if(!inCircuit41(p.x,groundAt(p.x,p.z,p.floor)+(p.crouch?.79:1.55),p.z))return 1;
  if(!volume15||!gone15.size||p.x>=8)return 0;
  const x=Math.floor(2*(p.x+54)),z=Math.floor(2*(p.z+30)),h=Math.floor(2*(groundAt(p.x,p.z,p.floor)+2+(p.crouch?.79:1.55)));
  if(x<0||x>=128||z<0||z>=128||h<0||h>=56)return 0;
@@ -15886,7 +16294,7 @@ function visualRange24(g,p,base,aim,dim){
  return mix(base,min(base,reach),dim)
 }
 function visibleOnCamera(v,p){
- if(cut39||v.broken15||p.out26||p.tied||p.safeUntil>time||p.coverUntil>time||p.hidden||p.floor!==Number(v.y>6))return false;
+ if(cut39||deadFeed45(v)||p.out26||p.tied||p.safeUntil>time||p.coverUntil>time||p.hidden||p.floor!==Number(v.y>6))return false;
  const dx=p.x-v.x,dz=p.z-v.z,dh=groundAt(p.x,p.z,p.floor)+(p.crouch?.65:1.35)-v.y;
  const side=dx*cos(v.yaw)+dz*sin(v.yaw),along=dx*sin(v.yaw)-dz*cos(v.yaw);
  const depth=along*cos(v.pitch)+dh*sin(v.pitch),y=dh*cos(v.pitch)-along*sin(v.pitch);
@@ -15898,7 +16306,7 @@ function visibleOnCamera(v,p){
 }
 function supervise(dt){
  const g=guard,o=cctv;let p=player;
- if(cut39||!o.on||cameras.every(c=>c.broken15)||!keeperVisible||g.stunUntil>time||g.sleeping){o.checking=false;o.glimpse=0;return}
+ if(cut39||!o.on||cameras.every(deadFeed45)||!keeperVisible||g.stunUntil>time||g.sleeping){o.checking=false;o.glimpse=0;return}
  const watching=g.checking==='monitors'&&g.mode==='patrol'&&g.floor===0&&
   (g.sitting||hypot(g.x+8.05,g.z+20.82)<.92)&&cos(g.yaw-g._bearing(-6.07,-20.3))>.83;
  if(!watching){o.checking=false;o.glimpse=0;return}
@@ -16113,7 +16521,7 @@ function outage15(d){
  gl.activeTexture(gl.TEXTURE0);gl.uniform1i(outageUniform15,1);
 }
 function cameras15(){
- Array.from($('feeds').children).forEach((el,k)=>el.classList.toggle('noSignal15',!!cameras[k]?.broken15));
+ Array.from($('feeds').children).forEach((el,k)=>el.classList.toggle('noSignal15',!!deadFeed45(cameras[k])));
  drawDeskStatus();
 }
 function resetDevices15(){
@@ -16123,8 +16531,9 @@ function resetDevices15(){
  if(lost){
    volume15.fill(0);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_3D,outageTexture15);
    gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,0,128,128,56,gl.RG,gl.UNSIGNED_BYTE,volume15);
-   gl.activeTexture(gl.TEXTURE0);gl.uniform1i(outageUniform15,0);cameras15()
+   gl.activeTexture(gl.TEXTURE0);gl.uniform1i(outageUniform15,0)
  }
+ cameras15();
  const add=(source,x,y,z,w,h,b,cam=-1,co=1,si=0)=>{
   devices15List.push({id:devices15List.length,source,x,y,z,w,h,b,cam,co,si,kind:source[4]})
  };
@@ -16775,9 +17184,9 @@ function broadcast(data){if(party)for(let c of party.links.values())if(!party.ho
 const iceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});
 const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
-const worldProtocol=34;
+const worldProtocol=35;
 const roomCodes={
- version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.44.0 a použite novú pozvánku.'],
+ version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.45.0 a použite novú pozvánku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
  serverJoin:['Hostiteľ nepotvrdil pripojenie.','Nechaj okno hostiteľa otvorené v popredí a skús sa pripojiť znova.'],
  invalid:['Neplatné údaje hry.','Otvorte obaja najnovšiu verziu hry a založte novú miestnosť.'],
@@ -17274,7 +17683,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;briefing43(pref26,+$('partyLevel').value);show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.44.0#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.45.0#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -17319,7 +17728,7 @@ async function connectRoom(host){
  const raw=$('joinId').value.trim().toUpperCase();
  const code=host?codeFor(11):raw.split('#JOIN=').pop().replace(/[\s-]/g,'');
  if(!host&&/^[A-HJ-NP-Z2-9]{9}$/.test(code))return connectDirect(false);
- if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.44.0 a vytvorte novú hru.');return}
+ if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.45.0 a vytvorte novú hru.');return}
  if(location.protocol==='file:'){
   lobbyUI('Na hru cez server otvor zverejnenú verziu. Zo súboru môžeš použiť priame spojenie cez WebRTC.');return
  }
@@ -17599,7 +18008,7 @@ function reconcileTeam(r,m){
  return true
 }
 function worldFrame(r){
- return {t:'state',n:r.round,ph40:phoneFrame40(r),cell43:durations43[difficulty42]?r.team.map(packCell43):undefined,grid39:+cut39,bulbs41:[+nave41,source41,chambers41.indexOf(litRoom41),chambers41.indexOf(litOther42)],seal30:+!!cryptState?.open30,duty26:shared26(r),s:quant(time),paused:false,inc:r.team.map(p=>p.incarnation||0),p:r.team.map(pose),g:squad42.map(packGuard),
+ return {t:'state',n:r.round,ph40:phoneFrame40(r),cell43:durations43[difficulty42]?r.team.map(packCell43):undefined,cells45:reserveFrame45(r),grid39:+cut39,lines45:[mask45,trips45],bulbs41:[+nave41,source41,chambers41.indexOf(litRoom41),chambers41.indexOf(litOther42)],seal30:+!!cryptState?.open30,duty26:shared26(r),s:quant(time),paused:false,inc:r.team.map(p=>p.incarnation||0),p:r.team.map(pose),g:squad42.map(packGuard),
    snow44:snowState44(),extra:worldFlags(),furn:cabinetState(),rummage:encode22(),bash:braceState(),d:passages.map(a=>+a.open).join(''),k:keys.map(k=>k.used?2:k.taken?1:0),kr39:kitWorld.kr39||0,rings39:rings39(),loot24:locations24(),music24:kitWorld.track24||0,o:+cctv.on,l:lastPeal,e:escapeStart>=0}
 }
 function sendFrame(force=false){
@@ -17629,9 +18038,6 @@ function requestUse(a){
   else broadcast({t:'use',n:party.round,p:pose(player),a:a.kind,i:a.i,on:!nave41});
   return true
  }
- if(guest()&&a.kind==='breaker39'){
-   broadcast({t:'use',n:party.round,p:pose(player),a:a.kind,off:!cut39});return true
- }
  if(!guest()||!['cabinet','door','key','exit','record','organ','peal','power'].includes(a.kind))return false;
  broadcast({t:'use',n:party.round,p:pose(player),a:a.kind,i:a.kind==='cabinet'?cabinetIntent(a):a.k?.id??passages.indexOf(a.d),open:!a.d?.open});
  return true
@@ -17653,6 +18059,7 @@ function hostInput(m,id){
   return
  }
  if(m.t!=='use')return;
+ if(m.a==='breaker39'){operate45(p,m.id45,m.line45,m.on45);sendFrame(true);return}
  if(m.a==='dock44'){
   if(m.inc===p.incarnation)placePhone44(p,m.on);
   return
@@ -17674,11 +18081,6 @@ function hostInput(m,id){
   if(!a)return;
   if(m.a==='nave41'&&a.kind===m.a&&m.i===a.i&&m.on===!nave41){
    player=local;feed=monitor;press41(m.i);return
-  }
-  if(m.a==='breaker39'&&a.kind===m.a&&m.off===!cut39){
-   // The visitor's pose is used for validation only. Restore the host's
-   // local camera and player before applying positional audio and UI.
-   player=local;feed=monitor;trip39(m.off);return
   }
   if(m.a==='power'&&a.kind==='camera'&&!cut39&&cctv.on){
    cctv.on=false;cctv.checking=false;cctv.glimpse=0;disturb(p.x,p.z,6.8);notice('Spoluhráč vypol kamery.')
@@ -17747,7 +18149,8 @@ function receiveWorld(m){
  }
  readFlags(m.extra,m.p);readSnow44(m.snow44,initial);accept26(r,m.duty26);settleKeys24(m.loot24,initial);if(Number.isFinite(m.music24))kitWorld.track24=m.music24;
  if(m.grid39===0||m.grid39===1)setGrid39(!!m.grid39,initial);
- if(!cut39&&Array.isArray(m.bulbs41)){
+ applyBoards45(m.lines45,initial);
+ if(Array.isArray(m.bulbs41)){
    const [on,button,room,other]=m.bulbs41;roomLamp41(Number.isInteger(other)&&chambers41[other]||null,initial,true);
    lightNave41(on===1,button===1?1:0,initial);
    roomLamp41(Number.isInteger(room)&&chambers41[room]||null,initial)
@@ -18240,6 +18643,65 @@ function fillDrawers24(){
    choose(chests).paint24=n;left-=n
  }
 }
+function scatterCells45(){
+ kitWorld.cells45=[];
+ if(!durations43[difficulty42]||guest())return;
+ const roll=roundRoll14(0x33b4262d);roll();roll();
+ const count=1+Math.floor(roll()*3);
+ const free=[],locked=[],dock=party&&phone40?.dock;
+ searchFurniture.forEach((a,i)=>{
+   // Charging a phone has interaction priority on these sideboards.
+   if(dock&&a.f===dock.f&&hypot(dock.x-a.x,dock.z-a.z)<1.36)return;
+   if(!a.tag&&!a.exitKey&&!a.paint24&&keyStand42(-1-i))(a.locked24?locked:free).push(i)
+ });
+ // Always leave a first find accessible without picking a lock.
+ const pool=free.concat(locked);
+ for(let j=0;j<count&&pool.length;j++){
+   const n=!j&&free.length?free.length:pool.length;
+   const i=pool.splice(Math.floor(roll()*n),1)[0];
+   searchFurniture[i].cell45=true;kitWorld.cells45.push(i)
+ }
+}
+function cellNote45(p,text){
+ if(p!==player||party?.arriving)return;
+ audio.fx('lamp');notice(text,2.4);
+ if(scan22){scan22.cellNote45=text;scan22.until=time+2.4;scan22.dirty=true}
+}
+function swapCell45(p){
+ p.energy43=1;p.spent43=false;p.spare45--;
+ cellNote45(p,'Batéria vymenená · 100 %')
+}
+function takeCell45(a,p){
+ const slot=kitWorld.cells45.indexOf(searchFurniture.indexOf(a));
+ if(guest()||!a.cell45||slot<0||!a.searched||a.locked24||p.tied||p.out26||held39(p))return false;
+ kitWorld.cells45.splice(slot,1);
+ a.cell45=false;a.contents.revision=null;
+ p.spare45++;
+ if(!lampReady43(p))swapCell45(p);
+ else cellNote45(p,'Náhradná batéria v batohu · ×'+p.spare45);
+ if(party)changed39();
+ disturb(p.x,p.z,2.6,p.floor);
+ return true
+}
+// Two bits per player in snapshot order. Keep only the remaining cabinet
+// indices, with no redraw or new seed when a guest joins mid-round.
+function reserveFrame45(r){
+ if(durations43[difficulty42])return [r.team.reduce((n,p,i)=>n|p.spare45<<(2*i),0),...kitWorld.cells45]
+}
+function readReserves45(v){
+ if(!Array.isArray(v)||!v.length||v.length>4||!Number.isInteger(v[0])||v[0]<0||v[0]>255)return;
+ const list=kitWorld.cells45;
+ if(list.length!==v.length-1||list.some((a,i)=>a!==v[1+i])){
+   const next=v.slice(1);
+   if(next.some(i=>!Number.isInteger(i)||i<0||i>=searchFurniture.length))return;
+   for(const i of list)if(!next.includes(i)){
+     const a=searchFurniture[i];a.cell45=false;a.contents.revision=null
+   }
+   for(const i of next){const a=searchFurniture[i];a.cell45=true;a.contents.revision=null}
+   kitWorld.cells45=next
+ }
+ return v[0]
+}
 function stash24(){return searchFurniture.reduce((n,a)=>n+(a.looted24?a.paint24:0),0)}
 function paintReady24(a){return !!(a.paint24&&!a.looted24&&(!a.exitKey||a.exitKey.taken)&&(!a.tag||a.tag.taken))}
 function takePaint24(a,p){
@@ -18265,6 +18727,24 @@ function resolvePick24(a,n,p,q){
  for(let i=0;i<q.length;i++)if(!Number.isFinite(q[i])||abs(q[i]-goal24(a,i))>span24())return false;
  a.locked24=false;audio.fx('key');useCabinet({piece:a},p);return true
 }
+function renderCell45(c,size){
+ c.save();c.scale(size/145,size/145);c.rotate(-.45);
+ const rect=(x,y,w,h,r,col)=>{c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
+ const metal=(...cols)=>{
+   const g=c.createLinearGradient(-24,0,24,0);
+   cols.forEach((col,i)=>g.addColorStop(i/(cols.length-1),col));return g
+ };
+ const rim=metal('#4c4640','#f5eee4','#a49f91','#eae4cf','#48403a');
+ rect(-24,-55,48,115,6,'#161811');c.shadowColor='transparent';
+ rect(-10,-62,20,10,3,rim);rect(-21,-56,42,114,4,rim);
+ rect(-24,-53,48,108,5,metal('#131516','#454747','#262729','#171719','#0d0e0e'));
+ rect(-24,-54,48,36,[4,4,0,0],metal('#752e12','#ffd493','#e39a46','#b8641e','#661f0c'));
+ rect(-24,-20,48,3,0,'#ffdea3');rect(-19,-50,3,99,1,'#ffffff27');
+ c.fillStyle='#191311';c.textAlign='center';c.font='bold 28px sans-serif';c.fillText('+',0,-27);
+ c.fillStyle='#efe4c8';c.font='bold 12px sans-serif';c.fillText('1.5 V',0,45);
+ c.beginPath();c.moveTo(6,-11);c.lineTo(-11,11);c.lineTo(-2,11);c.lineTo(-5,26);c.lineTo(12,4);c.lineTo(3,4);c.closePath();c.fill();
+ c.restore()
+}
 function renderPaint24(c,size,count){
  c.save();c.scale(size/145,size/145);c.shadowColor='transparent';
  const shell=c.createLinearGradient(-24,-50,0,50);
@@ -18283,7 +18763,7 @@ function renderPaint24(c,size,count){
  c.restore()
 }
 function resetSearch22(a){
- a.locked24=false;a.paint24=0;a.looted24=false;
+ a.locked24=false;a.paint24=0;a.looted24=false;a.cell45=false;
  a.scene22=null;a.moved22=0;a.spots22=[];a.order22=[];a.clatter22=-1;wire22=null
 }
 function contents22(a){
@@ -18402,6 +18882,7 @@ function act22(a,n,p,q){
  if(a.angle<.975)return false;
  if(n===8){
   if(!a.searched)return false;
+  if(a.cell45)return takeCell45(a,p);
   if(paintReady24(a))return takePaint24(a,p);
   const k=a.exitKey||a.tag;
   if(!k||k.taken)return false;
@@ -19076,10 +19557,11 @@ function send22(a,n,q){
  if(scan22)scan22.dirty=true
 }
 function keyName22(a){
+ if(a.cell45)return 'Náhradná batéria';
  if(paintReady24(a))return 'Náboje × '+a.paint24;
  return a.exitKey?'Kľúč '+numbers[a.exitKey.id]:a.tag?.code
 }
-function canTake22(a){return a.searched&&(paintReady24(a)||!!(a.tag||a.exitKey)&&!(a.tag||a.exitKey).taken)}
+function canTake22(a){return a.searched&&(a.cell45||paintReady24(a)||!!(a.tag||a.exitKey)&&!(a.tag||a.exitKey).taken)}
 function useFind22(s){
  const a=s.a;
  if(canTake22(a)&&!(s.awaiting>time)){send22(a,8);return}
@@ -19317,7 +19799,8 @@ function paintTray22(s){
    const px=el.width/W;
    c.shadowBlur=px*(lift?21:hover?14:7);c.shadowOffsetX=px*(lift?14:3);c.shadowOffsetY=px*(lift?24:7);
    if(hover||lift)size*=lift?1.06:1.027;
-   if(it.id===8&&paintReady24(a))renderPaint24(c,size,a.paint24);
+   if(it.id===8&&a.cell45)renderCell45(c,size);
+   else    if(it.id===8&&paintReady24(a))renderPaint24(c,size,a.paint24);
    else if(art22.find){
      const u=art22.find.width/4;
      c.drawImage(art22.find,m%4*u+1,Math.floor(m/4)*u+1,u-2,u-2,-size*.5,-size*.5,size,size)
@@ -19327,7 +19810,7 @@ function paintTray22(s){
      c.strokeStyle='#efd58f';c.lineWidth=2;c.strokeRect(-size*.33,-size*.34,size*.66,size*.68);
      c.fillStyle='#ffedc5';c.textAlign='center';c.font='19px Georgia';c.fillText(names22[m],0,6,size*.66)
    }
-   if(it.id===8&&!paintReady24(a)){
+   if(it.id===8&&!a.cell45&&!paintReady24(a)){
      const tag=a.tag;
      c.rotate(-rot);c.scale(size/153,size/153);c.translate(49,-27);
      c.shadowBlur=px*4;c.shadowOffsetX=0;c.shadowOffsetY=px*3;
@@ -19432,13 +19915,14 @@ function footer22(s){
    text=name+'   ·   '+act
  }
  if(ready&&!k&&!obj)text='Prehľadané.';
- if(k)text=paintReady24(a)?'Náboje do paralyzéra':a.tag?a.tag.name:'Kľúč od hlavného vchodu';
+ if(k)text=a.cell45?'Náhradná batéria · '+durations43[difficulty42]+' s':paintReady24(a)?'Náboje do paralyzéra':a.tag?a.tag.name:'Kľúč od hlavného vchodu';
 
  if(!s.shown)return;
  doText($('keyCount22').querySelector('span'),player.keys+' / 5');
+ if(s.cellNote45&&time<s.until)text=s.cellNote45;
  doText($('hint22'),text);
  btn.hidden=!book&&!k;btn.disabled=!!(k&&s.awaiting>time);
- doText(btn,k?'Vziať '+(paintReady24(a)?'náboje × '+a.paint24:a.tag?a.tag.code:'kľúč '+numbers[a.exitKey.id]):'Otvoriť knihu')
+ doText(btn,k?'Vziať '+(a.cell45?'batériu':paintReady24(a)?'náboje × '+a.paint24:a.tag?a.tag.code:'kľúč '+numbers[a.exitKey.id]):'Otvoriť knihu')
 }
 function update22(){
  const s=scan22;if(!s)return;
@@ -19484,6 +19968,7 @@ function update22(){
    const pending=s.pending[i];
    if(a.spots22[i]===pending.dest||time>pending.expires){delete s.pending[i];s.dirty=true}
  }
+ if(s.cellNote45&&time>=s.until){s.cellNote45='';s.dirty=true}
  if(s.revision!==a.order22||s.paint24!==paintReady24(a)||s.take!==canTake22(a)||s.waiting!==!!(s.awaiting>time)){
    s.paint24=paintReady24(a);s.revision=a.order22;s.take=canTake22(a);s.waiting=!!(s.awaiting>time);s.dirty=true
  }
@@ -19728,6 +20213,12 @@ function cabinetItems(a){
  if(!canTake22(a)||a.shift<.51)return;
  model=base;
  const x=(a.spot22.x/1000-.5)*w,y=(a.spot22.y/500-.5)*D;
+ if(a.cell45){
+  const cell=(u,v,r,col)=>rod([x+u,.028,y-.45*u],[x+v,.028,y-.45*v],r,r,'plain',col,.219,10);
+  cell(-.047,.018,.018,0x28272a);cell(.018,.021,.018,0xffd797);
+  cell(.021,.044,.018,0xd18c45);cell(.044,.049,.008,0xefdfca);
+  model=null;return
+ }
  if(paintReady24(a)){
   // Keep the 3D view consistent with the tray on a friend's screen.
   const N=a.paint24;
@@ -22389,7 +22880,7 @@ function moveKey24(k,a){
 }
 function hideLoot24(p,departing=false){
  let moved=0;
- const candidates=searchFurniture.filter(a=>!a.exitKey&&!a.tag&&!a.paint24);
+ const candidates=searchFurniture.filter(a=>!a.exitKey&&!a.tag&&!a.paint24&&!a.cell45);
  const roll=()=>Math.random();
  for(const k of [...keys,...serviceKeys]){
   if(k.used||!k.taken||k.carrier24!==p.netId||k.life24!==(p.incarnation||0))continue;
@@ -22645,6 +23136,7 @@ const shortName=s=>String(s||'').replace(/[^a-zA-Z0-9 À-ž_.-]/g,'').trim().sli
 function myAlias(){return shortName($('alias13').value)}
 function playerTag(p){return p.alias||'Hráč '+(p.netId+1)}
 function closeKit(){
+ view45=null;
  if(phoneOpen40())closePhone40(false);
  pinKey30=null;
  showingPass25=null;
@@ -22739,6 +23231,7 @@ const bagArt43=[
  '<g transform="rotate(-19 60 38)"><path d="M6 38 29 32h42v8H44l-9-1-23 13-6-2z" fill="url(#cherry43)" stroke="#db9c58"/><path d="M34 30h29v8H34zM65 29h45v4H65z" fill="url(#ink43)" stroke="#bcad96"/><path d="M38 20h12l13-3h5v10h-5L50 25H38z" fill="url(#ink43)" stroke="#bcad96"/><path d="M40 26v4m13-3v3M41 40q9 13 13 0m-7 0 2 4M69 27v8m5-8v8m5-8v8" stroke="#ad9377" stroke-width="2" fill="none"/><path d="M38 34h18m27-3h23m2-4v8" stroke="#7ce7ff" stroke-width="2.5"/></g>'
 ];
 const bagMark43={
+ cell45:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M10 4V2h4v2m-5 7h6m-3-3v6m-3 3h6"/>',
  pack:'<path d="M9 5V3a4 4 0 0 1 6 0v2M5 21V10a7 5 0 1 1 14 0v11H5ZM5 11H2v8h3m14-8h3v8h-3M5 11h14m-11-1v3m8-3v3M8 21v-5h8v5"/>',
  key:'<path d="M8 14l-5 5v2h3l2-2h2v-2l4-4a5.5 5.5 0 1 0-3-3z"/><circle cx="17.5" cy="6.5" r="1.3"/>',
  pick:'<path d="M2 19h8l4-5-4-4-8 7Zm10-7 8-8 2 2M5 17l5-4"/>',
@@ -22763,7 +23256,7 @@ function bagGauge43(ui,p){
  const q=charge43(p),ready=lampReady43(p),finite=Number.isFinite(q);
  const pc=finite?ready?Math.ceil(q*100-1e-8):Math.min(9,Math.floor(q*100)):100;
  const label=finite?pc+' %':'∞';
- const note=!finite?'Neobmedzená výdrž':!ready?'Vybitá do konca kola':'Zostáva '+Math.ceil(q*durations43[difficulty42])+' s · bez dobíjania';
+ const note=!finite?'Neobmedzená výdrž':!ready?'Chýba batéria':'Zostáva '+Math.ceil(q*durations43[difficulty42])+' s · bez dobíjania';
  const lamp=ui.slots[0],state=(p.lamp?'on':q>=1?'full':'rest')+(pc<=15?' low':'');
  if(ui.gaugeTag!==state+label+note){
   ui.gaugeTag=state+label+note;
@@ -22801,6 +23294,7 @@ function bagBelongings43(ui,p){
  const cloth=item('robe',robeNames[p.robe||0]);
  if(p.robe)cloth.firstChild.style.fill='#'+robeColors[p.robe].toString(16).padStart(6,'0');
  item('pick','Planžeta');
+ if(p.spare45)item('cell45','Náhradná batéria ×'+p.spare45);
  if(!kitWorld.open&&stash24())item('shot','Náboje ×'+stash24());
  if(!kitWorld.open&&kitWorld.pieces){
   const cards=bagEl43(el,'div','digitsBag43');
@@ -22896,7 +23390,7 @@ function refreshPass25(){
  doText(ui.clock,night26?clock26():stamp(time));
  if(ui.tied)doText(ui.knot,helpAction(p).label);
  const team=party?party.team.filter(q=>q!==p):[];
- const state=JSON.stringify([kitWorld.kr39,p.keys,p.item,p.ammo,p.robe,p.rounds,kitWorld.tools,kitWorld.pieces,kitWorld.open,stash24(),keys.map(k=>+k.used),serviceKeys.map(k=>k.door.tagLocked),team.map(q=>[q.netId,q.alias,q.incarnation,q.seatRev,q.robe,q.tied,q.hidden,q.out26,nearGift25(p,q)])]);
+ const state=JSON.stringify([p.spare45,kitWorld.kr39,p.keys,p.item,p.ammo,p.robe,p.rounds,kitWorld.tools,kitWorld.pieces,kitWorld.open,stash24(),keys.map(k=>+k.used),serviceKeys.map(k=>k.door.tagLocked),team.map(q=>[q.netId,q.alias,q.incarnation,q.seatRev,q.robe,q.tied,q.hidden,q.out26,nearGift25(p,q)])]);
  if(ui.last===state)return;
  ui.last=state;
  bagSlots43(ui,p);bagKeys43(ui,p);bagBelongings43(ui,p);bagGifts43(ui,p,team)
@@ -22944,7 +23438,7 @@ function showPack(){
  ui.pick=document.createElement('select');ui.pick.setAttribute('aria-label','Predmet na odovzdanie');
  const notes=el(pack,'details');el(notes,'summary','','Použitie výbavy');
  el(notes,'p','','Ornát si vymeníš pri vešiaku v sakristii. Planžetu použiješ automaticky pri zamknutej zásuvke.');
- if(Number.isFinite(charge43(p)))el(notes,'p','','Baterka má jednu batériu na celé kolo. Nabíjačka slúži iba na telefón.');
+ if(Number.isFinite(charge43(p)))el(notes,'p','','V zásuvkách a skriniach nájdeš 1 až 3 náhradné batérie. Po vybití sa automaticky vymenia. Nabíjačka je iba na telefón.');
  if(kitWorld.open)el(notes,'p','','Elektrický výboj omráči hliadku na 15 s, pri zásahu hlavy na 20 s. Rozptylový model vyšle sedem lúčov za jeden náboj. V celej hre nájdeš najviac 15 nábojov.');
  if(party)el(notes,'p','','Pri stoličke rozviažeš spoluhráča rukami za 15 s, zapaľovačom za 5 s alebo nožom za 3 s.');
  refreshPass25();
@@ -23113,7 +23607,7 @@ function pushKit(a,code){
 }
 function resetMember(p){
  p.call40=0;p.screen40=p.docked44=false;p.cell40=100;
- Object.assign(p,{energy43:1,spent43:false,seatRev:0,tied:false,rope:0,gift25:0,rounds:sandbox15&&p.netId===0?kitWorld.initial43:0,robe:0,item:sandbox15&&p.netId===0?4:0,testWeapon:-1,firedAt15:-3,alias:p===player?myAlias():'',lastSeq:0,seq:0})
+ Object.assign(p,{energy43:1,spent43:false,spare45:0,seatRev:0,tied:false,rope:0,gift25:0,rounds:sandbox15&&p.netId===0?kitWorld.initial43:0,robe:0,item:sandbox15&&p.netId===0?4:0,testWeapon:-1,firedAt15:-3,alias:p===player?myAlias():'',lastSeq:0,seq:0})
 }
 
 </script>
@@ -24556,40 +25050,34 @@ function crashBell14(){
 }
 function report14(x,z,kind=0,self=true,f=player.floor){
  if(!readyAudio26())return;
- const t=audio.c.currentTime+.002,b=self?audio.self:soundPoint26({x,z,f});
- const fine=.963+.074*Math.random(),g=kind===1?.79:kind===2?.94:1.04;
- const pulse=[720,1130,875][kind]*fine,decay=[.168,.103,.207][kind];
- // A coil whine collapses into an uneven electrical snap and a low thud.
- audio._tone(b,t,pulse*1.66,decay,.092*g,.003,86,'triangle');
- audio._air(b,t,4720,.048,.29*g,1.12,.001,1480);
- audio._tone(b,t+.004,pulse*.275,.16,.281*g,.002,54);
- audio._air(b,t+.011,2340*fine,decay,.34*g,.83,.002,389);
- for(let i=0;i<3;i++){
-   const ti=t+.014+i*i*.014+.006*Math.random();
-   audio._air(b,ti,3250+500*i,.03,.175*g,1.3,.001,780);
-   audio._tone(b,ti,399+121*i,.041,.046*g,.001,118,'sawtooth')
+ const b=self?audio.self:soundPoint26({x,z,f}),c=audio.c;
+ const name='arc45'+kind,last=stage26.previous[name];
+ let idx=Math.floor(Math.random()*(last==null?3:2));if(last!=null&&idx>=last)idx++;
+ stage26.previous[name]=idx;
+ const buf=foley26(name,idx),wet=roomWet26(x,z,f),at=c.currentTime+.002;
+ const gain=[.85,.68,.795][kind],speed=.974+.052*Math.random();
+ const direct=c.createBufferSource();
+ direct.buffer=buf;direct.playbackRate.value=speed;
+ direct.connect(audio._gain(gain,b.input));direct.start(at);
+ // Early returns before the existing convolution tail. Route every return
+ // through the source bus so closed doors and other floors muffle it too.
+ if(wet<.12)return;
+ const side=Math.random()<.5?-1:1;
+ function reflection(lag,amount,pan,hz){
+  const tap=c.createBufferSource(),filter=audio._filter('lowpass',hz,.68);
+  const stereo=self&&c.createStereoPanner?.();
+  const t=at+lag,level=audio._env(b,t,.174,gain*amount*wet,.001,.025);
+  tap.buffer=buf;tap.playbackRate.value=speed;
+  if(stereo){stereo.pan.value=pan;filter.connect(stereo);stereo.connect(level)}
+  else filter.connect(level);
+  tap.connect(filter);tap.start(t,0,.183)
  }
- audio._tone(b,t+decay,132,.151,.044*g,.007,526*fine,'triangle');
- if(self){
-   const wet=roomWet26(x,z,f);
-   audio._air(audio.room,t+.031+.024*wet,1290,.235,g*.123*wet,.94,.007,369);
-   audio._tone(audio.room,t+.044,161*fine,.26,.061*g*wet,.009,67)
- }
+ reflection(.016+.051*wet,.39,.61*side,2710);
+ if(wet>.44)reflection(.047+.097*wet,.24,-.78*side,1540)
 }
 function strike43([x,y,z],f,m,delay,k){
  if(!readyAudio26())return;
- const b=soundPoint26({x,z,f}),g=k===0?1.14:.96,t=audio.c.currentTime+delay+.002;
- const hz=[458,276,1720,955,1330,188][m]*(.92+Math.random()*.16);
- audio._air(b,t,3920,.074,.31*g,1.1,.001,627);
- audio._tone(b,t,hz,m===2||m===3?.18:.087,.103*g,.001,hz*(m===3?.95:.63));
- if(m<4)return;
- const count=m===5?6:3;
- for(let i=0;i<count;i++){
-   const ti=t+.011+i*.043+.005*i*i,amp=g*(1-.12*i);
-   audio._air(b,ti,4350,.062,.28*amp,.71,.001,1020);
-   audio._tone(b,ti,370+i*34,.064,.073*amp,.001,109,'sawtooth')
- }
- if(m===5)audio._tone(b,t+.024,128,.48,.156,.013,64,'triangle')
+ cue26(soundPoint26({x,z,f}),'contact45'+m,[.54,.431,.505][k],1,delay+.002)
 }
 
 </script>
@@ -24809,7 +25297,7 @@ function paintFront26(){
  doText($('watch43'),choice===3?'Bez strážcov':choice===4?'4 strážcovia':'2 strážcovia');
  doText($('life43'),seconds?'Baterka na '+seconds+' s':'Neobmedzené svetlo');
  $('watch43').parentElement.title=choice===4?'Dvaja kostolníci a dvaja kňazi':choice===3?'Prehliadka':'Kostolník a kňaz';
- $('life43').parentElement.title=seconds?'Jedna batéria na celé kolo.':'Baterku netreba nabíjať.';
+ $('life43').parentElement.title=seconds?'Výdrž jednej batérie. Náhradné hľadaj v zásuvkách a skriniach.':'Baterku netreba nabíjať.';
  doText($('room26'),modeName26(pref26));
  if(!$('start').disabled)$('start').firstChild.textContent=sandbox15?'Spustiť test':night26?'Začať službu':'Vstúpiť do baziliky'
 }
@@ -24844,13 +25332,13 @@ function drawCradle44(cam){
  if(!d||!party||mode!=='play'||!visibleSphere(d.x,d.y+.13,d.z,.98)||abs(cam.y-d.y)>5)return;
  let bays=0;
  for(const p of party.team)if(p.docked44)bays|=1<<p.netId;
- cacheScenePart(cradleCache44,d.idx*32+(cut39?16:0)+bays,cradlePiece44,{d,bays})
+ cacheScenePart(cradleCache44,d.idx*32+(dockCut45()?16:0)+bays,cradlePiece44,{d,bays})
 }
 function cradlePiece44({d,bays}){
  model=[d.x,d.y,d.z,d.c,d.s];
  const graphite=0x323839,ceramic=0xeee7d8,warm=0x9d8b72;
  const shape=(x,y,z,w,h,b,col,k=.09)=>box(x,y,z,w,h,b,'plain',col,k);
- const lit=cut39?.079:1.04;
+ const lit=dockCut45()?.079:1.04;
  // Short woven power lead disappears behind the cabinet. A trunk relief
  // on the back of the dock keeps the wire slightly raised at its end.
  const cord=t=>[.095+.021*sin(t*5.7)-.143*t,.016+.015*(1-t)**3-.137*t**10,-.071-t*(d.depth-.278)];
@@ -24870,16 +25358,16 @@ function cradlePiece44({d,bays}){
    shape(x,.07,.009,.092,.183,.015,0x171b22);
    shape(x,.079,.017,.084,.162,.003,0x102329,.24);
    shape(x,.246,.017,.024,.003,.003,0x373a38);
-   const c=cut39?0xb54925:0x84f1b1;
+   const c=dockCut45()?0xb54925:0x84f1b1;
    for(const i of [-1,1]){
     shape(x+.023*i,.147,.019,.002,.025,.002,c,lit);
     shape(x,.159+.012*i,.019,.045,.002,.002,c,lit)
    }
    shape(x+.026,.156,.019,.003,.008,.002,c,lit);
-   if(!cut39)shape(x-.008,.151,.02,.023,.016,.002,c,lit)
+   if(!dockCut45())shape(x-.008,.151,.02,.023,.016,.002,c,lit)
  }
  // Inlaid bolt on the central divider is visible even with no handsets.
- const zinc=cut39?warm:0xa7fae6;
+ const zinc=dockCut45()?warm:0xa7fae6;
  shape(0,.06,.054,.035,.037,.009,graphite);
  const mark=[[.005,.091],[-.006,.078],[.006,.078],[-.004,.065]];
  for(let i=1;i<mark.length;i++)rod([...mark[i-1],.059],[...mark[i],.059],.0018,.0018,'plain',zinc,lit,5)
@@ -24892,8 +25380,8 @@ function cradleNear44(p){
  // Aim just in front of the counter, which may have high cabinets overhead.
  if(!guard._clear(p.x,p.z,d.x-d.s*d.lip,d.z+d.c*d.lip,1.8,p.floor))return;
  const cell=Math.ceil(phone40.battery);
- const label=p.docked44?'Vziať telefón · '+cell+' %'+(cut39?' · bez prúdu':''):
-   cut39?'Nabíjačka bez prúdu':phoneJoined40()?'Zložiť a nechať telefón nabíjať':'Nechať telefón na nabíjačke';
+ const label=p.docked44?'Vziať telefón · '+cell+' %'+(dockCut45()?' · bez prúdu':''):
+   dockCut45()?'Nabíjačka bez prúdu':phoneJoined40()?'Zložiť a nechať telefón nabíjať':'Nechať telefón na nabíjačke';
  return {kind:'dock44',label}
 }
 function dockLocal44(on){
@@ -24908,14 +25396,14 @@ function dockLocal44(on){
  radioHUD();phoneHUD40()
 }
 function placePhone44(p,on){
- if(!party?.host||typeof on!=='boolean'||on===!!p.docked44||!cradleNear44(p)||on&&cut39)return false;
+ if(!party?.host||typeof on!=='boolean'||on===!!p.docked44||!cradleNear44(p)||on&&dockCut45())return false;
  p.docked44=on;p.call40=0;p.screen40=false;
  if(p.mail40)p.mail40.length=0;
  if(p===player)dockLocal44(on);
  changed39();sendFrame(true);return true
 }
 function useCradle44(){
- if(cut39&&!player.docked44){notice('Zapni hlavný istič v starej sakristii.');return}
+ if(dockCut45()&&!player.docked44){notice('Zapni istič v príslušnom rozvádzači.');return}
  if(guest())broadcast({t:'use',a:'dock44',n:party.round,on:!player.docked44,inc:player.incarnation,p:pose(player)});
  else placePhone44(player,!player.docked44)
 }
@@ -25039,7 +25527,7 @@ function phoneTick40(dt){
  if(escapeStart>=0){if(a.open||a.joined)resetPhone40();return}
  const spend=(n,call,lit)=>Math.max(0,n-dt*100/(call?600:lit?2400:7200));
  ringPhone44(a);
- const refill=n=>cut39?n:min(100,n+dt*100/60);
+ const refill=n=>dockCut45()?n:min(100,n+dt*100/60);
  if(player.docked44){
    if(party.host)a.battery=refill(a.battery)
  }else if(a.battery>0){
@@ -25151,10 +25639,10 @@ function phoneHUD40(){
  if(btn.hidden)btn.hidden=false;
  btn.classList.toggle('lit40',!!(joined||incoming));
  btn.classList.toggle('flat40',!cell);
- btn.classList.toggle('charging44',!!player.docked44&&!cut39);
+ btn.classList.toggle('charging44',!!player.docked44&&!dockCut45());
  const count=player.docked44||cell&&(a.unread||incoming);
  badge.hidden=!count;
- if(count)doText(badge,player.docked44?(cut39?'×':'ϟ')+cell:a.unread?String(Math.min(a.unread,99)):'☎');
+ if(count)doText(badge,player.docked44?(dockCut45()?'×':'ϟ')+cell:a.unread?String(Math.min(a.unread,99)):'☎');
  miniPhone44(a,joined,mic,live,cell);
  status.hidden=!joined||!!a.popup44;
  if(joined){
@@ -25208,7 +25696,7 @@ function closePhone40(recapture=true){
 function openPhone40(){
  if(!phone40||!party||mode!=='play'||dialog||kitOpen()||feed>=0||escapeStart>=0||held39(player))return;
  if(phone40.open){closePhone40();return}
- if(player.docked44){notice('Telefón · '+phone40.dock.room+' · '+Math.ceil(phone40.battery)+' %'+(cut39?' · bez prúdu':''));return}
+ if(player.docked44){notice('Telefón · '+phone40.dock.room+' · '+Math.ceil(phone40.battery)+' %'+(dockCut45()?' · bez prúdu':''));return}
  if(!phone40.battery){notice('Telefón je vybitý. Hľadaj nabíjačku alebo použi vysielačku.');return}
  phone40.popup44=false;
  phone40.open=true;phone40.unread=0;
@@ -25287,9 +25775,9 @@ function show(id='',title=''){
   cmds.push([touch?'Telefón':'P','Tímový čet a tichý hovor. Vibráciu strážcovia nepočujú. Tlačidlom ▣ ponecháš hovor v malom okne.']);
   if(!touch)cmds.push(['Malé okno','J stíši alebo zapne mikrofón, H zloží hovor a P otvorí telefón.']);
   cmds.push(['Nabíjačka','V každom kole je na inom mieste. Telefón nechaj v stojane a vráť sa poň. Plné nabitie trvá minútu. Keď je istič vypnutý, nabíjanie sa zastaví.']);
-  cmds.push(['Výdrž baterky','Normálna 120 s, ťažká 90 s, extrém 60 s. Na ľahkej a pri prehliadke svieti bez obmedzenia. Baterka sa nedá dobiť. Svetlo tvojho lúča vidia aj spoluhráči. Na vyššej obťažnosti si strážcovia skôr všimnú aj svetlo na stene.']);
-  cmds.push(['Osvetlenie','Vypínače na zárubni hlavnej brány a vedľa ističa rozsvietia celú baziliku. Kostolník musí prísť k vypínaču, aby zhasol. V tme vidí lúč baterky zďaleka. Kňaz nosí sviečku a v izbe, ktorú kontroluje, si zažne svetlo.']);
-  cmds.push(['Hlavný istič','V starej sakristii pri dverách do baziliky. Vypne osvetlenie, kamery a prehrávač aj v kláštore. Sviečky, baterky a lampáš zostanú svietiť.']);
+  cmds.push(['Výdrž baterky','Normálna 120 s, ťažká 90 s, extrém 60 s. Na ľahkej a pri prehliadke svieti bez obmedzenia. V zásuvkách a skriniach sú 1 až 3 náhradné batérie na celé kolo. Baterka si ich po vybití vymení sama. Svetlo tvojho lúča vidia aj spoluhráči. Na vyššej obťažnosti si strážcovia skôr všimnú aj svetlo na stene.']);
+  cmds.push(['Osvetlenie','Baziliku rozsvietiš pri hlavnej bráne alebo v rozvádzači R1. Kostolník príde zhasnúť. V tme vidí lúč baterky zďaleka. Kňaz nosí sviečku a zažne si v izbe, ktorú kontroluje.']);
+  cmds.push(['Rozvádzače','R1 v starej sakristii ovláda kostol. Na fare nájdeš R2 v hlavnej hale a R3 na chodbe pri izbách. Ťukni na miestnosť v pláne alebo na jej vypínač. Hlavný istič vypne aj zásuvky a kamery v danej časti.']);
   cmds.push(['Paralyzér','Výboj omráči hliadku na 15 s, pri zásahu hlavy na 20 s. V schránke sú 2 až 5 nábojov. Spolu s nábojmi zo zásuviek ich za jedno kolo nájdeš najviac 15 pre celý tím.']);
   dest.querySelector('.commands').innerHTML=cmds.map(([a,b])=>'<b>'+a+'</b><span>'+b+'</span>').join('')
  }
@@ -25330,7 +25818,7 @@ function start(packet){
  resetCabinets(roundSeed);resetBracing();keys=guest()?[]:(night26?dutyRoute26():freshKeys());
  slots28=(guest()?packet.k.map(v=>keySites[v[1]]):keys.map(k=>keySites[k.slot])).filter(Boolean);
  initKit();if(party){party.won=false;party.winTime=0;party.netAt=-1;party.drift=0;startTeam(packet)}
- fillDrawers24();
+ fillDrawers24();scatterCells45();
  mode='play';show();menuButtons39();$('menu').hidden=true;$('pauseBtn').hidden=false;$('hud').hidden=false;$('slits').hidden=true;$('red').style.opacity=0;
  $('action').classList.remove('leaving');$('action').hidden=true;$('threat').hidden=true;$('hints').style.opacity=1;
  audio.start();audio.pause(false);initRecorded14();beginScore30();warmImpacts();resetEvidence26();resetSnow26();resetAudio26();audio.fx('start');if(!guest())capture();
@@ -25436,7 +25924,7 @@ function near(){
  const help=helpAction(p);if(help)return help;
  const i41=switchAt41(p);
  if(i41>=0)return {kind:'nave41',i:i41,label:cut39?'Vypínač bez prúdu':nave41?'Zhasnúť v bazilike':'Rozsvietiť baziliku'};
- if(nearBreaker39(p))return {kind:'breaker39',label:cut39?'Zapnúť hlavný istič':'Vypnúť hlavný istič'};
+ const id45=boardAt45(p);if(id45>=0)return {kind:'breaker39',id45,label:'Otvoriť rozvádzač · R'+(id45+1)};
  if(!p.floor&&pulpitHeight30(p.x,p.z)>.42)return null;
  const low24=p.crouch&&cabinetNear(p);if(low24?.piece)return low24;
  const available=keyAction(p);if(available)return available;
@@ -25493,7 +25981,7 @@ function interact(){
  if(requestUse(a))return;
  switch(a.kind){
   case 'nave41':press41(a.i);break;
-  case 'breaker39':trip39(!cut39);break;
+  case 'breaker39':openBoard45(a.id45);break;
   case 'robe24': player.robe=player.robe===a.robe24?0:a.robe24;audio.fx('hide');notice(robeNames[player.robe]);break;
   case 'supply':case 'rescue':case 'knot':equipmentAction(a);break;
   case 'crypt':useCrypt(a,player);break;
@@ -25562,7 +26050,7 @@ function interact(){
 const durations43=[0,120,90,0,60];
 function charge43(p=player){return durations43[difficulty42]?(p?.energy43??1):Infinity}
 function lampReady43(p=player){return charge43(p)===Infinity||(!p?.spent43&&charge43(p)>0)}
-function emptyCell43(){notice('Baterka je vybitá do konca kola.',2)}
+function emptyCell43(){notice('Baterka je vybitá. Skús prehľadať zásuvky a skrine.',3)}
 function stopLamp43(p){
  const on=p.lamp;
  p.lamp=false;
@@ -25574,8 +26062,9 @@ function tickCell43(p,dt,authoritative){
   // Guests predict the gauge. Only the host decides exactly when a cell dies.
   p.energy43=max(authoritative?0:.000001,before-dt/durations43[difficulty42]);
   if(authoritative&&p.energy43<1e-8){
+   if(p.spare45>0){swapCell45(p);if(party)changed39();return}
    p.energy43=0;p.spent43=true;stopLamp43(p)
-  }else if(p===player&&before>.15&&p.energy43<=.15)notice('Baterka má už len 15 %.',2)
+  }else if(p===player&&!p.spare45&&before>.15&&p.energy43<=.15)notice('Baterka má už len 15 %.',2)
  }
 }
 function tickLamp43(dt){
@@ -25587,9 +26076,18 @@ function tickLamp43(dt){
 function packCell43(p){return Math.ceil((p.energy43??1)*10000-1e-8)}
 function readCells43(m){
  if(!durations43[difficulty42]||!Array.isArray(m.cell43))return;
+ const stock=readReserves45(m.cells45);
  for(let i=0;i<m.p.length;i++){
   const p=teamMember(m.p[i][0]),n=m.cell43[i];
   if(!p||!Number.isInteger(n)||n<0||n>10000)continue;
+  if(stock!==undefined){
+   const count=stock>>(2*i)&3;
+   if(p===player){
+    if(count>p.spare45)cellNote45(p,'Náhradná batéria v batohu · ×'+count);
+    else if(count<p.spare45||p.spent43&&n>0)cellNote45(p,'Batéria vymenená · 100 %')
+   }
+   p.spare45=count
+  }
   p.energy43=n/10000;p.spent43=!n;
   if(!n)stopLamp43(p)
  }
@@ -25600,12 +26098,12 @@ function drawCell43(){
  if(q===Infinity)return;
  const pc=player.spent43?min(9,Math.floor(q*100)):Math.ceil(q*100-1e-8);
  const state=player.lamp?'on':q>=1?'full':'rest';
- const key=state+pc;
+ const key=state+pc+'/'+player.spare45;
  if(el.dataset.key===key)return;
  el.dataset.key=key;el.dataset.state=state;
  el.classList.toggle('low',pc<=15);
- $('bar43').style.width=pc+'%';doText($('pct43'),pc+'%');
- el.setAttribute('aria-label','Baterka '+pc+' %')
+ $('bar43').style.width=pc+'%';doText($('pct43'),pc+'%'+(player.spare45?'  +'+player.spare45:''));
+ el.setAttribute('aria-label','Baterka '+pc+' %, náhradné batérie '+player.spare45)
 }
 function toggleLight(){if(player?.tied||kitOpen())return;if(mode==='play'&&escapeStart<0&&!player.hidden){if(!player.lamp&&!lampReady43()){emptyCell43();return}if(player.item!==4)player.item=0;player.lamp=!player.lamp;audio.fx('lamp');updateHUD()}}
 function crouch(){if(player?.tied||kitOpen())return;if(mode==='play'&&escapeStart<0&&!player.hidden){player.crouch=!player.crouch;updateHUD()}}
@@ -25667,6 +26165,7 @@ function walk(dt){
  if(stones.length)stones=stones.filter(t=>t.life<t.dur)
 }
 function updateHUD(){
+ if(view45)refreshBoard45();
  snowUI44();
  syncAim15();
  $('hud').classList.toggle('scenery',!!player.lookout);

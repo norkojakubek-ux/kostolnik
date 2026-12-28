@@ -511,7 +511,7 @@ function decorate(){
  ])nightPane(x,z,f,a,w,h);
  for(let [x,z,f,a,w,h,id] of [[-10.55,22.26,0,PI/2,1.31,1.34,'landscape'],[-26.44,20,0,PI,1.52,1.174,'landscape']])paintingAt(x,z,f,a,id,w,h);
  for(let [f,centres] of [
-  [0,[[-47.5,3.94],[-47.5,-5.66],[-39.82,-4.75],[-39.82,5.82],[-39,18.84],[-46.1,11.6],[-46.1,19],[-47.66,25.1],[-40.4,25.1],[-31.71,18],[-23.64,17.92],[-21.68,24.38],[-12.26,18.23],[-12.27,9.23],[-12.22,-3.39],[-11.26,-10.65],[-11.23,-19.68]]],
+  [0,[[-47.5,3.94],[-47.5,-5.66],[-39.82,-4.75],[-39.82,5.82],[-39,18.84],[-46.1,11.6],[-46.1,20.56],[-47.66,25.1],[-40.4,25.1],[-31.71,18],[-23.64,17.92],[-21.68,24.38],[-12.26,18.23],[-12.27,9.23],[-12.22,-3.39],[-11.26,-10.65],[-11.23,-19.68]]],
   [1,[[-38.16,12.53],[-33.27,23.13],[-27.76,23.13],[-22.1,23.13],[-16.6,23.13],[-12.32,17.96],[-12.275,5.98],[-12.27,-10.81],[-12.68,-18.54],[-17.86,-18.54]]]
  ])for(let [x,z] of centres)lampAt(x,z,f,.678+.199*rnd());
 }
@@ -1285,19 +1285,19 @@ function ceiling21(){
   if(f)corridorVault44();else passageVault21(f,-25,18,true,21.79,3.795,f?[9.95,3.76,-1.7,-7.26]:[9.95,3.76,-1.7,-6.34],true)
  }
  // Ceiling centres laid out to the actual pendant chains, clear of stair holes.
- for(let [x,z,f,w] of [[-47.5,3.94,0,2.09],[-47.5,-5.66,0,.96],[-39.82,-4.75,0,1.63],[-39.82,5.82,0,1.63],[-39,18.84,0,2.05],[-46.1,11.6,0,2.28],[-46.1,19,0,2.28],[-47.66,25.1,0,1.21],[-40.4,25.1,0,1.21],[-33.27,23.13,1,1.2],[-27.76,23.13,1,1.2],[-22.1,23.13,1,1.2],[-16.6,23.13,1,1.2],[-12.68,-18.54,1,2.85],[-17.86,-18.54,1,2.85]]){
+ for(let [x,z,f,w] of [[-47.5,3.94,0,2.09],[-47.5,-5.66,0,.96],[-39.82,-4.75,0,1.63],[-39.82,5.82,0,1.63],[-39,18.84,0,2.05],[-46.1,11.6,0,2.28],[-46.1,20.56,0,1.56],[-47.66,25.1,0,1.21],[-40.4,25.1,0,1.21],[-33.27,23.13,1,1.2],[-27.76,23.13,1,1.2],[-22.1,23.13,1,1.2],[-16.6,23.13,1,1.2],[-12.68,-18.54,1,2.85],[-17.86,-18.54,1,2.85]]){
   const y=4.074+f*upperY,s=w/2;
   lathe29(x,y,z,[[-.002,s*.467],[.009,s*.485],[.024,s*.487],[.039,s*.516]],'plaster',0xdfd5bd,.061,32);
   cyl(x,y-.002,z,.001,.001,'plaster',0xe8dbc5,.063,32,s*.468);
   quad([x-s,y-.004,z-s],[x+s,y-.004,z-s],[x+s,y-.004,z+s],[x-s,y-.004,z+s],'rose21',0xffeacd,.099)
  }
  for(const f of [0]){
-  for(let z of [13,17.11]){
+  for(let z of [13,19.847]){
    box(-45,f*upperY+3.983,z,11.78,.139,.174,'wood',0xb79168,.053);
    box(-45,f*upperY+3.96,z,11.78,.028,.115,'wood',0xd7b276,.052)
   }
   for(const x of (f?[-48.57,-43.27,-39.67]:[-48.58,-43.59,-38.1])){
-   for(const [z,len] of [[11.099,3.76],[19.527,4.598]])box(x,4.014+f*upperY,z,.127,.107,len,'wood',0xc2a47e,.042)
+   for(const [z,len] of [[11.099,3.76],[20.887,1.878]])box(x,4.014+f*upperY,z,.127,.107,len,'wood',0xc2a47e,.042)
   }
  }
  for(const f of [0])for(const x of [-36.5,-50.5]){
@@ -1932,7 +1932,7 @@ async function extension(){
  await progress34(65,'Sakristia');
  activeFloor=0;grille();sacristies();furnishMonastery();model=null;furnishCapture();
  domestic21(0);preparation45();
- furnishHalls45(0);interior37(0);volume32.scan();project29();groundMesh=flush({},false);
+ lampAt(-16.24,24.3,0,.7);lampAt(-31.5,23.5,0,.72);furnishHalls45(0);interior37(0);volume32.scan();project29();groundMesh=flush({},false);
  await progress34(72,'Chór a organ');
  activeFloor=1;loft();mountRecorder24();volume32.scan();project29();choirMesh=flush({},false);
  furnishUpper(volume32);interior37(1);model=null;
@@ -2000,7 +2000,7 @@ function drawBuildings(cam,monitor){
  }
  const church=x>-7.36||z< -8.7&&x>-21.1||z>12&&x>-14.45;
  if(church||monitor&&!cam.wing){draw(staticMesh);draw(choirMesh);draw(organMesh)}
- if(monitor){if(cam.wing){draw(sharedBuilding);draw(groundMesh);if(y>3.78)draw(upperMesh)}return}
+ if(monitor){if(cam.wing){draw(sharedBuilding);draw(groundMesh);if(y>3.78||x< -35.9&&z>=9&&z<=22)draw(upperMesh)}return}
  // In the nave, the only ground floor sight line into the adjacent
  // rooms is the sacristy door. Upstairs there is a window and choir door.
  if(x>=-5.20&&z<19.42&&y<9.5&&!inPark23(x,z)){
@@ -2016,8 +2016,8 @@ function drawBuildings(cam,monitor){
  }
  draw(sharedBuilding);
  const stair=onFlight(x,z,player.floor);
- if(y<4.48||stair||x< -38&&z>=10&&z<21||x< -7&&x> -14&&z>=-8&&z<=8)draw(groundMesh);
- if(y>3.44||stair||x< -38&&z>=10&&z<21||x< -7&&x> -14&&z>=-8&&z<=8||church&&xmax>0)draw(upperMesh)
+ if(y<4.48||stair||x< -35.9&&z>=9&&z<=22||x< -7&&x> -14&&z>=-8&&z<=8)draw(groundMesh);
+ if(y>3.44||stair||x< -35.9&&z>=9&&z<=22||x< -7&&x> -14&&z>=-8&&z<=8||church&&xmax>0)draw(upperMesh)
 }
 
 
@@ -11037,42 +11037,67 @@ function stairLanding44(){
   slab(x,.89,.34,.155,.34,stone)
  };
  function rail(length,n){
+  // Visible fascia under the balustrade closes the ends of the dressed slab.
+  slab(0,-.183,length+.001,.183,.218,shade);
+  slab(0,-.214,length+.013,.048,.29,stone);
+  slab(0,-.251,length+.015,.044,.23,shade);
   for(const [y,h,d,c] of [[0,.1,.25,shade],[.098,.041,.27,stone],[.139,.027,.236,shade],[.851,.036,.242,shade],[.887,.115,.281,stone],[1.002,.027,.3,0xffebcc]])
    slab(0,y,length-.252,h,d,c);
   const turned=[[.201,.102],[.237,.106],[.257,.083,shade],[.34,.063],[.424,.076],[.475,.122],[.539,.131],[.588,.121],[.714,.054],[.744,.069,shade],[.774,.093],[.804,.099]];
   for(let i=0;i<n;i++){
    const x=(length-.29)*((i+.5)/n-.5);
    slab(x,.165,.214,.038,.214,stone);
-   lathe29(x,0,0,turned,'stone',stone,.061,lower31?6:9);
+   turn36(x,0,0,turned,'stone',stone,.061,lower31?8:14,false,.39*x);
    slab(x,.801,.216,.05,.216,stone)
   }
  }
- // Garland with loose fronds drooping down the front of the cap.
+ // Grounded stems, folded pointed leaves and short trailing clusters.
+ // All anchors sit on the cap. The hanging stems clear its rounded edge.
  function ivy(a,b,side){
-  const count=Math.ceil((b-a)*23);
-  for(let i=0;i<count;i++){
-   const u=a+(b-a)*i/count,z=side*(.015+.108*rand()),y=1.054+.042*rand();
-   const c=[0x4c6a30,0x557638,0x395729][i%3];
+  const count=Math.ceil((b-a)*(lower31?12:18)),parts=lower31?3:5;
+  let previous;
+  for(let i=0;i<=count;i++){
+   const u=mix(a,b,i/count),z=side*(.071+.058*rand()),y=1.044+.022*rand();
+   const anchor=[u,y,z];
+   if(previous)rod(previous,anchor,.013,.012,'plain',0x465330,.073,4);
+   previous=anchor;
    for(let j=0;j<3;j++){
-    const dx=(rand()-.52)*.34,dy=j===0?-.065-rand()*.19:.04+rand()*.096;
-    const end=z+side*(j===0?.194:rand()*.163-.071);
-    const v=j===1?.01:.51;
-    sculpt32([u+dx-.059,y+dy,end,.01,v],[u+dx+.059,y+dy,end,.49,v],
-     [u+.036,y,z,.49,v+.48],[u-.036,y,z,.01,v+.48],'friarLeaf',c,.092)
+    const c=[0x5b8440,0x6a8e44,0x467039,0x536e31,0x688b52][(i+j)%5];
+    const down=j===0&&i%3!==0;
+    const dx=(j===1?-1:1)*(.052+.136*rand()),rise=down?-.063-rand()*.168:.023+rand()*.096;
+    const reach=side*(down?.113:rand()*.195-.15),half=.029+.028*rand();
+    const A=down?[u+.017*rand(),1.049,side*.174]:anchor;
+    if(down)rod(anchor,A,.009,.006,'plain',0x496532,.072,4);
+    const angle=Math.atan2(reach,dx),cs=cos(angle),sn=sin(angle),curl=.8*rand()-.4;
+    const pt=(t,k)=>{
+     const width=half*((.023+.977*sin(PI*t)**.79)*(1-.5*t**3)),d=width*k;
+     const h=A[1]+rise*t+.046*sin(PI*t)-.014*t*t;
+     return [A[0]+dx*t-(down?.67:sn)*d,h+d*curl+abs(d)*.46,
+       A[2]+reach*t+(down?.34:cs)*d,.25+k*.241,.492-.483*t]
+    };
+    let last=[pt(0,-1),pt(0,0),pt(0,1)];
+    for(let k=1;k<=parts;k++){
+     const t=k/parts,row=[pt(t,-1),pt(t,0),pt(t,1)];
+     for(let q=0;q<2;q++)sculpt32(row[q],row[q+1],last[q+1],last[q],'friarLeaf',c,.105);
+     last=row
+    }
    }
   }
  }
- for(const z of [13.8,16.3]){
-  model=[-44.75,upperY,z,1,0];
-  rail(8.5,20);post(-4.25);post(4.25);
-  if(z>15)ivy(1.45,4.24,1)
- }
+ // The outer edges of the flight and gallery share a single continuous rail.
+ // No transverse rail crosses the open well above the descending handrail.
+ model=[-44.75,upperY,13.8,1,0];rail(8.5,20);post(-4.25);post(4.25);
+ model=[-41.61,upperY,16.3,1,0];rail(2.22,5);post(1.11);ivy(-.95,.96,1);
+ model=[-45.86,upperY,19.61,1,0];rail(6.28,14);post(-3.14);
+ solid(-45.86,19.61,6.28,.302,1.04);
+ model=[-49,upperY,17.955,0,-1];rail(3.31,7);post(1.655);
+ solid(-49,17.955,.302,3.31,1.04);
  // The forward return meets the long railing at a right angle. Leave the
  // wide passage on its south side open for the turn to the upper treads.
  model=[-42.72,upperY,17.955,0,-1];
- rail(3.31,7);post(-1.655);post(1.655);ivy(-1.655,1.655,1);
- solid(-42.72,17.955,.313,3.55,1.04);solid(-42.28,18.95,.42,.76,.44);solid(-42.28,16.91,.37,.38,.32);
- for(const [u,h,k] of [[-1.11,.369,1],[-.806,.234,0],[1.049,.276,2]]){
+ rail(3.31,7);post(-1.655);post(1.655);ivy(-1.379,1.55,1);
+ solid(-42.72,17.955,.313,3.55,1.04);solid(-42.28,18.88,.45,.83,.44);solid(-42.28,16.91,.37,.38,.32);
+ for(const [u,h,k] of [[-1.11,.369,1],[-.665,.234,0],[1.049,.276,2]]){
   planter39(u,0,.443,h*.62,h,0xb3835c,false);
   leaves39(u,h,.443,h*2.7,6421+k,k)
  }
@@ -11083,7 +11108,7 @@ function stairLanding44(){
  lathe29(light,1.26,0,[[0,.119],[.02,.108],[.066,.022],[.088,.016]],'brass',0xcaa569,.101,8);
  glints.push([...xf([light,1.193,.08]),.66,0xffba70,.222]);
  model=[-40.5,upperY,15.05,0,-1];
- rail(2.5,5);ivy(-1.25,1.25,1);
+ rail(2.5,5);ivy(-1.079,1.11,1);
  // Brass votive with a small luminous core above the leaves.
  const x=-1.24;
  lathe29(x,1.045,0,[[0,.106],[.03,.102],[.049,.078]],'brass',0x886339,.12,8);
@@ -11436,9 +11461,7 @@ function wiring44(){
   for(let k=0;k<N;k++)rod(p(k/N),p((k+1)/N),r,r,'plain',color,.045,4)
  };
  const x=-31.378;
- box(x,2.037,19.812,.426,.473,.187,'milk32',0xefe1c4,.041);
- box(x,2.065,19.706,.379,.409,.032,'plain',0x28251f,.042);
- for(let i=0;i<6;i++)box(x+(i-2.5)*.046,2.27,19.683,.038,.129,.054,'plain',0xbeb9a6,.05);
+ for(let i=-1;i<=1;i++)box(x+i*.053,1.97,19.827,.021,.633,.032,'plain',0x776b5e,.05);
  for(let i=0;i<3;i++){
   const t=2.78+.049*i;
   wire([-35.92,t+.095],[-32.08,t],.122+.085*i,i===0?0x604e40:0x9d8c74);
@@ -11447,11 +11470,6 @@ function wiring44(){
   wire([-29.036,t-.11],[-26.44,t+.014],.069+.049*i,i?0xc0ad96:0x816c56);
   wire([-26.44,t],[-23.34,t-.18],.49+.083*i,0xa09381)
  }
- for(let i=0;i<4;i++){
-  const path=t=>[x-.078+.043*i+(.08+.024*i)*sin(t*TAU),2.079-(.235+.061*i)*(1-cos(t*TAU)),19.701-.041*sin(PI*t)];
-  for(let j=0;j<16;j++)rod(path(j/16),path((j+1)/16),.006,.006,'plain',i===2?0xa64a35:0x3e3530,.045,4)
- }
- wire([x,2.039],[-32.16,1.36],.49);
  box(-30.21,.021,19.838,.716,1.096,.136,'stone',0xcbbba1,.036);
  box(-30.21,.137,19.747,.586,.912,.052,'plain',0x291e18,.019);
  for(let i=0;i<6;i++)box(-30.21,.16+i*.037,19.709,.556,.017,.043,'brass',0x665342,.043);
