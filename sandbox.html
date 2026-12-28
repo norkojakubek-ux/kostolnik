@@ -1510,7 +1510,7 @@ const loading36=(()=>{
  #menu #start:disabled{position:relative;overflow:hidden;opacity:.82}
  #menu #start:disabled::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:var(--ready,2%);background:#fff5cb;box-shadow:0 -1px 8px #fff3cc90;transition:width .18s ease-out}
 </style>
-<!-- KOSTOLNÍK | Version 0.45.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.45.1, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -1835,7 +1835,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
 
 </style>
 <main id="menu">
- <div class="build43"><b>Alpha</b>Test · 0.45.0</div>
+ <div class="build43"><b>Alpha</b>Test · 0.45.1</div>
  <div class="art"></div><div id="particles"></div>
  <div class="filters26" aria-hidden="true"></div><div class="poster">
   <div class="location"><i></i>Skúšobňa<i></i></div>
@@ -2007,7 +2007,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · ALPHA 0.45.0</small>
+  <small class="version">KOSTOLNÍK · ALPHA 0.45.1</small>
   
   <label for="music30">Hlasitosť hudby</label><input id="music30" type="range" min="0" max="100" value="55">
   <label for="radioVolume39">Hlasitosť spoluhráčov</label><input id="radioVolume39" type="range" min="0" max="100" value="75">
@@ -8758,7 +8758,8 @@ function whiteHabit(g,cam){
       if(g.stunUntil>time||lampPath30(g.x,g.z,tip[0],tip[2],g.floor))break;
       hand[0]*=.82;hand[2]+=.046
     }
-   }else intercept39(g,i,elbow,hand);
+   }else if(g.reach42&&g.stunUntil<=time)reachSwitch451(g,elbow,hand);
+   else intercept39(g,i,elbow,hand);
    const cuff=hand.map((v,k)=>mix(v,elbow[k],.239+.144*halt));
   fallPart15(i<0?5:7);
   sleeve41(shoulder,elbow,cuff,[
@@ -10088,7 +10089,7 @@ function staircase(s){
 }
 
 </script>
-<script src="basilica24.js?v=0.45.0"></script>
+<script src="basilica24.js?v=0.45.1"></script>
 <script>
 'use strict';
 // Parish and monastery meet at the two inconspicuous doors. The vestibule
@@ -15813,10 +15814,11 @@ const buttons41=[
 ];
 const chambers41=rooms[0].filter(a=>[1,2,3,5,6].includes(a.num))
  .concat(rooms[1].filter(a=>a.num===3&&a.z0===20),rooms[1].filter(upperHall44));
-let nave41=false,source41=0,alarm41=0,touch41=-3,litRoom41=null,entry41=null,arrival41=0,lampSince41=-3;
+let nave41=false,source41=0,touch41=-3,litRoom41=null,entry41=null,arrival41=0,lampSince41=-3;
 function resetLamps41(){
- cancelSwitch42();litOther42=null;sinceOther42=-3;
- nave41=false;source41=alarm41=arrival41=0;entry41=litRoom41=null;touch41=lampSince41=-3
+ for(const g of squad42)releaseSwitch451(g);
+ retry451=lastMask451=0;litOther42=null;sinceOther42=-3;
+ nave41=false;source41=arrival41=0;entry41=litRoom41=null;touch41=lampSince41=-3
 }
 function switchPiece41(a){
  if(a===buttons41[1]){rocker44(.543,nave41?1:-1,false);return}
@@ -15862,7 +15864,7 @@ function switchClick41(a,on){
 function lightNave41(on,i,muted=false){
  source41=i;
  if(on===nave41)return;
- nave41=on;touch41=muted?-3:time;if(!on)cancelSwitch42();
+ nave41=on;touch41=muted?-3:time;
  if(muted)return;
  switchClick41(buttons41[i],on);
  if(i===0||distance(-5.482,-12.934)>3.4)switchClick41(breaker39,on);
@@ -15872,65 +15874,115 @@ function press41(i){
  if(guest()||time-touch41<.32)return;
  if(cut39){notice('Hlavný istič je vypnutý.');return}
  lightNave41(!nave41,i);
- if(!nave41||!keeperVisible)return;
- cancelSwitch42();alarm41=1;
- respond41()
 }
-let runner42=null,retry42=0,litOther42=null,sinceOther42=-3;
-function cancelSwitch42(){
- if(runner42){runner42.relay41=false;runner42.reach42=0}
- runner42=null;alarm41=retry42=0
+let litOther42=null,sinceOther42=-3,retry451=0,lastMask451=0;
+function releaseSwitch451(g){
+ g.panel451=-1;g.relay41=false;g.reach42=0;g.repath451=0
 }
-function freeKeeper42(g){
- return !g.trap44&&(!g.isPriest||g.cover44&&!isolated44(g.x,g.z,g.floor))&&g.stunUntil<=time&&!g.caught&&!g.grab39&&!g.exam&&g.mode!=='chase'&&!g._witness
+function freeForSwitch451(g){
+ return !g.trap44&&g.stunUntil<=time&&!g.caught&&!g.grab39&&!g.exam&&g.mode!=='chase'&&
+  !g._witness&&!g._target?.unlock
 }
 function atPlate42(g,a){
- // The entrance plate is recessed in the jamb. Check the unobstructed
- // approach tile and the side of the plate as well as arm's reach.
- return g.floor===0&&hypot(g.x-a.x,g.z-a.z)<.725&&
-  (a.s*(a.x-g.x)-a.c*(a.z-g.z))>.075&&g._clear(g.x,g.z,a.u,a.v,1.42,0)
+ // The entrance plate is inset in the jamb. Check its approach tile
+ // and the correct side of the panel as well as arm's reach.
+ return g.floor===a.f&&hypot(g.x-a.x,g.z-a.z)<.725&&
+  (a.s*(a.x-g.x)-a.c*(a.z-g.z))>.075&&g._clear(g.x,g.z,a.u,a.v,1.42,a.f)
+}
+function serviceMask451(id,live){
+ // A nave light belongs to exactly one switch, even with two keepers.
+ if(!id)return source41?0:live&1;
+ return live&boards45[id-1].bits&(id===1&&!source41?~1:-1)
+}
+function serves451(g,id){
+ return id>1?g.isPriest:!g.isPriest||g.cover44&&!isolated44(g.x,g.z,g.floor)
+}
+function sendSwitch451(g,id){
+ const a=plates451[id];
+ if(g.stunUntil){g.stunUntil=0;g._advance()}
+ if(!g._search(a.u,a.v,a.f))return false;
+ rise(g);g.panel451=id;g.relay41=true;g.trick26=null;g.lastPlay26=time;
+ g._sweepLeft+=1+g.level;g._scan=1.42;g.repath451=time+.55;
+ return true
+}
+function assignSwitches451(live,busy){
+ // Only compare actual walkable distances for unclaimed boards. Keep
+ // established routes intact, including a walk between the two floors.
+ const jobs=[];
+ for(const g of squad42){
+  if(g.relay41||!freeForSwitch451(g))continue;
+  for(let id=0;id<plates451.length;id++){
+   if(busy&(1<<id)||!serviceMask451(id,live)||!serves451(g,id))continue;
+   const a=plates451[id],prev=g._path;
+   if(g._route(a.u,a.v,a.f)){
+    let cost=0,x=g.x,z=g.z;
+    for(const p of g._path){cost+=hypot(x-p[0],z-p[1]);x=p[0];z=p[1]}
+    // A priest covering a trapped keeper is the last choice in church.
+    if(id<2&&g.isPriest)cost+=1000;
+    jobs.push({g,id,cost})
+   }
+   g._path=prev
+  }
+ }
+ jobs.sort((a,b)=>a.cost-b.cost);
+ for(const {g,id} of jobs){
+  if(!g.relay41&&!(busy&(1<<id))&&sendSwitch451(g,id))busy|=1<<id
+ }
+}
+function holdRoomOff451(line){
+ for(const g of priests42)if(roomLine45(g.enter42)===line)g.heldOff45=g.enter42;
+ if(roomLine45(litRoom41)===line)roomLamp41(null,true);
+ if(roomLine45(litOther42)===line)roomLamp41(null,true,true)
 }
 function respond41(){
- if(!alarm41||guest()||cut39||!nave41)return;
- const a=buttons41[source41];
- if(runner42&&!freeKeeper42(runner42)){
-  runner42.reach42=0;runner42.relay41=false;runner42=null;retry42=0
- }
- const g=runner42;
- if(g&&atPlate42(g,a)){
-  g.trick26=null;g.speed=0;
-  if(!g.reach42)g.reach42=time+.37+Math.acos(clamp(Math.cos(g._bearing(a.x,a.z)-g.yaw),-1,1))/8.4;
-  if(time>=g.reach42&&Math.cos(g._bearing(a.x,a.z)-g.yaw)>.87){
-   lightNave41(false,source41);
-   g._search(a.u,a.v,0);g._sweepLeft+=2+g.level;g._scan=.22;g.lastPlay26=time
+ // Read the powered manual circuits on the host. A player can cancel a
+ // request, cut the supply, or restore it while a guard is en route.
+ let live=powered45(),busy=0;
+ if(!live&&!lastMask451)return;
+ for(const g of squad42){
+  if(!g.relay41)continue;
+  const id=g.panel451,a=plates451[id],pending=serviceMask451(id,live);
+  if(!pending||!freeForSwitch451(g)||!serves451(g,id)){
+   releaseSwitch451(g);continue
   }
-  return
+  if(atPlate42(g,a)){
+   g.trick26=null;g.speed=0;
+   const facing=Math.cos(g._bearing(a.x,a.z)-g.yaw);
+   if(!g.reach42)g.reach42=time+.37+Math.acos(clamp(facing,-1,1))/8.4;
+   if(time>=g.reach42&&facing>.87){
+    // One lever per hand movement. Leave the master supply, cameras
+    // and charging station alone, even if every room was lit.
+    const bit=pending&-pending;
+    if(bit===1)lightNave41(false,source41);
+    else{
+     if(id>1)holdRoomOff451(31-Math.clz32(bit));
+     applyBoards45([mask45&~bit,trips45],false)
+    }
+    g.reach42=0;live=powered45();
+    if(!serviceMask451(id,live)){
+     releaseSwitch451(g);
+     g._search(a.u,a.v,a.f);g._sweepLeft+=2+g.level;g._scan=.22;g.lastPlay26=time;
+     retry451=0;continue
+    }
+   }
+  }else{
+   g.reach42=0;
+   const walking=g.mode==='search'&&g._origin?.[0]===a.u&&g._origin?.[1]===a.v&&g._path.length&&!g.trick26;
+   if(!walking&&time>=g.repath451&&!sendSwitch451(g,id)){releaseSwitch451(g);continue}
+  }
+  busy|=1<<id
  }
- if(g){
-  g.reach42=0;
-  if(g.mode==='search'&&g._origin?.[0]===a.u&&g._origin?.[1]===a.v&&g._path.length&&!g.trick26)return
+ if(live&&(live!==lastMask451||time>=retry451)){
+  retry451=time+.55;assignSwitches451(live,busy)
  }
- if(time<retry42)return;
- retry42=time+.55;
- // Compare walkable distances once when dispatching. Opposite sides
- // of the aisle wall can be metres apart but a long walk by the corridor.
- const cost=k=>{
-  if(!freeKeeper42(k))return Infinity;
-  const prev=k._path;let dist=0,x=k.x,z=k.z;
-  if(k._route(a.u,a.v,0))for(const p of k._path){dist+=hypot(x-p[0],z-p[1]);x=p[0];z=p[1]}
-  else dist=Infinity;
-  k._path=prev;
-  return dist
- };
- const list=keepers42.length===1||cost(keepers42[0])<=cost(keepers42[1])?keepers42:[keepers42[1],keepers42[0]];
- for(const k of list.concat(priests42.filter(p=>p.cover44))){
-  if(!freeKeeper42(k))continue;
-  if(k.stunUntil){k.stunUntil=0;k._advance()}
-  if(!k._search(a.u,a.v,0))continue;
-  if(g&&g!==k)g.relay41=false;
-  runner42=k;k.relay41=true;rise(k);k.trick26=null;k.lastPlay26=time;
-  k._sweepLeft+=1+k.level;k._scan=1.42;
-  break
+ lastMask451=live
+}
+function reachSwitch451(g,elbow,hand){
+ const a=plates451[g.panel451];if(!a)return;
+ const t=clamp(1.43-abs(g.reach42-time-.09)*5.35);
+ const arm=[-.236,1.267,-.30],palm=[-.037,a.y-.064,-min(.695,hypot(g.x-a.x,g.z-a.z)-(g.panel451>1?.20:.112))];
+ for(let k=0;k<3;k++){
+  elbow[k]=mix(elbow[k],arm[k],t);hand[k]=mix(hand[k],palm[k],t)
  }
 }
 function roomLamp41(room,silent=false,other=false){
@@ -15950,8 +16002,8 @@ function intactLamp41(room){
  return false
 }
 function updateLamps41(){
- if(alarm41)respond41();
- if(!keeperVisible)return;
+ if(!keeperVisible||guest())return;
+ respond41();
  for(const g of priests42){
   const room=g.floor<=1&&g.x< -14&&!boardOff45(g.floor+1)?roomAt(g.x,g.z,g.floor):null;
   if(room!==g.enter42){
@@ -15959,13 +16011,16 @@ function updateLamps41(){
    roomLamp41(null,false,!!g.alt42)
   }
   const lamp=g.alt42?litOther42:litRoom41;
-  if(lamp){
-   if(!intactLamp41(lamp))roomLamp41(null,true,!!g.alt42);
+  // Candle for normal patrols. Only use a local lamp for a genuine
+  // room search, never while crossing a hall or resetting a breaker.
+  const inspecting=g.exam||g.mode==='search'&&g._origin&&room&&
+   g._origin[2]===room.f&&roomAt(...g._origin)===room;
+  if(!room||g.relay41||!inspecting||g.stunUntil>time||g.grab39||room===g.heldOff45||
+     !chambers41.includes(room)||upperHall44(room)||powered45()&(1<<roomLine45(room))||!intactLamp41(room)){
+   if(lamp)roomLamp41(null,false,!!g.alt42);
    continue
   }
-  if(g.stunUntil>time||g.grab39||!room||room===g.heldOff45||!chambers41.includes(room)||!intactLamp41(room))continue;
-  if(upperHall44(room)&&g.mode==='patrol'&&!g.inspection)continue;
-  if(time-g.arrival42>=(g.mode==='patrol'?.62:.26)-.066*g.level)roomLamp41(room,false,!!g.alt42)
+  if(!lamp&&time-g.arrival42>=.26-.066*g.level)roomLamp41(room,false,!!g.alt42)
  }
 }
 function roomOn42(r,x,y,z){
@@ -16010,6 +16065,10 @@ const circuitNames45=['Bazilika','Stará sakristia','Kostolná chodba','Sakristi
 for(const a of boards45){
  a.ids=a.pages.flat();a.bits=a.ids.reduce((m,i)=>m|(1<<i),0)
 }
+// Switch heights are relative to the guard's floor, including upstairs.
+const plates451=buttons41.concat(boards45.slice(1).map(a=>({
+ ...a,y:1.557,u:a.x-.59*a.s,v:a.z+.59*a.c
+})));
 let mask45=0,trips45=0,view45=null;
 function boardOff45(id){return id===0?cut39:!!(trips45&id)}
 function powered45(){
@@ -16059,11 +16118,7 @@ function operate45(p,id,line,on){
    if(off||!a.ids.includes(line)||!!(active45()&(1<<line))===on)return;
    if(line===0){press41(1);return}
    const manual=(mask45&(1<<line))!==0;
-   if(!on&&id){
-     for(const g of priests42)if(roomLine45(g.enter42)===line)g.heldOff45=g.enter42;
-     if(roomLine45(litRoom41)===line)roomLamp41(null,true);
-     if(roomLine45(litOther42)===line)roomLamp41(null,true,true)
-   }
+   if(!on&&id)holdRoomOff451(line);
    applyBoards45([on?mask45|(1<<line):mask45&~(1<<line),trips45],false);
    if(!on&&!manual)switchClick41(a,false)
  }
@@ -17210,9 +17265,9 @@ function broadcast(data){if(party)for(let c of party.links.values())if(!party.ho
 const iceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});
 const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
-const worldProtocol=45035;
+const worldProtocol=45136;
 const roomCodes={
- version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.45.0 a použite novú pozvánku.'],
+ version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.45.1 a použite novú pozvánku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
  serverJoin:['Hostiteľ nepotvrdil pripojenie.','Nechaj okno hostiteľa otvorené v popredí a skús sa pripojiť znova.'],
  invalid:['Neplatné údaje hry.','Otvorte obaja najnovšiu verziu hry a založte novú miestnosť.'],
@@ -17709,7 +17764,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;briefing43(pref26,+$('partyLevel').value);show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab450#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab451#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -17754,7 +17809,7 @@ async function connectRoom(host){
  const raw=$('joinId').value.trim().toUpperCase();
  const code=host?codeFor(11):raw.split('#JOIN=').pop().replace(/[\s-]/g,'');
  if(!host&&/^[A-HJ-NP-Z2-9]{9}$/.test(code))return connectDirect(false);
- if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.45.0 a vytvorte novú hru.');return}
+ if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.45.1 a vytvorte novú hru.');return}
  if(location.protocol==='file:'){
   lobbyUI('Na hru cez server otvor zverejnenú verziu. Zo súboru môžeš použiť priame spojenie cez WebRTC.');return
  }
@@ -17929,14 +17984,15 @@ function setPose(p,v,immediate=false){
  p.floor=f;p.speed=clamp(s,0,4.7);p.crouch=!!c;p.lamp=!!l&&!h&&!p.tied&&lampReady43(p);p.hidden=!!h;if(guest())p.snow44=clamp(v[24],0,3);else p.snowIntent44=!!v[24];return true
 }
 function packGuard(a){
- return [quant(a.x),quant(a.z),a.floor,quant(a.yaw),quant(a.speed),quant(a.alert),a.mode,quant(a.inspection),a.awareness,a.prey?.netId??-1,+!!a.sitting,+!!a.sleeping,quant(a.stunUntil),quant(a.stunYaw),a.exam?.p.netId??-1,a.hitWeapon15??0,a.stunLength24||15,+!!a.allKeys25,a.latches25|0,+decoyDark26(a),a.door39|0,a.pew39|0,a.grab39?.p.netId??-1,quant(a.grab39?.end),quant(a.reach42||0),2*(a.rattle44||0)+Number(!!a.cover44)]
+ return [quant(a.x),quant(a.z),a.floor,quant(a.yaw),quant(a.speed),quant(a.alert),a.mode,quant(a.inspection),a.awareness,a.prey?.netId??-1,+!!a.sitting,+!!a.sleeping,quant(a.stunUntil),quant(a.stunYaw),a.exam?.p.netId??-1,a.hitWeapon15??0,a.stunLength24||15,+!!a.allKeys25,a.latches25|0,+decoyDark26(a),a.door39|0,a.pew39|0,a.grab39?.p.netId??-1,quant(a.grab39?.end),quant(a.reach42||0),2*(a.rattle44||0)+Number(!!a.cover44),a.reach42?a.panel451:-1]
 }
 function applyGuard(a,v,snap){
  if(!Array.isArray(v)||!['patrol','chase','search','return'].includes(v[6]))return;
  let [x,z,f,yaw,s,alert,mode,inspection,awareness,id]=v;
  if(![x,z,f,yaw,s,alert,inspection,awareness].every(Number.isFinite)||!Number.isInteger(f)||storeys[f]===undefined)return;
  sampleMotion(a,x,z,yaw,f,snap);a.sitting=!!v[10];a.sleeping=!!v[11];a.stunUntil=v[12];a.stunYaw=v[13];a.checkId=v[14];a.hitWeapon15=clamp(v[15]|0,0,2);
- a.reach42=Number.isFinite(v[24])?v[24]:0;a.stunLength24=[1.5,3,15,20].includes(v[16])?v[16]:15;a.allKeys25=!!v[17];a.latches25=v[18]|0;a.dim26=!!v[19];a.door39=v[20]|0;a.pew39=v[21]|0;
+ a.panel451=Number.isInteger(v[26])&&plates451[v[26]]?v[26]:-1;
+ a.reach42=a.panel451>=0&&Number.isFinite(v[24])?v[24]:0;a.stunLength24=[1.5,3,15,20].includes(v[16])?v[16]:15;a.allKeys25=!!v[17];a.latches25=v[18]|0;a.dim26=!!v[19];a.door39=v[20]|0;a.pew39=v[21]|0;
  const captive=v[22]>=0?teamMember(v[22]):null;
  a.grab39=captive&&!captive.tied?{p:captive,end:v[23]}:null;
  if(a.grab39&&captive===player&&!held39(player)&&v[23]>time){
@@ -17959,7 +18015,7 @@ function roundIntro(r){
 }
 function startTeam(packet){
  resetPhone40();
- phone40.dock=chooseCradle44(roundSeed);
+ phone40.dock=keeperDock451();
  const r=party;r.last=r.nextLock=0;r.round=r.host?r.round+1:packet.n;
  r.arrivals=0;r.arriving=!r.host&&!!packet.late;
  r.team=r.roster.map((id,i)=>makeMember(r,id,plan.start[0]+(i-(r.roster.length-1)/2)*.65,plan.start[1]));
@@ -21487,12 +21543,7 @@ function keeper(g,grab=0){
       elbow[1]+=.04*inspect;elbow[2]-=.092*inspect;
       hand[1]+=.238*inspect;hand[2]-=.154*inspect
     }
-    if(i<0&&g.reach42&&!down){
-      const blend=clamp(1.43-abs(g.reach42-time-.09)*5.35),a=buttons41[source41];
-      check21=0;
-      elbow=elbow.map((v,k)=>mix(v,[-.236,h+.33,-.30][k],blend));
-      hand=hand.map((v,k)=>mix(v,[-.037,a.y-.064,-min(.695,hypot(g.x-a.x,g.z-a.z)-.112)][k],blend))
-    }
+    if(i<0&&g.reach42&&!down){check21=0;reachSwitch451(g,elbow,hand)}
     if(i<0&&check21>0){
       elbow=elbow.map((v,k)=>mix(v,[-.271,h+.307,-.217][k],check21));
       hand=hand.map((v,k)=>mix(v,[-.015,h+.412,-.397][k],check21))
@@ -22877,8 +22928,8 @@ function guardStep(g,dt,list){
   return
  }
  if(g.stunUntil){g.stunUntil=0;g._advance()}
- if(g.reach42&&g===runner42&&atPlate42(g,buttons41[source41])){
-  const a=buttons41[source41];g._turn(g._bearing(a.x,a.z),dt,8.4);g.speed=0;return
+ if(g.reach42&&g.relay41&&atPlate42(g,plates451[g.panel451])){
+  const a=plates451[g.panel451];g._turn(g._bearing(a.x,a.z),dt,8.4);g.speed=0;return
  }
  if(g===guard&&!g.trap44&&!g.return44&&keepWatch(g,dt,list))return;
  if(inspectShelters(g,dt,list))return;
@@ -25425,22 +25476,11 @@ function front26(){
  paintFront26()
 }
 
-// One mains-powered four-bay cradle is shared by the party. These are clear
-// areas of the actual sideboards, with the local +Z axis facing the player.
-// The round seed is also in the late-join intro. Do not advance the loot RNG.
-const cradleSites44=[
- // x, z, floor, top height, quarter-turns, distance to wall, depth of counter lip
- [-48.241,8.392,0,.942,2,.608,.31],
- [-50.074,11.31,0,.995,-1,.926,.34],
- [-46.242,9.704,1,.879,0,.704,.33],
- [-11.255,8.489,1,.879,1,.705,.32],
- [-20.274,-18.132,1,.879,-1,.726,.32],
- [-50.247,-5.536,0,.938,-1,.753,.37]
-],cradleCache44={};
-function chooseCradle44(seed){
- const idx=Math.floor(roll14(Math.imul(seed,0x71aeaf3d)^0xb13a29)()*cradleSites44.length);
- const [x,z,f,y,q,depth,lip]=cradleSites44[idx];
- return {idx,x,z,f,y:y+f*upperY,c:Math.round(cos(q*PI/2)),s:Math.round(sin(q*PI/2)),depth,lip,room:locationOf(x,z,f)}
+// Fixed to the free end of the keeper's desk, facing into the old sacristy.
+const cradleCache44={};
+function keeperDock451(){
+ const x=-6.126,z=-18.81;
+ return {idx:0,x,z,f:0,y:1.153,c:0,s:1,depth:.838,lip:.557,room:locationOf(x,z,0)}
 }
 function drawCradle44(cam){
  const d=phone40?.dock;
@@ -25491,7 +25531,7 @@ function cradleNear44(p){
  const d=phone40?.dock;
  if(!party||!d||d.f!==p.floor||p.tied||p.out26||p.hidden||held39(p)||p.peeking||p.lookout)return;
  const x=d.x-p.x,z=d.z-p.z,dist=hypot(x,z);
- if(dist>1.68||x*d.s-z*d.c<.16||x*sin(p.yaw)-z*cos(p.yaw)<dist*.782)return;
+ if(dist>1.68||x*d.s-z*d.c<.16||x*sin(p.yaw)-z*cos(p.yaw)<dist*.92)return;
  // Aim just in front of the counter, which may have high cabinets overhead.
  if(!guard._clear(p.x,p.z,d.x-d.s*d.lip,d.z+d.c*d.lip,1.8,p.floor))return;
  const cell=Math.ceil(phone40.battery);
@@ -25518,7 +25558,7 @@ function placePhone44(p,on){
  changed39();sendFrame(true);return true
 }
 function useCradle44(){
- if(dockCut45()&&!player.docked44){notice('Zapni istič v príslušnom rozvádzači.');return}
+ if(dockCut45()&&!player.docked44){notice('Zapni hlavný istič v rozvádzači R1.');return}
  if(guest())broadcast({t:'use',a:'dock44',n:party.round,on:!player.docked44,inc:player.incarnation,p:pose(player)});
  else placePhone44(player,!player.docked44)
 }
@@ -25634,7 +25674,7 @@ function deadPhone40(){
  a.battery=0;a.joined=a.mic=a.popup44=false;
  if(call)phoneSilence40();
  if(a.open)closePhone40(false);
- notice('Telefón sa vybil. Vysielačka funguje. Hľadaj nabíjačku.',4);
+ notice('Telefón sa vybil. Vysielačka funguje. Nabíjačka je na stole v starej sakristii.',4);
  phoneHUD40()
 }
 function phoneTick40(dt){
@@ -25812,7 +25852,7 @@ function openPhone40(){
  if(!phone40||!party||mode!=='play'||dialog||kitOpen()||feed>=0||escapeStart>=0||held39(player))return;
  if(phone40.open){closePhone40();return}
  if(player.docked44){notice('Telefón · '+phone40.dock.room+' · '+Math.ceil(phone40.battery)+' %'+(dockCut45()?' · bez prúdu':''));return}
- if(!phone40.battery){notice('Telefón je vybitý. Hľadaj nabíjačku alebo použi vysielačku.');return}
+ if(!phone40.battery){notice('Telefón je vybitý. Nabíjačka je na stole v starej sakristii.');return}
  phone40.popup44=false;
  phone40.open=true;phone40.unread=0;
  release();$('phone40').hidden=false;phoneHUD40();phoneFit40();
@@ -25889,9 +25929,9 @@ function show(id='',title=''){
   cmds.push(['Spoluhráči','Použiť môžeš len vlastné kľúče. V batohu môžeš podať kľúč alebo paralyzér hráčovi do 2 m.']);
   cmds.push([touch?'Telefón':'P','Tímový čet a tichý hovor. Vibráciu strážcovia nepočujú. Tlačidlom ▣ ponecháš hovor v malom okne.']);
   if(!touch)cmds.push(['Malé okno','J stíši alebo zapne mikrofón, H zloží hovor a P otvorí telefón.']);
-  cmds.push(['Nabíjačka','V každom kole je na inom mieste. Telefón nechaj v stojane a vráť sa poň. Plné nabitie trvá minútu. Keď je istič vypnutý, nabíjanie sa zastaví.']);
+  cmds.push(['Nabíjačka','Nájdeš ju na stole kostolníka pri monitoroch v starej sakristii. Telefón nechaj v stojane a vráť sa poň. Plné nabitie trvá minútu. Keď je hlavný istič R1 vypnutý, nabíjanie sa zastaví.']);
   cmds.push(['Výdrž baterky','Normálna 120 s, ťažká 90 s, extrém 60 s. Na ľahkej a pri prehliadke svieti bez obmedzenia. V zásuvkách a skriniach sú 1 až 3 náhradné batérie na celé kolo. Baterka si ich po vybití vymení sama. Svetlo tvojho lúča vidia aj spoluhráči. Na vyššej obťažnosti si strážcovia skôr všimnú aj svetlo na stene.']);
-  cmds.push(['Osvetlenie','Baziliku rozsvietiš pri hlavnej bráne alebo v rozvádzači R1. Kostolník príde zhasnúť. V tme vidí lúč baterky zďaleka. Kňaz nosí sviečku a zažne si v izbe, ktorú kontroluje.']);
+  cmds.push(['Osvetlenie','Baziliku rozsvietiš pri hlavnej bráne alebo v rozvádzači R1. V kostole chodí zhasínať kostolník, na fare kňaz. V tme vidia lúč baterky zďaleka. Kňaz nosí sviečku a pri prehľadávaní izby si môže na chvíľu zasvietiť.']);
   cmds.push(['Rozvádzače','R1 v starej sakristii ovláda kostol. Na fare nájdeš R2 v hlavnej hale a R3 na chodbe pri izbách. Ťukni na miestnosť v pláne alebo na jej vypínač. Hlavný istič vypne aj zásuvky a kamery v danej časti.']);
   cmds.push(['Paralyzér','Výboj omráči hliadku na 15 s, pri zásahu hlavy na 20 s. V schránke sú 2 až 5 nábojov. Spolu s nábojmi zo zásuviek ich za jedno kolo nájdeš najviac 15 pre celý tím.']);
   cmds.push(['Skúšobňa','Neobmedzené náboje môžeš zapnúť v hlavnej ponuke alebo v skúšobni cez batoh. V spoločnej hre rozhoduje hostiteľ.']);
