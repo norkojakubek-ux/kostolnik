@@ -22,7 +22,7 @@ function doorInWay(x,z,f,r){
 function openPassage(d,manual=false){
  if(d.type==='arch'||d.braced||d.tagLocked||d.busted)return;
  if(manual&&d.open){
-  if(teamPlayers().some(p=>p.floor===d.f&&hypot(p.x-d.x,p.z-d.z)<1.07)||keeperVisible&&[guard,priest].some(a=>d.f===a.floor&&a._distance(d.x,d.z)<1.04)){notice('Odstúp od dverí.',1);return}
+  if(teamPlayers().some(p=>p.floor===d.f&&hypot(p.x-d.x,p.z-d.z)<1.07)||keeperVisible&&squad42.some(a=>d.f===a.floor&&a._distance(d.x,d.z)<1.04)){notice('Odstúp od dverí.',1);return}
   d.open=false;d.gripDelay=.64
  }else if(!d.open)d.open=true;
  else return;
@@ -238,7 +238,7 @@ function playOrgan(){
  if(time<(player.nextChord||0))return;
  player.nextChord=time+3.1;
  audio.fx('organ');
- if(keeperVisible)guard.noise(player.x,player.z,46,player.floor);
+ if(keeperVisible)for(const a of keepers42)a.noise(player.x,player.z,46,player.floor);
  notice('Tóny sa rozliehajú bazilikou.',2)
 }
 
@@ -357,7 +357,7 @@ function doorPressure(d,dt){
  for(const p of teamPlayers())if(p.brace>=0&&passages[p.brace]===d&&(p===player||time-p.lastPose<1)&&canBrace(d,p)){brace=p;break}
  d.braced=!!brace;
  if(!keeperVisible||d.open||d.tagLocked)return;
- for(const a of [guard,priest]){
+ for(const a of squad42){
   if(a.stunUntil>time||a.sleeping||a.sitting||a.floor!==d.f||a._distance(d.x,d.z)>=1.38||!a.owns(d.x,d.z,d.f))continue;
   nearby=true;
   if(!brace)continue;
@@ -3984,7 +3984,7 @@ function soundscape30(silent){
   m.gale.cut.setTargetAtTime(15600,t,.25)
  }
  if(m.advent?.level){
-  const chased=!quiet&&(guard?.mode==='chase'||priest?.mode==='chase');
+  const chased=!quiet&&(squad42.some(g=>g.mode==='chase'));
   if(chased)m.lastChase=time;
   const tension=clamp(1-(time-m.lastChase)/6),intro=clamp((21-time)/10);
   const target=quiet||!winter26||trackOn24()?0:m.volume*(voice?.19:1)*(player.hidden?.085:.19+.18*intro+.251*tension);
@@ -4019,7 +4019,24 @@ function snowOutside30(warmOnly=false){
   // Use one coherent field instead of intersecting strips. The UV channels
   // carry compaction and local shade. The snow texture runs in world space.
   const order=[0,1,2,0,2,3];
+  // Sample the actual triangles once when the snow is baked, including
+  // drifts on the benches. Never retain the terrain buffers to place keys.
+  const outdoor42=keySites.filter(site=>site[0]===5);
+  function support42(a,b,c,site){
+   const u=b[0]-a[0],v=b[2]-a[2],p=c[0]-a[0],q=c[2]-a[2];
+   const det=u*q-v*p;
+   if(abs(det)<1e-10)return;
+   const x=site[2]-a[0],z=site[4]-a[2],s=(x*q-z*p)/det,t=(z*u-x*v)/det;
+   if(s>=-1e-6&&t>=-1e-6&&s+t<1.000001)
+    site[6]=max(site[6]||site[3],a[1]+(b[1]-a[1])*s+(c[1]-a[1])*t)
+  }
   const face=(a,b,c,d)=>{
+   const A=xf(a),B=xf(b),C=xf(c),D=xf(d);
+   const x0=Math.min(A[0],B[0],C[0],D[0]),x1=Math.max(A[0],B[0],C[0],D[0]);
+   const z0=Math.min(A[2],B[2],C[2],D[2]),z1=Math.max(A[2],B[2],C[2],D[2]);
+   for(const site of outdoor42)if(site[2]>=x0&&site[2]<=x1&&site[4]>=z0&&site[4]<=z1){
+    support42(A,B,C,site);support42(A,C,D,site)
+   }
    quad(a,b,c,d,skin,white,.017);
    normals29(skin,a.n,b.n,c.n,d.n);
    const list=batch[skin],parts=[a,b,c,d];
