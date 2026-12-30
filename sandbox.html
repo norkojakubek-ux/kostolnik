@@ -1510,7 +1510,7 @@ const loading36=(()=>{
  #menu #start:disabled{position:relative;overflow:hidden;opacity:.82}
  #menu #start:disabled::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:var(--ready,2%);background:#fff5cb;box-shadow:0 -1px 8px #fff3cc90;transition:width .18s ease-out}
 </style>
-<!-- KOSTOLNÍK | Version 0.46.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.46.1, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -1835,7 +1835,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
 
 </style>
 <main id="menu">
- <div class="build43"><b>Alpha</b>Test · 0.46.0</div>
+ <div class="build43"><b>Alpha</b>Test · 0.46.1</div>
  <div class="art"></div><div id="particles"></div>
  <div class="filters26" aria-hidden="true"></div><div class="poster">
   <div class="location"><i></i>Skúšobňa<i></i></div>
@@ -1966,7 +1966,18 @@ html:not(.is-touch) #cell43{margin-left:-5px}
  <div id="wardrobe" hidden>
  <label class="tag13">Prezývka <input id="alias13" maxlength="14" placeholder="Hráč" autocomplete="off"></label><div id="fitting"><div id="dollStand"><div id="paperDoll"></div><button id="dollMode" type="button" aria-controls="paperDoll">Detail tváre</button></div><div id="lookOptions"></div></div>
  <button class="primary" id="applyLook">Hotovo</button>
- </div><div id="atlas" hidden></div><div id="lobby" hidden>
+ </div><div id="atlas" hidden></div>
+<style>
+#routeBtn461,.path461 summary{cursor:pointer;display:block;padding:8px 12px;color:#90f2e3;background:#152d30;border:1px solid #477774;border-radius:4px;text-align:center;font:600 15px/1.35 "Segoe UI",sans-serif}
+#routeBtn461{width:100%;margin:4px 0 7px}
+#routeBtn461[hidden]{display:none}
+.path461 img,#chart img.route461{display:block;width:100%;height:auto;object-fit:contain}
+#chart img.route461{max-height:calc(100dvh - 180px)}
+#atlas.routeSheet461 #legend{display:block}
+#legend li.directions461{font:16px/1.5 "Segoe UI",sans-serif;color:#f0dfc3}
+@media(max-width:680px) and (orientation:portrait){#chart img.route461{max-height:48dvh}#legend li.directions461{font-size:14px;line-height:1.32}}
+@media(max-height:570px) and (orientation:landscape){#chart img.route461{max-height:calc(100dvh - 118px)}#legend li.directions461{font-size:13px;line-height:1.28}}
+</style><div id="lobby" hidden>
  <p class="rules">Najviac 4 hráči · Pridaj sa aj počas hry.<br>Každý má vlastnú baterku. Kľúče si môžete podať.</p>
  <div id="room26"></div><div id="creation"><button id="lobbyLook">Upraviť postavu</button><label for="partyLevel">Náročnosť</label><select id="partyLevel"></select>
   <button id="hostBtn" class="primary">Vytvoriť hru online</button>
@@ -1990,6 +2001,8 @@ html:not(.is-touch) #cell43{margin-left:-5px}
  <small>Hra cez internet využíva herný server. Kód zdieľaj iba s priateľmi. Hostiteľ musí nechať hru otvorenú. V online hre podrž V alebo tlačidlo vysielačky. Tvoj hlas počujú ostatní hráči v miestnosti. Blízki strážcovia ťa môžu začuť, ak budeš kričať. Telefón (P) ponúka tichý hovor a tímový čet. Mikrofón zapneš vstupom do hovoru.</small>
  <button id="quitRoom" class="secondary">Späť</button>
 </div><div id="tutorial" hidden>
+ <details class="path461"><summary>Cesta do KKD</summary><p>Zo sakristie (8) prejdi popri mreži (7) až do hlavnej haly (4). Drž sa vľavo od schodov a otvor dvojkrídlové dvere. Na dvore (14) odboč pod strieškou vľavo.</p>
+ <img src="Cesta-do-KKD.png" alt="Trasa cez sakristiu, hlavnú halu a dvor do veľkej sály KKD" loading="lazy" width="1560" height="2055"></details>
  <p>Päť kľúčov sa zakaždým ukrýva inde. Prezri lavice, stoly, zásuvky a skrine. Pozeraj aj pod nohy a nezabudni na lavičky a chodníky vo farskej záhrade. Iba na ľahkej úrovni svietia. Každý kľúč otvorí jeden zámok na hlavných dverách pod organom. Môžeš sa k nim priebežne vracať.</p>
  <div class="commands"></div>
  <p>V kostole hliadkuje kostolník, v kláštore kňaz. V starej sakristii si pri stole otvor kamery a ťuknutím alebo kliknutím zväčši ktorýkoľvek zo záberov. Na ľahkej obtiažnosti je aktívnych 6 kamier, na strednej 8 a na ťažkej 12. Kostolník môže na kamerách zbadať aj teba. Keď vypneš počítač, obraz stratíte obaja. Zhasni baterku a odlákaj ich hodeným kamienkom. Skry sa pod lavicu či posteľ, do spovednice alebo do skrine. Keď sa strážca priblíži na dosah, vyraz z úkrytu. Dvere skrine ho omráčia na 3 sekundy, odstrčenie na 1,5 sekundy.</p>
@@ -2007,7 +2020,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · ALPHA 0.46.0</small>
+  <small class="version">KOSTOLNÍK · ALPHA 0.46.1</small>
   
   <label for="music30">Hlasitosť hudby</label><input id="music30" type="range" min="0" max="100" value="55">
   <label for="radioVolume39">Hlasitosť spoluhráčov</label><input id="radioVolume39" type="range" min="0" max="100" value="75">
@@ -10198,7 +10211,7 @@ function staircase(s){
 }
 
 </script>
-<script src="basilica24.js?v=0.46.0"></script>
+<script src="basilica24.js?v=0.46.1"></script>
 <script>
 'use strict';
 // Parish and monastery meet at the two inconspicuous doors. The vestibule
@@ -12252,6 +12265,7 @@ function mapKKD46(f){
  const centers=f?[[19,-56.14,25.04],[20,-54.78,22.07],[21,-71,31.72],[22,-74.7,34.9],[23,-65.86,40.33]]:[
   [14,-65.84,18.86],[15,-61.03,37.31],[16,-68.07,31.76],[17,-78.04,29.52],[18,-74.53,39.69],[19,-52.64,32.14]
  ];
+ if(!f)s+=path461(true);
  for(const [n,x,z] of centers)s+=label(x,z,n,hinted.has(n)?'#ffcd70':n===here?.num?motion:paper);
  if(here)s+='<g transform="translate('+p.x+' '+p.z+') rotate('+(p.yaw*180/PI)+')"><circle r="1" opacity=".21" fill="'+motion+'"/>'+path('M0 -.938L.631 .484 0 .253 -.631 .484Z','#08242a',.104,motion)+'</g>';
  $('chart').innerHTML=s+mapKeyMarker(mapFloor)+'</svg>';
@@ -12689,11 +12703,43 @@ function dressHall46(){
  model=previous
 }
 
+// Both floor plans share world coordinates, but the monastery plan is rotated.
+function path461(kkd) {
+ const pts=kkd ? [[-51,18.86],[-61,18.86],[-61,35.55],[-69.5,35.55]]
+   : [[-12.3,18],[-16.25,18],[-16.25,22.48],[-20.54,22.48],[-20.54,18.28],[-36,18.28],[-46.5,18.86],[-51,18.86]];
+ const project=([x,z])=>kkd?[x,z]:[28-z,51+x];
+ const track=pts.map(p=>project(p).join(',')).join(' ');
+ const w=kkd?.32:.56;
+ let svg='<g aria-label="Cesta do KKD" stroke-linecap="round" stroke-linejoin="round" fill="none" pointer-events="none">'+
+    '<polyline points="'+track+'" stroke="#08222a" stroke-width="'+w*2.35+'"/><polyline points="'+track+'" stroke="#64efda" stroke-width="'+w+'"/>';
+ const arrow=(x,y,r)=>'<path d="M-1 .65L0 -.57 1 .65" transform="translate('+x+' '+y+') rotate('+r+') scale('+w*1.95+')" stroke="#64efda" stroke-width=".58"/>';
+ if(kkd)svg+=arrow(-56,18.86,-90)+arrow(-61,28,180)+arrow(-66.5,35.55,-90);
+ else svg+=arrow(9.72,24,0)+arrow(9.65,13.55,0)+arrow(9.14,3,0);
+ const gates=kkd?[[-51,18.86],[-61,22.5]]:[[-51,18.86]];
+ for(const p of gates){const [x,y]=project(p);svg+='<circle cx="'+x+'" cy="'+y+'" r="'+w*1.56+'" fill="#ffce75" stroke="#382a1b" stroke-width="'+w*.52+'"/>'}
+ return svg+'</g>'
+}
+let routeSheet461=false;
+function toggleRoute461(active){
+ routeSheet461=active;
+ $('atlas').classList.toggle('routeSheet461',active);
+ const b=$('routeBtn461');
+ b.hidden=mapFloor!==0&&mapFloor!==3;
+ b.setAttribute('aria-pressed',String(active));b.textContent=active?'← Späť na mapu':'↗  Cesta do KKD';
+ if(active){
+   $('chart').innerHTML='<img class="route461" src="Cesta-do-KKD.png" alt="Zo sakristie po tyrkysovej trase do KKD" width="1560" height="2055">';
+   $('legend').innerHTML='<li class="directions461">Zo sakristie (8) prejdi popri mreži (7) až do hlavnej haly (4). Drž sa vľavo od schodov a otvor dvojkrídlové dvere. Na dvore (14) odboč pod strieškou vľavo.</li>';
+   $('clueBtn').hidden=true
+ }
+}
 function setupMap(){
  $('atlas').innerHTML='<div class="floors"><button id="lower">I · Prízemie</button><button id="higher">II · Poschodie</button></div><div class="mapBody"><div id="chart"></div><div class="mapSide"><div id="you"></div><ol id="legend"></ol><button id="clueBtn">Zobraziť nápovedu</button></div></div><button id="fold">Zavrieť mapu</button>';
  const pauseMap25=document.createElement('button');pauseMap25.id='atlasPause25';
  pauseMap25.setAttribute('aria-label','Pauza');pauseMap25.title='Pauza (K)';pauseMap25.innerHTML='<svg><use href="#pause"/></svg>';pauseMap25.onclick=()=>pause();
  const status=document.createElement('div');status.id='live25';const tasks=document.createElement('div');tasks.id='dutyList26';tasks.hidden=true;$('you').before(status,tasks);
+ const guide=document.createElement('button');guide.id='routeBtn461';guide.type='button';
+ guide.onclick=()=>{if(routeSheet461)paintMap(mapFloor);else toggleRoute461(true)};
+ $('you').after(guide);
  $('atlas').append(pauseMap25);
  const tab=document.createElement('button');tab.id='rooftop';tab.textContent='III · Povala';$('higher').after(tab);
  const q=document.createElement('button');q.id='map46';q.textContent='KKD';q.onclick=()=>paintMap(player.x< -51&&player.floor===1?4:3);tab.after(q);
@@ -12714,7 +12760,7 @@ function liveMap25(){
  doText(el,live?(danger?'Utekaj!':'Hra pokračuje')+'   ·   '+stamp(time):'Hra je pozastavená');
  // The map stays live without rebuilding the SVG every frame.
  const mark=player.keys+':'+locksOpen()+':'+(kitWorld?.confiscated24||0)+':'+serviceKeys.map(k=>+!!k.door.tagLocked).join('');
- if(atlasStamp25&&atlasStamp25!==mark)paintMap(mapFloor);
+ if(!routeSheet461&&atlasStamp25&&atlasStamp25!==mark)paintMap(mapFloor);
  atlasStamp25=mark
 }
 function openMap(){
@@ -12750,6 +12796,7 @@ function pin26(k,f){
 }
 function mapHasClue(f){return clues&&keys.some(k=>!k.taken&&keyMapFloor(k)===f)}
 function paintMap(f){
+ mapFloor=f;toggleRoute461(false);
 $('map46').classList.toggle('chosen',f>=3);$('map46').style.color=f<3&&(mapHasClue(3)||mapHasClue(4))?'#ffd573':'';if(f>=3)return mapKKD46(f-3);
  mapFloor=f;
  $('rooftop').classList.toggle('chosen',f===2);
@@ -12805,12 +12852,13 @@ $('map46').classList.toggle('chosen',f>=3);$('map46').style.color=f<3&&(mapHasCl
   if(d.type==='grille')s+=line(d.x-dx,d.z-dz,d.x+dx,d.z+dz,d.open?'#72c2ac':'#fabe73',.34);
   if(d.type!=='arch')s+=line(d.x-dx,d.z-dz,d.x+.85*dz,d.z-.85*dx,'#b69a68',.135)
  }
+ if(!f)s+=path461(false);
  for(let [n,name,x,z] of mapMarkers[f]){
    let key=Array.from(keyRooms).some(r=>r?.num===n);
    s+='<text x="'+X(z)+'" y="'+(Y(x)+.674)+'" text-anchor="middle" fill="'+(key?'#ffcd70':'#f7e4c4')+'" font-family="Georgia,serif" font-size="2.29" stroke="#14181c" stroke-width=".24" paint-order="stroke">'+n+'</text>'
  }
  if(p.x>=-51&&!inCrypt(p.x,p.z,p.floor)&&(p.floor===f||f===1&&inAttic(p.x,p.z,p.floor))&&!(f&&inTower(p.x,p.z,p.floor)))s+='<g transform="translate('+X(p.z)+' '+Y(p.x)+') rotate('+(p.yaw*180/PI)+')"><circle r="1.46" fill="#60ece6" opacity=".21"/><path d="M1.72 0L-.91 -1L-.49 0L-.91 1Z" stroke="#071d25" fill="#84fff0" stroke-width=".17"/></g>';
- if(!f)s+='<g transform="translate(9.14 .17)"><rect x="-3.48" y="-1.82" width="6.96" height="1.82" fill="#584528"/><text y="-.38" text-anchor="middle" fill="#ffe2a6" font-size="1.52">↑ KKD</text></g>';
+ if(!f)s+='<g transform="translate(9.14 -.18)"><rect x="-3.48" y="-1.82" width="6.96" height="1.82" fill="#584528"/><text y="-.38" text-anchor="middle" fill="#ffe2a6" font-size="1.52">↑ KKD</text></g>';
 s+=gridMarker45(f)+mapKeyMarker(f);
  if(f&&inTower(p.x,p.z,p.floor))s+='<path d="M2.3 51l.8 -.8 .8 .8 -.8 .8Z" fill="#94f4ec"/>';
  $('chart').innerHTML=s+'</svg>';
@@ -18692,7 +18740,7 @@ const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
 const worldProtocol=46037;
 const roomCodes={
- version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.46.0 a použite novú pozvánku.'],
+ version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.46.1 a použite novú pozvánku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
  serverJoin:['Hostiteľ nepotvrdil pripojenie.','Nechaj okno hostiteľa otvorené v popredí a skús sa pripojiť znova.'],
  invalid:['Neplatné údaje hry.','Otvorte obaja najnovšiu verziu hry a založte novú miestnosť.'],
@@ -19189,7 +19237,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;briefing43(pref26,+$('partyLevel').value);show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab460#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab461#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -19234,7 +19282,7 @@ async function connectRoom(host){
  const raw=$('joinId').value.trim().toUpperCase();
  const code=host?codeFor(11):raw.split('#JOIN=').pop().replace(/[\s-]/g,'');
  if(!host&&/^[A-HJ-NP-Z2-9]{9}$/.test(code))return connectDirect(false);
- if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.46.0 a vytvorte novú hru.');return}
+ if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.46.1 a vytvorte novú hru.');return}
  if(location.protocol==='file:'){
   lobbyUI('Na hru cez server otvor zverejnenú verziu. Zo súboru môžeš použiť priame spojenie cez WebRTC.');return
  }
