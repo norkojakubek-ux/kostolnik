@@ -22,7 +22,7 @@ function doorInWay(x,z,f,r){
 function openPassage(d,manual=false){
  if(d.type==='arch'||d.braced||d.tagLocked||d.busted)return;
  if(manual&&d.open){
-  if(teamPlayers().some(p=>p.floor===d.f&&hypot(p.x-d.x,p.z-d.z)<1.07)||keeperVisible&&squad42.some(a=>d.f===a.floor&&a._distance(d.x,d.z)<1.04)){notice('Odstúp od dverí.',1);return}
+  if(teamPlayers().some(p=>p.floor===d.f&&hypot(p.x-d.x,p.z-d.z)<1.07)||keeperVisible&&squad42.some(a=>d.f===a.floor&&a._distance(d.x,d.z)<1.04)||tech46&&d.f===tech46.floor&&tech46._distance(d.x,d.z)<.87){notice('Odstúp od dverí.',1);return}
   d.open=false;d.gripDelay=.64
  }else if(!d.open)d.open=true;
  else return;
@@ -152,6 +152,7 @@ function doorPlate41(ctx,name){
  ctx.fillStyle=gilt;ctx.fillText(name,256,55,418)
 }
 function doorGeometry(d){
+ if(d.kkd)return kkdLeaf46(d);
   const a=d.angle*d.angle*(3-2*d.angle)*1.555+(d.judder||0)*.24*abs(sin(time*47)),k=cos(a),l=sin(a),B=d.axis==='z'?PI/2:0,
     base=groundAt(d.x,d.z,d.f),h=d.type==='existing'?2.409:2.464,w=d.w*.5-.026;
   if(d.type==='landing44'){swingLanding44(d,a);return}
@@ -196,7 +197,7 @@ function specialAction(p){
   if(abs(a?p.x-d.x:p.z-d.z)>d.w*.5+.147||priority>=nearest||r>2.05)continue;
   if(d.open&&(r<1.09||dot<r*.8))continue;
   if(!d.open&&dot<-.45*r)continue;
-  nearest=priority;choice={kind:'door',d,label:d.type==='grille'?(d.open?'Zavrieť mrežu':'Otvoriť mrežu'):d.open?'Zavrieť dvere':'Otvoriť dvere'}
+  nearest=priority;choice={kind:'door',d,label:d.kkd?kkdLabel46(d,p):d.type==='grille'?(d.open?'Zavrieť mrežu':'Otvoriť mrežu'):d.open?'Zavrieť dvere':'Otvoriť dvere'}
  }
  if(choice)return choice;
  if(p.floor===13){
@@ -500,7 +501,7 @@ function decorate(){
  }
  for(let [x,z,f,a,w,h] of [
   [-51,4,0,-PI/2,2.1],[-51,-5.45,0,-PI/2,2.14],[-39.5,-10,0,0,2.566],
-  [-51,11.73,0,-PI/2],[-51,18.86,0,-PI/2],[-47.7,28,0,PI],[-40.5,28,0,PI],
+  [-51,11.73,0,-PI/2],[-47.7,28,0,PI],[-40.5,28,0,PI],
   [-24.57,16,0,0],[-16.24,16,0,0],[-14,2,0,-PI/2],[-14,11,0,-PI/2],
   [-13.92,-23.8,0,0,1.5,1.98],[-8.71,-23.8,0,0,1.56,1.98],[-21.75,28,0,PI],[-16.25,28,0,PI,1.24,1.77],
   [-51,11.68,1,-PI/2],[-38.7,9,1,0],
@@ -1946,6 +1947,7 @@ async function extension(){
  buildBelfry();
  await progress34(85,'Podzemie');
  buildAttic();buildCrypt();volume32.submit();
+ buildKKD46();
  activeFloor=0;model=null;batch={};
  await progress34(89,'Záhrada');
  buildPark23();gardenPosts23();model=null;parkMesh23=flush({},false);parkLight32();belfryFacade24();
@@ -1956,6 +1958,7 @@ function lightMap(){
  texture('volume',images.volume,false)
 }
 function drawBuildings(cam,monitor){
+ if(drawKKD46(cam))return;
  const {x,z,y}=cam;
  if(y<4.2&&inPark23(x,z)){
    const clip=[xmin,xmax,ymin,ymax,zmin,zmax];
@@ -3043,7 +3046,7 @@ function interior37(f){
   caseFile(-.732,1.113,-.067,0x52453a);
   caseFile(-.713,1.249,-.063,0x6a483d);
   at(-37.035,1.661,1);cushion(-1.043,.668,.089,.51,.493,0xc09874,.183);cushion(1.081,.659,.073,.521,.482,0x965348,-.17);
-  at(-50.248,18.971,-1);cushion(-.879,.673,.081,.529,.48,0xb7a775,.17);
+  
   at(-43.975,11.467);
   tray(-1.301,1.078,-.196,2);
   for(let i=-2;i<=2;i++)panel36(i*.809,.221,.523,.612,.631,.027,0xc49b76,i*.075);
@@ -3447,7 +3450,7 @@ function furnishMonastery(){
  oval(.88,1.115,.162,.098,.098,.098,'plain',brass,.105,9);round(.88,1.205,.162,.017,.033,brass);
  at(-43.972,9.239);cross(0,1.356,0,1.553);
  for(let i of [-1,1])portrait(i*1.604,1.34,0,.838,1.312,i>0?'saint':'saint2');
- sofa(-50.248,18.971,east,2.779,0x863e36);
+ 
  at(-50.137,11.31,east);bound(2.935,.738,.996);storage(0,0,2.872,.995,.649,4);plant(-.884,1.001,0,.815);candle(.791,1.001,0,.21);
  at(-36.787,10.049);bound(.647,.642,1.32);plant(0,0,0,1.652);
  at(-36.786,20.913);bound(.548,.525,1.168);plant(0,0,0,1.435);
@@ -11562,7 +11565,7 @@ function setupSnowButton44(){
 }
 function snowUI44(){
  const b=$('snowBtn44'),u=player.snow44||0;
- const on=!!(winter26&&snowControl44()&&(u===3||inPark23(player.x,player.z,player.floor)));
+ const on=!!(winter26&&snowControl44()&&(u===3||(inPark23(player.x,player.z,player.floor)||court46(player.x,player.z,player.floor))));
  if(b.hidden===on)b.hidden=!on;
  if(!on)return;
  const t=$('snowLabel44'),txt=u===3?'Hodiť guľu':u?'Tvarujem · '+(Math.ceil(10*(3-u))/10).toFixed(1).replace('.',',')+' s':touch?'Guľa · podrž 3 s':'Snehová guľa · podrž 3 s';
@@ -11579,7 +11582,7 @@ function pressSnow44(){
    else launchSnow44(p);
    p.snow44=0;return
  }
- if(p.snow44||!inPark23(p.x,p.z,p.floor))return;
+ if(p.snow44||!(inPark23(p.x,p.z,p.floor)||court46(p.x,p.z,p.floor)))return;
  p.item=0;p.lamp=false;resetAim15();
  p.snow44=Number.EPSILON;
  if(guest())sendFrame(true);
@@ -11615,7 +11618,7 @@ function tickBalls44(dt){
      p.snow44=0;p.toss44=null;continue
    }
    if(p.snow44===3)continue;
-   if(!pending&&(!heldDown||!inPark23(x,z,p.floor)||local&&!p.snow44)){p.snow44=0;continue}
+   if(!pending&&(!heldDown||!(inPark23(x,z,p.floor)||court46(x,z,p.floor))||local&&!p.snow44)){p.snow44=0;continue}
    const was=p.snow44||0,u=was+dt;
    p.snow44=u>=3-1e-8?3:u;
    if(local&&Math.floor(p.snow44*2)>Math.floor(was*2)&&readyAudio26())cue26(audio.self,'snow',p.snow44===3?.24:.12,.95+.11*p.snow44);
@@ -11630,7 +11633,7 @@ function tickBalls44(dt){
      b.age+=h;b.x+=b.vx*h;b.z+=b.vz*h;b.y+=(b.vy-4.9*h)*h;b.vy-=9.8*h;
      if(guest())continue;
      const above=b.y-groundAt(b.x,b.z,0);
-     if(above<.076||b.age>1.8||above>3.9&&!inPark23(b.x,b.z)||!clearAt(b.x,b.z,.071,above-.071,0)){b.end=0}
+     if(above<.076||b.age>1.8||above>3.9&&!(inPark23(b.x,b.z)||court46(b.x,b.z))||!clearAt(b.x,b.z,.071,above-.071,0)){b.end=0}
      else if(keeperVisible)for(const g of squad42){
        if(g.floor||g.stunUntil>time)continue;
        const head=b.y-groundAt(g.x,g.z,0)-(g.sitting?1.47:1.9);
@@ -11752,7 +11755,7 @@ function drawHands44(aspect){
  gl.depthRange(0,.006);
  gl.uniform3f(loc.front,0,0,-1);gl.uniform3f(loc.right,1,0,0);gl.uniform3f(loc.up,0,1,0);
  gl.uniform2f(loc.focus,zoom/aspect,zoom);
- gl.uniform3f(loc.fill40,inPark23(player.x,player.z)?1.7:1.04,.037,.025);
+ gl.uniform3f(loc.fill40,(inPark23(player.x,player.z)||court46(player.x,player.z))?1.7:1.04,.037,.025);
  gl.uniform2f(loc.coil43,0,0);gl.uniform1i(loc.add,0);gl.uniform1f(loc.lamp,.25);
  function at(key,X,Y,Z){gl.uniform3f(loc.eye,-X,-Y,-Z);draw(snowMeshes44[key])}
  at('ball',x/size,y/size,z/size);
