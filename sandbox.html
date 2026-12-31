@@ -76,6 +76,7 @@ input[type=checkbox]{width:17px;height:17px}
 .commands{display:grid;grid-template-columns:1fr 1.38fr;text-align:left;gap:7px 14px;font-size:15px;margin:17px 0;padding:14px 0;border-block:1px solid #a48d6a53}
 .commands b{font-weight:500;color:var(--gold);text-align:right}
 #hud,#red,#slits{pointer-events:none;text-shadow:0 1px 6px #000,0 1px 13px #000}
+#red.shock50{box-shadow:inset 0 0 15vmin 2vmin #4cdbffba;transition:opacity .08s}
 #red{box-shadow:inset 0 0 18vmin 4vmin #9c0f06ab;opacity:0;transition:opacity .2s}
 #slits{background:radial-gradient(ellipse at center,transparent 32%,#0a040345 71%,#050302bd 100%)}
 .bag{position:absolute;top:var(--edge);left:var(--pad);display:flex;align-items:center;gap:10px;font:22px var(--serif);color:#e9dfcf;height:44px}
@@ -89,6 +90,9 @@ input[type=checkbox]{width:17px;height:17px}
 #condition b{font-weight:500}
 #threat{display:flex;align-items:center;flex-direction:column;position:absolute;top:var(--edge);left:50%;transform:translateX(-50%);gap:4px;letter-spacing:.15em;font-weight:600;font-size:13px;color:var(--gold);text-transform:uppercase}
 #threat svg{height:31px;width:31px}
+#threat .zap50,#threat.electric50 .eye50{display:none}
+#threat.electric50 .zap50{display:inline}
+#threat.electric50{text-shadow:0 1px 5px #031622,0 1px 2px #000}
 #threat i{background:linear-gradient(to right,currentColor var(--pct),#fff3 var(--pct))}
 #action,#message{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
 #action{top:61%;pointer-events:auto;font:20px var(--serif);background:#060809c9;border:1px solid #e8ca9077;padding:11px 20px;min-height:48px;white-space:nowrap;box-shadow:0 2px 15px #0007}
@@ -1510,7 +1514,7 @@ const loading36=(()=>{
  #menu #start:disabled{position:relative;overflow:hidden;opacity:.82}
  #menu #start:disabled::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:var(--ready,2%);background:#fff5cb;box-shadow:0 -1px 8px #fff3cc90;transition:width .18s ease-out}
 </style>
-<!-- KOSTOLNÍK | Version 0.49.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.50.0, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -1835,7 +1839,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
 
 </style>
 <main id="menu">
- <div class="build43"><b>Alpha</b>Test · 0.49.0</div>
+ <div class="build43"><b>Alpha</b>Test · 0.50.0</div>
  <div class="art"></div><div id="particles"></div>
  <div class="filters26" aria-hidden="true"></div><div class="poster">
   <div class="location"><i></i>Skúšobňa<i></i></div>
@@ -1913,7 +1917,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
     </div>
     <div id="confirmOff" hidden><div><small>VOLITEĽNÁ ÚLOHA</small><h3>Vypnúť počítač?</h3><p>Kostolník ťa už na kamerách neuvidí. Do konca hry však o obraz prídeš aj ty.</p><div><button id="cancelOff">Späť</button><button id="doOff">Vypnúť</button></div></div></div>
    </div>
-  </div><div id="where"></div><div id="squad"></div><div id="threat" hidden><svg><use href="#eye"/></svg><span></span><i></i></div>
+  </div><div id="where"></div><div id="squad"></div><div id="threat" hidden><svg viewBox="0 0 24 24"><use class="eye50" href="#eye"/><path class="zap50" d="M14 2 4.5 14h6.6L10 22l9.5-12h-6.6Z" fill="currentColor" stroke="none"/></svg><span></span><i></i></div>
  <div id="mapCredit" hidden>© OpenStreetMap contributors</div><div id="dot"><svg id="tag47" aria-hidden="true" width="38" height="38" style="position:absolute;left:50%;top:50%;margin:-19px;opacity:0;pointer-events:none;filter:drop-shadow(0 1px 1px #000)" stroke="#efffc6" stroke-width="1.8" stroke-linecap="round"><path d="M7 7l5 5m14 14l5 5M7 31l5-5m14-14l5-5"/></svg></div>
  
  <div id="condition"><svg id="isLow"><use href="#crouch"/></svg><svg id="lit"><use href="#lamp"/></svg><span id="cell43" hidden role="img"><span class="meter43"><span id="bar43"></span></span><span id="pct43"></span></span><svg><use href="#stone"/></svg><b id="ammo">3</b><i><b id="stamina"></b></i></div>
@@ -2002,7 +2006,8 @@ html:not(.is-touch) #cell43{margin-left:-5px}
  <button id="quitRoom" class="secondary">Späť</button>
 </div><div id="tutorial" hidden>
  <details class="path461"><summary>Cesta do KKD</summary><p>Zo sakristie (8) prejdi popri mreži (7) až do hlavnej haly (4). Drž sa vľavo od schodov a otvor dvojkrídlové dvere. Na dvore (14) odboč pod strieškou vľavo.</p><p>Z dvora sa dá vojsť aj do kuchyne (27) a ďalej do bočnej chodby (16). V hlavnej chodbe KKD (15) vyjdi po schodoch (19). Hore nájdeš farskú knižnicu (25), oproti nej hudobnú skúšobňu (26) a na konci chodby klubovňu (24).</p><p>Rozvádzač R4 je pri vchode do KKD (15). Na povalu (28) vedie rebrík pri dverách hudobnej skúšobne (26).</p>
- <p>Technik sleduje kamery KKD aj bez prúdu. Na ťažkej a extrémnej obtiažnosti mu vo veľkej sále pomáha dron. Oboje vyradíš elektrickým výbojom. Keď ťa zbadá technik, rozbehne sa za tebou s paralyzérom. Unikni mu z dosahu, ukry sa alebo ho omráč elektrickým výbojom. Pristúp napríklad k stolnému futbalu a pozri sa naň. Klávesom E alebo ťuknutím na výzvu sa schováš aj vylezieš. V každom úkryte je miesto len pre jedného.</p>
+ <p>Technik sleduje kamery KKD aj bez prúdu. Na ťažkej a extrémnej obtiažnosti mu vo veľkej sále pomáha dron. Oboje vyradíš elektrickým výbojom. Technik má na celé kolo dva výboje na ľahkej obtiažnosti, tri na normálnej a ťažkej a štyri na extrémnej. Keď zamieri, uhni nabok, skry sa alebo ho omráč vlastným výbojom. Zásah ťa na chvíľu omráči. Po vybití prejde na ručný paralyzér. Ak v KKD rozsvietiš, pokúsi sa zhasnúť pri rozvádzači R4.</p>
+ <p> Pristúp napríklad k stolnému futbalu a pozri sa naň. Klávesom E alebo ťuknutím na výzvu sa schováš aj vylezieš. V každom úkryte je miesto len pre jedného.</p>
  <img src="Cesta-do-KKD.png" alt="Trasa cez sakristiu, hlavnú halu a dvor do veľkej sály KKD" loading="lazy" width="1560" height="2055"></details>
  <p>Päť kľúčov sa zakaždým ukrýva inde. Prezri lavice, stoly, zásuvky a skrine. Pozeraj aj pod nohy a nezabudni na lavičky a chodníky vo farskej záhrade. Iba na ľahkej úrovni svietia. Každý kľúč otvorí jeden zámok na hlavných dverách pod organom. Môžeš sa k nim priebežne vracať.</p>
  <div class="commands"></div>
@@ -2021,7 +2026,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · ALPHA 0.49.0</small>
+  <small class="version">KOSTOLNÍK · ALPHA 0.50.0</small>
   
   <label for="music30">Hlasitosť hudby</label><input id="music30" type="range" min="0" max="100" value="55">
   <label for="radioVolume39">Hlasitosť spoluhráčov</label><input id="radioVolume39" type="range" min="0" max="100" value="75">
@@ -10477,7 +10482,7 @@ function staircase(s){
 }
 
 </script>
-<script src="basilica24.js?v=0.49.0"></script>
+<script src="basilica24.js?v=0.50.0"></script>
 <script>
 'use strict';
 // Parish and monastery meet at the two inconspicuous doors. The vestibule
@@ -21349,9 +21354,9 @@ function broadcast(data){if(party)for(let c of party.links.values())if(!party.ho
 const iceConfig=()=>({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]});
 const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
-const worldProtocol=49040;
+const worldProtocol=50041;
 const roomCodes={
- version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.49.0 a použite novú pozvánku.'],
+ version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.50.0 a použite novú pozvánku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
  serverJoin:['Hostiteľ nepotvrdil pripojenie.','Nechaj okno hostiteľa otvorené v popredí a skús sa pripojiť znova.'],
  invalid:['Neplatné údaje hry.','Otvorte obaja najnovšiu verziu hry a založte novú miestnosť.'],
@@ -21848,7 +21853,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;briefing43(pref26,+$('partyLevel').value);show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab490#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=lab500#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -21893,7 +21898,7 @@ async function connectRoom(host){
  const raw=$('joinId').value.trim().toUpperCase();
  const code=host?codeFor(11):raw.split('#JOIN=').pop().replace(/[\s-]/g,'');
  if(!host&&/^[A-HJ-NP-Z2-9]{9}$/.test(code))return connectDirect(false);
- if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.49.0 a vytvorte novú hru.');return}
+ if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.50.0 a vytvorte novú hru.');return}
  if(location.protocol==='file:'){
   lobbyUI('Na hru cez server otvor zverejnenú verziu. Zo súboru môžeš použiť priame spojenie cez WebRTC.');return
  }
@@ -26896,7 +26901,8 @@ function learned39(a,code){
  const n=code===3?a.door39:code===1?a.pew39:0;
  return n>=([4,3,2][level]??Infinity)
 }
-function held39(p){return p?.lash24?.grab&&!p.tied&&time>=p.lash24.at&&time-p.lash24.at<.5}
+function grabbed50(p){return p?.lash24?.grab&&!p.tied&&time>=p.lash24.at&&time-p.lash24.at<.5}
+function held39(p){return grabbed50(p)||shocked50(p)}
 function showSwing24(cam){
  for(const p of teamPlayers()){
    const q=p.lash24;
@@ -27039,6 +27045,7 @@ function guardStep(g,dt,list){
 }
 const rescueRow23=[-14.39,-12.97,-9.61,-8.22],chairX=id=>rescueRow23[id],chairZ=-22.82;
 function takeSeat(p){
+ p.shockUntil50=0;
  Object.assign(p,{tied:true,hidden:false,lamp:false,crouch:true,brace:-1,floor:0,x:chairX(p.netId),z:chairZ,yaw:PI,pitch:-.19,speed:0,rope:0,working:false,helping:null,peeking:false,lookout:false,viewBlend:0,lean:0,tx:null,netMotion:null});
  if(p===player){
   if((dialog==='atlas'||livePanel39())&&mode==='play')closeAtlas25(false);if(cryptNote)cryptNote.hidden=true;closeKit();if(feed>=0)changeCam(-1);clearInput();resetLens27(p);$('slits').hidden=true;$('action').classList.remove('leaving');flash=0;height=1.18;
@@ -27255,6 +27262,17 @@ function labPanel(){
  ])wing.appendChild(kitBtn(stop[0],()=>labMove(stop)));
  if(!party){
   kitNote('Skúšky v hre pre jedného');
+  if(tech46)kitBtn('Súboj s technikom · obnoviť výboje',()=>{
+   if(party||!tech46||mode!=='play'||held39(player))return;
+   labMove(['Súboj s technikom',-61.1,33.45,0,0,-.071]);
+   if(kitOpen())return;
+   labStill=false;
+   const g=tech46;
+   resetTech48(g);
+   Object.assign(g,{x:-61.1,z:28.2,yaw:PI,floor:0,_base:PI,_wait:4,station:-1,
+     stunUntil:0,stunAt:-30,again:0,ammo50:[2,3,3,4][extreme42()?3:level],next50:0,fired50:-100,shot50:null});
+   techModel46.owner=null
+  });
   if(player.keys<5){
    const addKey=kitBtn((night26?'Dokončiť úlohu · ':'Pridať kľúč · ')+player.keys+'/5',()=>{
     const k=keys.find(k=>!k.taken);
@@ -27367,6 +27385,7 @@ function shoot(p){
 }
 function kindNoise24(k){return [34,27,32][k]}
 function useEquipped(){
+ if(shocked50(player))return;
  if(mode!=='play'||player.tied||player.hidden||feed>=0||escapeStart>=0||kitOpen())return;
  switch(player.item){
  case 0:toggleLight();break;
@@ -27780,7 +27799,7 @@ function updatePack(){
  const p=player;
  $('useKit').hidden=p.tied||p.hidden||p.item!==4;
  doText($('useKit'),p.rounds?'Výboj  '+rounds45(p):'Vybitý');
- $('useKit').disabled=!p.rounds;
+ $('useKit').disabled=!p.rounds||shocked50(p);
  $('useKit').setAttribute('aria-label',(kitWorld.unlimited45?'Elektrický výboj. Neobmedzené náboje.':p.rounds?'Elektrický výboj. Náboje × '+(p.rounds):'Paralyzér je vybitý.'));
  doText($('bag13'),(touch?'':'I  ·  ')+(p.tied||p.item===0||touch&&p.item===4?'Batoh':p.item===4?label15(p):itemNames[p.item]||'Batoh')+(p.robe?' · '+robeNames[p.robe].split(' ')[0]:''));
  const timer=tech46?.stunUntil>time&&inKKD46(p.x,p.z,p.floor)?tech46:squad42.find(g=>g.stunUntil>time);
@@ -27892,6 +27911,7 @@ function pushKit(a,code){
  broadcast({t:'use',kit:true,n:party.round,a:a.kind,i:a.id,rev:player.seatRev||0,p:pose(player),code})
 }
 function resetMember(p){
+ p.shockUntil50=0;
  p.call40=0;p.screen40=p.docked44=false;p.cell40=100;
  Object.assign(p,{energy43:1,spent43:false,spare45:0,seatRev:0,tied:false,rope:0,gift25:0,rounds:sandbox15&&p.netId===0?(kitWorld.unlimited45?5:kitWorld.initial43):0,robe:0,item:sandbox15&&p.netId===0?4:0,testWeapon:-1,firedAt15:-3,alias:p===player?myAlias():'',lastSeq:0,seq:0})
 }
@@ -28260,6 +28280,7 @@ function scanWatch49(g,team,tier){
   // Report only a confirmed position. A player breaking sight or entering
   // a hiding place leaves the responder investigating the old fix.
   if(!g._route(x,z,f)){s.next=time+1.5;return}
+  cancelR450(g);
   g.glance47={x,z,f,until,radio49:true};g.mode='chase';g.station=-1;g.visit=4
  }
  s.next=time+.852;
@@ -28399,6 +28420,142 @@ function drawWatch49(cam,g){
  }
 }
 
+// A charge belongs to this technician for the entire round. A chase, a
+// trip to R4, and recovery from a player's shot never refill the pistol.
+function shocked50(p){return !!p&&!p.tied&&!p.out26&&p.shockUntil50>time}
+function cancelAim50(g){
+ g.aim50=0;g.lock50=null;g.strike48=0
+}
+function shockPlayer50(p,at,duration){
+ if(!p||p.tied||p.out26||at+duration<=time)return;
+ p.shockUntil50=at+duration;p.shockSpan50=duration;
+ p.speed=0;p.brace=-1;p.aim15=false;p.netMotion=null;
+ if(p===player){
+   resetAim15();sprint=0;
+   if(kitOpen())closeKit();
+   if(feed>=0)changeCam(-1);
+   if(dialog==='atlas')closeAtlas25(false);
+   if(cryptNote)cryptNote.hidden=true;
+   resetLens27(p)
+ }
+}
+function techChargeSound50(g){
+ if(party?.arriving||!readyAudio26()||distance(g.x,g.z)>20)return;
+ const b=soundPoint26(g),at=audio.c.currentTime+distance(g.x,g.z)/343;
+ audio._air(b,at,2610,.176,.097,1.37,.018,3780);
+ audio._tone(b,at,458,.222,.147,.033,1290,'triangle')
+}
+function shotEffects50(g,shot){
+ if(party?.arriving)return;
+ const [at,x,y,z,u,v,w,id,span,f,inc,surface]=shot;
+ if(time-at>.82)return;
+ const target=id<0?null:teamPlayers().find(a=>a.netId===id&&(a.incarnation||0)===inc);
+ report14(x,z,1,false,f);
+ strike43([u,v,w],target?.floor??f,surface,.035,1);
+ if(!watchReducedMotion?.matches){
+  if(pulses43.length>=28)pulses43.shift();
+  pulses43.push({x,y,z,stamp:time,kind:1,point:[u,v,w],shade:0x5ddcff,travel:.035,phase:at*13.12,
+    main:true,material:surface,self:false,technician:true})
+ }
+}
+// Commit to a world position before releasing. Sidestepping, ducking behind
+// a solid object or leaving the line of fire can defeat the shot.
+function discharge50(g,tier,range){
+ const pt=g.lock50;
+ // At arm's length the barrel can extend past the target. Trace from
+ // the shoulder in that case, keeping the locked direction and cover.
+ const [x,y,z]=hypot(pt[0]-g.x,pt[2]-g.z)<1.17?
+    [g.x,groundAt(g.x,g.z,g.floor)+1.41,g.z]:techMuzzle50(g);
+ const dx=pt[0]-x,dy=pt[1]-y,dz=pt[2]-z,len=hypot(dx,dy,dz);
+ const L=max(.001,len),q={x,y,z,i:dx/L,j:dy/L,k:dz/L,r:range};
+ // Use the very same solid triangles and hinged doors as player shots.
+ staticTrace14(q);castMoving14([q],g);
+ let victim=null,span=0;
+ const candidates=teamPlayers();
+ for(const a of candidates){
+   if(a.hidden||a.tied||a.out26||a.floor>1||a.safeUntil>time||a.coverUntil>time||
+      !inKKD46(a.x,a.z,a.floor)||shocked50(a))continue;
+   const bx=a.x-x,bz=a.z-z,sq=q.i*q.i+q.k*q.k;
+   if(bx*bx+bz*bz<.047&&g.floor===a.floor&&clearTech46(g,a,1.41,a.crouch?.73:1.41)){
+     victim=a;q.r=min(q.r,.045);break
+   }
+   if(sq<.001)continue;
+   const t=(bx*q.i+bz*q.k)/sq,sideSq=(bx*q.k-bz*q.i)**2/sq;
+   const r=.247;
+   if(t<0||sideSq>r*r)continue;
+   const hit=max(.001,t-sqrt((r*r-sideSq)/sq));
+   const h=y+q.j*t-groundAt(a.x,a.z,a.floor);
+   if(hit>=q.r||h<.1||h>(a.crouch?.944:1.757))continue;
+   if(!clearTech46(g,a,1.41,a.crouch?.73:1.41))continue;
+   victim=a;q.r=hit
+ }
+ if(victim){
+   span=[.82,1.03,1.23,1.39][tier];shockPlayer50(victim,time,span)
+ }
+ g.ammo50--;g.fired50=time;
+ g.next50=time+[1.95,1.72,1.55,1.46][tier];
+ g.shot50=[time,x,y,z,x+q.i*q.r,y+q.j*q.r,z+q.k*q.r,victim?.netId??-1,span,g.floor,victim?.incarnation||0,victim?5:q.mat??0].map(quant);
+ cancelAim50(g);g.progress=.22;g.replan48=0;
+ shotEffects50(g,g.shot50);
+ if(party?.host)sendFrame(true)
+}
+// Return true while planting, firing, or recovering. Otherwise let the
+// existing chase solver navigate stairs, doorways and corners.
+function fightTech50(g,p,angle,d,dy,tier,dt){
+ const range=[7.3,9.3,11.3,12.6][tier],age=time-g.fired50;
+ if(age<.34||!g.ammo50&&age<.56){
+   g.speed=0;g.progress=.22;return true
+ }
+ if(!g.ammo50)return false;
+ g.strike48=0;
+ if(time<g.next50||shocked50(p)){
+   if(g.aim50)cancelAim50(g);
+   if(d>3.7&&g.floor===p.floor)return false;
+   g.speed=0;g._turn(angle,dt,4.7);g.progress=.22;return true
+ }
+ const h=p.crouch?.622:1.163;
+ if(hypot(d,dy+1.39-h)>range+.37||abs(dy+1.39-h)>.94*max(d,1.16)||
+    !clearTech46(g,p,1.41,p.crouch?.77:1.46)){
+   cancelAim50(g);return false
+ }
+ // Make room before winding up if possible. Being backed against a
+ // wall or rushed mid-charge must not keep restarting the wind-up.
+ if(d<1.17&&!g.aim50){
+   const x=g.x-sin(angle)*dt*2.15,z=g.z+cos(angle)*dt*2.15;
+   if(g._link(g.x,g.z,g.floor,x,z,g.floor)&&clearAt(x,z,.205,0,g.floor)&&g.owns(x,z,g.floor)){
+    g.x=x;g.z=z;g.speed=1.32;g._turn(angle,dt,7.8);g.replan48=0;return true
+   }
+ }
+ g.speed=0;
+ if(!g.lock50){
+   if(g._turn(angle,dt,6.45)>.047)return true;
+   g.pitch50=atan2(h-dy-1.408,d)
+ }
+ if(!g.aim50)techChargeSound50(g);
+ const charge=[1.43,1.12,.91,.76][tier];
+ g.aim50=clamp(g.aim50+dt/charge);g.progress=g.aim50;
+ if(!g.lock50&&g.aim50>=.68)g.lock50=[p.x,groundAt(p.x,p.z,p.floor)+h,p.z];
+ if(g.aim50===1)discharge50(g,tier,range);
+ return true
+}
+function stateTech50(g){
+ // Last event persists past the send interval. Old snapshots restore the
+ // weapon and the remaining stun but never replay audio or a previous hit.
+ return [g.ammo50,quant(g.aim50),quant(g.pitch50),quant(g.switch50),quant(g.fired50),...(g.shot50??[0,0,0,0,0,0,0,-1,0,0,0,0])]
+}
+function readTech50(g,v,snap){
+ const [ammo,aim,pitch,lever,fired]=v;
+ const fresh=fired>g.fired50+.001;
+ if(!snap&&!party?.arriving&&aim>0&&!g.aim50&&g.stunUntil<=time)techChargeSound50(g);
+ g.ammo50=clamp(ammo|0,0,4);g.aim50=clamp(aim);g.pitch50=clamp(pitch,-1,1);
+ g.switch50=clamp(lever);g.fired50=fired;
+ if(fired<0||!fresh&&!snap)return;
+ const shot=g.shot50=v.slice(5);
+ const id=shot[7],p=id>=0&&teamPlayers().find(a=>a.netId===id&&(a.incarnation||0)===shot[10]);
+ if(p&&shot[8]>0)shockPlayer50(p,fired,min(1.39,shot[8]));
+ if(fresh&&!snap)shotEffects50(g,shot)
+}
+
 function buildTech46(){
  techLoss46=-1;tech46=null;
  if(!keeperVisible||!techRoute46.length)return;
@@ -28413,9 +28570,61 @@ function buildTech46(){
    stunAt:-30,stunUntil:0,stunYaw:0,strike48:0,replan48:0,tag48:0
  });
  [g.x,g.z,g.floor]=g._snap(...techRoute46[0]);
+ Object.assign(g,{ammo50:[2,3,3,4][extreme42()?3:level],aim50:0,pitch50:0,switch50:0,fired50:-100,shot50:null,lock50:null,next50:0});
  setupWatch49(g);tech46=g
 }
+// The technician checks the local panel between patrol legs. This is
+// the host's walk task, subordinate to contact, CCTV and last-seen searches.
+function cancelR450(g){
+ g.switch50=0;g.checkR450=0;g.toR450=false
+}
+function serviceR450(g,dt){
+ const active=boardLive49(3);
+ if(!active){
+  if(g.toR450){g._path.length=0;g._wait=.23;g._base=g.yaw;g.stall=0}
+  if(g.checkR450||g.toR450)cancelR450(g);
+  return false
+ }
+ const a=boards45[3],tier=extreme42()?3:level;
+ if(!g.checkR450)g.checkR450=time+[3.1,2.1,1.26,.84][tier];
+ if(time<g.checkR450)return false;
+ const x=a.x-.665*a.s,z=a.z+.665*a.c;
+ if(!g.toR450){
+  g.station=-1;g.stall=0;g.toR450=true;
+  g._route(x,z,a.f)
+ }
+ if(g.floor===a.f&&g._distance(x,z)<.063){
+  g._path.length=0;g.speed=0;
+  if(g._turn(g._bearing(a.x,a.z),dt,5.1)>.14)return true;
+  if(boardAt45(g)===3){
+   // Move individual active levers. The master, other buildings and
+   // battery-backed devices keep their settings. Recheck reach each tick.
+   g.switch50=min(1,(g.switch50||0)+dt/(g.switch50>=.82?1.12:.65));
+   if(g.switch50>=1){
+    const first=active&-active;
+    applyBoards45([mask45,trips45,wing49&~first],false);
+    if(boardLive49(3))g.switch50=.82;
+    else{
+     cancelR450(g);
+     g._base=g.yaw;g._wait=.52;g.stall=0
+    }
+   }
+   return true
+  }
+ }else if(g._path.length){
+  g.switch50=0;
+  techRouteStep48(g,dt,1.76+.209*tier);
+  return true
+ }
+ // No approach or a braced door. Resume patrol before a fresh route.
+ cancelR450(g);
+ g._path.length=0;g._wait=.35;g._base=g.yaw;g.stall=0;
+ g.checkR450=time+3.1;
+ return false
+}
+
 function walkTech46(g,dt){
+ if(serviceR450(g,dt))return;
  g.speed=0;
  if(!g._path.length){
   g._wait-=dt;
@@ -28479,7 +28688,7 @@ function seeTech46(g,p){
  return clearTech46(g,p,1.485,h)
 }
 function chirpTech46(g){
- if(g.id===(player.netId??0))notice('Technik beží za tebou! Uteč alebo sa ukry.',2);
+ if(g.id===(player.netId??0))notice(g.ammo50?'Technik ťa vidí! Pri výboji uhni nabok.':'Technik má ručný paralyzér. Uteč!',1.5);
  if(party?.arriving||distance(g.x,g.z)>23||!readyAudio26())return;
  const bus=soundPoint26(g),at=audio.c.currentTime+distance(g.x,g.z)/343;
  audio._air(bus,at,2740,.28,.13,1.5,.004,1150);
@@ -28487,9 +28696,10 @@ function chirpTech46(g){
  audio._tone(bus,at+.115,1430,.098,.12,.005,1405,'triangle');
  audio._air(bus,at+.22,1260,.39,.09,1,.04,1890)
 }
-// The technician can report a sighting from the gallery but must close
-// the distance on foot. Only the host acquires, navigates and tags.
+// Only the host chooses a target, resolves a shock and applies captures.
 function resetTech48(g){
+ cancelAim50(g);
+ cancelR450(g);
  g.focus=g.glance47=g.lastSeen48=null;
  g.mode='patrol';g.called=false;g.id=-1;
  g._path.length=0;g.progress=g.strike48=g.radio=g.stall=g.speed=g.scan=g.replan48=0;
@@ -28591,7 +28801,8 @@ function stepTech46(dt){
 
  }
  const dy=groundAt(g.x,g.z,g.floor)-groundAt(p.x,p.z,p.floor);
- const reach=d<1.26&&abs(dy)<.56&&g._link(g.x,g.z,g.floor,p.x,p.z,p.floor);
+ if(fightTech50(g,p,angle,d,dy,tier,dt))return false;
+ const reach=!g.ammo50&&d<1.26&&abs(dy)<.56&&g._link(g.x,g.z,g.floor,p.x,p.z,p.floor);
  const near=reach&&(d<.27||cos(angle-g.yaw)>.69);
  if(near){
   if(!g.strike48&&time>=(g.buzz48||0)){voltCue48(g);g.buzz48=time+.57}
@@ -28620,11 +28831,11 @@ function stepTech46(dt){
 function techFrame46(){
  const g=tech46;
  if(g)return [quant(g.x),quant(g.z),g.floor,quant(g.yaw),quant(g.speed),g.id,quant(g.progress),quant(g.radio),+g.called,
-   quant(g.strike48),quant(g.stunAt),quant(g.stunUntil),quant(g.stunYaw),g.tag48,...watchFrame49(g.security49)]
+   quant(g.strike48),quant(g.stunAt),quant(g.stunUntil),quant(g.stunYaw),g.tag48,...watchFrame49(g.security49),...stateTech50(g)]
 }
 function applyTech46(v,snap){
  const g=tech46;
- if(!g||!Array.isArray(v)||v.length!==23||!v.every(Number.isFinite))return;
+ if(!g||!Array.isArray(v)||v.length!==40||!v.every(Number.isFinite))return;
  const [x,z,f,yaw,speed,id,progress,radio,called,strike,stunAt,stunUntil,stunYaw,tag]=v;
  if(!(f===0||f===1)||!inKKD46(x,z,f))return;
  const beep=!snap&&called&&(!g.called||g.id!==id);
@@ -28633,7 +28844,7 @@ function applyTech46(v,snap){
  sampleMotion(g,x,z,yaw,f,snap||hit);
  Object.assign(g,{floor:f,speed:clamp(speed,0,4.7),id,progress:clamp(progress),radio:clamp(radio),called:!!called,
    strike48:clamp(strike),stunAt,stunUntil,stunYaw,tag48:tag,mode:called?'chase':'patrol'});
- readWatch49(g,v.slice(14),snap);
+ readWatch49(g,v.slice(14,23),snap);readTech50(g,v.slice(23),snap);
  if(beep)chirpTech46(g);
  if(wind||landed)voltCue48(g,landed);
  if(hit&&!snap&&!party?.arriving&&distance(x,z)<32)notice('Technik · omráčenie · '+Math.round(stunUntil-stunAt)+' s',2)
@@ -28662,9 +28873,69 @@ function poseTech48(g){
  const ready=clamp(g.radio),reach=ease(clamp(g.strike48*1.25));
  const hip=mix(.803+.018*abs(step)-run*(.072+.035*cos(g.stride*2))-.041*reach,.407,down);
  const top=hip+.48+.004*sin(time*2.7);
- const tilt=run*.151*(1-reach)+reach*.095+down*(.423+.014*sin(3*time))-.164*jolt;
+ const age50=time-(g.fired50??-100),flash50=age50>=0&&age50<.30;
+ const pistol=g.ammo50>0||flash50;
+ const lever=clamp(g.switch50||0),panel=ease(clamp(lever/.8))*(1-down);
+ const kick=flash50?sin(PI*clamp(age50/.215))*Math.exp(-age50*7.7)*2.12:0;
+ const charge=clamp(g.aim50||0);
+ const lift=pistol?max(ease(clamp(charge*1.71)),flash50?1-ease(clamp((age50-.108)/.185)):0)*(1-down)*(1-panel):0;
+ const tilt=(run*.151*(1-reach)+reach*.095)*(1-lift)+down*(.423+.014*sin(3*time))-.164*jolt+.052*lift+.06*panel;
  const wrist=[mix(.218,.16,reach),top+mix(-.39+.031*step,.012,ready)-.291*down+.031*jolt,mix(-.198-.091*step,-.373-.057*reach,ready)+.143*down];
- return {step,run,down,hip,tilt,reach,wrist}
+ // Lift the pistol to a supported stance. The local rotation compensates
+ // the upper body's lean so the electrodes track the actual sightline.
+ const pitch=clamp(g.pitch50||0,-.96,.97);
+ const angle=mix(-.94+.34*ready+.065*step-.39*panel,pitch+tilt+.223*kick,lift);
+ if(pistol){
+   const fold=flash50&&g.ammo50===0?ease(clamp((age50-.126)/.169))*(1-down):0;
+   wrist[0]=mix(.244+.027*panel,.081,lift);
+   wrist[1]=mix(top-.398+.093*ready+.03*step-.013*down,top+.036+.47*sin(pitch+tilt)+.018*kick,lift);
+   wrist[2]=mix(-.203-.052*step-.071*ready+.106*panel+.047*down,-.475*cos(pitch+tilt)+.047*kick,lift);
+   wrist[2]=mix(wrist[2],.018,fold);
+ }else if(age50>=.30&&age50<.56){
+   const raise=ease(clamp((age50-.30)/.26));
+   wrist[0]=mix(.244,wrist[0],raise);wrist[1]=mix(top-.302,wrist[1],raise);wrist[2]=mix(.018,wrist[2],raise)
+ }
+ return {step,run,down,hip,tilt,reach,wrist,pistol,angle,lift,panel,lever,charge,kick}
+}
+// Same pivot and lean as the rendered weapon. Return a world-space point
+// between its tips, offset laterally for the little charging arcs.
+function techMuzzle50(g,state=poseTech48(g),lateral=0){
+ const {hip,tilt,wrist,angle}=state;
+ const x=wrist[0]+lateral,y=wrist[1]-hip+.103*cos(angle)+.278*sin(angle),
+       z=wrist[2]+.103*sin(angle)-.278*cos(angle),v=z*cos(tilt)-y*sin(tilt);
+ const c=cos(g.yaw),s=sin(g.yaw);
+ return [g.x+x*c-v*s,groundAt(g.x,g.z,g.floor)+hip+y*cos(tilt)+z*sin(tilt),g.z+x*s+v*c]
+}
+function armTech50(g,state,i,shoulder,elbow,hand){
+ const {panel,lever,lift,angle,tilt,hip,wrist,pistol}=state;
+ if(i<0&&lift){
+   hand[0]=mix(hand[0],wrist[0]-.055,lift);
+   hand[1]=mix(hand[1],wrist[1]-.018*cos(angle)+.043*sin(angle),lift);
+   hand[2]=mix(hand[2],wrist[2]-.018*sin(angle)-.043*cos(angle),lift)
+ }
+ if(i<0&&panel){
+   // Track the next active switch, including the hand's final downstroke.
+   const active=boardLive49(3),k=boards45[3].ids.indexOf(31-Math.clz32(active&-active))+1;
+   const a=boards45[3],u=(k-7)*.684/15,co=cos(g.yaw),si=sin(g.yaw);
+   const dx=a.x+a.c*u-a.s*.22-g.x,dz=a.z+a.s*u+a.c*.22-g.z;
+   const y=1.54-.079*clamp((lever-.89)/.11)-hip,z=dz*co-dx*si+.075;
+   hand[0]=mix(hand[0],dx*co+dz*si,panel);
+   hand[1]=mix(hand[1],hip+y*cos(tilt)-z*sin(tilt),panel);
+   hand[2]=mix(hand[2],z*cos(tilt)+y*sin(tilt),panel);
+   shoulder[0]+=.046*panel;shoulder[2]-=.093*panel
+ }
+ const bend=i<0?max(lift,panel):pistol?1:0;
+ if(bend){
+   // Project the elbow pole perpendicular to shoulder→grip, holding a
+   // soft bend even at full extension. Keeps the watch on the wrist.
+   const dx=hand[0]-shoulder[0],dy=hand[1]-shoulder[1],dz=hand[2]-shoulder[2],l2=max(.001,dx*dx+dy*dy+dz*dz);
+   const px=i*.52,py=-1,pz=.31,t=(px*dx+py*dy+pz*dz)/l2;
+   const x=px-dx*t,y=py-dy*t,z=pz-dz*t;
+   const k=sqrt(max(.0021,.269**2-.25*l2))/max(.01,hypot(x,y,z));
+   elbow[0]=mix(elbow[0],shoulder[0]+dx*.51+x*k,bend);
+   elbow[1]=mix(elbow[1],shoulder[1]+dy*.51+y*k,bend);
+   elbow[2]=mix(elbow[2],shoulder[2]+dz*.51+z*k,bend)
+ }
 }
 function legsTech48(g,i,step,run,down,hip){
  const stride=i*step,lift=clamp(-i*cos(g.stride))*clamp(g.speed/.9);
@@ -28681,13 +28952,13 @@ function batchStart48(){
  for(let mat in batch)out[mat]=batch[mat].length;
  return out
 }
-function leanTech48(saved,hip,tilt){
+function leanTech48(saved,hip,tilt,axisZ=0){
  // Work directly on just this part's existing vertex buffer, incl. normals.
  const [x,y,z,c,s]=model,co=cos(tilt),si=sin(tilt),h=y+hip;
  for(let mat in batch){
   const chunk=batch[mat],ar=chunk.data||chunk;
   for(let k=saved[mat]||0;k<chunk.length;k+=12){
-   const f=(ar[k]-x)*s-(ar[k+2]-z)*c,u=ar[k+1]-h,df=f*(co-1)+si*u;
+   const f=(ar[k]-x)*s-(ar[k+2]-z)*c+axisZ,u=ar[k+1]-h,df=f*(co-1)+si*u;
    ar[k]+=df*s;ar[k+2]-=df*c;ar[k+1]=h+u*co-si*f;
    const n=ar[k+3]*s-ar[k+5]*c,dn=n*(co-1)+si*ar[k+4];
    ar[k+3]+=dn*s;ar[k+5]-=dn*c;ar[k+4]=ar[k+4]*co-n*si
@@ -28697,13 +28968,21 @@ function leanTech48(saved,hip,tilt){
 function arcTech48(g,arc,bloom){
  const base=groundAt(g.x,g.z,g.floor);
  if(!visibleSphere(g.x,base+.86,g.z,1.31))return;
- const {hip,tilt,wrist}=poseTech48(g),co=cos(tilt),si=sin(tilt),s=sin(g.yaw),c=cos(g.yaw);
+ const state50=poseTech48(g),{hip,tilt,wrist,pistol,charge}=state50,co=cos(tilt),si=sin(tilt),s=sin(g.yaw),c=cos(g.yaw);
  const world=(x,y,z)=>{
   const v=z*co-(y-hip)*si;
   return [g.x+x*c-v*s,base+hip+(y-hip)*co+z*si,g.z+x*s+v*c]
  };
  const n=Math.floor(time*24)*3.81;
- if(g.strike48>0){
+ if(pistol&&g.stunUntil<=time){
+  const age=time-g.fired50,burst=age>=0?clamp(1-age/.153):0;
+  if(charge>.14||burst>0){
+    const a=techMuzzle50(g,state50,-.042),b=techMuzzle50(g,state50,.042);
+    const amp=.17+.83*charge**2+burst;
+    arc(a,b,.0027+.002*charge,amp,n,0x36cbff,7,.009+.019*charge);
+    bloom(techMuzzle50(g,state50),.06+.073*charge+.125*burst,0x3fdfff,amp*.72)
+  }
+ }else if(!pistol&&g.strike48>0){
   const [x,y,z]=wrist,amp=.47+.61*g.strike48;
   const a=world(x-.042,y+.091,z-.195),b=world(x+.042,y+.091,z-.195);
   arc(a,b,.0047,amp,n,0x55d6ff,6,.032);
@@ -28723,7 +29002,7 @@ function arcTech48(g,arc,bloom){
 
 function makeTech46(g){
  const near=figureTier===0,mid=figureTier<2;
- const {step,run,down,hip,tilt,reach,wrist}=poseTech48(g);
+ const state50=poseTech48(g),{step,run,down,hip,tilt,reach,wrist,pistol,lift:brace50,panel,angle,charge}=state50;
  const top=hip+.48+.004*sin(time*2.7),t=top+.219,r=.098,h=3,f=2;
  const skin=0xd89a75,hair=0x4d3526,cloth=0xf5f4ee,leg=0x273342,trim=0x171c23,steel=0x71777d;
  const mat=col=>!mid?'plain':col===skin?'skin35':col===hair?'watchHair':col===cloth||col===leg?'serge35':'plain';
@@ -28750,6 +29029,7 @@ function makeTech46(g){
   const elbow=reaching?[.244-.018*reach,top-.29+.122*lift+.104*reach,-.039-.123*lift-.059*reach-.033*step]:
    [-.222,top-.293+.094*run+.032*down,.135*step-.018+.067*run];
   const hand=reaching?wrist:[-.221,top-.525+.057*abs(step)+.255*run-.045*run*step+.02*down,.181*step-.105-.112*run-.07*down];
+  armTech50(g,state50,i,shoulder,elbow,hand);
   limb21(shoulder,elbow,[[-.263,.008,.94],[-.177,.049,.96],[-.051,.071,1],[.181,.073,1,.001],[.47,.07,.95,.003],[.624,.074,.92,.003],[.72,.071,.91],[.722,.05,.79]],i,'serge35',cloth,.18,1.08);
   const along=q=>shoulder.map((x,j)=>mix(x,elbow[j],q));
   limb(along(.627),along(.735),.082,.081,trim);
@@ -28767,6 +29047,14 @@ function makeTech46(g){
     ball(x+.022,y-.013,z-.029,.017,.041,.013,skin);
    }
    for(let j=0;j<4;j++){
+    if(!reaching&&(panel>0||brace50>0)){
+     const u=max(panel,brace50),dx=panel?.014*(j-1.5):.028,dY=panel?.011:.032-.014*j;
+     const a=[x+u*dx*.71,y+mix(-.03,dY,u),z+mix(.021-.014*j,-.021,u)];
+     const b=[x+mix(.01,dx,u),y+mix(-.083,dY,u),z+mix(.019-.014*j,j===1&&panel?-.078:-.054,u)];
+     limb(a,b,.011,.008,skin, .18,6);
+     if(!panel&&brace50>.72)limb(b,[x+.056,b[1],b[2]+.006],.008,.007,skin,.18,6);
+     continue
+    }
     const a=reaching?[x+.003,y+.018-.014*j,z-.045]:[x,y-.03,z+.021-.014*j];
     const b=reaching?[x-.043,y+.018-.014*j,z-.053]:[x+.01,y-.083+.003*abs(j-1),z+.019-.014*j];
     limb(a,b,.011,.008,skin)
@@ -28778,6 +29066,52 @@ function makeTech46(g){
  const [x,y,z]=wrist,live=g.stunUntil<=time,led=live?0x55edff:0x293f4c;
  const power=live?17.15+.56*g.strike48:.13;
  const shell=0x35455c,band=0xf2ba35;
+ // A longer, safety-yellow pulse unit. Keep the paired terminals, blue
+ // insulation and battery indicator legible across all three mesh tiers.
+ if(pistol){
+   const rec=batchStart48(),coating=0xffac20,rubber=0x202633,metal=0xa8bdcc;
+   const body=(dx,dy,dz,w,h,d,c,e=.196,r=.007)=>near?eased29(x+dx,y+dy,z+dz,w,h,d,'plain',c,e,r):tile(x+dx,y+dy,z+dz,w,h,d,c,e);
+   const pin=(dx,dy,a,b,r1,r2,c,e=.224)=>limb([x+dx,y+dy,z+a],[x+dx,y+dy,z+b],r1,r2,c,e,near?10:mid?7:5);
+   const energized=live&&g.ammo50>0;
+   const plasma=energized?0x4bddff:0x345368,lum=energized?16.82+.96*charge:.155;
+   limb([x,y-.077,z+.004],[x,y+.071,z-.024],.032,.038,rubber);
+   body(0,-.078,.005,.073,.03,.072,0x444f61);
+   body(0,.039,-.062,.083,.061,.217,rubber);
+   body(0,.072,-.084,.099,.063,.248,coating);
+   body(0,.128,-.075,.079,.014,.186,rubber,.231,.004);
+   body(0,.056,-.193,.12,.086,.055,0x394659);
+   body(0,.066,-.224,.106,.067,.017,metal,.307,.004);
+   body(0,.085,-.235,.064,.035,.01,plasma,lum,.003);
+   for(const side of [-1,1]){
+     pin(.042*side,.103,-.226,-.254,.021,.015,rubber);
+     pin(.042*side,.103,-.254,-.273,.014,.01,metal,.31);
+     pin(.042*side,.103,-.264,-.278,.011,.008,plasma,lum);
+     pin(.042*side,.103,-.278,-.279,.008,0,plasma,lum);
+     if(mid){
+       body(side*.05,.081,-.073,.008,.035,.137,rubber,.17,.002);
+       for(let n=0;n<5;n++){
+         const on=energized&&n<g.ammo50;
+         tile(x+side*.055,y+.088,z-.121+.024*n,.003,.021,.016,on?plasma:0x45566c,on?lum:.154)
+       }
+       body(side*.061,.063,-.193,.004,.067,.032,coating,.26);
+       tile(x+side*.044,y+.051,z-.06,.005,.008,.173,metal,.237);
+       if(near){
+         for(let j=0;j<3;j++)tile(x+side*.05,y+.072,z+.006+.011*j,.005,.046,.006,rubber,.162);
+         tile(x+side*.019,y+.141,z+.017,.011,.012,.02,rubber,.162)
+       }
+     }
+   }
+   if(mid){
+     body(0,.12,-.193,.01,.036,.013,rubber);
+     tile(x,y+.147,z-.19,.008,.008,.008,plasma,lum);
+     body(0,-.004,-.064,.024,.014,.081,rubber);
+     body(0,-.003,-.097,.024,.062,.015,rubber);
+     tile(x,y+.016,z-.066,.013,.028,.018,coating);
+     limb([x+.026,y+.023,z-.012],[x+.013,y+.025,z-.073],.013,.01,skin);
+     limb([x+.016,y+.024,z-.074],[x-.012,y+.023,z-.076],.01,.009,skin)
+   }
+   if(angle)leanTech48(rec,y,-angle,z)
+ }else{
  tile(x,y-.081,z-.019,.052,.154,.059,trim);
  tile(x,y-.086,z-.019,.061,.019,.071,shell);
  tile(x,y+.046,z-.048,.092,.091,.202,shell);
@@ -28803,6 +29137,9 @@ function makeTech46(g){
   tile(x,y+.019,z-.071,.016,.03,.021,band);
   tile(x,y+.003,z-.096,.028,.046,.014,trim);
   for(let j=0;j<4;j++)tile(x,y-.047+.023*j,z+.011,.054,.005,.009,steel);
+ }
+ }
+ if(mid){
   // Belt radio with a braided lead running up to the headset.
   tile(-.145,hip+.024,.036,.089,.136,.092,trim);
   tile(-.19,hip+.073,.033,.01,.042,.053,steel);
@@ -29915,7 +30252,7 @@ function uploadContact43(cam){
  else gl.uniform4f(loc.ion43,0,0,0,0)
 }
 function drawDischarge43(cam){
- const sparkTech48=tech46&&(tech46.strike48>0||time-tech46.stunAt<.68);
+ const sparkTech48=tech46&&(tech46.strike48>0||tech46.aim50>.14||time-tech46.fired50<.16||time-tech46.stunAt<.68);
  if(!sparkTech48&&!pulses43.length&&!squad42.some(g=>g.stunUntil>time&&g.stunLength24>=15))return;
  const quiet=watchReducedMotion?.matches;
  const sy=sin(cam.yaw),cy=cos(cam.yaw),cp=cos(cam.pitch),sp=sin(cam.pitch);
@@ -29960,7 +30297,7 @@ function drawDischarge43(cam){
        const dy=mix(kind===2?.003:.022,[.156,.136,.17][kind]+.041*offset,hip);
        start=shift([cam.x+d*sy*cp,cam.y+d*sp,cam.z-d*cy*cp],dx,-dy)
     }else{
-       start=[x+(u-x)*d/L-(w-z)*.106/L,y+(v-y)*d/L-.17,z+(w-z)*d/L+(u-x)*.106/L]
+       start=pulse.technician?[x,y,z]:[x+(u-x)*d/L-(w-z)*.106/L,y+(v-y)*d/L-.17,z+(w-z)*d/L+(u-x)*.106/L]
     }
     const a=clamp((.124-age)/.082),width=(kind===0?.0048:.0056)*(.4+.6*a);
     arc(start,tip,width,s*a*1.2,phi,shade,light?7:13,clamp(L*.013,.019,.14));
@@ -30952,7 +31289,7 @@ function end(win){
  if(win&&night26)$('reason').textContent='Svitanie. Päť záznamov v knihe a za chrbtom tiché kroky.';
  if(other)$('reason').textContent=(captor.isPriest?'Kňaz našiel':'Kostolník chytil')+' hráča '+(loser+1)+'.';
  if(!win&&party&&party.team.length>1)$('reason').textContent='Všetci ste chytení. Nabudúce vysloboďte spoluhráčov zo starej sakristie.';
- if(!win&&techLoss46>=0)$('reason').textContent='Technik ťa dostihol s paralyzérom. Keď sa rozsvieti, rýchlo ustúp alebo sa ukry.';
+ if(!win&&techLoss46>=0)$('reason').textContent='Technik ťa dostihol s ručným paralyzérom. Po poslednom výboji si od neho drž odstup.';
  if(guest())$('reason').textContent+=' Ďalšie kolo spúšťa hostiteľ.';
  const round=party?.round;const finish=()=>{if(mode!=='end'||party?.round!==round)return;$('scareView').hidden=true;show('result',win?(party?'Ste vonku':'Si vonku'):techLoss46>=0?'Dostihol ťa technik':other?'Koniec hry':captor.isPriest?'Našiel ťa kňaz':'Kostolník ťa chytil')};
  if(scare)ambush(captor,finish);else finish()
@@ -31103,6 +31440,7 @@ function operateDoor49(d){
 }
 
 function localAction43(){
+ if(shocked50(player))return null;
  if(cryptNote&&!cryptNote.hidden)return {kind:'closeJournal43',label:'Zavrieť zápisník'};
  return near()
 }
@@ -31241,8 +31579,8 @@ function drawCell43(){
  $('bar43').style.width=pc+'%';doText($('pct43'),pc+'%'+(player.spare45?'  +'+player.spare45:''));
  el.setAttribute('aria-label','Baterka '+pc+' %, náhradné batérie '+player.spare45)
 }
-function toggleLight(){if(player?.tied||kitOpen())return;if(mode==='play'&&escapeStart<0&&!player.hidden){if(!player.lamp&&!lampReady43()){emptyCell43();return}if(player.item!==4)player.item=0;player.lamp=!player.lamp;audio.fx('lamp');updateHUD()}}
-function crouch(){if(player?.tied||kitOpen())return;if(mode==='play'&&escapeStart<0&&!player.hidden){player.crouch=!player.crouch;updateHUD()}}
+function toggleLight(){if(player?.tied||kitOpen()||shocked50(player))return;if(mode==='play'&&escapeStart<0&&!player.hidden){if(!player.lamp&&!lampReady43()){emptyCell43();return}if(player.item!==4)player.item=0;player.lamp=!player.lamp;audio.fx('lamp');updateHUD()}}
+function crouch(){if(player?.tied||kitOpen()||shocked50(player))return;if(mode==='play'&&escapeStart<0&&!player.hidden){player.crouch=!player.crouch;updateHUD()}}
 function clearAt(x,z,r=.22,h=0,floor=player.floor){
  if(!floor&&abs(x)<1.69&&z>18.73-r&&z<23.32){
    return !!party&&gate26>=0&&exitAngle>1.46&&abs(x)<1.07&&z<22.62
@@ -31254,7 +31592,7 @@ function clearAt(x,z,r=.22,h=0,floor=player.floor){
  return !blocks.some(a=>a[5]===f&&a[4]>h&&x>a[0]-r&&x<a[2]+r&&z>a[1]-r&&z<a[3]+r)
 }
 function throwStone(){
- if(player?.tied||kitOpen())return;
+ if(player?.tied||kitOpen()||shocked50(player))return;
  if(mode!=='play'||escapeStart>=0||player.hidden||feed>=0)return;
  if(!player.ammo){notice('Už nemáš kamienky.',1.4);return}
  player.item=1;player.lamp=false;player.ammo--;
@@ -31341,9 +31679,20 @@ function updateHUD(){
   doText(threat.querySelector('span'),lens.drone?'Dron · zmizni z dohľadu':'Kamera KKD · skry sa');
   threat.style.setProperty('--pct',(lens.meter*100)+'%');watch=false
  }
- if(tech46&&tech46.id===(p.netId??0)&&!p.out26&&!p.tied&&!covered){
-  threat.hidden=false;threat.style.color='#ff9975';
-  doText(threat.querySelector('span'),tech46.strike48>0?'Paralyzér · ustúp!':tech46.called?'Technik ťa naháňa':'Technik ťa vidí');
+ const stunned50=shocked50(p),tracked50=tech46&&tech46.id===(p.netId??0)&&!p.out26&&!p.tied&&!covered;
+ const aiming50=tracked50&&tech46.aim50>0;
+ threat.classList.toggle('electric50',!!(stunned50||aiming50));
+ if(stunned50){
+  const remaining=p.shockUntil50-time;
+  threat.hidden=false;threat.style.color='#9ceeff';
+  doText(threat.querySelector('span'),'Omráčenie · '+(Math.ceil(remaining*10)/10).toFixed(1).replace('.',',')+' s');
+  threat.style.setProperty('--pct',(100*clamp(remaining/p.shockSpan50))+'%');watch=false
+ }else if(tracked50){
+  threat.hidden=false;threat.style.color=aiming50?(tech46.aim50>=.68?'#ffcd72':'#8de6ff'):'#ff9975';
+  const warning=aiming50?(tech46.aim50>=.68?'Uhni!':'Mieri')+' · '+tech46.ammo50:
+   !tech46.ammo50&&tech46.called?(tech46.strike48>0?'Paralyzér · ustúp!':'Ručný paralyzér'):
+   tech46.called?'Technik ťa naháňa':'Technik ťa vidí';
+  doText(threat.querySelector('span'),warning);
   threat.style.setProperty('--pct',(tech46.progress*100)+'%');watch=false
  }
  if(watch){
@@ -31351,7 +31700,8 @@ function updateHUD(){
   doText(threat.querySelector('span'),txt);threat.style.color=chasing?'#ff8b79':'#ffce87';
   threat.style.setProperty('--pct',(chasing?100:watcher.alert*100)+'%')
  }
- $('red').style.opacity=p.out26||covered||teammate?0:chasing?.61+.21*sin(time*8):watcher.alert*.41
+ $('red').classList.toggle('shock50',!!stunned50);
+ $('red').style.opacity=stunned50?.18+.47*clamp((p.shockUntil50-time)/p.shockSpan50):p.out26||covered||teammate?0:chasing?.61+.21*sin(time*8):watcher.alert*.41
 }
 function tick(dt){
  if(party)phoneTick40(dt);
@@ -31360,7 +31710,7 @@ function tick(dt){
  time+=dt;ambient24();stepStorm14(dt);mixWeather14();
  if(escapeStart>=0){if(radioActive)stopTalking();if(advanceEscape(dt)&&(!guest()||party.won))end(true);return}
  if(party){blendTeam(dt);resolveGraveOverlap();releaseSharedRefuge47()}
- updateBrace();animatePassages(dt);animateCabinets(dt);walk(dt);advanceRopes(dt);stepProps(dt);checkVoices(dt);
+ if(shocked50(player))player.brace=-1;else updateBrace();animatePassages(dt);animateCabinets(dt);walk(dt);advanceRopes(dt);stepProps(dt);checkVoices(dt);
  tickBalls44(dt);leanStep26(player,dt);tickPosts26();if(stepExit26(dt))return;
  tickEvidence26(dt);tickSnow26(dt);tickAudio26(dt);
  if(party?.host&&party.team.length&&party.team.every(p=>p.tied)){end(false);return}
@@ -31392,7 +31742,7 @@ function frameView(){
  if(p.hidden&&p.booth.kkd47)refugeCam47(p,camera);
  else if(p.hidden&&p.booth.grave)burialCamera(p,camera);
  else if(p.hidden&&!p.booth.pew)hideCamera(p,camera);
- if(held39(p)&&!watchReducedMotion?.matches){
+ if(grabbed50(p)&&!watchReducedMotion?.matches){
     const t=fallEase15(clamp((time-p.lash24.at)*6));
     camera.yaw+=rad(p.lash24.yaw-camera.yaw)*t;
     // Draw the eye up with the blocked wrists as the player comes out from under a pew.
