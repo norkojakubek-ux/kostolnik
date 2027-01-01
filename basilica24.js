@@ -3954,11 +3954,19 @@ function beginScore30(){
  if(vigil30.c!==c)vigil30={c,volume:vigil30.volume};
  const mix=vigil30;mix.at=-1;mix.lastChase=-80;
  for(const id of ['advent','gale']){
-  if(mix[id]||!winter26)continue;
+  if(!winter26){
+   // A previous winter round may have left two long, silent loops.
+   if(typeof decodeClip52==='function'&&touch&&mix[id]){
+    mix[id].src?.stop();mix[id].src?.disconnect();delete mix[id];
+    if(id==='gale'&&rec14.glass45)delete rec14.glass45.gale
+   }
+   continue
+  }
+  if(mix[id])continue;
   const bus=mix[id]={};
   fetch(id==='advent'?'sfx14/advent31.mp3':'sfx14/gale30.mp3').then(r=>{if(!r.ok)throw Error(id);return r.arrayBuffer()})
-  .then(buffer=>c.decodeAudioData(buffer)).then(buf=>{
-   if(vigil30!==mix)return;
+  .then(buffer=>typeof decodeClip52==='function'?decodeClip52(c,buffer):c.decodeAudioData(buffer)).then(buf=>{
+   if(vigil30!==mix||mix[id]!==bus)return;
    const n=Math.floor(buf.sampleRate*(id==='gale'?2.1:1.55)),end=buf.length-n;
    for(let j=0;j<buf.numberOfChannels;j++){
     const a=buf.getChannelData(j);
@@ -3969,7 +3977,7 @@ function beginScore30(){
    src.buffer=buf;src.loop=true;src.loopEnd=end/buf.sampleRate;gain.gain.value=0;
    src.connect(low);low.connect(gain);if(id==='gale')outsideBus45(c,gain,'gale');else gain.connect(audio.out);
    Object.assign(bus,{level:gain.gain,cut:low.frequency,src});src.start(0,0)
-  }).catch(()=>{delete mix[id]})
+  }).catch(()=>{if(mix[id]===bus)delete mix[id]})
  }
 }
 function soundscape30(silent){

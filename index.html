@@ -669,6 +669,27 @@ body.inspecting22 #hud,body.inspecting22 #pauseBtn{visibility:hidden!important;p
 }
 .ledgerStage22{position:relative;display:grid;place-items:center;min-height:0;min-width:0;width:100%;height:100%;max-width:1220px;justify-self:center}
 .ledgerStage22 canvas{display:block;position:static;inset:auto;max-width:100%;height:auto;max-height:100%;margin:0;filter:drop-shadow(0 11px 15px #000b);touch-action:none;outline:0;cursor:pointer}
+.ledgerStage22 .paper52{
+ position:absolute;display:flex;flex-direction:column;gap:0;justify-content:center;align-items:center;
+ z-index:1;min-width:76px;min-height:44px;padding:3px 4px;line-height:1;isolation:isolate;
+ color:#40241c;filter:drop-shadow(2px 4px 3px #37190380);touch-action:manipulation;cursor:pointer;
+ translate:-50% -50%;transform:rotate(var(--angle52,-6deg));transition:filter .15s;
+}
+.paper52:before,.paper52:after{content:"";position:absolute;inset:0;pointer-events:none}
+.paper52:before{
+ z-index:-1;
+ background:linear-gradient(143deg,#f6ebc6,#dfc597 50%,#b49a68 50.6%,#f0d7a4 53%,#ffedc5);
+ clip-path:polygon(0 3%,12% 1%,27% 4%,58% 0,85% 2%,99% 0,100% 80%,93% 100%,74% 97%,60% 100%,33% 98%,8% 100%,1% 96%,2% 72%,0 58%,2% 38%);
+}
+.paper52:after{
+ inset:10% 5%;border-block:1px solid #88392163;
+ background:repeating-linear-gradient(transparent 0 23%,#775e431c 24% 25%);
+}
+.paper52 b{color:#193457;white-space:nowrap;line-height:1;font-family:Scripta23,Georgia,serif;font-weight:400}
+.paper52 small{position:relative;font:600 .32em/1.35 'Segoe UI',sans-serif;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;color:#622914}
+.ledgerStage22 .paper52:is(:hover,:focus-visible){filter:drop-shadow(3px 6px 5px #3619029c) brightness(1.05);transform:translateY(-3%) rotate(0deg)}
+.ledgerStage22 .paper52:disabled{opacity:1;cursor:default}
+.paper52:disabled small{color:#244b30}
 .ledgerNav22{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:nowrap}
 .ledgerNav22 span{min-width:88px;font:18px var(--serif,serif);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ledger22 .ledgerNav22 button{
@@ -1439,7 +1460,7 @@ const loading36=(()=>{
  const by=id=>document.getElementById(id);
  const panel=by('load36'),body=document.body;
  const film=by('film38');
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ if(!/(?:[?&])lite=1(?:&|$)/.test(location.search||'')&&!matchMedia('(prefers-reduced-motion:reduce), (pointer:coarse), (hover:none)').matches){
    film.defaultMuted=film.muted=true;
    film.autoplay=true;
    film.src='art38/nocturne.mp4';
@@ -1488,7 +1509,7 @@ const loading36=(()=>{
  #menu #start:disabled{position:relative;overflow:hidden;opacity:.82}
  #menu #start:disabled::after{content:"";position:absolute;bottom:0;left:0;height:3px;width:var(--ready,2%);background:#fff5cb;box-shadow:0 -1px 8px #fff3cc90;transition:width .18s ease-out}
 </style>
-<!-- KOSTOLNÍK | Version 0.50.1, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
+<!-- KOSTOLNÍK | Version 0.50.2, Vranov nad Topľou. The characters, events, patrols and camera system are fictional.
 Photographic references and textures
 High altar | Topky.sk, gallery 480589, image 2087869 | https://img.topky.sk/900px/2087869.jpg
 Nave sculpture details | Legendarium | https://www.legendarium.info/content/images/4/4a4-vranov-bazilika_full.jpg
@@ -1813,7 +1834,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
 
 </style>
 <main id="menu">
- <div class="build43"><b>Alpha</b>0.50.1</div>
+ <div class="build43"><b>Alpha</b>0.50.2</div>
  <div class="art"></div><div id="particles"></div>
  <div class="filters26" aria-hidden="true"></div><div class="poster">
   <div class="location"><i></i>Vranov nad Topľou<i></i></div>
@@ -2000,7 +2021,7 @@ html:not(.is-touch) #cell43{margin-left:-5px}
  <button class="primary back">Rozumiem</button>
  </div>
  <div id="prefs" hidden>
-  <small class="version">KOSTOLNÍK · ALPHA 0.50.1</small>
+  <small class="version">KOSTOLNÍK · ALPHA 0.50.2</small>
   
   <label for="music30">Hlasitosť hudby</label><input id="music30" type="range" min="0" max="100" value="55">
   <label for="radioVolume39">Hlasitosť spoluhráčov</label><input id="radioVolume39" type="range" min="0" max="100" value="75">
@@ -2062,13 +2083,13 @@ const scans34=Object.assign(Object.create(null),{
  brass:6,silver41:6,burnished:6,gilt41:6,principal32:6
 });
 function profile34(){
- if(touch)return 'phone';
+ if(mobile52||touch)return 'phone';
  if(/RTX|RX [56789]\d{3}|Arc\(TM\) [AB]|Apple M[2345]/i.test(adapter28))return 'studio';
  if(/Iris|UHD|Intel.*Graphics|SwiftShader|Adreno|Mali|Vega [368]|HD Graphics|Radeon\(TM\) Graphics/i.test(adapter28))return 'light';
  return 'standard'
 }
-function light34(){return touch||hardware34==='light'||hardware34==='phone'}
-function assetsHigh34(){return detailMode!=='.56'&&(display28==='ultra'||(!light34()&&display28!=='off'))}
+function light34(){return mobile52||touch||hardware34==='light'||hardware34==='phone'}
+function assetsHigh34(){return !mobile52&&detailMode!=='.56'&&(display28==='ultra'||(!light34()&&display28!=='off'))}
 function enhanced34(){
  return rich34&&detailMode!=='.56'&&display28!=='off'&&
    (display28==='ultra'||display28==='balanced'||limit28>0)
@@ -5864,7 +5885,7 @@ void main(){
 let lensTier28=0,display28='auto',limit28=2,slow28=0,fast28=0,adapter28='',failed28=false;
 const pipeline28={};
 function effectsTier28(){
- if(failed28||display28==='off')return 0;
+ if(compact52||failed28||display28==='off')return 0;
  if(display28==='ultra')return 2;
  if(display28==='balanced')return 1;
  return touch||detailMode==='.56'?0:min(limit28,detailMode==='.78'?1:2)
@@ -5873,7 +5894,7 @@ function describe28(){
  const el=$('renderer28');
  if(!el)return;
  const active=effectsTier28();
- const status=failed28?'Základné zobrazenie · efekty nedostupné':active===2?'Ultra · priestorové svetlo a odrazy':active===1?'Vyvážené · priestorové svetlo':'Základné zobrazenie';
+ const status=compact52?'Úsporný režim · znížená spotreba pamäte':failed28?'Základné zobrazenie · efekty nedostupné':active===2?'Ultra · priestorové svetlo a odrazy':active===1?'Vyvážené · priestorové svetlo':'Základné zobrazenie';
  el.textContent=(adapter28?adapter28+'  ·  ':'')+status+(atlas34&&enhanced34()?' · HD materiály':assetsHigh34()&&!rich34?' · Pre HD modely obnov stránku':rich34?'':' · ľahké modely')
 }
 function initialBudget31(){
@@ -6140,9 +6161,16 @@ function initGL(){
 }
 function texture(id,source,repeat=true){
  let scaled;
- if(light34()&&!rich34&&max(source.width,source.height)>768&&
-    !/^(?:shade47|volume|field|vestry33|vespers37|bounce33|naveDepth|relief32|live|leadglass|dead|rose)/.test(id)){
-   scaled=document.createElement('canvas');const s=768/max(source.width,source.height);
+ // Preserve lettering and faces. Distant scenery needs far fewer resident texels.
+ let cap=768;
+ if(mobile52){
+   const fine=/^(?:watch41|chaplain41|highAltar|pavement29|paper46|vault|orders33|hymns33|club48|details47|face|restFace|friarSkin|door|number|sign|skin35|wood|plaster)/.test(id);
+   const distant=/^(?:vt|cobweb|bark23|twig31|oakSpray23|fir26)/.test(id);
+   cap=compact52?(fine?448:distant?224:320):fine?640:distant?320:display28==='ultra'?560:448;
+ }
+ if(light34()&&!rich34&&max(source.width,source.height)>cap&&
+    !/^(?:shade47|volume|field$|vestry33|vespers37|bounce33|naveDepth|relief32|live|leadglass|dead|rose$)/.test(id)){
+   scaled=document.createElement('canvas');const s=cap/max(source.width,source.height);
    scaled.width=max(1,Math.round(source.width*s));scaled.height=max(1,Math.round(source.height*s));
    scaled.getContext('2d').drawImage(source,0,0,scaled.width,scaled.height);source=scaled
  }
@@ -6179,8 +6207,40 @@ let batch,model=null,figureMaterial=false,streaming=false;
 // Pool scratch space for changing poses and particles. Some meshes edit
 // the last quad's UVs by index, so keep ordinary arrays for those materials.
 const scratch=Object.create(null);
+// Static walls and props are built in many separate batches. A normal
+// JS number array may retain its previous (double-sized) stores until
+// a full GC. Reuse typed buffers across uploads, including during growth.
+// The existing builders also edit UVs and vertex normals by numeric index.
+let work52=null;
+function vertexSpace52(count){
+ const free=work52?.free;
+ let ar;
+ if(free){
+   const i=free.findIndex(v=>v.capacity52>=count&&v.capacity52<=count*1.35);
+   if(i>=0){ar=free.splice(i,1)[0];work52.idle-=ar.byteLength;ar.length=0;return ar}
+ }
+ ar=new Float32Array(count);
+ // Keep the emitted count separate from the allocated capacity.
+ Object.defineProperty(ar,"length",{value:0,writable:true});
+ ar.capacity52=count;return ar
+}
+function freeVertex52(ar){
+ if(!work52||!ar.capacity52||work52.idle+ar.byteLength>10*1048576)return;
+ work52.idle+=ar.byteLength;work52.free.push(ar)
+}
+function packing52(name,Type,n){
+ if(!work52)return new Type(n);
+ let p=work52[name];
+ if(!p||p.length<n)work52[name]=p=new Type(Math.ceil(n/2048)*2048);
+ return p
+}
 function vertexList(mat){
- if(!streaming)return [];
+ if(!streaming){
+  // Town roof builders retain a reference across quad(), then truncate
+  // and edit the appended triangle. Keep their stable array identities.
+  if(!touch||mat==="vtGravel"||/^vtTin/.test(mat))return [];
+  return vertexSpace52(72*16)
+ }
  return (scratch[mat]??=[]).pop()||{length:0,data:new Float32Array(72*32)}
 }
 function xf(p){if(!model)return p;let [x,y,z,c,s]=model;return [x+p[0]*c-p[2]*s,y+p[1],z+p[0]*s+p[2]*c]}
@@ -6203,15 +6263,18 @@ function quad(a,b,c,d,mat='plain',col=white,e=0,u=1,v=1,s=0,t=0){
  const inv=1/(sqrt(nx*nx+ny*ny+nz*nz)||1);
  nx*=inv;ny*=inv;nz*=inv;
  const R=(col>>16&255)/255,G=(col>>8&255)/255,B=(col&255)/255,ar=batch[mat]??=vertexList(mat);
- if(ar.data){
-  let j=ar.length,p=ar.data;
-  if(j+72>p.length){const grown=new Float32Array(p.length*2);grown.set(p);ar.data=p=grown}
+ if(ar.data||ar.capacity52){
+  let j=ar.length,p=ar.data||ar;
+  if(ar.capacity52&&j+72>ar.capacity52){
+   const grown=vertexSpace52(Math.ceil(ar.capacity52*1.5/72)*72);
+   grown.set(ar.subarray(0,j));freeVertex52(ar);batch[mat]=p=grown
+  }else if(!ar.capacity52&&j+72>p.length){const grown=new Float32Array(p.length*2);grown.set(p);ar.data=p=grown}
   p[j++]=ax;p[j++]=ay;p[j++]=az;p[j++]=nx;p[j++]=ny;p[j++]=nz;p[j++]=s;p[j++]=t;p[j++]=R;p[j++]=G;p[j++]=B;p[j++]=e;
   p[j++]=bx;p[j++]=by;p[j++]=bz;p[j++]=nx;p[j++]=ny;p[j++]=nz;p[j++]=u;p[j++]=t;p[j++]=R;p[j++]=G;p[j++]=B;p[j++]=e;
   p[j++]=cx;p[j++]=cy;p[j++]=cz;p[j++]=nx;p[j++]=ny;p[j++]=nz;p[j++]=u;p[j++]=v;p[j++]=R;p[j++]=G;p[j++]=B;p[j++]=e;
   for(let k=0;k<12;k++){p[j+k]=p[j-36+k];p[j+12+k]=p[j-12+k]}
   j+=24;p[j++]=dx;p[j++]=dy;p[j++]=dz;p[j++]=nx;p[j++]=ny;p[j++]=nz;p[j++]=s;p[j++]=v;p[j++]=R;p[j++]=G;p[j++]=B;p[j++]=e;
-  ar.length=j;return
+  if(ar.capacity52)p.length=j;else ar.length=j;return
  }
  ar.push(ax,ay,az,nx,ny,nz,s,t,R,G,B,e,bx,by,bz,nx,ny,nz,u,t,R,G,B,e,cx,cy,cz,nx,ny,nz,u,v,R,G,B,e);
  ar.push(ax,ay,az,nx,ny,nz,s,t,R,G,B,e,cx,cy,cz,nx,ny,nz,u,v,R,G,B,e,dx,dy,dz,nx,ny,nz,s,v,R,G,B,e);
@@ -6400,7 +6463,7 @@ function inView(c){
 const vertexCache29=new Int32Array(4096);
 function compact29(dest,q,index,count){
  if(q<8192)return q;
- const a=new Uint32Array(dest.buffer),remap=new Uint32Array(q/8),table=vertexCache29;
+ const a=new Uint32Array(dest.buffer),remap=packing52('remap',Uint32Array,q/8),table=vertexCache29;
  table.fill(-1);
  let n=0;
  for(let j=0;j<q;j+=8){
@@ -6437,7 +6500,7 @@ function packStatic(src,b,key){
  // visibility cell, preserving hard edges, tint changes and UV seams.
  // Keep metre positions, texture coordinates and emissive values at full
  // precision. Store the unit normal and 8-bit RGB in two 4-byte lanes.
- const dest=new Float32Array(src.length/12*8),bytes=new Uint8Array(dest.buffer),idx=new Uint32Array(src.length/12);
+ const dest=packing52('dest',Float32Array,src.length/12*8),bytes=new Uint8Array(dest.buffer),idx=packing52('idx',Uint32Array,src.length/12);
  let q=0,t=0;
  for(let c of cells){
   c.start=t;
@@ -6473,7 +6536,7 @@ bytes[t+26]=max(0,Math.round(scaleRGB*src[j+10]));
  let indices=idx.subarray(0,t);
  b.proxy49=false;
  if(t>=12000&&!city){
-   const coarse=new Uint32Array(t);let size=0;
+   const coarse=packing52('coarse',Uint32Array,t);let size=0;
    for(const c of cells){
      c.occluder49=t+size;
      const end=c.start+c.count;
@@ -6490,11 +6553,12 @@ bytes[t+26]=max(0,Math.round(scaleRGB*src[j+10]));
    }
    if(size<t*.40){
      b.proxy49=true;
-     indices=new Uint32Array(t+size);
+     indices=packing52('joined',Uint32Array,t+size).subarray(0,t+size);
      indices.set(idx.subarray(0,t));indices.set(coarse.subarray(0,size),t)
    }
  }
- gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,short?new Uint16Array(indices):indices,gl.STATIC_DRAW);
+ if(short&&work52){const packed=packing52('short',Uint16Array,indices.length).subarray(0,indices.length);packed.set(indices);indices=packed}
+ gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,short&&!work52?new Uint16Array(indices):indices,gl.STATIC_DRAW);
  gl.bindVertexArray(null);
  if(rangeStart.length<cells.length){rangeStart=new Int32Array(cells.length+64);rangeSize=new Int32Array(rangeStart.length)}
  return bytes.subarray(0,q*4)
@@ -6519,16 +6583,17 @@ function flush(mesh={},stream=true){
     b.capacity=Math.ceil(src.length*1.14/96)*96;
     gl.bufferData(gl.ARRAY_BUFFER,b.capacity*4,gl.DYNAMIC_DRAW)
    }
-   if(!src.data){
+   if(!src.data&&!src.capacity52){
     if(!b.stage||b.stage.length<src.length)b.stage=new Float32Array(b.capacity);
     b.stage.set(src)
    }
-   gl.bufferSubData(gl.ARRAY_BUFFER,0,src.data||b.stage,0,src.length);
+   gl.bufferSubData(gl.ARRAY_BUFFER,0,src.data||(src.capacity52?src:b.stage),0,src.length);
+   if(src.capacity52)freeVertex52(src);
    b.count=src.length/12;
    if(src.data){src.length=0;scratch[key].push(src)}
   }else{
    const a=packStatic(src,b,key);
-   gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);batch[key]=null
+   gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);batch[key]=null;if(src.capacity52)freeVertex52(src)
   }
  }
  batch={};return mesh
@@ -6585,13 +6650,20 @@ function resize(){
  // stays in CSS pixels. Native is limited only by the actual graphics context.
  const wCss=max(1,innerWidth),hCss=max(1,innerHeight);
  let scale=min(devicePixelRatio||1,deviceLimitX/wCss,deviceLimitY/hCss);
+ if(mobile52)scale=min(scale,sqrt((compact52?360000:1152000)/(wCss*hCss)));
  if(detailMode!=='native'){
   const budget=detailMode==='auto'?(touch?phonePixels42():hardware34==='light'?1800000:8294400):
    detailMode==='1'?5760000:detailMode==='.78'?6100000:5760000;
   scale=min(scale,sqrt(budget/(wCss*hCss)))*clamp(factor,.32,1);
  }
  const w=max(1,Math.round(wCss*scale)),h=max(1,Math.round(hCss*scale));
- if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
+ if(canvas.width!==w||canvas.height!==h){
+  // Shrink before growing so rotation never briefly allocates a square surface.
+  if(h<canvas.height)canvas.height=h;
+  if(w!==canvas.width)canvas.width=w;
+  if(h!==canvas.height)canvas.height=h;
+  gl.viewport(0,0,w,h)
+ }
 }
 let screenBuffer=null,feedFlip=0;
 const guestShade=new Float32Array(18);
@@ -6790,6 +6862,7 @@ if(y>8.6&&z>8.4&&x>=-51)casters39(atticMesh);
    gl.useProgram(program);loc=world33.loc;lastSurface=-99
  }
  function render(cam,g,monitor=false,tile=null){
+  if(lost52)return;
  if(!monitor&&!tile&&cam.x< -71.9)mirrorView46(cam);
  if(!monitor){
   resize();
@@ -7556,7 +7629,9 @@ function sideAltar(i,z){
  for(let x of [-1.29,-1.03,1.14])candle(x,1.15,.42,.18+rnd()*.23);model=null
 }
 async function basilica(){
+ if(touch)work52={free:[],idle:0};
  batch={};makeMaterials();office33();blockPrint34();atelier35();
+ releaseImages52('marmi37 carvings37 dove35 quadro35 altar church vault wall reredos fresco42 parish35 keeper');
  pave29();
  for(let i of [-1,1]){
 
@@ -7627,7 +7702,7 @@ async function basilica(){
   if(i>0)wall(4.64*i,.082,18.705,-4.18,3.46,'panel',white,.069);else choirPanels();
 
  }
- await extension();
+ try{await extension()}finally{work52=null}
 }
 
 function seatFrame41(x,z,w,d){
@@ -10459,7 +10534,7 @@ function staircase(s){
 }
 
 </script>
-<script src="basilica24.js?v=0.50.1"></script>
+<script src="basilica24.js?v=0.50.2"></script>
 <script>
 'use strict';
 // Parish and monastery meet at the two inconspicuous doors. The vestibule
@@ -15745,7 +15820,7 @@ function renderWave26(name,index){
  return a
 }
 function cue26(bus,name,vol,pitch=1,delay=0){
- if(vol<.001||!stage26||audio.muted||audio.paused||audio.ended||!audio.c)return;
+ if(vol<.001||!stage26||audio.muted||audio.paused||audio.ended||!audio.c||audioAsleep52(audio.c))return;
  const c=audio.c,s=c.createBufferSource(),amp=c.createGain();
  const count=variants28(name),last=stage26.previous[name];
  let idx=Math.floor(Math.random()*(last==null?count:count-1));
@@ -15951,7 +16026,11 @@ function moveSound26(p,dt,refresh){
   else if(!e.dark&&Math.random()<.55)cue26(b,'handle',.073,.85,at+.1)
  }else if(cleric||p.robe)cue26(b,'sleeve',vol*.48,1,at+.074)
 }
+function audioAsleep52(c){
+ return touch&&(document.hidden||c?.state==='suspended'||c?.state==='interrupted')
+}
 function tickAudio26(dt){
+ if(audioAsleep52(audio.c))return;
  if(mode!=='play'||!readyAudio26())return;
  const a=stage26,refresh=a.next<=time;
  if(refresh){
@@ -16152,7 +16231,7 @@ class NightSound {
     });
   }
   tick(dt,s={}) {
-    if(!this.c || this.paused || this.muted || this.ended) return;
+    if(!this.c || this.paused || this.muted || this.ended || audioAsleep52(this.c)) return;
     const {distance=50,pan=0,danger=0,chasing=false,speed=0,crouch=false,
       keeperSpeed=0,stamina=1,hidden=false}=s;
     const t=this.c.currentTime, step=Math.min(.12,Math.max(0,dt));
@@ -16198,7 +16277,7 @@ class NightSound {
       this._ease(this.keeper.level,0,.06);
       this._ease(this.hush.level,this.ended?.075:.84,.45);
     }
-    if(this.paused||this.muted) return;
+    if(this.paused||this.muted||name!=='start'&&audioAsleep52(this.c)) return;
     switch(name) {
       case 'start':
         this._bell(this.far,t,220,.107,5.1);
@@ -19731,7 +19810,7 @@ function feedKey(e){
 }
 let feedW42=512,feedH42=288;
 function initWall(){
- if(touch){feedW42=320;feedH42=180}
+ if(mobile52||touch){feedW42=compact52?256:320;feedH42=compact52?144:180}
  for(let i=0;i<feeds24.length;i++)paint('live'+i,feedW42,feedH42,c=>{c.fillStyle='#04080b';c.fillRect(0,0,feedW42,feedH42)},false);
  paint('dead',32,32,c=>{c.fillStyle='#010204';c.fillRect(0,0,32,32)},false);
  const p=gl.createProgram();
@@ -20522,13 +20601,21 @@ function robeAction24(p){
 }
 function stopTrack24(){
  const source=rec14.organVoice;
- if(source){try{source.stop()}catch{}source.disconnect();rec14.organVoice=null}
+ if(source){try{source.stop()}catch{}source.disconnect();rec14.organVol?.disconnect();rec14.organVol=null;rec14.organVoice=null}
 }
 function ambient24(){
  const c=audio.c,t=cut39?0:kitWorld.track24||0;
  if(!c||!audio.out||audio.paused||audio.muted)return;
  const remain=t-time;
  if(rec14.organVoice&&(remain<=0||rec14.organEnd!==t))stopTrack24();
+ if(touch&&c===rec14.ctx){
+  // Prefetch as the player approaches the recorder, or when another
+  // player starts it. Playback below always seeks to the shared time.
+  if(remain>0||player.floor===1&&hypot(player.x-recorder24.x,player.z-recorder24.z)<6){
+   rec14.nearOrgan52=c.currentTime;
+   if(!rec14.organ24)clip52(c,'organ24')
+  }else if(rec14.organ24&&c.currentTime-rec14.nearOrgan52>15)delete rec14.organ24
+ }
  if(remain>0&&rec14.organ24&&!rec14.organVoice){
    const b=c.createBufferSource(),g=c.createGain();b.buffer=rec14.organ24;
    g.gain.value=0;b.connect(g);g.connect(audio.out);
@@ -21333,7 +21420,7 @@ const validId=i=>Number.isInteger(i)&&i>=0&&i<4;
 // Dynamic rosters need per-seat generations. Keep the tester and regular game separate.
 const worldProtocol=41;
 const roomCodes={
- version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.50.1 a použite novú pozvánku.'],
+ version:['Každý máte inú verziu hry.','Obaja obnovte stránku na v0.50.2 a použite novú pozvánku.'],
  gameServer:['Herný server sa neozýva.','Skontroluj internet a skús to znova. Môžeš tiež vytvoriť priamu hru cez WebRTC.'],
  serverJoin:['Hostiteľ nepotvrdil pripojenie.','Nechaj okno hostiteľa otvorené v popredí a skús sa pripojiť znova.'],
  invalid:['Neplatné údaje hry.','Otvorte obaja najnovšiu verziu hry a založte novú miestnosť.'],
@@ -21854,7 +21941,7 @@ function setupLobby(){
    $('partyLevel').value=$('level').value;briefing43(pref26,+$('partyLevel').value);show('lobby','Hra s priateľmi');lobbyUI()
  }
  const join=()=>{$('joinId').blur();audio.start();connectRoom(false)};
- const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.50.1#join='+party.code:party.code;
+ const inviteText=()=>location.protocol==='https:'?location.origin+location.pathname+'?v=0.50.2#join='+party.code:party.code;
  on('peerHost',()=>connectDirect(true));
  on('together',open);on('hostBtn',()=>connectRoom(true));on('joinBtn',join);
  on('invite',()=>copyRoomText(inviteText(),$('roomCode')));
@@ -21907,7 +21994,7 @@ async function connectRoom(host){
  const raw=$('joinId').value.trim().toUpperCase();
  const code=host?codeFor(11):raw.split('#JOIN=').pop().replace(/[\s-]/g,'');
  if(!host&&/^[A-HJ-NP-Z2-9]{9}$/.test(code))return connectDirect(false);
- if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.50.1 a vytvorte novú hru.');return}
+ if(!host&&/^[A-HJ-NP-Z2-9]{10}$/.test(code)){lobbyUI('Tento kód je zo staršej verzie. Obaja otvorte verziu 0.50.2 a vytvorte novú hru.');return}
  if(location.protocol==='file:'){
   lobbyUI('Na hru cez server otvor zverejnenú verziu. Zo súboru môžeš použiť priame spojenie cez WebRTC.');return
  }
@@ -23434,6 +23521,29 @@ function paperRoll23(salt){
  n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);
  return (n^(n>>>16))>>>0
 }
+// Each letter has one loose copy and one carbon copy tucked inside a
+// full-size book. Each one lands in a different volume. No new RNG calls
+// on the simulation stream, so late joiners reconstruct the identical pages.
+function bookPapers52(){
+ const pool=volumes22.map(v=>v.seed);
+ return [0,1,2].map(id=>{
+  const seed=pool.splice(paperRoll23(5250+id)%pool.length,1)[0];
+  const note=2+paperRoll23(seed+57)%10;
+  const pages=[2,3,4,7,8,9,10].filter(i=>i!==note);
+  return {seed,id,page:pages[paperRoll23(5260+id)%pages.length]}
+ })
+}
+function takePaper52(p,id,where){
+ if(!Array.isArray(where)||where.length!==2||!Number.isInteger(id)||id<0||id>2||
+    mode!=='play'||escapeStart>=0||p.out26||p.tied||p.hidden||held39(p))return;
+ const {seed,page}=bookPapers52()[id];
+ if(where[0]!==seed||where[1]!==page||kitWorld.pieces&(1<<id))return;
+ const book=volumes22.find(v=>v.seed===seed);
+ // Allow the small rounding error of a teammate's networked position.
+ if(!book||book.f!==p.floor||hypot(p.x-book.x,p.z-book.z)>1.68||
+    !guard._clear(p.x,p.z,book.x,book.z,1.8,p.floor))return;
+ useGear({kind:'supply',id},p)
+}
 function notePlan23(){
  const main=paperRoll23(11)%5,garden=(main+1+paperRoll23(17)%4)%5;
  const drawers=[];
@@ -23481,7 +23591,7 @@ function paintBook22(canvas,leaves,seed,single,ratio){
  const W=36+w*(single<0?2:1),H=h+56;
  let n=(seed^0xcf114a9^Math.imul(leaves[0].nr,0x71a1b37))>>>0;
  const r=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);
- const scale=1.5;
+ const scale=mobile52?1.12:1.5;
  canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
  const c=canvas.getContext('2d');c.scale(scale,scale);
  const theme=seed===5?1:seed<11?seed:paperRoll23(seed+31)%5;
@@ -23707,6 +23817,45 @@ function readBook22(container,seed,onClose,piece=null){
  bar.className='ledgerNav22';stage.className='ledgerStage22';
  stage.appendChild(page);root.appendChild(stage);root.appendChild(bar);container.appendChild(root);
  let current=0,single=false,closed=false,signature=null,swipe=null,flap=null;
+ const slip=piece?null:bookPapers52().find(v=>v.seed===seed);
+ let paper,paperText,paperAction,takenUntil=0,waitingUntil=0,shown52=false;
+ if(slip){
+  paper=document.createElement('button');paper.className='paper52';paper.type='button';paper.hidden=true;
+  paperText=document.createElement('b');paperAction=document.createElement('small');
+  paper.appendChild(paperText);paper.appendChild(paperAction);stage.appendChild(paper);
+  paper.onclick=e=>{e.preventDefault();e.stopPropagation();collect52()}
+ }
+ function collect52(){
+  if(!paper||paper.hidden||paper.disabled||closed||mode!=='play'||!shown52)return;
+  if(kitWorld.pieces&(1<<slip.id)){draw(true);return}
+  if(!audio.muted)rustle22({id:slip.id,m:10});
+  waitingUntil=performance.now()+2400;
+  pushKit({kind:'page52',id:slip.id},[seed,slip.page]);
+  draw(true)
+ }
+ function showPaper52(){
+  if(!paper)return;
+  const now=performance.now(),got=!!(kitWorld.pieces&(1<<slip.id));
+  const here=single?current===slip.page:(current>>1)===(slip.page>>1);
+  if(got&&shown52&&!paper.hidden){takenUntil=now+1200;waitingUntil=0}
+  shown52=here&&!got;
+  paper.hidden=!here||got&&now>=takenUntil;
+  if(paper.hidden)return;
+  const side=slip.page%2,off=single?0:side?.25:-.25;
+  const w=page.clientWidth||parseInt(page.style.width);
+  const h=w*page.height/page.width;
+  const leaf=w/(single?1:2),size=min(204,leaf*.57);
+  paper.style.left='calc(50% + '+(w*off+(side?1:-1)*leaf*.085)+'px)';
+  paper.style.top='calc(50% + '+h*.21+'px)';
+  paper.style.width=size+'px';paper.style.height=max(44,size*.5)+'px';
+  paper.style.fontSize=clamp(size*.255,26,48)+'px';
+  paper.style.setProperty('--angle52',side?'6deg':'-7deg');
+  paper.disabled=got||now<waitingUntil;
+  paperText.textContent=paperLetter15[slip.id]+' – '+kitWorld.code[slip.id];
+  paperAction.textContent=got?'✓ Zapísané':paper.disabled?'Ukladám…':'Vziať';
+  paper.setAttribute('aria-label',paperAction.textContent+' · útržok '+paperText.textContent);
+  if(got&&document.activeElement===paper)page.focus?.({preventScroll:true})
+ }
  const button=(name,action,label)=>{
    const el=document.createElement('button');el.type='button';el.textContent=name;
    el.setAttribute('aria-label',label||name);el.title=label||name;
@@ -23746,7 +23895,7 @@ function readBook22(container,seed,onClose,piece=null){
  function draw(force=false,dir=0){
   if(closed)return;
   const rev=String(!!art22.saints)+notes23(seed,plan);
-  if(!force&&rev===signature)return;
+  if(!force&&rev===signature){showPaper52();return}
   signature=rev;
   const size=stage.getBoundingClientRect(),width=+stage.clientWidth>1?stage.clientWidth:Math.max(1,size.width),height=+stage.clientHeight>1?stage.clientHeight:Math.max(1,size.height);
   const aspect=width/height;
@@ -23756,6 +23905,7 @@ function readBook22(container,seed,onClose,piece=null){
   flip(dir);
   paintBook22(page,leaves,seed,single?current%2:-1,aspect);
   page.style.width=Math.floor(Math.min(width,height*page.width/page.height))+'px';
+  showPaper52();
   const visible=single?[leaves[current%2]]:leaves;
   page.setAttribute('aria-label',visible.map(d=>[d.label,d.text,d.note].filter(Boolean).join(' ')).join(' '));
   counter.textContent=(single?current+1:current/2+1)+' / '+(single?length:length/2);
@@ -23784,6 +23934,7 @@ function readBook22(container,seed,onClose,piece=null){
    closed=true;clearInterval(timer);window.removeEventListener('resize',resize);discardFlap51();root.remove();page.width=page.height=1
  }
  cleanup.turn=turn;
+ cleanup.take52=()=>{if(!paper||paper.hidden||paper.disabled)return false;collect52();return true};
  draw(true);
  page.focus?.({preventScroll:true});
  document.fonts?.load?.('37px Scripta23')?.then?.(()=>draw(true),()=>{});
@@ -23903,6 +24054,7 @@ function keys22(e){
  if(e.repeat)return;
  if(e.code==='Escape'||e.code==='KeyI'||(e.code==='KeyE'&&(s.cleanup||s.volume))){if(s.cleanup)s.back();else leave22();return}
  if(s.cleanup){
+   if(e.code==='Enter'&&s.cleanup.take52?.())return;
    if(['ArrowRight','ArrowDown','PageDown','Space'].includes(e.code))s.cleanup.turn(1);
    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.code))s.cleanup.turn(-1);
    return
@@ -23929,7 +24081,7 @@ function sceneSize22(s){
  const ratio=s.a.press?(s.vertical?.71:1.55):s.vertical?.54:2;
  const w=Math.min(size.width,size.height*ratio),h=w/ratio;
  c.style.width=w+'px';c.style.height=h+'px';
- const dpr=min(window.devicePixelRatio||1,touch?2.3:2,1640/max(w,h));
+ const dpr=min(window.devicePixelRatio||1,mobile52?1.65:2,(mobile52?1152:1640)/max(w,h));
  c.width=Math.max(1,Math.round(w*dpr));c.height=Math.max(1,Math.round(h*dpr));
  s.dirty=true;s.drag=null;s.live={};s.over=s.focus=-1;c.style.cursor='default'
 }
@@ -27342,6 +27494,7 @@ function gearNear(p){
  return found
 }
 function useGear(a,p,code){
+ if(a.kind==='page52'){takePaper52(p,a.id,code);return}
  if(a.kind==='give25'||a.kind==='ring39'){
   if(!(a.kind==='give25'?giveMarker25:passKey39)(p,a.id,code)){
    if(p===player)notice('Odovzdanie sa nepodarilo. Pristúp bližšie.');
@@ -27918,6 +28071,7 @@ function acceptCommand(p,m){
  if(m.a==='shot'&&m.p?.[25]!==p.gift25)return;
  if(m.a==='knot'){startKnot25(p);return}
  if(p.hidden||p.tied||!setPose(p,m.p,true))return;
+ if(m.a==='page52'){takePaper52(p,m.i,m.code);return}
  if(m.a==='shot'){shoot(p);return}
  const a=helpAction(p)||gearNear(p);
  if(!a||m.a!==a.kind||m.i!==a.id)return;
@@ -30417,24 +30571,61 @@ plan.bounds[1]=-31.4;plan.bounds[2]=42; // Include the crypt beneath the basilic
 'use strict';
 // Three recorded effects share the game's volume, pause state and limiter.
 const rec14=Object.create(null);
+// Decode recorded audio serially on phones. A dedicated decoder avoids
+// resampling the microphone or opening another live output device.
+let decoder52,decodeTail52=Promise.resolve();
+function decodeClip52(c,bytes){
+ if(!touch)return c.decodeAudioData(bytes);
+ const task=decodeTail52.then(async()=>{
+  if(decoder52===undefined){
+   const Offline=globalThis.OfflineAudioContext||globalThis.webkitOfflineAudioContext;
+   try{decoder52=Offline&&c.sampleRate>24000?new Offline(2,1,24000):null}
+   catch{decoder52=null}
+  }
+  // decodeAudioData consumes the ArrayBuffer. Retain the compressed input
+  // until a mobile decoder has succeeded, so a failed decode can retry.
+  if(decoder52)try{return await decoder52.decodeAudioData(bytes.slice(0))}catch{decoder52=null}
+  return c.decodeAudioData(bytes)
+ });
+ decodeTail52=task.then(()=>{},()=>{});
+ return task
+}
+function clip52(c,name){
+ if(name in rec14||c!==rec14.ctx)return;
+ rec14[name]=null;
+ fetch((name==='organ24'?'art13/':'sfx14/')+name+'.mp3').then(r=>{
+  if(!r.ok)throw Error('Missing '+name);
+  return r.arrayBuffer()
+ }).then(b=>decodeClip52(c,b)).then(buf=>{
+   if(c!==rec14.ctx)return;
+   if(touch&&winter26&&name==='rain'){delete rec14.rain;return}
+   rec14[name]=buf;
+   if(name!=='rain')return;
+   // Crossfade the short loop once to avoid a tick at the boundary.
+   const n=Math.floor(.17*buf.sampleRate),l=buf.length-n,f=buf.getChannelData(0);
+   for(let i=0;i<n;i++){const a=i*PI/(2*n);f[i]=f[i]*sin(a)+f[l+i]*cos(a)}
+   const rain=c.createBufferSource(),gain=c.createGain();rain.buffer=buf;rain.loop=true;
+   rain.loopEnd=l/buf.sampleRate;gain.gain.value=0;rain.connect(gain);outsideBus45(c,gain,"rain");
+   rec14.gain=gain;rec14.rainVoice52=rain;rain.start();rec14.at=-1
+ }).catch(()=>{if(c===rec14.ctx)rec14[name]=null})
+}
 function initRecorded14(){
  const c=audio.c;
- if(!c||!audio.out||rec14.ctx===c||typeof fetch!=='function')return;
- rec14.ctx=c;rec14.glass45={};rec14.thunderBus=c.createGain();outsideBus45(c,rec14.thunderBus,"thunder");
- for(let name of ['rain','thunder','bell','organ24','stone31']){
-  fetch((name==='organ24'?'art13/':'sfx14/')+name+'.mp3').then(r=>{if(!r.ok)throw Error('Missing '+name);return r.arrayBuffer()})
-   .then(b=>c.decodeAudioData(b)).then(buf=>{
-    if(c!==rec14.ctx)return;
-    rec14[name]=buf;
-    if(name!=='rain')return;
-    // Crossfade the short loop once to avoid a tick at the boundary.
-    const n=Math.floor(.17*buf.sampleRate),l=buf.length-n,f=buf.getChannelData(0);
-    for(let i=0;i<n;i++){const a=i*PI/(2*n);f[i]=f[i]*sin(a)+f[l+i]*cos(a)}
-    const rain=c.createBufferSource(),gain=c.createGain();rain.buffer=buf;rain.loop=true;
-    rain.loopEnd=l/buf.sampleRate;gain.gain.value=0;rain.connect(gain);outsideBus45(c,gain,"rain");
-    rec14.gain=gain;rain.start();rec14.at=-1
-   }).catch(()=>{rec14[name]=null})
+ if(!c||!audio.out||typeof fetch!=='function')return;
+ if(!rec14.ctx||rec14.ctx!==c){
+  for(const name of Object.keys(rec14))delete rec14[name];
+  rec14.ctx=c;rec14.glass45={};rec14.thunderBus=c.createGain();outsideBus45(c,rec14.thunderBus,"thunder")
  }
+ if(touch&&winter26){
+  if(rec14.rainVoice52){
+   rec14.rainVoice52.stop();rec14.rainVoice52.disconnect();rec14.gain.disconnect();
+   delete rec14.rainVoice52;delete rec14.gain;delete rec14.glass45.rain;delete rec14.rain
+  }
+ }else{
+  clip52(c,'rain');clip52(c,'thunder')
+ }
+ clip52(c,'bell');clip52(c,'stone31');
+ if(!touch)clip52(c,'organ24')
 }
 function mixWeather14(silent=false){
  soundscape30(silent);
@@ -30496,6 +30687,32 @@ let mode='menu',dialog='',player,guard,held={},moveX=0,moveY=0,last=0,noticeUnti
 let step=0,height=1.6,sprint=0,flash=0,fpsTime=0,frames=0,action=null,lookId=null,stickId=null,lookX=0,lookY=0,hideYaw=0;
 const touchMedia=matchMedia('(pointer:coarse),(hover:none)');
 let dragging=false,locked=false,touch=touchMedia.matches,touchSeen=false;
+const compact52=(()=>{
+ if(/(?:[?&])lite=1(?:&|$)/.test(location.search||''))return true;
+ if(/Android/i.test(navigator.userAgent||'')&&navigator.deviceMemory>0&&navigator.deviceMemory<=4)return true;
+ try{
+  return ['kostolnik.gpu52','kostolnik.active52'].some(k=>Number(sessionStorage.getItem(k))>Date.now())
+ }catch{return false}
+})();
+const mobile52=compact52||touchMedia.matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'')||
+ (navigator.maxTouchPoints>1&&navigator.platform==='MacIntel');
+let lost52=false,loadStage52=null;
+// An abrupt tab termination cannot dispatch webglcontextlost. If this tab
+// reopens an unfinished load or game, use a smaller budget for that retry.
+// Normal navigation, intentional refresh and the back/forward cache clear it.
+let markAt52=0;
+function markTab52(active){
+ if(!mobile52)return;
+ try{
+  if(active)sessionStorage.setItem('kostolnik.active52',String(Date.now()+300000));
+  else sessionStorage.removeItem('kostolnik.active52')
+ }catch{}
+}
+if(mobile52){
+ window.addEventListener('pagehide',()=>markTab52(false));
+ window.addEventListener('pageshow',()=>{markAt52=0});
+ markTab52(true)
+}
 let stickBox=null,stickRun=false,lookOriginX=0,lookOriginY=0,lookTime=0;
 function chooseControls(){
  const active=touchSeen||touchMedia.matches||$('touchScheme').value==='touch';
@@ -30515,6 +30732,7 @@ let detailMode='',settle=0;
 let mobileRate42=30;
  const renderClock42={hz:0};
  function phonePixels42(){
+   if(compact52)return 360000;
    return mobileRate42===20?378000:mobileRate42===60?540000:600000
  }
  // Accumulate deadlines, not rounded frame counts. E.g. 90 Hz can display
@@ -31148,6 +31366,14 @@ function setup(){
  // discrete RTX-class GPUs. Resolution alone can follow the frame budget.
  device28();
  if(profile34()==='studio')$('cinema28').value='ultra';
+ if(mobile52){
+   for(const id of ['resolution38','quality']){
+    const option=$(id).querySelector('option[value="native"]');
+    if(option)option.textContent=compact52?'Úsporné maximum':'Mobilné maximum'
+   }
+   const ultra=$('cinema28').querySelector('option[value="ultra"]');
+   if(ultra)ultra.textContent=compact52?'Ultra · nedostupné v úspornom režime':'Ultra · mobilné odrazy a tiene'
+ }
  try{let old=JSON.parse(localStorage.getItem('vranov.keep.2'));if(!old){old=JSON.parse(localStorage.getItem('vranov.keep.1'));if(old&&old[2]==='1')old[2]='auto'}if(old)optionIds.forEach((id,i)=>{if(old[i]===undefined)return;$(id)[id==='scare'||id==='meter'?'checked':'value']=old[i]})}catch{}
  optionIds.forEach(id=>$(id).oninput=prefs);prefs();
  for(let i=0;i<64;i++){let p=document.createElement('i');let size=rnd()*2.2+.65;p.style.cssText='width:'+size+'px;height:'+size+'px;left:'+rnd()*100+'%;top:'+(rnd()*104+10)+'%;animation-delay:-'+rnd()*17+'s;animation-duration:'+(7+12*rnd())+'s';$('particles').appendChild(p)}
@@ -31202,6 +31428,7 @@ function showMenu51(){
 }
 function notice(s,d=3){doText($('message'),s);$('message').style.opacity=1;noticeUntil=time+d}
 function start(packet){
+ markAt52=0;
  if($('start').disabled||guest()&&packet?.t!=='start')return;
  titleSound31(false);if(scan22)leave22(false);backZoom22=null;
  if(!$('kitLayer').hidden)closeKit();
@@ -31751,6 +31978,7 @@ function tick(dt){
  audio.tick(dt,{distance:d,pan,danger:max(watcher.alert,clamp((8-d)/8)*.83),chasing:watcher.mode==='chase',speed:player.speed,crouch:player.crouch,keeperSpeed:watcher.speed,stamina:player.stamina,hidden:player.hidden})
 }
 function frameView(){
+ if(lost52)return;
  if(escapeStart>=0){render(escapeView(),guard);return}
  if(feed>=0){drawWall();return}
  let p=player,bob=clamp(p.speed/3),x=p.x,z=p.z;
@@ -31789,12 +32017,14 @@ function frameView(){
 function frame(now){
  requestAnimationFrame(frame);
  if(party&&document.hidden&&hiddenPump39)return;
+ if(mobile52&&now>=markAt52){markAt52=now+60000;markTab52(mode==='play')}
  let gap=(now-last)/1000;last=now;
  if(mode!=='play'||gap<=0)return;
  let dt=min(.12,gap),n=Math.ceil(dt/.025);
  for(let j=0;j<n&&mode==='play';j++)tick(dt/n);
  if(mode!=='play')return;
  if(party)sendFrame();
+ if(lost52)return;
  // Only throttle presentation. Input, AI, audio and network updates ran above.
  let drawGap42=gap;
  if(touch){
@@ -31960,11 +32190,43 @@ document.addEventListener('visibilitychange',()=>{
  }
 });
 window.addEventListener('resize',()=>{if(stickId!==null)endStick();if(mode==='paused'&&feed<0)frameView()});
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause()});
-canvas.addEventListener('webglcontextrestored',()=>location.reload());
+canvas.addEventListener('webglcontextlost',e=>{
+ e.preventDefault();
+ if(lost52)return;
+ lost52=true;
+ // A driver reset invalidates every mesh and texture. Leave the host
+ // simulation running until a deliberate restart, without a reload loop.
+ let saved=false;
+ try{sessionStorage.setItem('kostolnik.gpu52',String(Date.now()+600000));saved=true}catch{}
+ if(party)keepInvite51(party);
+ if(mode==='play'){clearInput();release();if(!party)pause()}
+ const panel=document.createElement('div');
+ panel.id='recovery52';panel.setAttribute('role','alertdialog');
+ panel.setAttribute('aria-labelledby','resetTitle52');
+ panel.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;background:#070a0df7;color:#e9dfc9;padding:22px;text-align:center;pointer-events:auto;';
+ panel.innerHTML='<section style="max-width:28rem;line-height:1.55"><h2 id="resetTitle52" style="color:#eacf95">Grafika sa zastavila</h2><p>Prehliadač prerušil vykresľovanie hry. Po obnovení sa zapne úsporná grafika.</p><p id="resetInfo52"></p><button type="button" style="min-height:48px;padding:12px 20px;color:#17140e;background:#e6cc98;border:0;border-radius:6px;font-weight:bold">Obnoviť hru</button></section>';
+ document.body.appendChild(panel);
+ const button=panel.querySelector('button');
+ panel.querySelector('#resetInfo52').textContent=party?.host?'Si hostiteľ. Obnovením ukončíš hru aj ostatným hráčom.':party?.online?'Po obnovení sa skús znova pripojiť k svojej skupine.':mode==='paused'?'Po obnovení začneš odznova.':'';
+ button.onclick=()=>{
+  if(saved||compact52)location.reload();
+  else{const u=new URL(location.href);u.searchParams.set('lite','1');location.replace(u.href)}
+ };
+ button.focus()
+});
 const assets={"fir38.webp":"art38/fir38.webp","marmi37.webp":"art34/marmi37.webp","carvings37.webp":"art37/carvings37.webp","dove35.webp":"art35/dove35.webp","quadro35.webp":"art35/quadro35.webp","museum35.webp":"art35/museum35.webp","vespers.webp":"art32/light.webp","vestry33.webp":"art30/vestry.webp","echo33.webp":"art32/echo.webp","bounce.webp":"art30/bounce.webp","panels.webp":"art29/panels.webp","workshop.webp":"art29/workshop.webp","grove23.webp":"art13/grove23.webp","saints23.webp":"art13/saints23.webp","cloister18.webp":"art13/cloister18.webp","devotional17.webp":"art13/devotional17.webp","material17.webp":"art13/material17.webp","relief17.webp":"art13/relief17.webp","ground.webp":"art13/ground18.webp","volume.webp":"art13/volume18.webp","priest.webp":"art13/priest.webp","okna.webp":"art13/okna.webp","loft.jpg":"art13/loft.jpg","church.jpg":"art13/church.jpg","altar.jpg":"art13/altar.jpg","surfaces.webp":"art13/surfaces.webp","wall.webp":"art13/wall.webp","vault.webp":"art13/vault.webp","reredos.webp":"art13/reredos.webp","fresco42.jpg":"art13/fresco42.jpg","parish35.jpg":"art13/parish35.jpg","altarArt.webp":"art13/altarArt.webp","details.webp":"art13/details.webp"};
-function progress34(step,title){
+function releaseImages52(names){
+ if(!mobile52)return;
+ for(const name of names.split(' ')){
+   const img=images[name];delete images[name];
+   // A missing optional sheet can be aliased to another one.
+   if(img&&!Object.values(images).includes(img))img.removeAttribute?.('src')
+ }
+}
+async function progress34(step,title){
+ if(lost52)throw Error('WebGL context lost');
  loading36.progress(step,title);
+ if(loadStage52)await loadStage52(step);
  return new Promise(resolve=>{
    const deadline=setTimeout(resolve,54);
    if(!document.hidden)requestAnimationFrame(()=>{clearTimeout(deadline);setTimeout(resolve,0)})
@@ -31989,18 +32251,36 @@ async function boot(){
    }
    images[name.split('.')[0]]=img
   };
-  // Avoid a burst of 34 simultaneous full-resolution decodes on phones.
-  let decoded36=0,nextImage51=0;
-  await Promise.all(Array.from({length:touch?4:images36.length},async()=>{
-    while(nextImage51<images36.length){
-      await loadImage51(images36[nextImage51++]);
-      loading36.progress(14+Math.floor(13*(++decoded36)/images36.length),'Materiály')
+  // Stream secondary atlases at their first use. Peak decode and world
+  // generation otherwise coincide, which is costly on shared-memory GPUs.
+  const groups52=mobile52?{
+    57:['cloister18.webp'],72:['ground.webp','volume.webp'],81:['okna.webp'],
+    89:['grove23.webp'],93:['echo33.webp'],94:['vespers.webp'],95:['vestry33.webp'],96:['bounce.webp']
+  }:{};
+  const deferred52=new Set(Object.values(groups52).flat());
+  async function decode52(names,showProgress=false){
+   let next=0,done=0;
+   await Promise.all(Array.from({length:mobile52?(compact52?2:3):names.length},async()=>{
+    while(next<names.length&&!lost52){
+     await loadImage51(names[next++]);
+     if(showProgress)loading36.progress(14+Math.floor(13*(++done)/names.length),'Materiály')
     }
-  }));
+   }));
+   if(lost52)throw Error('WebGL context lost')
+  }
+  if(mobile52)loadStage52=async step=>{
+   const finished={44:'museum35 panels',65:'loft cloister18',81:'ground volume devotional17 workshop',
+     85:'okna',89:'surfaces relief17',93:'details grove23 altarArt material17',94:'echo33',
+     95:'vespers',96:'vestry33'}[step];
+   if(finished)releaseImages52(finished);
+   if(groups52[step])await decode52(groups52[step])
+  };
+  await decode52(images36.filter(name=>!deferred52.has(name)),true);
   // A stale CDN edge must not prevent a game from starting.
   images.devotional17??=images.surfaces;images.material17??=images.details;images.relief17??=images.surfaces;
   await extra34;
   texture('fir26',images.fir38,false);
+  releaseImages52('fir38');
   if(rich34&&anisotropy)gl.texParameterf(gl.TEXTURE_2D,anisotropy.TEXTURE_MAX_ANISOTROPY_EXT,min(4,textureSharpness));
   lower31=lower31||!rich34;
   await progress34(29,'Bazilika');
@@ -32013,7 +32293,7 @@ async function boot(){
   // the coarsest mip level. A one-pixel array allows offline asset fallback.
   {
    const sky=images.echo33,ok=sky?.width===1920&&sky.height>=1600&&sky.height%320===0;
-   const side=ok?(touch?128:256):1,n=ok?((touch||!rich34)?30:sky.height/320*6):1,m=gl.TEXTURE_2D_ARRAY;
+   const side=ok?(compact52?64:mobile52||touch?128:256):1,n=ok?((touch||!rich34)?30:sky.height/320*6):1,m=gl.TEXTURE_2D_ARRAY;
    gl.activeTexture(gl.TEXTURE0+13);
    gl.bindTexture(m,gl.createTexture());
    gl.texStorage3D(m,1+Math.log2(side),gl.RGBA8,side,side,n);
@@ -32035,17 +32315,23 @@ async function boot(){
    gl.activeTexture(gl.TEXTURE0);
   }
   // Projected Cycles irradiance is optional on a cold CDN.
+  if(loadStage52)await loadStage52(94);
   if(images.vespers){
-   if(touch&&!rich34)paint('vespers37',1280,1024,(ctx,w,h)=>ctx.drawImage(images.vespers,0,0,w,h),false);
+   if((mobile52||touch)&&!rich34)paint('vespers37',compact52?800:1280,compact52?640:1024,(ctx,w,h)=>ctx.drawImage(images.vespers,0,0,w,h),false);
    else if(gl.getParameter(gl.MAX_TEXTURE_SIZE)>=2560)texture('vespers37',images.vespers,false)
   }
-  if(images.vestry33)texture('vestry33',images.vestry33,false);if(images.bounce){
-   if(touch)paint('bounce33',1024,1024,(c,w,h)=>c.drawImage(images.bounce,0,0,w,h),false);
+  if(loadStage52)await loadStage52(95);
+  if(images.vestry33)texture('vestry33',images.vestry33,false);
+  if(loadStage52){await loadStage52(96);loadStage52=null}
+  if(images.bounce){
+   if(mobile52||touch)paint('bounce33',compact52?640:1024,compact52?640:1024,(c,w,h)=>c.drawImage(images.bounce,0,0,w,h),false);
    else texture('bounce33',images.bounce,false)
   }
   gl.activeTexture(gl.TEXTURE12);gl.bindTexture(gl.TEXTURE_2D,tex.bounce33||tex.plain);gl.activeTexture(gl.TEXTURE0);
+  releaseImages52('bounce');
   await progress34(96,'Príprava hry');
   friarFinish();fitWalls27();preload22();
+  releaseImages52('priest');
   for(const name of Object.keys(images))delete images[name];
   setupLobby();
   await progress34(100,'Pripravené');
