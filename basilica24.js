@@ -4088,6 +4088,13 @@ function snowOutside30(warmOnly=false){
    contact(x-15,z+7,2.1,1.49);
    contact(x-11.59,z-12.16,.83,.97);
    contact(x-12.54,z-13.27,.91,.94);
+   contact(x-calvary59[0],z-calvary59[1],1.38,1.4);
+   // Grade the snow down at the foot of the kerb, and through the
+   // breakable rail. Avoid a wall of snow in the lane through the turf.
+   const entry=bell((z-8)/4.3)*bell((x-19.35)/4.9);
+   h=mix(h,.079+.026*field,entry);
+   h=mix(h,.146+field*.18,bell((25-x)/.74));
+   h=mix(h,.12+field*.17,bell((18.85-z)/.79));
    h=mix(h,.025,max(stair,gate));h=min(.598,max(.022,h));
    const p=[x,h,z];p.pack=packed;p.shade=shade;
    return p
@@ -4150,6 +4157,10 @@ function snowOutside30(warmOnly=false){
   model=[12.16,0,12.76,.741,.671];
   cap(-.714,1.936,0,.648,.588,.232,5);
   cap(.714,2.211,0,.755,.665,.134,6);
+  model=[calvary59[0],0,calvary59[1],.28,-.96];
+  cap(0,1.448,0,1.084,.968,.083,3);
+  cap(0,3.655,.012,1.683,.187,.075,6);
+  cap(0,4.465,0,.179,.168,.061,7);
   model=null;
   drifts30=flush({},false);
   streaming=swap;model=transform;batch=before
@@ -4802,7 +4813,7 @@ function gardenTrees31(trees){
    quad([x-u,h,z-v],[x+u,h,z+v],[x+u,-.01,z+v],[x-u,-.01,z-v],'verge31',0xb6b79a,.047)}
  for(let j=0;j<168;j++)grass(7.45+r()*.24,r()*20-18,r()*TAU,.05+r()*.096);
  for(const [x,z,height] of trees){
-   const big=height>11,h=height*(big?1:1.13),radius=height*(big?.042:.033),angle=r()*TAU;
+   const big=height>11,h=height*(big?1:1.13),radius=height*(big?(z>17.45?.032:.042):.033),angle=r()*TAU;
    if(inPark23(x,z,0))solid(x,z,radius*1.94,radius*1.94,3.8);
 
    const unit=a=>{const f=1/(Math.hypot(...a)||1);return [a[0]*f,a[1]*f,a[2]*f]};
@@ -5116,11 +5127,6 @@ function facadeFinishes31(){
   shade.addColorStop(.8,'#0206110c');shade.addColorStop(1,'#02041199');
   c.fillStyle=shade;c.fillRect(0,0,w,h)
  },false);
- paint('name31',1024,110,(c,w,h)=>{
-  c.font='bold 44px Georgia, serif';c.textAlign='center';c.textBaseline='middle';
-  c.fillStyle='#312717';c.fillText('BAZILIKA MINOR NARODENIA PANNY MÁRIE',512,58,1005);
-  c.fillStyle='#806f50';c.fillText('BAZILIKA MINOR NARODENIA PANNY MÁRIE',512,55,1005)
- },false);
  paint('dial24',384,384,c=>{
   c.translate(192,192);
   const circle=(r,col)=>{c.fillStyle=col;c.beginPath();c.arc(0,0,r,0,TAU);c.fill()};
@@ -5369,9 +5375,29 @@ function facadeChurch31(){
      for(let q=0;q<7;q++)box(u+i*1.598,.601+q*.446,.204,.301,.009,.009,'plain',0xa7a093,.039)
     }
 
-    // The title fits between the stepped plaster piers. Keep the iron
-    // suspension arm clear of the inscription and above the closing leaf.
-    wall(u,3.514,.067,2.809,.291,'name31',white,.045);
+    // A pointed transom above the working choir casement, leaving the
+    // opening clear for the hinged pane and the view from the organ.
+    const head=-11.39,ys=7.629,t=1.235;
+    for(const side of [-1,1]){
+     const edge=(j,r,d)=>[head+side*(1.076+r)*(1-(j/12)**1.92),ys+(t+r)*j/12,d];
+     for(let j=0;j<12;j++){
+      const a=edge(j,0,.054),b=edge(j+1,0,.054);
+      const uv=X=>.5+(X-head)/2.152;
+      quad(a,[head,a[1],a[2]],[head,b[1],b[2]],b,'lancet31',0xb8c3cc,.04,
+           .5,(11-j)*.023,uv(a[0]),(12-j)*.023);
+      for(const [low,high,d,e,tone] of [[0,.048,.054,.157,0x897e70],[.048,.13,.157,.171,0xede2c9],[.13,.185,.171,.033,0xbfb8a4]]){
+       quad(edge(j,low,d),edge(j+1,low,d),edge(j+1,high,e),edge(j,high,e),'stone',tone,.063)
+      }
+     }
+     box(head+side*.558,ys,.064,1.07,.049,.048,'plain',0x35312e,.038);
+     // Bent iron cantilevers under the projecting seam-metal hood.
+     const x=u+side*1.378;
+     box(x,3.215,.283,.082,.808,.13,'plain',0x333632,.054);
+     box(x,3.91,.533,.085,.097,.823,'plain',0x333632,.046);
+     rod([x,3.34,.307],[x,3.928,.868],.047,.042,'plain',0x373a38,.06,6);
+     for(const y of [3.296,3.597,3.827])rod([x,y,.337],[x,y,.378],.031,.026,'plain',0x907f5d,.095,6)
+    }
+    box(head,ys,.058,.033,t,.037,'plain',0x35312e,.04);
     if(rich34){
      for(const i of [-1,1]){
       box(u+i*1.599,3.819,.221,.37,.056,.113,'stone',0xd1c2a8,.044);
@@ -5389,9 +5415,9 @@ function facadeChurch31(){
      rod([u+i*1.23,2.665,.062],[u+i*1.36,2.818,.062],.015,.014,'plain',0x69543e,.026,5)
     }
     box(u,3.87,.136,3.571,.145,.368,'stone',0xe6dcc0,.047);
-    box(u,4.008,.262,3.683,.079,.658,'plain',tin,.04);
-    quad([u-1.837,4.404,.014],[u+1.837,4.404,.014],[u+1.837,4.086,.592],[u-1.837,4.086,.592],'sheet31',white,.063,7,1);
-    for(let i of [-1,1])quad([u+i*1.836,4.402,.015],[u+i*1.836,4.086,.592],[u+i*1.836,4.086,.01],[u+i*1.836,4.086,.01],'plain',tin,.059);
+    box(u,4.008,.46,3.683,.079,1.005,'plain',tin,.04);
+    quad([u-1.837,4.404,.014],[u+1.837,4.404,.014],[u+1.837,4.086,.962],[u-1.837,4.086,.962],'sheet31',white,.063,7,1);
+    for(let i of [-1,1])quad([u+i*1.836,4.402,.015],[u+i*1.836,4.086,.962],[u+i*1.836,4.086,.01],[u+i*1.836,4.086,.01],'plain',tin,.059);
     const x0=u-2.362;
     eased29(x0,.017,.283,.168,4.082,.139,'carvedOak',0xb0885c,.072,.017);
     eased29(x0,2.842,.276,1.846,.144,.158,'carvedOak',0xc39764,.073,.015);
@@ -5400,7 +5426,7 @@ function facadeChurch31(){
      rod([x0,i,.023],[x0,i,.214],.031,.031,'plain',0x534534,.041,6);
      rod([x0,i,.348],[x0,i,.375],.021,.021,'plain',0xbcaa8d,.058,7)
     }
-    // Unlit six-sided votive lantern below the name of the church.
+    // Unlit six-sided votive lantern above the arch.
     rod([u,3.434,.022],[u,3.434,.403],.021,.021,'plain',0x463529,.046,7);
     cyl(u,3.138,.359,.025,.066,'plain',0x433425,.047,6,.099);
     cyl(u,3.204,.359,.091,.171,'plain',0x6d7376,.067,6,.106);
@@ -5544,7 +5570,7 @@ function facadeChurch31(){
  }
 }
 function facadeTower31(){
- const zc=23.08,R=3.33,ivory=0xfff9e7,gold=0xd6ac6c,iron=0x392f2a,sun=0xffd079,top=24;
+ const zc=39.98,R=3.33,ivory=0xfff9e7,gold=0xd6ac6c,iron=0x392f2a,sun=0xffd079,top=24;
  for(let j=0;j<4;j++){
   const a=PI*.5*j;model=[0,0,zc,cos(a),sin(a)];
   box(0,.01,R-.13,2*R,23.99,.26,'wash31',sun,.072);
@@ -5564,9 +5590,9 @@ function facadeTower31(){
     }
    }
   }
-  lancet31(0,4.29,.89,1.8,R+.002,'vent');
+  lancet31(0,4.91,1.19,1.98,R+.002,'vent');
   lancet31(0,11.52,.81,1.72,R+.002,'vent');
-  lancet31(0,15.596,1.663,5.336,R+.002,j===0||j===2?'blind':'tower');
+  lancet31(0,15.596,1.663,5.336,R+.002,j===2?'blind':'tower');
   // Embossed clocks sit in front of the yellow gables.
   rod([0,22.857,R+.006],[0,22.857,R+.105],.957,.924,'plain',iron,.08,28);
   wall(0,21.904,R+.109,1.906,1.906,'dial24',white,.112);
@@ -8332,15 +8358,15 @@ function studioKeyboard33(keys){
 }
 // Small hand-carved crucifix with gilt bronze corpus. Units below are the
 // proportions of a 93 cm sacristy piece, not those of a life-size figure.
-function crucifix33(x,y,z){
- const ebony=0x613622,ivory=0xf5ebd0;
- const spot=(u,v,d=.07)=>[x+u,y+v,z+d];
- const carve=(u,v,d,w,h,b,t,metal=false)=>eased29(...spot(u,v,d),w,h,b,metal?'brass':'wood',t,metal?.116:.069,.005);
- const arc=(a,b,r,s,t=0xc39157)=>rod(spot(...a),spot(...b),r,s,'brass',t,.117,7);
- const crest=(u,v,d,a,b,c,t=0xc09966,n=7)=>oval(...spot(u,v,d),a,b,c,'brass',t,.134,n);
+function crucifix33(x,y,z,scale=1){
+ const exterior=scale!==1,ebony=exterior?0xb7aa8f:0x613622,ivory=0xf5ebd0;
+ const spot=(u,v,d=.07)=>[x+scale*u,y+scale*v,z+scale*d];
+ const carve=(u,v,d,w,h,b,t,metal=false)=>eased29(...spot(u,v,d),w*scale,h*scale,b*scale,metal?'brass':exterior?'stone':'wood',t,metal?.116:.069,.005*scale);
+ const arc=(a,b,r,s,t=0xc39157)=>rod(spot(...a),spot(...b),r*scale,s*scale,'brass',t,.117,7);
+ const crest=(u,v,d,a,b,c,t=0xc09966,n=7)=>oval(...spot(u,v,d),a*scale,b*scale,c*scale,'brass',t,.134,n);
  carve(0,0,0,.068,.938,.058,ebony);
  carve(0,.616,.003,.534,.068,.058,ebony);
- for(let i of [-1,1]){
+ if(!exterior)for(let i of [-1,1]){
   carve(i*.031,.016,.03,.004,.909,.003,0xb17b3d,true);
   carve(0,.649+.031*i,.033,.504,.004,.003,0xbb8349,true)
  }
@@ -9123,14 +9149,14 @@ function wrought34(mid,w,seed){
 function roots34(trees){
  const draw=roll14(674199);
  for(const [x,z,height] of trees){
-  const r=height*(height>11?.042:.033);
+  const r=height*(height>11?(z>17.45?.032:.042):.033);
   for(let i=0;i<8;i++){
    const angle=i*TAU/8+draw()*.32,L=r*(1.9+1.66*draw()),curl=draw()-.45;
    const point=(u,k)=>{
     const t=angle+u*curl+.113*sin(5*u+i);
-    const d=r*.88+L*u,spread=r*.42*(1-u*.91)*sin(k*PI/6);
+    const d=r*.88+L*u*(z>17.45?.34:1),spread=r*.42*(1-u*.91)*sin(k*PI/6);
     return [x+cos(t)*d+sin(t)*spread,
-      -.044+(r*(.67-.65*u)+.059*(1-u))*cos(k*PI/6),
+      -.044+(r*(.67-.65*u)+.059*(1-u))*cos(k*PI/6)-(z>17.45?.22*u:0),
       z+sin(t)*d-cos(t)*spread]
    };
    for(let a=0;a<5;a++)for(let j=-3;j<3;j++){
@@ -9140,7 +9166,7 @@ function roots34(trees){
   }
   for(let i=0;i<42;i++){
    const a=draw()*TAU,d=.5+draw()*1.75,X=x+d*sin(a),Z=z+d*cos(a);
-   if(X<7.55&&Z> -24.2||X>24.7||Z< -31.14)continue;
+   if(X<7.55&&Z> -24.2||X>24.7||Z< -31.14||Z>18.8)continue;
    const t=draw()*TAU,L=.033+.054*draw(),color=[0x865229,0x77542d,0x63412b,0x985e21,0x4a5421][i%5];
    const p=(u,v)=>[X+L*(u*cos(t)-v*sin(t)),.005+L*(.099*u*u+.058*abs(v)+.16*max(.0,u)**3),Z+L*(u*sin(t)+v*cos(t))];
    for(let s of [-1,1]){
